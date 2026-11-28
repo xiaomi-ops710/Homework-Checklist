@@ -3157,6 +3157,8 @@ html.bg-idle #view .fsh-fw,html.bg-idle #view .fsh-fb,html.bg-idle #view .fsh-ta
 .gr-row input:focus,#grk:focus{box-shadow:inset 0 0 0 2.5px var(--primary)}
 .gr-row input::placeholder,#grk::placeholder{color:var(--on-v);opacity:.7}
 .subedit-row{display:flex;justify-content:flex-end;margin:-4px 2px 10px}
+.admtag{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin-left:6px;padding:2px 8px 2px 5px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.02em;line-height:1.4;background:color-mix(in srgb,var(--primary) 16%,var(--s2));color:var(--primary)}
+.admtag .ms{font-size:14px}
   .gr-row{margin-bottom:6px}
   .gr-row input{min-width:0;width:100%}
   .gr-sl{text-align:center}
@@ -4011,8 +4013,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.5.5'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.5.5';
+const RELEASE_VER = '18.5.6'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.5.6';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -4169,7 +4171,7 @@ const BADGES = [
   ['ps5000', 'military_tech', 'シューティング5000点', '元素シューティングで5000点', c => c.ps >= 5000, c => [c.ps, 5000]],
   ['lab30', 'experiment', '物質ハンター上級', '元素ラボの「くっつけてみよう」で30種類の物質を見つける', c => c.lab >= 30, c => [c.lab, 30]],
   ['lab60', 'experiment', '物質ハンター達人', '元素ラボの「くっつけてみよう」で60種類の物質を見つける', c => c.lab >= 60, c => [c.lab, 60]],
-  ['lab118', 'biotech', '全物質コンプリート', '元素ラボの「くっつけてみよう」で、128種類すべての反応を見つける', c => c.labR >= 128, c => [c.labR, 128]],
+  ['lab118', 'biotech', '全物質コンプリート', '元素ラボの「くっつけてみよう」で、130種類すべての反応を見つける', c => c.labR >= 130, c => [c.labR, 130]],
   ['t200', 'task_alt', '課題200個', '課題を200個完了', c => c.done >= 200, c => [c.done, 200]],
   ['p3000', 'menu_book', '3000ページ', '累計3000ページ', c => c.pages >= 3000, c => [c.pages, 3000]],
   ['p10000', 'auto_stories', '10000ページ', '累計10000ページ', c => c.pages >= 10000, c => [c.pages, 10000]],
@@ -5203,6 +5205,7 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.5.6', d: '2026/11/28 22:30', t: '図鑑の並びと教科の削除', n: ['図鑑の魚を、レア → 激レア → 超激レア → 伝説レアの順に並べ直しました', '全物質コンプリートの数を、元素ラボの反応の数（130種類）に合わせました', '考査と教科の設定で、教科を一覧からそのまま削除できるようにしました'] },
   { v: '18.5.5', d: '2026/11/28 18:00', t: '機能追加', n: ['修正：魚を売ったあと、同期が入るとXPが戻ってしまうことがある不具合を直しました', '追加：水槽を買えるようになりました（水槽は4つまで。1つの水槽には、魚を20匹まで入ります）', '修正：魚のミキサーで、魚の絵の位置がずれて見える不具合を直しました', '変更：水族館の見た目を作り直しました（金の額縁・看板・木の台・水槽の切り替え）'] },
   { v: '18.5.4', d: '2026/11/28 12:30', t: '機能追加', n: ['変更：ナビゲーションの表示を、iPadでは「左」「下」「コンパクト」から選べるようにしました（スマホは下のバーです）', '改善：コンパクトのとき、左上の「≡」だけを出し、開くとプラスボタンも出るようにしました。ボタンがタブに重ならないようにしました', '改善：背景を変えたとき、ホームのオーロラも消えるようにしました', '追加：実績を追加しました（図鑑500問・正解2000問・石高2万・20000ページ・レベル60）'] },
   { v: '18.5.3', d: '2026/11/28 08:00', t: '機能追加', n: ['修正：正式版で「最新」と出たまま更新されない不具合を直しました（配信されている版を直接確認し、新しい版が取り込めていないときは自動で取り直します）','改善：アプリを開くときの読み込みを軽くしました（漢字のデータは、漢字を使うときに読み込みます）','改善：ハンバーガーメニューの「≡」が、プラスボタンやタブと重ならないようにし、開く・閉じるときにアニメーションをつけました','変更：ナビゲーションの表示は、初期設定で縦に固定のバーに戻しました（設定で、いつでも選べます）','改善：アプリを別の画面で使っているとき（見えていないとき）は、背景の動きを止めて、端末の負担を減らしました'] },
@@ -5645,7 +5648,7 @@ function taskList() {
     if (!ts.length && filtering) continue;
     any = true;
     const a = agg(scoped(base)), col = ui.collapsed[s.id];
-    html += `<section class="grp sc ${col ? 'col' : ''}" style="--sh:${s.hue}"><div class="ghead"><button class="gt rp" data-act="collapse" data-id="${s.id}" aria-expanded="${!col}">${avatar(s, 48)}<div style="min-width:0"><h2>${esc(s.name)}</h2><div class="gs"><span>残り ${a.rem}p ・ ${a.nd}/${a.n}冊完了</span>${examTag(s)}</div></div><span class="pc">${a.total ? pct(a.p) + '%' : ''}</span><span class="chev">${ms('expand_more')}</span></button><button class="ibtn" data-act="editsubj" data-id="${s.id}" aria-label="教科を編集">${ms('edit')}</button><button class="btn tonal xs" data-act="addtask" data-id="${s.id}">${ms('add')}課題</button></div>`;
+    html += `<section class="grp sc ${col ? 'col' : ''}" style="--sh:${s.hue}"><div class="ghead"><button class="gt rp" data-act="collapse" data-id="${s.id}" aria-expanded="${!col}">${avatar(s, 48)}<div style="min-width:0"><h2>${esc(s.name)}${s.adm ? ` <span class="admtag">${ms('admin_panel_settings')}管理者</span>` : ''}</h2><div class="gs"><span>残り ${a.rem}p ・ ${a.nd}/${a.n}冊完了</span>${examTag(s)}</div></div><span class="pc">${a.total ? pct(a.p) + '%' : ''}</span><span class="chev">${ms('expand_more')}</span></button><button class="ibtn" data-act="editsubj" data-id="${s.id}" aria-label="教科を編集">${ms('edit')}</button><button class="btn tonal xs" data-act="addtask" data-id="${s.id}">${ms('add')}課題</button></div>`;
     if (!col) html += ts.length ? `<div class="tgrid stg">${ts.map(t => taskCard(t, s)).join('')}</div>` : `<div class="card" style="text-align:center;display:grid;justify-items:center;gap:10px;padding:18px 16px"><p class="muted" style="margin:0;font-weight:500">課題が登録されていません</p><button class="btn" data-act="addtask" data-id="${s.id}">${ms('add_task')}課題を追加</button></div>`;
     html += `</section>`;
   }
@@ -6093,7 +6096,7 @@ function examBodyHtml() {
 }
 function subjBodyHtml() {
   return `<div class="h-sec"><h2>${ms('menu_book')}教科</h2><span class="sp"></span><button class="btn tonal xs" data-act="preset">まとめて追加</button><button class="btn tonal xs" data-act="addsubj">${ms('add')}教科</button></div>
-  <div class="slist stg">${subjects().map((s, i, a) => `<div class="srow sc" style="--sh:${s.hue}">${avatar(s, 48)}<div class="t">${esc(s.name)}<small>課題 ${tasksOfSub(s.id).length}件${s.exam ? ' ・ テスト ' + fmtDate(s.exam) : ''}</small></div><button class="ibtn" data-act="subjup" data-id="${s.id}" ${i === 0 ? 'disabled style="opacity:.3"' : ''} aria-label="上へ">${ms('keyboard_arrow_up')}</button><button class="ibtn" data-act="subjdown" data-id="${s.id}" ${i === a.length - 1 ? 'disabled style="opacity:.3"' : ''} aria-label="下へ">${ms('keyboard_arrow_down')}</button><button class="ibtn" data-act="editsubj" data-id="${s.id}" aria-label="編集">${ms('edit')}</button></div>`).join('') || '<div class="card muted" style="font-weight:500">この考査にはまだ教科がありません</div>'}</div>`;
+  <div class="slist stg">${subjects().map((s, i, a) => `<div class="srow sc" style="--sh:${s.hue}">${avatar(s, 48)}<div class="t">${esc(s.name)}${s.adm ? ` <span class="admtag">${ms('admin_panel_settings')}管理者</span>` : ''}<small>課題 ${tasksOfSub(s.id).length}件${s.exam ? ' ・ テスト ' + fmtDate(s.exam) : ''}</small></div><button class="ibtn" data-act="subjup" data-id="${s.id}" ${i === 0 ? 'disabled style="opacity:.3"' : ''} aria-label="上へ">${ms('keyboard_arrow_up')}</button><button class="ibtn" data-act="subjdown" data-id="${s.id}" ${i === a.length - 1 ? 'disabled style="opacity:.3"' : ''} aria-label="下へ">${ms('keyboard_arrow_down')}</button><button class="ibtn" data-act="editsubj" data-id="${s.id}" aria-label="編集">${ms('edit')}</button><button class="ibtn" data-act="delsubj" data-id="${s.id}" aria-label="削除">${ms('delete')}</button></div>`).join('') || '<div class="card muted" style="font-weight:500">この考査にはまだ教科がありません</div>'}</div>`;
 }
 // 設定の項目：左の一覧から「考査と教科」などを開くと、右に項目の一覧。項目をタップすると、その項目だけの設定ページ
 const DEF_GROW = { bg: 'aurora', sfx: 'classic', font: 'def' };
@@ -15508,7 +15511,7 @@ function fshReveal(f, info) {
 // 図鑑：見つけた魚だけ絵が出る。全部そろうと XP がもらえる
 function fshDex() {
   const a = fshGet(), n = Object.keys(a.seen).length;
-  const cards = FSH_SP.map(s => { const v = a.seen[s.id] || 0, T = FSH_TIERS[s.t]; return `<div class="fsh-dx${v ? '' : ' sil'}">${fshFishSvg(s, false, 'a')}<b>${v ? esc(s.n) : '？？？'}</b><span class="fsh-tier ${T.c}">${T.n}</span>${v >= 2 ? '<small class="fsh-gold">色違い ✓</small>' : v ? '<small class="muted">色違いは未発見</small>' : ''}</div>`; }).join('');
+  const cards = FSH_SP.slice().sort((x, y) => x.t - y.t).map(s => { const v = a.seen[s.id] || 0, T = FSH_TIERS[s.t]; return `<div class="fsh-dx${v ? '' : ' sil'}">${fshFishSvg(s, false, 'a')}<b>${v ? esc(s.n) : '？？？'}</b><span class="fsh-tier ${T.c}">${T.n}</span>${v >= 2 ? '<small class="fsh-gold">色違い ✓</small>' : v ? '<small class="muted">色違いは未発見</small>' : ''}</div>`; }).join('');
   openDlg(`<div class="fsh-dexw"><div class="fsh-hd"><h2 class="fsh-title">${ms('menu_book')}魚の図鑑</h2><span class="sp" style="flex:1"></span><span class="pillchip">${n} / ${FSH_SP.length}</span></div><p class="muted">全部集めると、${FSH_DEX_REWARD} XP もらえます${a.rw ? '（受け取り済み）' : ''}</p><div class="fsh-dex">${cards}</div><div class="dact"><span class="sp"></span><button type="button" class="btn" data-act="fshopen">水槽にもどる</button></div></div>`);
 }
 // 水の色は、いま見ている水槽ごとに決める（色は、水族館の全部の水槽で共通で買う）
@@ -16487,7 +16490,7 @@ function asgSubject(name) {
   const nm = String(name || '').trim().slice(0, 20) || '教科';
   let s = subjects().find(x => x.name === nm); if (s) return s;
   const n = subjects().length;
-  s = { id: uid(), ex: curExam().id, name: nm, icon: 'menu_book', hue: HUES[n % HUES.length], exam: '' };
+  s = { id: uid(), ex: curExam().id, name: nm, icon: 'menu_book', hue: HUES[n % HUES.length], exam: '', adm: true };
   S.subjects.push(s); return s;
 }
 function asgInsert(a) {
