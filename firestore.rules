@@ -79,6 +79,15 @@ service cloud.firestore {
       allow delete: if request.auth != null && request.auth.uid == 'ZAvLKJMPhScz0896tQDhOhdkWrW2';
     }
 
+    // ツールの使用の設定（歴打・English Tetris）。ドキュメントIDはユーザーID、全員の設定は「_all」。読むのは本人・全員の設定・先生、書くのは先生だけ
+    match /toolBan/{id} {
+      allow get: if request.auth != null && (id == '_all' || request.auth.uid == id || request.auth.uid == 'ZAvLKJMPhScz0896tQDhOhdkWrW2');
+      allow list: if false;
+      allow create, update: if request.auth != null && request.auth.uid == 'ZAvLKJMPhScz0896tQDhOhdkWrW2'
+        && request.resource.data.keys().hasOnly(['rk', 'tt', 't']);
+      allow delete: if request.auth != null && request.auth.uid == 'ZAvLKJMPhScz0896tQDhOhdkWrW2';
+    }
+
     // しりとりの対戦の部屋（6文字のコードで参加。番と時間は部屋の中で共有する）
     match /shiriRooms/{code} {
       allow get: if request.auth != null;

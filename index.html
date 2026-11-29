@@ -2058,6 +2058,49 @@ button.gr-ch .ms{font-size:18px}
 .ps-frame.ps-pin iframe{position:absolute;top:env(safe-area-inset-top,0px);left:env(safe-area-inset-left,0px);width:calc(100% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;max-height:none}
 .ps-exit.ps-exit-pin{display:flex;position:absolute;z-index:9500;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;align-items:center;gap:6px;border:0;border-radius:999px;padding:10px 16px;background:rgba(4,8,25,.85);color:#e6f0ff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 .tcard.lux-card>span:not(.tc-i):not(.tc-pop),.tcard.lux-ptable>span:not(.tc-i):not(.tc-pop){color:rgba(255,255,255,.88)!important}
+/* English Tetris：ツールカード（金と藍の夜空） */
+.tcard.lux-tetris{background:linear-gradient(150deg,#0d0b2e 0%,#2a1466 45%,#0f5e8a 100%)!important;border:1px solid rgba(255,214,120,.6)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 14px 32px rgba(40,20,120,.5)!important}
+.tcard.lux-tetris b{background:linear-gradient(90deg,#fff4cc,#ffd45c,#fff4cc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tcard.lux-tetris .tc-i{background:linear-gradient(145deg,#ffe58a,#c97a16)!important;box-shadow:0 0 18px rgba(255,205,110,.6)!important}
+.tcard.lux-tetris>span:not(.tc-i):not(.tc-pop){color:rgba(255,255,255,.88)!important}
+/* English Tetris：ツールの中（金の縁取りと、ゆっくり回る光の夜空） */
+.tt-lux{position:relative;border-radius:22px;padding:14px;overflow:hidden;background:radial-gradient(120% 80% at 10% 0%,#3b1d8f 0%,transparent 60%),radial-gradient(90% 70% at 100% 100%,#0e5b86 0%,transparent 60%),linear-gradient(160deg,#0b0a24,#170c3f 55%,#0a2b44);box-shadow:inset 0 0 0 1px rgba(255,214,120,.35),0 18px 40px rgba(30,10,80,.35)}
+.tt-lux::before{content:"";position:absolute;inset:-40% -20%;background:conic-gradient(from 0deg,transparent,rgba(255,214,120,.14),transparent 30%);animation:ttSpin 16s linear infinite;pointer-events:none}
+@keyframes ttSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.tt-lux::before{animation:none}}
+.tt-lux>*{position:relative}
+.tt-hero{display:flex;align-items:center;gap:12px;margin:2px 4px 12px}
+.tt-hero .tt-hi{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe58a,#c97a16);box-shadow:0 0 20px rgba(255,205,110,.55);color:#2a1700}
+.tt-hero h3{margin:0;font-size:19px;font-weight:800;background:linear-gradient(90deg,#fff4cc,#ffd45c,#fff4cc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tt-hero p{margin:3px 0 0;color:rgba(255,255,255,.78);font-size:13px}
+.tt-lux .card{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,214,120,.28)!important;color:#fff!important;box-shadow:none!important}
+.tt-lux .muted{color:rgba(255,255,255,.72)!important}
+.tt-lux .ps-st b{color:#ffd45c}
+.tt-lux .btn.tonal{background:rgba(255,214,120,.16)!important;color:#ffe9a8!important}
+.tt-lux .ps-frame{border:1px solid rgba(255,214,120,.35);box-shadow:0 0 0 4px rgba(255,214,120,.08),0 12px 30px rgba(0,0,0,.4)}
+/* 管理者（設定の中のタブ・先生だけに出ます） */
+.adm-hero{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;margin:0 0 12px;color:#fff;background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 45%,#db2777 100%);box-shadow:0 12px 26px rgba(124,58,237,.28)}
+.adm-hero .adm-hi{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.adm-hero h3{margin:0;font-size:19px;font-weight:800}
+.adm-hero p{margin:3px 0 0;font-size:13px;opacity:.9;font-weight:500}
+.adm-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.adm-tab{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:9px 2px;border-radius:14px;border:1px solid rgba(124,58,237,.22);background:transparent;color:inherit;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.adm-tab.on{background:linear-gradient(145deg,#7c3aed,#db2777);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(124,58,237,.3)}
+.adm-tab:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}
+.adm-card{padding:14px;margin:0 0 12px}
+.adm-sec-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:16px}
+.adm-sec-h .ms{color:#7c3aed}
+.adm-p{font-weight:500;margin:0 0 10px;font-size:13px}
+.adm-back{margin:0 0 6px}
+.adm-box{border-radius:16px;padding:12px;margin:0 0 12px;background:rgba(124,58,237,.06);box-shadow:inset 0 0 0 1px rgba(124,58,237,.18)}
+.adm-tr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(0,0,0,.06);flex-wrap:wrap}
+.adm-tr:first-of-type{border-top:0}
+.adm-ti{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#c4b5fd,#7c3aed);color:#fff}
+.adm-ti.off{background:#9ca3af}
+.adm-tt{flex:1;min-width:0;display:flex;flex-direction:column}
+.adm-tt b{font-size:14px}
+.adm-tt small{font-size:12px;opacity:.75}
+
 
 /* ===== 17.61：大きな画面のポップアップ・カードの追加・全画面 ===== */
 @media (min-width:700px){
@@ -4013,8 +4056,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.6.0'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.6.0';
+const RELEASE_VER = '18.7.0'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.7.0';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -4469,42 +4512,121 @@ function wcPatSet(id) {
   if (id !== 'none' && !shopHas('pat', id)) return toast('ショップで買うと、使えます');
   const g = growGet(); g.pat = id; growPut(g); save(); closeDlg(); render();
 }
-// 先生の画面（設定の中。先生だけに出ます）
-function admCardHtml() { return `<div class="h-sec"><h2>${ms('admin_panel_settings')}管理者メニュー</h2></div><div class="card"><button type="button" class="btn tonal" data-act="admopen">${ms('open_in_new')}開く</button></div>`; }
-function admOpen() { openDlg(admHtml()); dlg.dataset.k = 'adm'; admFormBind(); }
-function admHtml() {
-  return `<h2>${ms('admin_panel_settings')}管理者メニュー</h2>
-    <div class="h-sec"><h2>生徒</h2></div>
-    <div class="fld"><div class="lbl">生徒の記録</div><button type="button" class="btn tonal sm" data-act="admlist">${ms('refresh')}一覧を読む</button><div id="admList" class="adm-list"></div></div>
-    <div class="h-sec"><h2>届ける</h2></div>
-    <p class="muted" style="font-weight:500;margin:0 0 10px">課題・考査日・予定を、生徒に届けます。届いた生徒は、次にアプリを開いたときに自分の教科や予定に入ります。同じものは一度だけ入ります。</p>
-    <div class="fld"><div class="lbl">1. 内容</div><div class="seg"><input type="radio" id="ak0" name="admkind" value="task" checked><label for="ak0">課題</label><input type="radio" id="ak1" name="admkind" value="exam"><label for="ak1">考査日</label><input type="radio" id="ak2" name="admkind" value="event"><label for="ak2">予定</label></div></div>
-    <div class="fld" id="admSubF"><label for="admSub">教科の名前（生徒の教科と同じ名前）</label><input id="admSub" type="text" maxlength="20" placeholder="例：数学"></div>
-    <div id="admTask">
-      <div class="fld"><label for="admTitle">課題の名前</label><input id="admTitle" type="text" maxlength="60" placeholder="例：ワーク p.1〜20"></div>
-      <div class="fld"><div class="lbl">種類</div><div class="seg"><input type="radio" id="at0" name="admtk" value="pg" checked><label for="at0">ページ</label><input type="radio" id="at1" name="admtk" value="chk"><label for="at1">完了のみ</label><input type="radio" id="at2" name="admtk" value="url"><label for="at2">リンク</label></div></div>
-      <div class="fld" id="admPg"><label for="admFrom">ページ範囲</label><div class="admrow"><input id="admFrom" type="number" inputmode="numeric" min="1" max="9999" placeholder="開始" style="width:110px"><span>〜</span><input id="admTo" type="number" inputmode="numeric" min="1" max="9999" placeholder="終了" style="width:110px"></div></div>
-      <div class="fld" id="admUrlF" hidden><label for="admUrl">URL</label><input id="admUrl" type="url" inputmode="url" placeholder="https://"></div>
-      <div class="fld"><label for="admDue">提出期限</label><input id="admDue" type="date"></div>
-      <label class="setrow"><span class="t">必須にする</span><span class="sw2"><input type="checkbox" id="admReq" checked><span class="tr"><span class="th">${ms('check')}</span></span></span></label>
-      <div class="fld"><label for="admNote">メモ</label><textarea id="admNote" maxlength="300" rows="2" placeholder="範囲・指示など"></textarea></div>
-    </div>
-    <div id="admExam" hidden><div class="fld"><label for="admDate">テスト日（考査日）</label><input id="admDate" type="date"></div></div>
-    <div id="admEv" hidden>
-      <div class="fld"><label for="admEvTitle">予定の名前</label><input id="admEvTitle" type="text" maxlength="40" placeholder="例：球技大会"></div>
-      <div class="fld"><label for="admEvDate">日付</label><input id="admEvDate" type="date"></div>
-      <div class="fld"><label for="admEvTm">時刻（任意）</label><input id="admEvTm" type="time"></div>
-      <div class="fld"><label for="admEvNote">メモ（任意）</label><input id="admEvNote" type="text" maxlength="60" placeholder="持ち物など"></div>
-    </div>
-    <div class="fld"><div class="lbl">2. 送り先</div><div class="seg"><input type="radio" id="atg0" name="admtg" value="all" checked><label for="atg0">全員</label><input type="radio" id="atg1" name="admtg" value="some"><label for="atg1">選んだ生徒</label></div>
-      <button type="button" class="btn tonal sm" data-act="admtglist" style="margin-top:10px">${ms('refresh')}生徒の一覧を読む</button><div id="admTg" class="adm-list"></div></div>
-    <div class="admrow"><button type="button" class="btn" data-act="admsend">${ms('send')}届ける</button></div>
-    <div class="h-sec"><h2>送った課題（取り消し・返信）</h2></div>
-    <div class="adm-list" id="admSent">${admSentHtml()}</div>
-    <div class="h-sec"><h2>自分の設定</h2></div>
-    <div class="fld"><div class="lbl">自分のレベル（いまは Lv.${level().L}）</div><div class="admrow"><input id="admLvIn" type="number" min="1" max="99" inputmode="numeric" value="${S.adminLv || totals().lv}" style="width:110px"><button type="button" class="btn sm" data-act="admlv">適用</button><button type="button" class="btn text sm" data-act="admlvreset">自動に戻す</button></div><p class="muted" style="font-weight:500;margin:6px 0 0">テスト用です。ふだんは変えなくて大丈夫です。</p></div>
-    <div class="dact"><button type="button" class="btn text" data-act="close">閉じる</button></div>`;
+// 先生の画面：設定の中の「管理者」（先生だけに出ます）。タブ：生徒・届ける・送った課題・ツール・自分
+const ADM_CAT = { id: 'admin', t: '管理者', s: '生徒の記録・課題のお届け・ツールの設定', ic: 'admin_panel_settings', c: '#7c3aed' };
+function setCatsAll() { return adminOn() ? [...SET_CATS, ADM_CAT] : SET_CATS; }
+const ADM_TABS = [['stu', 'groups', '生徒'], ['send', 'send', '届ける'], ['sent', 'history', '送った課題'], ['tool', 'tune', 'ツール'], ['me', 'manage_accounts', '自分']];
+function admPageHtml() {
+  const tab = ADM_TABS.some(x => x[0] === ui.adm) ? ui.adm : 'stu';
+  const body = tab === 'stu' ? admStuTab() : tab === 'send' ? admSendTab()
+    : tab === 'sent' ? `<div class="card adm-card"><div class="adm-sec-h">${ms('history')}<b>送った課題・予定</b></div><p class="muted adm-p">取り消しや返信は、ここから行えます。</p><div class="adm-list" id="admSent">${admSentHtml()}</div></div>`
+    : tab === 'tool' ? admToolTab() : admMeTab();
+  return `<div class="adm-hero"><span class="adm-hi">${ms('admin_panel_settings', '', 'font-size:26px')}</span><div><h3>先生の管理</h3><p>生徒の記録・課題のお届け・ツールの設定</p></div></div>
+    <div class="adm-tabs" role="tablist" aria-label="管理者メニュー">${ADM_TABS.map(([k, ic, t]) => `<button type="button" role="tab" aria-selected="${tab === k}" class="adm-tab${tab === k ? ' on' : ''}" data-act="admtab" data-id="${k}">${ms(ic)}<span>${t}</span></button>`).join('')}</div>
+    <div class="adm-body" id="admBody">${body}</div>`;
 }
+function admStuTab() {
+  if (ui.admStu) return `<div class="adm-back"><button type="button" class="btn text sm" data-act="admback">${ms('arrow_back')}生徒の一覧にもどる</button></div><div id="admDet">${ui.admDetUid === ui.admStu && ui.admDetHtml ? ui.admDetHtml : '<p class="muted">読み込み中…</p>'}</div>`;
+  return `<div class="card adm-card"><div class="adm-sec-h">${ms('groups')}<b>生徒の記録</b></div><p class="muted adm-p">生徒を押すと、記録や、使えるツールの設定が見られます。</p><button type="button" class="btn tonal sm" data-act="admlist">${ms('refresh')}一覧を読む</button><div id="admList" class="adm-list">${ui.admListHtml || ''}</div></div>`;
+}
+function admSendTab() {
+  return `<div id="admForm">
+    <div class="card adm-card"><div class="adm-sec-h">${ms('looks_one')}<b>内容を選ぶ</b></div>
+      <div class="seg"><input type="radio" id="ak0" name="admkind" value="task" checked><label for="ak0">${ms('assignment')}課題</label><input type="radio" id="ak1" name="admkind" value="exam"><label for="ak1">${ms('event_note')}考査日</label><input type="radio" id="ak2" name="admkind" value="event"><label for="ak2">${ms('event')}予定</label></div>
+      <p class="muted adm-p" style="margin:10px 0 0">届いた生徒は、次にアプリを開いたときに自分の教科や予定に入ります。同じものは一度だけ入ります。</p>
+      <div class="fld" id="admSubF" style="margin-top:12px"><label for="admSub">教科の名前（生徒の教科と同じ名前）</label><input id="admSub" type="text" maxlength="20" placeholder="例：数学"></div>
+      <div id="admTask">
+        <div class="fld"><label for="admTitle">課題の名前</label><input id="admTitle" type="text" maxlength="60" placeholder="例：ワーク p.1〜20"></div>
+        <div class="fld"><div class="lbl">種類</div><div class="seg"><input type="radio" id="at0" name="admtk" value="pg" checked><label for="at0">ページ</label><input type="radio" id="at1" name="admtk" value="chk"><label for="at1">完了のみ</label><input type="radio" id="at2" name="admtk" value="url"><label for="at2">リンク</label></div></div>
+        <div class="fld" id="admPg"><label for="admFrom">ページ範囲</label><div class="admrow"><input id="admFrom" type="number" inputmode="numeric" min="1" max="9999" placeholder="開始" style="width:110px"><span>〜</span><input id="admTo" type="number" inputmode="numeric" min="1" max="9999" placeholder="終了" style="width:110px"></div></div>
+        <div class="fld" id="admUrlF" hidden><label for="admUrl">URL</label><input id="admUrl" type="url" inputmode="url" placeholder="https://"></div>
+        <div class="fld"><label for="admDue">提出期限</label><input id="admDue" type="date"></div>
+        <label class="setrow"><span class="t">必須にする</span><span class="sw2"><input type="checkbox" id="admReq" checked><span class="tr"><span class="th">${ms('check')}</span></span></span></label>
+        <div class="fld"><label for="admNote">メモ</label><textarea id="admNote" maxlength="300" rows="2" placeholder="範囲・指示など"></textarea></div>
+      </div>
+      <div id="admExam" hidden><div class="fld"><label for="admDate">テスト日（考査日）</label><input id="admDate" type="date"></div></div>
+      <div id="admEv" hidden>
+        <div class="fld"><label for="admEvTitle">予定の名前</label><input id="admEvTitle" type="text" maxlength="40" placeholder="例：球技大会"></div>
+        <div class="fld"><label for="admEvDate">日付</label><input id="admEvDate" type="date"></div>
+        <div class="fld"><label for="admEvTm">時刻（任意）</label><input id="admEvTm" type="time"></div>
+        <div class="fld"><label for="admEvNote">メモ（任意）</label><input id="admEvNote" type="text" maxlength="60" placeholder="持ち物など"></div>
+      </div>
+    </div>
+    <div class="card adm-card"><div class="adm-sec-h">${ms('group')}<b>送り先</b></div>
+      <div class="seg"><input type="radio" id="atg0" name="admtg" value="all" checked><label for="atg0">${ms('public')}全員</label><input type="radio" id="atg1" name="admtg" value="some"><label for="atg1">${ms('person_check')}選んだ生徒</label></div>
+      <button type="button" class="btn tonal sm" data-act="admtglist" style="margin-top:10px">${ms('refresh')}生徒の一覧を読む</button><div id="admTg" class="adm-list">${ui.admTgHtml || ''}</div>
+    </div>
+    <div class="admrow"><button type="button" class="btn" data-act="admsend">${ms('send')}届ける</button></div>
+  </div>`;
+}
+function admToolTab() {
+  return `<div class="card adm-card"><div class="adm-sec-h">${ms('public')}<b>全員に対する設定</b></div>
+    <p class="muted adm-p">ここで止めると、生徒全員が使えなくなります（先生は、いつも使えます）。一人だけ止めたいときは、「生徒」から、その生徒を開いてください。</p>
+    <div id="admToolAll" class="adm-list">${ui.admAllHtml || '<p class="muted">読み込み中…</p>'}</div></div>`;
+}
+function admMeTab() {
+  return `<div class="card adm-card"><div class="adm-sec-h">${ms('manage_accounts')}<b>自分の設定</b></div>
+    <div class="fld"><div class="lbl">自分のレベル（いまは Lv.${level().L}）</div><div class="admrow"><input id="admLvIn" type="number" min="1" max="99" inputmode="numeric" value="${S.adminLv || totals().lv}" style="width:110px"><button type="button" class="btn sm" data-act="admlv">適用</button><button type="button" class="btn text sm" data-act="admlvreset">自動に戻す</button></div><p class="muted adm-p" style="margin:6px 0 0">テスト用です。ふだんは変えなくて大丈夫です。</p></div></div>`;
+}
+// 使えるツールの行（生徒ごと・全員）。ban=1 で使えなくし、ban=0 で使えるようにする
+function admToolRow(target, key, label, icon, banned) {
+  return `<div class="adm-tr"><span class="adm-ti${banned ? ' off' : ''}">${ms(icon)}</span><div class="adm-tt"><b>${label}</b><small>${banned ? '使えません' : '使えます'}</small></div><button type="button" class="btn ${banned ? 'tonal' : 'text'} sm" data-act="admtoolset" data-id="${esc(target)}|${key}|${banned ? 0 : 1}">${banned ? '使えるようにする' : '使えないようにする'}</button></div>`;
+}
+async function admToolSet(v) {
+  const [target, key, ban] = String(v || '').split('|');
+  if (!target || !['rk', 'tt'].includes(key) || !CLOUD.fb || !CLOUD.user || !adminOn()) return;
+  const { fs, db } = CLOUD.fb, ref = fs.doc(db, 'toolBan', target);
+  try {
+    const cur = (await fs.getDoc(ref)).data() || {};
+    const body = { rk: !!cur.rk, tt: !!cur.tt, t: Date.now() };
+    body[key] = ban === '1';
+    if (!body.rk && !body.tt) await fs.deleteDoc(ref); else await fs.setDoc(ref, body);
+    toast(`${key === 'rk' ? '歴打' : 'English Tetris'}を${ban === '1' ? '使えないようにしました' : '使えるようにしました'}`);
+    if (target === '_all') { ui.admAllHtml = ''; render(); } else admView(target);
+  } catch (e) { toast('変更できませんでした。ルールの公開を確かめてください'); }
+}
+async function admToolAllLoad() {
+  if (ui.admAllHtml || !CLOUD.fb || !adminOn()) return;
+  try {
+    const { fs, db } = CLOUD.fb;
+    const sn = await fs.getDoc(fs.doc(db, 'toolBan', '_all'));
+    const d = sn.exists() ? (sn.data() || {}) : {};
+    ui.admAllHtml = admToolRow('_all', 'rk', '歴打', 'trending_up', !!d.rk) + admToolRow('_all', 'tt', 'English Tetris', 'crossword', !!d.tt);
+  } catch (e) { ui.admAllHtml = ''; const el = document.getElementById('admToolAll'); if (el) el.innerHTML = '<p class="muted">読み込めませんでした</p>'; return; }
+  const el = document.getElementById('admToolAll'); if (el) el.innerHTML = ui.admAllHtml;
+}
+// 管理者の画面を出したあと：入力の復元、読み込みの開始（画面を描き直しても、取り込んだ内容は残す）
+function admOnShow() {
+  if (ui.tab !== 'settings' || ui.setCat !== 'admin' || !adminOn()) return;
+  const tab = ADM_TABS.some(x => x[0] === ui.adm) ? ui.adm : 'stu';
+  if (tab === 'send') { admDraftRestore(); admFormBind(); }
+  if (tab === 'tool') admToolAllLoad();
+  if (tab === 'stu' && ui.admStu && !(ui.admDetUid === ui.admStu && ui.admDetHtml)) admDetLoad(ui.admStu);
+}
+// 届ける画面の入力を覚えておく（画面が描き直されても、書きかけの内容を失わないように）
+function admDraftSave(e) {
+  const el = e.target; if (!el || !el.closest) return;
+  ui.admDraft = ui.admDraft || {};
+  if (el.closest('#admForm') && el.id) {
+    if (el.type === 'radio' && el.name) document.querySelectorAll(`#admForm input[type=radio][name="${el.name}"]`).forEach(r => { if (r.id) ui.admDraft[r.id] = r.checked; });
+    ui.admDraft[el.id] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value;
+  } else if (el.closest('#admTg') && el.type === 'checkbox') {
+    const s = new Set(ui.admPick || []); if (el.checked) s.add(el.value); else s.delete(el.value); ui.admPick = [...s];
+  }
+}
+function admDraftRestore() {
+  const d = ui.admDraft || {};
+  Object.keys(d).forEach(id => {
+    const el = document.getElementById(id); if (!el) return;
+    if (el.type === 'radio') { if (d[id]) el.checked = true; }
+    else if (el.type === 'checkbox') el.checked = !!d[id];
+    else el.value = d[id];
+  });
+}
+document.addEventListener('input', admDraftSave, true);
+document.addEventListener('change', admDraftSave, true);
+// 設定の「管理者」を開く（先生だけ）
+function admOpen() { ui.tab = 'settings'; ui.setCat = 'admin'; ui.setSub = ''; ui.setGo = 1; ui.adm = ui.adm || 'stu'; render(); }
 // 送った課題の記録（先生の端末に残す。取り消し・返信の相手を、ここから探す）
 function admSentAdd(a, to) {
   if (!Array.isArray(S.admSent)) S.admSent = [];
@@ -4541,6 +4663,7 @@ async function admList() {
     const rows = []; snap.forEach(d => { const x = d.data() || {}; rows.push({ id: d.id, s: x.sum || null, mt: x.mt || 0 }); });
     rows.sort((a, b) => ((b.s && b.s.at) || b.mt || 0) - ((a.s && a.s.at) || a.mt || 0));
     el.innerHTML = rows.length ? rows.map(r => `<button type="button" class="adm-row" data-act="admview" data-id="${esc(r.id)}"><b>${esc(r.s ? (r.s.gn || r.s.name) : '（まだ同期していません）')}</b>${r.s ? `<span>Lv.${r.s.lv}・XP ${r.s.xp}・${r.s.pg}ページ・完了 ${r.s.done}件</span>` : ''}${r.s && r.s.at ? `<small>最終同期 ${new Date(r.s.at).toLocaleString('ja-JP')}</small>` : ''}</button>`).join('') : '<p class="muted">まだ生徒がいません</p>';
+    ui.admListHtml = el.innerHTML;
   } catch (e) { el.innerHTML = `<p class="muted">読み込めませんでした（${esc(String((e && (e.code || e.message)) || e).slice(0, 120))}）</p>`; }
 }
 async function admBeta(v) {
@@ -4600,34 +4723,43 @@ function rkFixApply(sn) {
   S.rkFixDone = [...seen].slice(-100); save(); growPubSoon();
   toast('先生が、歴打の石高を直しました'); if (!dlg.open && ui.tab !== 'settings') render();
 }
+// 生徒を開く：設定の「管理者」→「生徒」の中に、その生徒の記録を出す（別の画面は開かない）
 async function admView(uid) {
-  openDlg(`<h2>${ms('person')}生徒の記録</h2><div id="admDet"><p class="muted">読み込み中…</p></div><div class="dact"><button type="button" class="btn text" data-act="admopen">一覧にもどる</button></div>`);
-  dlg.dataset.k = 'admv';
+  ui.tab = 'settings'; ui.setCat = 'admin'; ui.setSub = ''; ui.setGo = 1; ui.adm = 'stu';
+  ui.admStu = uid; ui.admDetUid = ''; ui.admDetHtml = '';
+  render();
+}
+async function admDetLoad(uid) {
+  if (ui.admDetBusy === uid) return; ui.admDetBusy = uid;
   const el = document.getElementById('admDet');
   try {
     const { fs, db } = CLOUD.fb;
-    const [u, ev, bt, mb] = await Promise.all([
+    const [u, ev, bt, mb, tb] = await Promise.all([
       fs.getDoc(fs.doc(db, 'users', uid)),
       fs.getDocs(fs.query(fs.collection(db, 'activity', uid, 'ev'), fs.where('t', '>=', Date.now() - ACT_KEEP), fs.orderBy('t', 'desc'), fs.limit(300))),
       fs.getDoc(fs.doc(db, 'betaTesters', uid)).catch(() => null),
-      fs.getDoc(fs.doc(db, 'mgBan', uid)).catch(() => null)
+      fs.getDoc(fs.doc(db, 'mgBan', uid)).catch(() => null),
+      fs.getDoc(fs.doc(db, 'toolBan', uid)).catch(() => null)
     ]);
     const mgOff = !!(mb && mb.exists());
     const mgHtml = `<div class="adm-mg" style="margin-bottom:12px"><div class="lbl">元素マージ</div><p class="muted" style="font-weight:500;margin:6px 0 10px">${mb ? (mgOff ? 'この生徒は、元素マージを使えません' : 'この生徒は、元素マージを使えます') : '元素マージの設定を読めませんでした'}</p>${mb ? `<button type="button" class="btn ${mgOff ? '' : 'tonal'} sm" data-act="admmg" data-id="${esc(uid)}|${mgOff ? '1' : '0'}">${ms(mgOff ? 'check_circle' : 'block')}${mgOff ? '使えるようにする' : '使えないようにする'}</button>` : ''}</div>`;
     const bOn = !!(bt && bt.exists());
     const betaHtml = `<div class="adm-beta" style="margin-bottom:12px"><div class="lbl">ベータ版</div><p class="muted" style="font-weight:500;margin:6px 0 10px">${bt ? (bOn ? 'この生徒は、ベータ版を使えます（設定と更新の画面から移れます）' : 'まだ、ベータ版は使えません') : 'ベータ版の状態を読めませんでした'}</p><button type="button" class="btn ${bOn ? 'text' : 'tonal'} sm" data-act="admbeta" data-id="${esc(uid)}|${bOn ? 0 : 1}">${bOn ? 'ベータ版を使えなくする' : 'ベータ版を使えるようにする'}</button></div>`;
+    const tbd = tb && tb.exists() ? (tb.data() || {}) : {};
+    const toolBoxHtml = `<div class="adm-box"><div class="adm-sec-h">${ms('sports_esports')}<b>この生徒が使えるツール</b></div>${admToolRow(uid, 'rk', '歴打', 'trending_up', !!tbd.rk)}${admToolRow(uid, 'tt', 'English Tetris', 'crossword', !!tbd.tt)}${mgHtml}</div>`;
     const x = u.exists() ? (u.data() || {}) : {}, sm = x.sum || {};
     let data = null; try { data = JSON.parse(x.json || 'null'); } catch (e) { }
     const KL = { open: 'アプリを開いた', tab: '開いた画面', add: '課題を作った', del: '課題を消した', pg: 'ページを進めた', task: '課題を完了', min: '勉強した時間', sync: '同期（レベル・XP）', cheat: '不正の疑い（XPを減らした）', adm: '先生が直した', xp: 'XPをもらった', lv: 'レベルアップ', mg: '元素マージの結果' };
     const acts = []; ev.forEach(d => acts.push(d.data()));
     const fmt = t => new Date(t).toLocaleString('ja-JP');
-    el.innerHTML = `${betaHtml}${mgHtml}${rkFixHtml(uid)}${stuFixHtml(uid, sm, data)}<div class="adm-sum"><p><b>${esc(sm.name || '（名前なし）')}</b></p>
+    const detHtml = `${betaHtml}${toolBoxHtml}${rkFixHtml(uid)}${stuFixHtml(uid, sm, data)}<div class="adm-sum"><p><b>${esc(sm.name || '（名前なし）')}</b></p>
       <p>Lv.${sm.lv ?? '-'}・XP ${sm.xp ?? '-'}・ページ ${sm.pg ?? '-'}・勉強 ${sm.min ?? '-'}分・完了 ${sm.done ?? '-'}件・連続 ${sm.streak ?? '-'}日</p>
       <p class="muted" style="font-weight:500">最終同期：${sm.at ? fmt(sm.at) : 'なし'}</p></div>
       <div class="lbl" style="margin-top:12px">いつ・何をしたか（直近1日）</div>
       ${acts.length ? `<ul class="adm-acts">${acts.map(a => `<li><small>${fmt(a.t)}</small>　${esc(KL[a.k] || a.k)}${a.d ? `：${esc(a.d)}` : ''}</li>`).join('')}</ul>` : '<p class="muted">記録はありません</p>'}
       <details class="adm-raw" style="margin-top:12px"><summary>すべてのデータ（くわしく）</summary><pre>${esc(data ? JSON.stringify(data, null, 2) : '（データがありません）')}</pre></details>`;
-  } catch (e) { el.innerHTML = `<p class="muted">読み込めませんでした（${esc(String((e && (e.code || e.message)) || e).slice(0, 120))}）</p>`; }
+    ui.admDetHtml = detHtml; ui.admDetUid = uid; ui.admDetBusy = ''; if (el) el.innerHTML = detHtml;
+  } catch (e) { ui.admDetBusy = ''; if (el) el.innerHTML = `<p class="muted">読み込めませんでした（${esc(String((e && (e.code || e.message)) || e).slice(0, 120))}）</p>`; }
 }
 // 不正の検知（画面には出さない）：勉強時間に対してページ数が極端な日、ページ数が極端に多い課題は、その分のXPを数えない
 // 不正の検知（18.3.20）：ふさわしくない名前の課題、作ってすぐ完了した課題は、XPを数えず、ペナルティ（XPを減らす）も入る。一度入った記録は消えない
@@ -4845,6 +4977,7 @@ function donut({ key = '', size = 160, stroke = 18, segs = [], total = 0, center
 }
 const pcCenter = (a, s) => a.total ? `<span class="pn">${cu(pct(a.p))}</span><span class="pu">%</span>` : '—';
 function postRender() {
+  admOnShow();
   requestAnimationFrame(() => {
     $$('[data-w]').forEach(e => { e.style.width = e.dataset.w + '%'; });
     $$('.arc[data-da]').forEach(e => { e.style.strokeDasharray = e.dataset.da; e.style.strokeDashoffset = e.dataset.do; });
@@ -5206,6 +5339,7 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.7.0', d: '2026/11/30 12:00', t: 'English Tetrisの見た目と、人気のツール', n: ['English Tetrisのアイコンを、クロスワードのマークに変えました', '人気のツールに、English Tetrisを入れました（単語帳は、人気から外しました）', 'English Tetrisの画面を、金色と夜空の見た目で豪華にしました'] },
   { v: '18.6.0', d: '2026/11/29 19:30', t: '動きの安定化・English Tetrisの友達ランキング', n: ['「戻す」ボタンが、ゲームを閉じたあとも画面の右上に残ってしまう不具合を直しました', 'English Tetrisのスコアランキングで、友達との比較をステージごと（Stage 1〜4）に見られるようにしました', '教科を追加するとき、ボタンを続けて押すと同じ教科が増えてしまう不具合を直しました', '教科の名前は、20文字までで保存されるようにしました', 'ゲームの全画面や画面の切り替えを、安定して動くように直しました'] },
   { v: '18.5.9', d: '2026/11/29 19:00', t: 'English Tetrisのスコアランキング', n: ['English Tetrisのスコアランキングを、友達とのランキングだけにしました（ステージごとのタブはなくなりました）', '友達は、いちばん高い点数の1行で並びます'] },
   { v: '18.5.8', d: '2026/11/29 18:45', t: 'English Tetrisの友達ランキング', n: ['English Tetrisの友達との比較を、ゲームの「スコアランキング」の画面（FRIENDSのタブ）で見られるようにしました'] },
@@ -6089,13 +6223,13 @@ function setTopIfNarrow() { if (!window.matchMedia('(min-width: 720px)').matches
 function viewSettings() {
   const wide = window.matchMedia('(min-width: 720px)').matches;
   const cat = ui.setCat || (wide ? 'exam' : '');
-  return `<div class="set2${cat ? ' has-cat' : ''}"><aside class="set-nav"><label class="set-q">${ms('search')}<input id="setq" type="search" placeholder="設定を検索" autocomplete="off" aria-label="設定を検索"></label>${setAcctHtml()}<div class="set-cats">${SET_CATS.map((c, i) => `<button type="button" class="set-cat${c.id === cat ? ' on' : ''}${[0, 2].includes(i) ? ' grp' : ''}" data-act="setcat" data-id="${c.id}" style="--cc:${c.c}"><span class="set-ci">${ms(c.ic)}</span><span class="set-ct"><b>${c.t}</b><small>${c.s}</small></span></button>`).join('')}</div></aside><section class="set-det set-page${ui.setGo ? ' go' : ''}" style="--dx:${(ui.setGo || 1) * 24}px">${cat ? setDetHtml(cat) : ''}</section></div>`;
+  return `<div class="set2${cat ? ' has-cat' : ''}"><aside class="set-nav"><label class="set-q">${ms('search')}<input id="setq" type="search" placeholder="設定を検索" autocomplete="off" aria-label="設定を検索"></label>${setAcctHtml()}<div class="set-cats">${setCatsAll().map((c, i) => `<button type="button" class="set-cat${c.id === cat ? ' on' : ''}${[0, 2].includes(i) ? ' grp' : ''}" data-act="setcat" data-id="${c.id}" style="--cc:${c.c}"><span class="set-ci">${ms(c.ic)}</span><span class="set-ct"><b>${c.t}</b><small>${c.s}</small></span></button>`).join('')}</div></aside><section class="set-det set-page${ui.setGo ? ' go' : ''}" style="--dx:${(ui.setGo || 1) * 24}px">${cat ? setDetHtml(cat) : ''}</section></div>`;
 }
 const setLnk = (act, ic, t, sub) => `<button type="button" class="setrow setlnk" data-act="${act}"><span class="ric">${ms(ic)}</span><span class="t">${t}<small>${sub}</small></span>${ms('chevron_right')}</button>`;
 const setItemLnk = it => it.act ? setLnk(it.act, it.ic, it.t, it.s) : `<button type="button" class="setrow setlnk" data-act="setsub" data-id="${it.id}"><span class="ric">${ms(it.ic)}</span><span class="t">${it.t}<small>${it.s}</small></span>${ms('chevron_right')}</button>`;
 const masterRow = (key, label) => `<label class="set-master"><span>${label}</span><span class="sw2"><input type="checkbox" data-set="${key}" ${S.set[key] ? 'checked' : ''}><span class="tr"><span class="th">${ms('close')}${ms('check')}</span></span></span></label>`;
 function examBodyHtml() {
-  return `${adminOn() ? admCardHtml() : ''}<div class="h-sec" style="margin-top:4px"><h2>${ms('school')}考査</h2><span class="sp"></span>${pastExams().length ? `<button class="btn tonal xs" data-act="pastlist">${ms('inventory_2')}保存した考査 ${pastExams().length}</button>` : ''}<button class="btn tonal xs" data-act="addexam">${ms('add')}考査</button></div>
+  return `<div class="h-sec" style="margin-top:4px"><h2>${ms('school')}考査</h2><span class="sp"></span>${pastExams().length ? `<button class="btn tonal xs" data-act="pastlist">${ms('inventory_2')}保存した考査 ${pastExams().length}</button>` : ''}<button class="btn tonal xs" data-act="addexam">${ms('add')}考査</button></div>
   <div class="slist stg">${activeExams().map(e => { const d = e.date ? daysBetween(today(), e.date) : null; return `<div class="srow"><button class="radio ${e.id === S.cur ? 'on' : ''}" data-act="exam" data-id="${e.id}" aria-label="${esc(e.name)}を表示">${ms('check')}</button><div class="t">${esc(e.name)}<small>${e.date ? fmtDate(e.date) + (d >= 0 ? `（あと${d}日）` : '（終了）') : '考査日なし（ふだんの課題として使用中）'} ・ 教科 ${S.subjects.filter(s => s.ex === e.id).length}</small></div><button class="ibtn" data-act="arcexam" data-id="${e.id}" aria-label="${esc(e.name)}を終了して保存">${ms('inventory_2')}</button><button class="ibtn" data-act="editexam" data-id="${e.id}" aria-label="編集">${ms('edit')}</button></div>`; }).join('')}</div>
   ${pastExams().length ? `<div class="h-sec"><h2>${ms('inventory_2')}保存した考査</h2></div><div class="slist stg">${pastExams().map(e => `<div class="srow"><span class="nvi">${ms('inventory_2')}</span><div class="t">${esc(e.name)}<small>${examSub(e)}</small></div><button class="ibtn" data-act="pastopen" data-id="${e.id}" aria-label="${esc(e.name)}を開く">${ms('visibility')}</button><button class="ibtn" data-act="pastrestore" data-id="${e.id}" aria-label="進行中に戻す">${ms('unarchive')}</button><button class="ibtn" data-act="editexam" data-id="${e.id}" aria-label="編集">${ms('edit')}</button></div>`).join('')}</div>` : ''}`;
 }
@@ -6274,8 +6408,9 @@ function setIll(it, c) {
   return `<div class="set-ill sx ss-${key}" style="--cc:${c.c}" aria-hidden="true"><span class="sx-blob"></span><span class="sx-blob b2"></span><div class="sx-scr"><div class="sx-hd"><span class="sx-ic">${ms(it.ic || c.ic)}</span><b>${it.t || c.t}</b></div>${body}</div></div>`;
 }
 function setDetHtml(cat) {
-  const c = SET_CATS.find(x => x.id === cat) || SET_CATS[0], items = SET_ITEMS[c.id] || [];
+  const c = setCatsAll().find(x => x.id === cat) || SET_CATS[0], items = SET_ITEMS[c.id] || [];
   const back = `<button type="button" class="ibtn set-back" data-act="setcat" data-id="" aria-label="設定の一覧にもどる">${ms('arrow_back')}</button>`;
+  if (c.id === 'admin') return `<div class="set-dh">${back}<h1>${c.t}</h1></div><div class="set-dbody adm-page">${admPageHtml()}</div>`;
   if (SET_DIRECT.includes(c.id)) return `<div class="set-dh">${back}<h1>${c.t}</h1></div><div class="set-dbody">${setIll({ id: 'cat-' + c.id, ic: c.ic }, c)}${items.map(it => (it.h ? `<div class="h-sec"><h2>${it.t}</h2></div>` : '') + (it.body ? it.body() : `<div class="card">${setItemLnk(it)}</div>`)).join('')}</div>`;
   const it = ui.setSub && items.find(x => x.id === ui.setSub);
   if (it) return `<div class="set-dh"><button type="button" class="ibtn set-subback" data-act="setsub" data-id="" aria-label="${c.t}の一覧にもどる">${ms('arrow_back')}</button><h1>${it.t}</h1></div><div class="set-dbody">${it.noIll ? '' : setIll(it, c)}${it.master ? masterRow(it.master, it.t) : ''}${it.note ? `<p class="set-note">${it.note}</p>` : ''}${it.body()}</div>`;
@@ -7804,6 +7939,7 @@ async function betaCheck(u, quiet) {
   const was = BETA_OK; BETA_OK = ok;
   BETA_ERR = ok ? '' : (!u ? 'login' : (err || 'none'));
   if (u) mgBanWatch(u); else MG_BAN = false;
+  toolBanWatch(u || null);
   betaAutoSet(u, ok, err);
   if (IS_BETA && !ok) { toast('ベータ版は、登録された方だけが使えます。正式版を開きます'); setTimeout(() => location.replace(new URL('../', location.href).href), 1400); return; }
   if (IS_BETA) document.title = '【ベータ】考査課題マネージャー';
@@ -7822,6 +7958,28 @@ function mgBanWatch(u) {
       const was = MG_BAN; MG_BAN = sn.exists();
       if (was !== MG_BAN) { if (MG_BAN && document.getElementById('mgov')) mgFullOn(false); render(); }
     }, () => { MG_BAN = false; });
+  } catch (e) { }
+}
+// ツールの使用の設定（歴打・English Tetris）：生徒ごとの設定と、全員の設定を見張る。先生は、いつも使えます
+let TB_SELF = {}, TB_ALL = {}, TB_UID = '', TB_UNSUB = [], TB_LAST = { rk: false, tt: false };
+const toolBanOff = k => !adminOn() && !!(TB_ALL[k] || TB_SELF[k]);
+function toolBanApply() {
+  const now = { rk: toolBanOff('rk'), tt: toolBanOff('tt') };
+  const changed = now.rk !== TB_LAST.rk || now.tt !== TB_LAST.tt; TB_LAST = now;
+  if (!changed) return;
+  if (now.rk && document.getElementById('rkov')) rkFullOn(false);
+  if (now.tt && document.getElementById('ttov')) ttFullOn(false);
+  render();
+}
+function toolBanWatch(u) {
+  if (TB_UID === (u ? u.uid : '')) return;
+  TB_UNSUB.forEach(f => { try { f(); } catch (e) { } }); TB_UNSUB = [];
+  TB_UID = u ? u.uid : ''; TB_SELF = {}; TB_ALL = {}; toolBanApply();
+  if (!u || !CLOUD.fb) return;
+  try {
+    const { fs, db } = CLOUD.fb;
+    TB_UNSUB.push(fs.onSnapshot(fs.doc(db, 'toolBan', u.uid), sn => { TB_SELF = sn.exists() ? (sn.data() || {}) : {}; toolBanApply(); }, () => { TB_SELF = {}; toolBanApply(); }));
+    TB_UNSUB.push(fs.onSnapshot(fs.doc(db, 'toolBan', '_all'), sn => { TB_ALL = sn.exists() ? (sn.data() || {}) : {}; toolBanApply(); }, () => { TB_ALL = {}; toolBanApply(); }));
   } catch (e) { }
 }
 // 登録の変化を見張る（ベータ版に招待されたら、開いている画面にも通知する）
@@ -9018,7 +9176,7 @@ function trHtml() {
   <p class="muted" style="font-size:.8rem;margin-top:10px">入力した文章がGoogleのAIに送られます。個人情報は入力しないでください。</p>`;
 }
 function engFrame(topic) { return `<div class="gr-frame"><iframe src="games/grammar.html?topic=${topic}" title="英語の文法 ${topic}" style="width:100%;height:78vh;min-height:520px;border:0;border-radius:18px;background:transparent"></iframe></div>`; }
-const TOOLS = [['tetris', 'English Tetris', 'sports_esports', 'テトリスでラインを消しながら、英語のクイズに答える（レベル9で解放）', 330, 'b'], ['music', '音楽', 'library_music', '端末の音楽や、YouTubeで探した曲を、アプリの中でずっと流せる', 300, 'e'], ['aiquiz', 'AI小テスト', 'quiz', 'テーマを決めると、AIが4択の問題をつくる', 285, 'b'], ['calc', '電卓', 'calculate', '関数電卓つき・計算履歴を保存', 222, 'a'], ['graph', '関数グラフ', 'show_chart', '式を入れてグラフを描く', 150, 'a'], ['cur', '通貨計算', 'currency_exchange', '為替レートで金額を換算', 40, 'a'], ['tr', '翻訳', 'translate', 'AIで14の言語に翻訳', 280, 'a'], ['unit', '単位換算', 'straighten', '長さ・重さ・温度などを換算', 190, 'a'], ['math', '数学ツール', 'function', '素因数分解・方程式・進数', 260, 'c'], ['frac', '分数計算', 'pie_chart', '分数のたし算・ひき算・約分', 20, 'c'], ['shape', '図形の計算', 'square_foot', '面積・体積・三平方の定理', 120, 'c'], ['date', '日付計算', 'event', '日数の差・○日後の日付', 330, 'a'],
+const TOOLS = [['tetris', 'English Tetris', 'crossword', 'テトリスでラインを消しながら、英語のクイズに答える（レベル9で解放）', 330, 'b'], ['music', '音楽', 'library_music', '端末の音楽や、YouTubeで探した曲を、アプリの中でずっと流せる', 300, 'e'], ['aiquiz', 'AI小テスト', 'quiz', 'テーマを決めると、AIが4択の問題をつくる', 285, 'b'], ['calc', '電卓', 'calculate', '関数電卓つき・計算履歴を保存', 222, 'a'], ['graph', '関数グラフ', 'show_chart', '式を入れてグラフを描く', 150, 'a'], ['cur', '通貨計算', 'currency_exchange', '為替レートで金額を換算', 40, 'a'], ['tr', '翻訳', 'translate', 'AIで14の言語に翻訳', 280, 'a'], ['unit', '単位換算', 'straighten', '長さ・重さ・温度などを換算', 190, 'a'], ['math', '数学ツール', 'function', '素因数分解・方程式・進数', 260, 'c'], ['frac', '分数計算', 'pie_chart', '分数のたし算・ひき算・約分', 20, 'c'], ['shape', '図形の計算', 'square_foot', '面積・体積・三平方の定理', 120, 'c'], ['date', '日付計算', 'event', '日数の差・○日後の日付', 330, 'a'],
   ['sim', '連立方程式', 'equal', '2元・3元の連立1次方程式', 205, 'c'], ['poly', '展開・因数分解', 'superscript', '式の展開と、二次式の因数分解', 280, 'c'], ['stat', '統計', 'analytics', '平均・中央値・分散・標準偏差', 160, 'c'], ['comb', '順列・組合せ', 'shuffle', 'nPr・nCr・階乗など', 35, 'c'], ['line', '座標と直線', 'polyline', '2点間の距離・直線の式', 95, 'c'], ['trig', '三角比', 'change_history', 'sin・cos・tanと直角三角形', 345, 'c'], ['sqrt', '平方根', 'functions', '√の簡単化と近似値', 240, 'c'], ['seq', '数列', 'format_list_numbered', '等差数列・等比数列', 15, 'c'],
   ['board', '板書', 'photo_library', '撮った黒板・ホワイトボードを見返し、AIで要点をまとめる', 205, 'c'], ['kanji', '漢字練習', 'draw', '漢字を書いて練習。読みと二字熟語もわかる', 20, 'b'], ['gram', '国語文法', 'auto_stories', '表を隠して覚え、テストで確かめる。活用・音便・品詞', 285, 'b'], ['focus', '集中タイマー', 'timer', '時間を区切って、集中と休憩をくり返す', 210, 'b'], ['card', '単語帳', 'style', 'カードをめくって暗記', 340, 'b'], ['sheet', '暗記シート', 'visibility_off', '赤シートで用語を隠して確認', 10, 'b'], ['rekida', '歴打', 'keyboard', '中学歴史のタイピング。石高を集めて天下をめざす（レベル5で解放）', 25, 'b'], ['merge', '元素マージ', 'bubble_chart', '同じ元素をくっつけて進化させるパズル（レベル7で解放）', 210, 'b'],
   ['shiri', 'しりとり', 'forum', 'AIと対戦、または友達とオンラインで対戦（レベル7で解放）', 300, 'b'], ['quiz', '暗記クイズ', 'quiz', '県庁所在地・元素記号・不規則動詞', 200, 'b'], 
@@ -9177,11 +9335,11 @@ const TOOL_SUBJ = { math: '数学', frac: '数学', shape: '数学', sim: '数�
 function viewTools() {
   if (ui.tool === 'mol') { ui.tool = 'ptable'; PT.mode = 'mol'; }
   const tl = ui.tool || '';
-  const card = ([id, l, i, d, h]) => `<button class="tcard sc${id === 'rekida' ? ' rk-tcard' : ''}${['rekida', 'ptable', 'card', 'merge'].includes(id) ? ' pop' : ''}${id === 'ptable' || id === 'card' ? ' lux lux-' + id : ''}${id === 'merge' ? ' lux lux-merge' : ''}" style="--sh:${h}" data-act="tool" data-id="${id}">${['rekida', 'ptable', 'card', 'merge'].includes(id) ? '<span class="tc-pop">人気</span>' : ''}<span class="tc-i${id === 'merge' ? ' mgt' : ''}">${id === 'merge' ? mgTileIcon() : ms(i, '', 'font-size:32px')}</span><b>${l}</b><span>${d}</span></button>`;
+  const card = ([id, l, i, d, h]) => `<button class="tcard sc${id === 'rekida' ? ' rk-tcard' : ''}${['merge', 'rekida', 'ptable', 'tetris'].includes(id) ? ' pop' : ''}${id === 'ptable' ? ' lux lux-ptable' : ''}${id === 'tetris' ? ' lux lux-tetris' : ''}${id === 'merge' ? ' lux lux-merge' : ''}" style="--sh:${h}" data-act="tool" data-id="${id}">${['merge', 'rekida', 'ptable', 'tetris'].includes(id) ? '<span class="tc-pop">人気</span>' : ''}<span class="tc-i${id === 'merge' ? ' mgt' : ''}">${id === 'merge' ? mgTileIcon() : ms(i, '', 'font-size:32px')}</span><b>${l}</b><span>${d}</span></button>`;
   if (!tl) {
     const SUBJ_ORDER = [['数学', 'calculate', '#2563eb'], ['英語', 'translate', '#db2777'], ['理科', 'science', '#059669'], ['社会', 'public', '#b45309'], ['国語', 'menu_book', '#dc2626'], ['勉強', 'library_books', '#475569']];
     const subjOf = t => TOOL_SUBJ[t[0]] || '勉強';
-    const POP = ['rekida', 'ptable', 'card', 'merge'];
+    const POP = ['merge', 'rekida', 'ptable', 'tetris'];
     const byPop = list => list.slice().sort((a, b) => (POP.includes(b[0]) ? 1 : 0) - (POP.includes(a[0]) ? 1 : 0));
     const sec = (name, icon, col, list) => `<div class="tsec-h" style="--sc:${col}"><span class="tsi">${ms(icon)}</span><b>${name}</b><small>${list.length}件</small></div><div class="tgrid2">${list.map(card).join('')}</div>`;
     // 上の教科ボタンで絞る（全教科のときは、人気も全部出す）
@@ -9191,7 +9349,7 @@ function viewTools() {
     const colOfSub = k => k === 'all' ? 'var(--primary)' : ((SUBJ_ORDER.find(x => x[0] === SUB_OF[k]) || [])[2] || 'var(--primary)');
     const chips = `<div class="tsub-row" role="group" aria-label="教科で絞る">${SUB_CHIPS.map(([k, l, ic]) => `<button type="button" class="tsub${subNow === k ? ' on' : ''}" style="--tc:${colOfSub(k)}" data-act="tsub" data-id="${k}">${ic ? ms(ic) : ''}${l}</button>`).join('')}</div>`;
     return chips
-      + (subNow === 'all' ? sec('人気', 'local_fire_department', '#e11d48', ['card', 'merge', 'rekida', 'ptable'].map(id => TOOLS.find(x => x[0] === id))) : '')
+      + (subNow === 'all' ? sec('人気', 'local_fire_department', '#e11d48', ['merge', 'rekida', 'ptable', 'tetris'].map(id => TOOLS.find(x => x[0] === id))) : '')
       + SUBJ_ORDER.filter(([name]) => subNow === 'all' || name === SUB_OF[subNow]).map(([name, icon, col]) => { const list = TOOLS.filter(t => subjOf(t) === name); return list.length ? sec(name, icon, col, byPop(list)) : ''; }).join('');
   }
   const T = TOOLS.find(x => x[0] === tl), body = { shusho: shushoHtml, board: boardHtml, kanji: kjHtml, gram: gramHtml, rekida: rekidaHtml, merge: mergeHtml, tetris: tetrisHtml, shiri: shiriHtml, calc: calcHtml, graph: graphHtml, cur: curHtml, tr: trHtml, card: cardsHtml, sheet: sheetHtml, unit: unitHtml, math: mathHtml, frac: fracHtml, sim: simHtml, poly: polyHtml, stat: statHtml, comb: combHtml, line: lineHtml, trig: trigHtml, sqrt: sqrtHtml, seq: seqHtml, shape: shapeHtml, date: dateHtml, quiz: quizHtml, formula: formulaHtml, ptable: ptableHtml, verbs: verbsHtml, pct: pctHtml, sw: swHtml, tbl: tblHtml, memo: memoHtml, sensei: snHtml, aiquiz: aqHtml, music: muHtml, focus: focusToolHtml, rika: rikaHtml, jnen: jnenHtml, sekai: sekaiHtml, nenpyo: nenpyoHtml, eigo: engHtml, 'eng-inf': () => engFrame('infinitive'), 'eng-ger': () => engFrame('gerund'), 'eng-cmp': () => engFrame('comparison'), 'eng-pp': () => engFrame('present-perfect'), nengo: nengoHtml, jisa: jisaHtml, gcd: gcdHtml, quad: quadHtml, mol: molHtml, res: resHtml, iden: idenHtml }[tl]();
@@ -16588,7 +16746,8 @@ async function admTgLoad() {
     const { fs, db } = CLOUD.fb;
     const snap = await fs.getDocs(fs.query(fs.collection(db, 'users'), fs.limit(300)));
     const rows = []; snap.forEach(d => { const x = d.data() || {}; rows.push({ id: d.id, n: x.sum && (x.sum.gn || x.sum.name) }); });
-    el.innerHTML = rows.length ? rows.map(r => `<label class="adm-row adm-pick"><input type="checkbox" value="${esc(r.id)}"><b>${esc(r.n || '（名前なし）')}</b><small>${esc(r.id.slice(0, 6))}</small></label>`).join('') : '<p class="muted">まだ生徒がいません</p>';
+    el.innerHTML = rows.length ? rows.map(r => `<label class="adm-row adm-pick"><input type="checkbox" value="${esc(r.id)}" ${ui.admPick && ui.admPick.includes(r.id) ? 'checked' : ''}><b>${esc(r.n || '（名前なし）')}</b><small>${esc(r.id.slice(0, 6))}</small></label>`).join('') : '<p class="muted">まだ生徒がいません</p>';
+    ui.admTgHtml = el.innerHTML;
   } catch (e) { el.innerHTML = `<p class="muted">読み込めませんでした（${esc(String((e && (e.code || e.message)) || e).slice(0, 120))}）</p>`; }
 }
 Object.assign(ACT, {
@@ -17863,10 +18022,16 @@ Object.assign(ACT, {
   setlabreset() { confirmDlg('発見した物質の記録を消しますか？', '元素ラボで見つけた物質の一覧が、すべて消えます。', '消す', () => { LAB.found.clear(); labSaveFound(); render(); toast('記録を消しました'); }); },
 });
 Object.assign(ACT, { admopen() { admOpen(); }, admlist() { admList(); }, admview(id) { admView(id); }, admlv() { admLvSet(); }, admlvreset() { admLvReset(); }, guarduse() { guardUse(); }, wcpat() { wcPatOpen(); }, wcpatset(id) { wcPatSet(id); } });
+Object.assign(ACT, {
+  admtab(id) { ui.adm = ADM_TABS.some(x => x[0] === id) ? id : 'stu'; if (ui.adm !== 'stu') ui.admStu = ''; render(); },
+  admback() { ui.admStu = ''; ui.admDetHtml = ''; ui.admDetUid = ''; render(); },
+  admtoolset(v) { admToolSet(v); },
+});
 // 押し間違いを防ぐため、お守りを使う前に確認する（お守りは1か月に1回だけ）
 Object.assign(ACT, { guardask() { confirmDlg('昨日をお守りで守りますか？', 'お守りは1か月に1回だけ使えます。使うと、今月はもう使えません。', '守る', () => guardUse()); } });
 function rekidaHtml() {
   const lv = level().L;
+  if (toolBanOff('rk')) return `<div class="rk-lock card mg-lux"><span class="rk-lk">${ms('lock', '', 'font-size:56px')}</span><h3>歴打は、いまは使えません</h3><p class="muted">またあとで遊んでみてください。</p></div>`;
   if (document.getElementById('rkov')) return `<div class="ps"><div class="card ps-st">${rkStatHtml()}</div><p class="muted ps-note" style="margin:10px 4px 0">全画面で遊んでいます。「戻す」で、ツールの画面に戻ります。</p></div>`;
   if (lv < RK_LV) return `<div class="rk-lock card"><span class="rk-lk">${ms('lock', '', 'font-size:56px')}</span><h3>歴打は、レベル${RK_LV}で解放されます</h3><p class="muted">いまはレベル${lv}です。課題を進めたり、アプリを使ってレベルを上げると、遊べるようになります。あと${RK_LV - lv}レベルです。</p>${lvNextHtml(RK_LV)}</div>`;
   return `<div class="ps"><div class="card ps-st" id="rkstat">${rkStatHtml()}</div><div class="card grk" id="grk-rk">${grkInner('rk')}</div><div class="ps-bar"><button type="button" class="btn tonal sm" id="rkfb" data-act="rkfull">${ms('fullscreen')}全画面</button></div><div class="ps-frame rk-frame" id="rkframe"><iframe src="games/rekida.html" title="歴打 -REKIDA-"></iframe></div><p class="muted ps-note" style="margin:10px 4px 0">1ゲームの石高や累計は、実績「石高1000」などに反映されます。</p></div>`;
@@ -19099,10 +19264,11 @@ function ttReload() { const i = document.querySelector('#ttframe iframe'); if (i
 Object.assign(ACT, { ttfull() { ttFullOn(!document.getElementById('ttov')); }, ttreload() { ttReload(); } });
 function tetrisHtml() {
   const lv = level().L;
+  if (toolBanOff('tt')) return `<div class="rk-lock card mg-lux"><span class="rk-lk">${ms('lock', '', 'font-size:56px')}</span><h3>English Tetrisは、いまは使えません</h3><p class="muted">またあとで遊んでみてください。</p></div>`;
   if (!toolHas('tetris')) return `<div class="rk-lock card mg-lux"><span class="rk-lk">${ms('lock', '', 'font-size:56px')}</span><h3>English Tetrisは、レベル${TT_LV}で解放されます</h3><p class="muted">いまはレベル${lv}です。あと${TT_LV - lv}レベルです。</p>${lvNextHtml(TT_LV)}</div>`;
-  return `<div class="ps"><div class="card ps-st" id="ttstat">${ttStatHtml()}</div><div class="ps-bar"><button type="button" class="btn tonal sm" data-act="ttreload">${ms('refresh')}読み直す</button><button type="button" class="btn tonal sm" id="ttfb" data-act="ttfull">${ms('fullscreen')}全画面</button></div>
+  return `<div class="tt-lux"><div class="tt-hero"><span class="tt-hi">${ms('crossword', '', 'font-size:26px')}</span><div><h3>英語を、ブロックで楽しく</h3><p>ラインを消して、英語のクイズに答えよう</p></div></div><div class="ps"><div class="card ps-st" id="ttstat">${ttStatHtml()}</div><div class="ps-bar"><button type="button" class="btn tonal sm" data-act="ttreload">${ms('refresh')}読み直す</button><button type="button" class="btn tonal sm" id="ttfb" data-act="ttfull">${ms('fullscreen')}全画面</button></div>
   <div class="ps-frame" id="ttframe"><iframe src="games/tetris.html" title="English Tetris"></iframe></div>
-  <p class="muted ps-note" style="margin:10px 4px 0">画面の中のボタンやキーで操作します。キーで遊ぶときは、先に画面をタップしてください。友達との比べ方は、ゲームの「スコアランキング」で、ステージごとに見られます。</p></div>`;
+  <p class="muted ps-note" style="margin:10px 4px 0">画面の中のボタンやキーで操作します。キーで遊ぶときは、先に画面をタップしてください。友達との比べ方は、ゲームの「スコアランキング」で、ステージごとに見られます。</p></div></div>`;
 }
 
 /* ====================== 元素シューティング（17.35）：「元素インベーダー ULTRA」を games/invader.html から埋め込む ====================== */
