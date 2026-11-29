@@ -36,6 +36,58 @@ html, body {
 button { font-family: inherit; cursor: pointer; }
 .hidden { display: none !important; }
 
+/* ---------- Material Symbols Vector Icons (100% Self-Contained) ---------- */
+.ms {
+  width: 1.15em; height: 1.15em; fill: currentColor; display: inline-block;
+  vertical-align: -0.2em; flex: none;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.ms-sm { width: 1.05em; height: 1.05em; vertical-align: -0.18em; }
+.ms-xs { width: 0.95em; height: 0.95em; vertical-align: -0.14em; }
+.ms-lg { width: 1.18em; height: 1.18em; vertical-align: -0.16em; }
+.btn, .bgm-btn, .icon-btn, .quiz-spk, .spk-btn, .sc-badge, .stage-label, .zone-lbl, .quiz-title, .rv-head, .new-record, .neon-title {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+}
+.sc-badge { justify-content: flex-start; gap: 4px; }
+.sc-stars { display: inline-flex; align-items: center; gap: 1px; }
+.rv-head { justify-content: flex-start; }
+.icon-btn { gap: 0; }
+.icon-btn .ms { width: 20px; height: 20px; vertical-align: 0; }
+
+/* Prestige Higher Ranks (SSS -> X -> XX -> EX -> Ω -> ∞) */
+.rk-prism {
+  color: #ff66c4 !important;
+  text-shadow: 0 0 8px #ff2bd6, 0 0 18px #00f0ff;
+}
+.rk-imperial {
+  color: #ffe45e !important;
+  text-shadow: 0 0 10px #ffd700, 0 0 22px #ff8c1a;
+}
+.rk-god {
+  color: #ffffff !important;
+  text-shadow: 0 0 8px #ffffff, 0 0 16px #00f0ff, 0 0 28px #ff2bd6;
+  animation: pulse 0.9s infinite alternate;
+}
+.rkl-pill.rk-prism { background: linear-gradient(135deg, rgba(255, 43, 214, 0.18), rgba(0, 240, 255, 0.14)); }
+.rkl-pill.rk-imperial { background: linear-gradient(135deg, rgba(255, 215, 0, 0.22), rgba(255, 140, 26, 0.14)); }
+.rkl-pill.rk-god {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.28), rgba(255, 43, 214, 0.28));
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.65), inset 0 0 10px rgba(255, 255, 255, 0.35);
+}
+.rk-legend {
+  width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
+  margin-bottom: 10px; padding: 7px 8px;
+  background: rgba(6, 10, 30, 0.78); border: 1px solid rgba(0, 240, 255, 0.28); border-radius: 4px;
+}
+.rkl-pill {
+  display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 7px;
+  border: 1px solid currentColor; border-radius: 3px; background: rgba(0, 0, 0, 0.45);
+  font-family: var(--display); font-size: 12px;
+}
+.rkl-pill b { font-weight: 900; }
+.rkl-pill small { font-family: var(--mono); font-size: 9.5px; color: #a8b9df; text-shadow: none; }
+.r-rank-title { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: 1.5px; color: var(--yellow); margin-top: -2px; }
+
 /* ---------- Live Cyber Canvas + Subtle CRT Vignette ---------- */
 #bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .vignette {
@@ -158,9 +210,59 @@ button { font-family: inherit; cursor: pointer; }
 @keyframes pulse { from { filter: brightness(1); } to { filter: brightness(1.45); } }
 
 .controls ul { list-style: none; position: relative; z-index: 1; }
-.controls li { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 3.5px 0; border-bottom: 1px dashed rgba(0, 240, 255, 0.14); color: #c5d6f7; }
+.controls li { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; padding: 3px 0; border-bottom: 1px dashed rgba(0, 240, 255, 0.14); color: #c5d6f7; gap: 4px; }
 .controls li:last-child { border-bottom: none; }
 .controls li.hl { color: var(--yellow); font-weight: 700; text-shadow: 0 0 8px rgba(248, 255, 58, 0.35); }
+.controls li.hl-zone { color: #ffcf40; font-weight: 700; }
+
+/* ---------- CYBER ZONE Gauge Button & Board Aura ---------- */
+.zone-btn {
+  width: 100%; position: relative; overflow: hidden; margin: 6px 0 6px; padding: 6px 8px;
+  background: rgba(10, 8, 30, 0.78); border: 1px solid rgba(255, 215, 64, 0.35); border-radius: 4px;
+  text-align: center; cursor: pointer; transition: .15s;
+}
+.zone-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+  background: linear-gradient(90deg, rgba(157, 78, 221, 0.65), rgba(255, 215, 64, 0.78));
+  transition: width .2s ease-out; pointer-events: none;
+}
+.zone-lbl { position: relative; z-index: 1; font-family: var(--mono); font-size: 11px; font-weight: 800; color: #c7d4f2; letter-spacing: 0.8px; }
+.zone-btn.ready {
+  border-color: var(--yellow); box-shadow: 0 0 18px rgba(248, 255, 58, 0.65);
+  animation: pulse .65s infinite alternate;
+}
+.zone-btn.ready .zone-lbl { color: #fff; text-shadow: 0 0 8px #000; }
+.zone-btn.active {
+  border-color: #fff; box-shadow: 0 0 24px #ffe600, inset 0 0 14px #ff2bd6;
+}
+.zone-btn.active .zone-lbl { color: #fff; text-shadow: 0 0 8px #000; }
+.board-wrap.in-zone {
+  border-color: var(--yellow) !important;
+  box-shadow: 0 0 38px rgba(255, 224, 64, 0.85), 0 0 80px rgba(157, 78, 221, 0.65), inset 0 0 30px rgba(255, 224, 64, 0.35) !important;
+}
+
+/* ---------- Pronunciation & Settings Modal ---------- */
+.spk-btn {
+  display: inline-grid; place-items: center; padding: 1px 6px; margin-right: 4px; font-size: 12px;
+  color: var(--cyan); background: rgba(0, 240, 255, 0.12); border: 1px solid rgba(0, 240, 255, 0.5); border-radius: 3px;
+}
+.spk-btn:hover { background: rgba(0, 240, 255, 0.32); color: #fff; box-shadow: 0 0 10px var(--cyan); }
+.quiz-spk {
+  margin-left: 6px; padding: 2px 8px; font-family: var(--mono); font-size: 11px; font-weight: 700;
+  color: var(--cyan); background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.55); border-radius: 3px;
+}
+.quiz-spk:hover { background: rgba(0, 240, 255, 0.28); color: #fff; }
+.cfg-grid { width: 100%; display: flex; flex-direction: column; gap: 11px; margin: 12px 0 18px; text-align: left; }
+.cfg-row { display: flex; flex-direction: column; gap: 6px; padding: 11px 14px; background: rgba(0, 240, 255, 0.06); border: 1px solid rgba(0, 240, 255, 0.28); border-radius: 5px; }
+.cfg-row label { font-size: 12px; font-weight: 700; color: #c7d9ff; display: flex; justify-content: space-between; align-items: center; }
+.cfg-row select, .cfg-row input[type=range] {
+  width: 100%; padding: 5px 8px; font-family: var(--mono); font-size: 13px;
+  color: var(--yellow); background: #060a1e; border: 1px solid rgba(0, 240, 255, 0.5); border-radius: 3px;
+}
+.cfg-row input[type=range] { padding: 0; accent-color: var(--cyan); }
+.cfg-check { flex-direction: row; align-items: center; justify-content: space-between; }
+.cfg-check input { width: 18px; height: 18px; accent-color: var(--cyan); cursor: pointer; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
 kbd {
   display: inline-block; min-width: 22px; padding: 1px 6px; margin-right: 3px;
   font-family: var(--mono); font-size: 11px; font-weight: 700; text-align: center;
@@ -395,11 +497,12 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
 /* ---------- Result & Ranking Modals ---------- */
 .pause-box { text-align: center; }
 .neon-title {
-  font-family: var(--display); font-size: 46px; font-weight: 900; letter-spacing: 6px;
+  font-family: var(--display); font-size: 44px; font-weight: 900; letter-spacing: 5px;
   background: linear-gradient(180deg, #fff 0%, #8bf8ff 55%, #00e0ff 100%);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 14px var(--cyan)); margin-bottom: 10px;
 }
+.neon-title .ms { fill: var(--cyan); color: var(--cyan); width: 40px; height: 40px; }
 .result-box {
   width: min(810px, 95vw); max-height: 96vh; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 20px 26px; position: relative;
   background: linear-gradient(160deg, rgba(14, 12, 46, 0.95), rgba(4, 6, 22, 0.97));
@@ -473,6 +576,61 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
   </style>
 </head>
 <body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <!-- emoji_events (trophy) -->
+    <symbol id="ms-trophy" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></symbol>
+    <!-- menu_book -->
+    <symbol id="ms-book" viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></symbol>
+    <!-- headphones -->
+    <symbol id="ms-headphones" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7c0 1.1.9 2 2 2h4v-8H5v-1c0-3.87 3.13-7 7-7s7 3.13 7 7v1h-4v8h4c1.1 0 2-.9 2-2v-7a9 9 0 0 0-9-9z"/></symbol>
+    <!-- stop_circle -->
+    <symbol id="ms-stop" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4 14H8V8h8v8z"/></symbol>
+    <!-- music_note -->
+    <symbol id="ms-music" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></symbol>
+    <!-- settings -->
+    <symbol id="ms-settings" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></symbol>
+    <!-- volume_up -->
+    <symbol id="ms-vol-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></symbol>
+    <!-- volume_off -->
+    <symbol id="ms-vol-off" viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></symbol>
+    <!-- pause -->
+    <symbol id="ms-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></symbol>
+    <!-- play_arrow -->
+    <symbol id="ms-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <!-- bolt -->
+    <symbol id="ms-bolt" viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.88 0-.33-.75-.31-.78C8.48 10.94 10.42 7.54 13.01 3h1l-1 7h3.51c.4 0 .62.19.4.66C12.97 17.55 11 21 11 21z"/></symbol>
+    <!-- sync -->
+    <symbol id="ms-sync" viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></symbol>
+    <!-- hub -->
+    <symbol id="ms-hub" viewBox="0 0 24 24"><path d="M19 15c-.89 0-1.68.39-2.22 1l-3.43-2.06c.1-.3.15-.61.15-.94s-.05-.64-.15-.94l3.43-2.06c.54.61 1.33 1 2.22 1 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .33.05.64.15.94l-3.43 2.06A2.98 2.98 0 0 0 11 9.18V5.82c1.16-.41 2-1.52 2-2.82 0-1.66-1.34-3-3-3S7 1.34 7 3c0 1.3.84 2.41 2 2.82v3.36A2.99 2.99 0 0 0 7.18 11H4.82A2.99 2.99 0 0 0 2 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c1.3 0 2.41-.84 2.82-2h2.36c.35.99 1.15 1.77 2.15 2.09l-1.57 3.15A2.99 2.99 0 0 0 7 18c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3c0-.59-.17-1.14-.47-1.6l1.61-3.21c.6.07 1.22-.04 1.78-.3l3.23 1.94c-.1.3-.15.61-.15.94 0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3z"/></symbol>
+    <!-- local_fire_department -->
+    <symbol id="ms-fire" viewBox="0 0 24 24"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></symbol>
+    <!-- track_changes (target) -->
+    <symbol id="ms-target" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+    <!-- star -->
+    <symbol id="ms-star" viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></symbol>
+    <!-- star_border -->
+    <symbol id="ms-star-outline" viewBox="0 0 24 24"><path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/></symbol>
+    <!-- timer -->
+    <symbol id="ms-timer" viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></symbol>
+    <!-- military_tech (medal) -->
+    <symbol id="ms-medal" viewBox="0 0 24 24"><path d="M17 10.43V2H7v8.43c0 .35.18.68.49.86l4.18 2.51-.99 2.34-3.41.29 2.59 2.24L9.07 22 12 20.23 14.93 22l-.78-3.33 2.59-2.24-3.41-.29-.99-2.34 4.18-2.51c.3-.18.48-.5.48-.86zm-4 1.8-1 .6-1-.6V3h2v9.23z"/></symbol>
+    <!-- check_circle -->
+    <symbol id="ms-check" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+    <!-- workspace_premium -->
+    <symbol id="ms-celebration" viewBox="0 0 24 24"><path d="M9.68 13.69 12 11.93l2.31 1.76-.88-2.85L15.75 9h-2.84L12 6.19 11.09 9H8.25l2.31 1.84-.88 2.85zM20 10c0-4.42-3.58-8-8-8s-8 3.58-8 8c0 2.03.76 3.87 2 5.28V23l6-2 6 2v-7.72A7.96 7.96 0 0 0 20 10zm-8-6c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6 2.69-6 6-6zm0 15-4 1.02v-3.1a7.95 7.95 0 0 0 8 0v3.1L12 19z"/></symbol>
+    <!-- replay -->
+    <symbol id="ms-replay" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></symbol>
+    <!-- home -->
+    <symbol id="ms-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+    <!-- delete_outline -->
+    <symbol id="ms-delete" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+    <!-- close -->
+    <symbol id="ms-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+    <!-- arrow_back -->
+    <symbol id="ms-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+  </svg>
   <canvas id="bg-canvas"></canvas>
   <div class="vignette"></div>
   <div class="scanlines"></div>
@@ -482,9 +640,9 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
       <div class="logo-s">ENGLISH<span>TETRIS</span><em>CYBER EDITION</em></div>
       <div id="stage-label" class="stage-label"></div>
       <div class="top-btns">
-        <button id="btn-bgm" class="bgm-btn" title="BGM切替 (B)">🎵 BGM 1</button>
-        <button id="btn-pause" class="icon-btn" title="ポーズ (P)">❚❚</button>
-        <button id="btn-mute" class="icon-btn" title="ミュート (M)">🔊</button>
+        <button id="btn-bgm" class="bgm-btn" title="BGM切替 (B)"><svg class="ms ms-sm"><use href="#ms-music"/></svg> BGM 1</button>
+        <button id="btn-pause" class="icon-btn" title="ポーズ (P)"><svg class="ms"><use href="#ms-pause"/></svg></button>
+        <button id="btn-mute" class="icon-btn" title="ミュート (M)"><svg class="ms"><use href="#ms-vol-on"/></svg></button>
       </div>
     </header>
 
@@ -501,12 +659,13 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
           </div>
           <div class="rank-meter">
             <div class="rank-track"><div id="rank-bar" class="rank-fill"></div></div>
-            <span id="rank-next" class="rank-next">NEXT 2,000</span>
+            <span id="rank-next" class="rank-next">NEXT C 2,000</span>
           </div>
           <div class="stat"><label>HI-SCORE</label><b id="hiscore">0</b></div>
-          <div class="row2">
+          <div class="row3">
             <div class="stat"><label>LEVEL</label><b id="level">1</b></div>
             <div class="stat"><label>LINES</label><b id="lines">0</b></div>
+            <div class="stat"><label>PPS</label><b id="pps">0.00</b></div>
           </div>
         </section>
         <section class="panel eng">
@@ -516,8 +675,12 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
             <div class="stat"><label>正答率</label><b id="eng-rate">--%</b></div>
             <div class="stat"><label>連続</label><b id="eng-streak">0</b></div>
           </div>
+          <button id="btn-zone" class="zone-btn" title="正解でチャージ！50%以上で [E] キー発動（時間停止＆同時消し）">
+            <span id="zone-bar" class="zone-fill"></span>
+            <span id="zone-lbl" class="zone-lbl">ZONE GAUGE 0%</span>
+          </button>
           <div class="chips">
-            <span id="chip-i" class="chip chip-i">★ I-MINO BONUS</span>
+            <span id="chip-i" class="chip chip-i"><svg class="ms ms-xs"><use href="#ms-star"/></svg> I-MINO BONUS</span>
             <span id="chip-speed" class="chip chip-speed">SPEED +0%</span>
           </div>
         </section>
@@ -532,44 +695,45 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
 
       <aside class="side right">
         <section class="panel">
-          <h3>NEXT</h3>
+          <h3>NEXT <small>5 QUEUE</small></h3>
           <canvas id="next"></canvas>
         </section>
         <section class="panel controls">
           <h3>CONTROLS</h3>
           <ul>
             <li><span class="keys"><kbd>←</kbd><kbd>→</kbd></span><span>左右移動</span></li>
-            <li class="hl"><span class="keys"><kbd>↓</kbd></span><span>高速ハードドロップ</span></li>
-            <li class="hl"><span class="keys"><kbd>Space</kbd><kbd>↑</kbd></span><span>右回転</span></li>
-            <li><span class="keys"><kbd>Z</kbd></span><span>左回転</span></li>
+            <li class="hl"><span class="keys"><kbd>↓</kbd></span><span>高速落下 (1秒操作/再押確定)</span></li>
+            <li class="hl"><span class="keys"><kbd>Space</kbd><kbd>Z</kbd><kbd>A</kbd></span><span>右 / 左 / 180°回転</span></li>
             <li><span class="keys"><kbd>C</kbd><kbd>Shift</kbd></span><span>ホールド</span></li>
-            <li><span class="keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span><span>クイズ回答</span></li>
-            <li><span class="keys"><kbd>B</kbd><kbd>P</kbd><kbd>M</kbd></span><span>BGM／一時停止／音</span></li>
+            <li class="hl-zone"><span class="keys"><kbd>E</kbd></span><span><svg class="ms ms-xs"><use href="#ms-bolt"/></svg> CYBER ZONE発動</span></li>
+            <li><span class="keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span><span>クイズ回答 (8秒)</span></li>
+            <li><span class="keys"><kbd>B</kbd><kbd>P</kbd><kbd>M</kbd></span><span>BGM／ポーズ／音</span></li>
           </ul>
         </section>
       </aside>
     </main>
   </div>
 
-  <!-- ===== QUIZ MODAL ===== -->
+  <!-- ===== 8-SECOND QUIZ MODAL ===== -->
   <div id="quiz" class="overlay quiz-overlay hidden">
     <div id="quiz-box" class="quiz-box">
       <div class="quiz-head">
-        <span class="quiz-title">⚡ ENGLISH BOOST</span>
+        <span class="quiz-title"><svg class="ms"><use href="#ms-bolt"/></svg> ENGLISH BOOST</span>
         <span id="quiz-tag" class="quiz-tag"></span>
         <span id="quiz-diff" class="quiz-diff"></span>
+        <button id="btn-quiz-spk" class="quiz-spk" title="英語音声で読み上げ"><svg class="ms ms-xs"><use href="#ms-vol-on"/></svg> 発音</button>
         <span id="quiz-mult" class="quiz-mult"></span>
       </div>
       <div class="timer">
         <div class="timer-track"><div id="quiz-bar" class="timer-bar"></div></div>
-        <span id="quiz-time">5.0</span>
+        <span id="quiz-time">8.0</span>
       </div>
       <div id="quiz-prompt" class="quiz-prompt"></div>
       <div id="quiz-sub" class="quiz-sub"></div>
       <div id="quiz-opts" class="quiz-opts"></div>
       <div class="quiz-foot">
-        <span class="ok">◎ 正解：スコア×<b id="quiz-mult-foot">2</b> ＋ 即答＆難問点 ＋ 次ツモIミノ確定</span>
-        <span class="ng">✕ ミス：お邪魔＋1段 ＆ 速度UP</span>
+        <span class="ok"><svg class="ms ms-xs"><use href="#ms-check"/></svg> 正解：スコア×<b id="quiz-mult-foot">2</b> ＋ 即答＆難問点 ＋ 次ツモIミノ ＋ ZONE充電</span>
+        <span class="ng"><svg class="ms ms-xs"><use href="#ms-close"/></svg> ミス：お邪魔＋1段 ＆ 速度UP</span>
       </div>
       <div id="quiz-result" class="quiz-result"></div>
     </div>
@@ -583,7 +747,7 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
         <span class="tele-sep">|</span>
         <span>DB: <b id="tele-q">335 QUESTIONS</b></span>
         <span class="tele-sep">|</span>
-        <span>AUDIO: <b>12-CH SYNTH + SUB-BASS</b></span>
+        <span>AUDIO: <b>16-CH SYMPHONIC SYNTH</b></span>
         <span class="tele-sep">|</span>
         <span>BEST: <b id="tele-best">NO RECORD</b></span>
       </div>
@@ -601,15 +765,12 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
               <stop offset="100%" stop-color="#ff2bd6"/>
             </linearGradient>
           </defs>
-          <!-- Outer Cyber Diamond Frame -->
           <polygon points="60,4 112,42 60,80 8,42" stroke="url(#cg1)" stroke-width="2.5" fill="rgba(6,12,38,0.65)"/>
           <polygon points="60,12 100,42 60,72 20,42" stroke="rgba(0,240,255,0.45)" stroke-width="1.2" fill="none"/>
-          <!-- Glowing T-Tetromino Core Emblem -->
           <rect x="52" y="24" width="16" height="16" rx="2" fill="#00f0ff" stroke="#ffffff" stroke-width="1.5"/>
           <rect x="34" y="42" width="16" height="16" rx="2" fill="#ff2bd6" stroke="#ffffff" stroke-width="1.5"/>
           <rect x="52" y="42" width="16" height="16" rx="2" fill="url(#cg2)" stroke="#ffffff" stroke-width="1.5"/>
           <rect x="70" y="42" width="16" height="16" rx="2" fill="#00f0ff" stroke="#ffffff" stroke-width="1.5"/>
-          <!-- Side Circuit Wings -->
           <path d="M2 42 H14 M106 42 H118 M60 0 V7 M60 77 V84" stroke="#f8ff3a" stroke-width="2" stroke-linecap="round"/>
         </svg>
 
@@ -622,16 +783,17 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
         </div>
       </div>
 
-      <p class="tagline">ライン消去で高難度 <b>ENGLISH BOOST</b> 発動！ <kbd>Space</kbd> 回転 ・ <kbd>↓</kbd> 高速ハードドロップで最高ランク <b>SSS</b> を狙え！</p>
+      <p class="tagline">8秒の <b>ENGLISH BOOST</b> でスコア爆上げ＆ <b>CYBER ZONE</b> 充電！ 最高ランク <b>∞ (CYBER GOD)</b> を目指せ！</p>
       <div id="stages" class="stages"></div>
       <div class="title-btns">
-        <button id="btn-ranking" class="btn btn-gold">🏆 スコアランキング</button>
-        <button id="btn-review" class="btn">📖 復習リスト (<span id="review-count">0</span>)</button>
-        <button id="btn-bgm-prev" class="btn btn-mag">🎧 BGM試聴</button>
-        <button id="btn-bgm2" class="btn">🎵 BGM 1</button>
-        <button id="btn-mute2" class="btn">🔊 SOUND ON</button>
+        <button id="btn-ranking" class="btn btn-gold"><svg class="ms ms-sm"><use href="#ms-trophy"/></svg> スコアランキング</button>
+        <button id="btn-review" class="btn"><svg class="ms ms-sm"><use href="#ms-book"/></svg> 復習リスト (<span id="review-count">0</span>)</button>
+        <button id="btn-bgm-prev" class="btn btn-mag"><svg class="ms ms-sm"><use href="#ms-headphones"/></svg> BGM試聴</button>
+        <button id="btn-bgm2" class="btn"><svg class="ms ms-sm"><use href="#ms-music"/></svg> BGM 1</button>
+        <button id="btn-settings" class="btn"><svg class="ms ms-sm"><use href="#ms-settings"/></svg> 設定</button>
+        <button id="btn-mute2" class="btn"><svg class="ms ms-sm"><use href="#ms-vol-on"/></svg> SOUND ON</button>
       </div>
-      <p class="hint">クリック または 数字キー <kbd>1</kbd>〜<kbd>4</kbd> でステージ開始 ／ <kbd>B</kbd> キーで豪華重低音シンセBGM切替＆試聴</p>
+      <p class="hint">クリック または 数字キー <kbd>1</kbd>〜<kbd>4</kbd> でステージ開始 ／ 復習リストから「弱点特訓モード」もプレイ可能</p>
     </div>
   </div>
 
@@ -640,8 +802,34 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
     <div class="pause-box">
       <h2 class="neon-title">PAUSED</h2>
       <div class="btns">
-        <button id="btn-resume" class="btn btn-primary">RESUME [P]</button>
-        <button id="btn-quit" class="btn">TITLE [Q]</button>
+        <button id="btn-resume" class="btn btn-primary"><svg class="ms ms-sm"><use href="#ms-play"/></svg> RESUME [P]</button>
+        <button id="btn-pause-settings" class="btn"><svg class="ms ms-sm"><use href="#ms-settings"/></svg> SETTINGS</button>
+        <button id="btn-quit" class="btn"><svg class="ms ms-sm"><use href="#ms-home"/></svg> TITLE [Q]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STREAMLINED SETTINGS MODAL (Volume + Speech ONLY) ===== -->
+  <div id="settings" class="overlay screen hidden">
+    <div class="result-box" style="width:min(480px,94vw)">
+      <h2 class="neon-title"><svg class="ms"><use href="#ms-settings"/></svg> SETTINGS</h2>
+      <p class="r-stage">サウンド音量および英語読み上げの設定</p>
+      <div class="cfg-grid">
+        <div class="cfg-row">
+          <label><span><svg class="ms ms-xs"><use href="#ms-music"/></svg> BGM 音量</span><b id="cfg-bgm-v">45%</b></label>
+          <input id="cfg-bgm" type="range" min="0" max="100" value="45">
+        </div>
+        <div class="cfg-row">
+          <label><span><svg class="ms ms-xs"><use href="#ms-vol-on"/></svg> 効果音 (SFX) 音量</span><b id="cfg-sfx-v">94%</b></label>
+          <input id="cfg-sfx" type="range" min="0" max="100" value="94">
+        </div>
+        <div class="cfg-row cfg-check">
+          <label for="cfg-speech"><svg class="ms ms-sm"><use href="#ms-vol-on"/></svg> 英語ネイティブ発音（自動読上）</label>
+          <input id="cfg-speech" type="checkbox" checked>
+        </div>
+      </div>
+      <div class="btns">
+        <button id="btn-cfg-close" class="btn btn-primary"><svg class="ms ms-sm"><use href="#ms-check"/></svg> OK / CLOSE [Esc]</button>
       </div>
     </div>
   </div>
@@ -651,10 +839,14 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
     <div class="result-box">
       <div class="result-top">
         <h2 class="go-title glitch" data-text="GAME OVER">GAME OVER</h2>
-        <div class="r-rank-box"><small>RANK</small><b id="r-rank">D</b></div>
+        <div class="r-rank-box">
+          <small>RANK</small>
+          <b id="r-rank">D</b>
+          <span id="r-rank-title" class="r-rank-title">ROOKIE</span>
+        </div>
       </div>
       <div id="r-stage" class="r-stage"></div>
-      <div id="new-record" class="new-record hidden">★ NEW HIGH SCORE ★</div>
+      <div id="new-record" class="new-record hidden"><svg class="ms"><use href="#ms-celebration"/></svg> NEW HIGH SCORE <svg class="ms"><use href="#ms-celebration"/></svg></div>
 
       <div class="result-stats">
         <div class="rs big"><label>TOTAL SCORE</label><b id="r-score">0</b></div>
@@ -680,7 +872,7 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
         </div>
       </div>
 
-      <h3 class="rv-head">📖 今回の復習リスト</h3>
+      <h3 class="rv-head"><svg class="ms ms-sm"><use href="#ms-book"/></svg> 今回の復習リスト（発音ボタンで音声再生）</h3>
       <div class="review-wrap">
         <table id="r-review-table" class="review-table">
           <thead><tr><th>英語</th><th>意味</th><th>正解・例文</th></tr></thead>
@@ -689,25 +881,18 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
         <p id="r-perfect" class="perfect hidden"></p>
       </div>
       <div class="btns">
-        <button id="btn-retry" class="btn btn-primary">RETRY [Enter]</button>
-        <button id="btn-r-ranking" class="btn btn-gold">🏆 RANKING</button>
-        <button id="btn-title" class="btn">TITLE [Esc]</button>
+        <button id="btn-retry" class="btn btn-primary"><svg class="ms ms-sm"><use href="#ms-replay"/></svg> RETRY [Enter]</button>
+        <button id="btn-r-ranking" class="btn btn-gold"><svg class="ms ms-sm"><use href="#ms-trophy"/></svg> RANKING</button>
+        <button id="btn-title" class="btn"><svg class="ms ms-sm"><use href="#ms-home"/></svg> TITLE [Esc]</button>
       </div>
     </div>
   </div>
 
-  <!-- ===== SCORE RANKING SCREEN ===== -->
+  <!-- ===== SCORE RANKING SCREEN (12-Tier Prestige Ranks!) ===== -->
   <div id="ranking" class="overlay screen hidden">
     <div class="result-box">
-      <h2 class="neon-title">🏆 SCORE RANKING</h2>
-      <div id="rk-tabs" class="rk-tabs">
-        <button data-st="0" class="active">ALL</button>
-        <button data-st="1">Stage 1</button>
-        <button data-st="2">Stage 2</button>
-        <button data-st="3">Stage 3</button>
-        <button data-st="4">Stage 4</button>
-        <button data-st="f">FRIENDS</button>
-      </div>
+      <h2 class="neon-title"><svg class="ms"><use href="#ms-trophy"/></svg> SCORE RANKING</h2>
+      <div id="rk-legend" class="rk-legend" title="全12段階ランク基準"></div>
       <div class="review-wrap tall">
         <table class="review-table">
           <thead>
@@ -717,8 +902,7 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
         </table>
       </div>
       <div class="btns">
-        <button id="btn-rk-back" class="btn btn-primary">BACK [Esc]</button>
-        <button id="btn-rk-clear" class="btn">記録リセット</button>
+        <button id="btn-rk-back" class="btn btn-primary"><svg class="ms ms-sm"><use href="#ms-back"/></svg> BACK [Esc]</button>
       </div>
     </div>
   </div>
@@ -726,8 +910,8 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
   <!-- ===== CUMULATIVE REVIEW LIST ===== -->
   <div id="review" class="overlay screen hidden">
     <div class="result-box">
-      <h2 class="neon-title">REVIEW LIST</h2>
-      <p class="r-stage">これまでに間違えた単語・熟語・構文（新しい順）</p>
+      <h2 class="neon-title"><svg class="ms"><use href="#ms-book"/></svg> REVIEW LIST</h2>
+      <p class="r-stage">これまでに間違えた単語・熟語・構文（発音確認 ／ 弱点特訓モードで克服）</p>
       <div class="review-wrap tall">
         <table class="review-table">
           <thead><tr><th>英語</th><th>意味</th><th>正解・例文</th><th>ミス</th></tr></thead>
@@ -735,8 +919,9 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
         </table>
       </div>
       <div class="btns">
-        <button id="btn-rv-back" class="btn btn-primary">BACK [Esc]</button>
-        <button id="btn-rv-clear" class="btn">リストを消去</button>
+        <button id="btn-rv-drill" class="btn btn-mag"><svg class="ms ms-sm"><use href="#ms-target"/></svg> 弱点特訓モードで遊ぶ</button>
+        <button id="btn-rv-back" class="btn btn-primary"><svg class="ms ms-sm"><use href="#ms-back"/></svg> BACK [Esc]</button>
+        <button id="btn-rv-clear" class="btn"><svg class="ms ms-sm"><use href="#ms-delete"/></svg> リストを消去</button>
       </div>
     </div>
   </div>
@@ -1164,7 +1349,12 @@ window.QUESTION_DATA = {
   function vocabQ(item, level) {
     const lv = item.lv || 2;
     const samePos = D.vocab.filter((v) => v.pos === item.pos && v.en !== item.en);
-    const review = { en: item.en, ja: item.ja, answer: item.en + ' ＝ ' + item.ja + (item.ex ? ' (' + item.ex.replace('___', item.en) + ')' : '') };
+    const review = {
+      en: item.en,
+      ja: item.ja,
+      speak: item.ex ? item.ex.replace('___', item.en) : item.en,
+      answer: item.en + ' ＝ ' + item.ja + (item.ex ? ' (' + item.ex.replace('___', item.en) + ')' : ''),
+    };
     const roll = Math.random();
 
     // Mode 1 (50%, or 62% at LV4+): Contextual English Cloze Sentence with confusable words!
@@ -1228,7 +1418,7 @@ window.QUESTION_DATA = {
           prompt,
           sub: '「' + hint + '」 原形: ' + item.base + '（' + item.ja + '）',
           enOpts: true,
-          review: { en: forms, ja: item.ja, answer: sent.replace('___', ans) },
+          review: { en: forms, ja: item.ja, speak: sent.replace('___', ans), answer: sent.replace('___', ans) },
         }
       );
     }
@@ -1250,14 +1440,14 @@ window.QUESTION_DATA = {
         prompt,
         sub: '「' + item.ja + '」の' + (askPP ? '過去分詞' : '過去形') + 'は？',
         enOpts: true,
-        review: { en: forms, ja: item.ja, answer: (askPP ? '過去分詞: ' : '過去形: ') + correct },
+        review: { en: forms, ja: item.ja, speak: item.base + ', ' + item.past + ', ' + item.pp, answer: (askPP ? '過去分詞: ' : '過去形: ') + correct },
       }
     );
   }
 
   function idiomQ(item, level) {
     const lv = item.lv || 2;
-    const review = { en: item.en, ja: item.ja, answer: item.q.replace('___', item.a) };
+    const review = { en: item.en, ja: item.ja, speak: item.q.replace('___', item.a), answer: item.q.replace('___', item.a) };
 
     // Mode 1 (78%): Exam Sentence Blank
     if (Math.random() < (level >= 3 ? 0.84 : 0.75) || /[ぁ-んァ-ヶ一-龠]/.test(item.en)) {
@@ -1293,11 +1483,21 @@ window.QUESTION_DATA = {
   const GEN = { vocab: vocabQ, irregular: irregularQ, idiom: idiomQ };
 
   class QuizDeck {
-    constructor(stage) {
+    constructor(stage, reviewTargets = null) {
       this.stage = stage;
-      const kinds = { 1: ['vocab'], 2: ['irregular'], 3: ['idiom'], 4: ['vocab', 'irregular', 'idiom'] }[stage];
+      this.isDrill = stage === 5;
+      const kinds = { 1: ['vocab'], 2: ['irregular'], 3: ['idiom'], 4: ['vocab', 'irregular', 'idiom'], 5: ['vocab', 'irregular', 'idiom'] }[stage];
       this.items = [];
       kinds.forEach((k) => D[k].forEach((it) => this.items.push({ kind: k, item: it })));
+
+      if (this.isDrill && Array.isArray(reviewTargets) && reviewTargets.length) {
+        const targetEns = new Set(reviewTargets.map((r) => r.en));
+        const matched = this.items.filter((e) => {
+          const id = e.kind === 'irregular' ? (e.item.base + ' – ' + e.item.past + ' – ' + e.item.pp) : e.item.en;
+          return targetEns.has(id);
+        });
+        if (matched.length) this.items = matched;
+      }
       this.refill(stage === 4 ? 5 : 2);
     }
 
@@ -1482,6 +1682,8 @@ window.QUESTION_DATA = {
     delayIn: null,
     noiseBuf: null,
     muted: localStorage.getItem('etetris_muted') === '1',
+    bgmVol: +(localStorage.getItem('etetris_bgm_vol') ?? 0.45),
+    sfxVol: +(localStorage.getItem('etetris_sfx_vol') ?? 0.94),
     trackIdx: +(localStorage.getItem('etetris_bgm') || 0) % TRACKS.length,
     bgmOn: false,
     bgmTimer: null,
@@ -1551,7 +1753,7 @@ window.QUESTION_DATA = {
 
       // === SFX BUS + SFX REVERB ===
       this.sfxBus = c.createGain();
-      this.sfxBus.gain.value = 0.94;
+      this.sfxBus.gain.value = this.sfxVol;
       this.sfxBus.connect(this.master);
 
       this.sfxRevIn = c.createGain();
@@ -1596,7 +1798,7 @@ window.QUESTION_DATA = {
       this.bgmFilter.Q.value = 0.85;
 
       this.bgmBus = c.createGain();
-      this.bgmBus.gain.value = 0.45;
+      this.bgmBus.gain.value = this.bgmVol;
       this.bgmPre.connect(this.bgmFilter);
       this.bgmFilter.connect(this.bgmBus);
       this.bgmBus.connect(this.master);
@@ -1684,6 +1886,21 @@ window.QUESTION_DATA = {
       }
     },
 
+    setVolumes(bgm, sfx) {
+      this.bgmVol = Math.max(0, Math.min(1, bgm));
+      this.sfxVol = Math.max(0, Math.min(1, sfx));
+      localStorage.setItem('etetris_bgm_vol', String(this.bgmVol));
+      localStorage.setItem('etetris_sfx_vol', String(this.sfxVol));
+      if (this.bgmBus && this.ctx) this.bgmBus.gain.setTargetAtTime(this.bgmVol, this.ctx.currentTime, 0.02);
+      if (this.sfxBus && this.ctx) this.sfxBus.gain.setTargetAtTime(this.sfxVol, this.ctx.currentTime, 0.02);
+    },
+
+    setZoneMode(on) {
+      if (!this.ctx || !this.bgmFilter) return;
+      this.bgmFilter.frequency.setTargetAtTime(on ? 1400 : 20000, this.ctx.currentTime, 0.14);
+      this.bgmFilter.Q.setTargetAtTime(on ? 4.2 : 0.85, this.ctx.currentTime, 0.14);
+    },
+
     /* ==================== DELUXE ARCADE SFX ==================== */
     tone(freq, dur, type = 'square', vol = 0.2, slideTo = null, when = 0, bus = null, rev = 0, pan = 0) {
       if (!this.ctx) return;
@@ -1757,6 +1974,31 @@ window.QUESTION_DATA = {
       this.tone(660, 0.055, 'triangle', 0.14, 1260, 0, null, 0.25);
       this.tone(990, 0.05, 'sine', 0.09, 1780, 0.018, null, 0.35);
       this.noise(0.035, 0.05, 3800, 'bandpass');
+    },
+    rotate180() {
+      this.tone(540, 0.08, 'triangle', 0.16, 1520, 0, null, 0.35);
+      this.fmBellSfx(1320, 0.1, 0.12, 0.02, 0);
+    },
+    zoneStart() {
+      this.tone(110, 0.65, 'sine', 0.65, 36);
+      [523.25, 659.25, 783.99, 1046.5, 1567.98, 2093].forEach((f, i) => {
+        this.fmBellSfx(f, 0.65, 0.16, i * 0.045, (i % 2 ? 0.55 : -0.55));
+        this.tone(f * 0.5, 0.5, 'sawtooth', 0.08, null, i * 0.045, null, 0.7);
+      });
+    },
+    zoneLineBank(total) {
+      const shift = Math.pow(2, Math.min(12, total) / 12);
+      this.fmBellSfx(659.25 * shift, 0.34, 0.18, 0, -0.35);
+      this.fmBellSfx(987.77 * shift, 0.38, 0.16, 0.04, 0.35);
+      this.tone(180 * shift, 0.2, 'sine', 0.3, 60);
+    },
+    zoneDetonate(lines) {
+      this.tone(140, 0.75, 'sine', 0.85, 28);
+      this.noise(0.55, 0.35, 2200, 'bandpass', 0, null, null, 0, 0.8);
+      [261.6, 392, 523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((f, i) => {
+        this.fmBellSfx(f * 1.5, 0.7, 0.15, i * 0.035, (i % 2 ? 0.6 : -0.6));
+        this.tone(f, 0.65, 'sawtooth', 0.09, null, i * 0.035, null, 0.75);
+      });
     },
     hold() {
       this.fmBellSfx(587.3, 0.12, 0.12, 0, -0.35);
@@ -2192,6 +2434,7 @@ window.QUESTION_DATA = {
       o.start(t); o.stop(t + dur + 0.015);
     },
 
+    /* --- 12. Noise Uplifter Riser into Chorus / Loop Drop --- */
     bgmRiser(t, dur) {
       const c = this.ctx;
       const s = c.createBufferSource(); s.buffer = this.noiseBuf;
@@ -2208,6 +2451,93 @@ window.QUESTION_DATA = {
       s.start(t); s.stop(t + dur + 0.04);
     },
 
+    /* --- 13. NEW: Symphonic Cyber Strings Ensemble (Lush Build & Chorus) --- */
+    bgmStrings(midis, t, dur) {
+      const c = this.ctx;
+      const filt = c.createBiquadFilter();
+      filt.type = 'peaking'; filt.frequency.value = 1850; filt.Q.value = 1.2; filt.gain.value = 4;
+      const lp = c.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.setValueAtTime(2200, t); lp.frequency.linearRampToValueAtTime(4200, t + dur * 0.65);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.078, t + Math.min(0.28, dur * 0.32));
+      g.gain.setValueAtTime(0.072, t + dur * 0.78);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      filt.connect(lp); lp.connect(g);
+      g.connect(this.duckBus);
+      g.connect(this.reverbIn);
+
+      midis.slice(1).forEach((m, idx) => {
+        const f = midiFreq(m + 12);
+        [-9, 9].forEach((dt) => {
+          const o = c.createOscillator();
+          o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = dt + idx * 2;
+          if (c.createStereoPanner) {
+            const p = c.createStereoPanner(); p.pan.value = dt < 0 ? -0.68 : 0.68;
+            o.connect(p); p.connect(filt);
+          } else o.connect(filt);
+          o.start(t); o.stop(t + dur + 0.04);
+        });
+      });
+    },
+
+    /* --- 14. NEW: Formant Vocal Choir "Aah" Pad (Monumental Chorus!) --- */
+    bgmChoir(midis, t, dur) {
+      const c = this.ctx;
+      const f1 = c.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.value = 720; f1.Q.value = 4.5;
+      const f2 = c.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.value = 1280; f2.Q.value = 5.0;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.11, t + 0.22);
+      g.gain.setValueAtTime(0.095, t + dur * 0.75);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      f1.connect(g); f2.connect(g);
+      g.connect(this.duckBus);
+      g.connect(this.reverbIn);
+
+      midis.slice(0, 3).forEach((m) => {
+        const o = c.createOscillator();
+        o.type = 'sawtooth'; o.frequency.value = midiFreq(m + 12);
+        o.connect(f1); o.connect(f2);
+        o.start(t); o.stop(t + dur + 0.04);
+      });
+    },
+
+    /* --- 15. NEW: TB-303 Acid Squelch Counter-Groove --- */
+    bgmAcid303(midi, t, dur, pan) {
+      const c = this.ctx, f = midiFreq(midi);
+      const o = c.createOscillator();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t);
+      const flt = c.createBiquadFilter();
+      flt.type = 'lowpass'; flt.Q.value = 10.5;
+      flt.frequency.setValueAtTime(2800, t);
+      flt.frequency.exponentialRampToValueAtTime(340, t + dur * 0.9);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.09, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(flt); flt.connect(g);
+      if (c.createStereoPanner) {
+        const p = c.createStereoPanner(); p.pan.value = pan;
+        g.connect(p); p.connect(this.bgmPre);
+      } else g.connect(this.bgmPre);
+      g.connect(this.delayIn);
+      o.start(t); o.stop(t + dur + 0.02);
+    },
+
+    /* --- 16. NEW: Massive 808 Sub-Drop Impact on Chorus / Loop Explosion --- */
+    bgmSubDrop(t) {
+      const c = this.ctx;
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(118, t);
+      o.frequency.exponentialRampToValueAtTime(28, t + 0.85);
+      g.gain.setValueAtTime(0.95, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.92);
+      o.connect(g); g.connect(this.subBus);
+      o.start(t); o.stop(t + 0.95);
+    },
+
     playStep(s, t, stepDur) {
       const tr = TRACKS[this.trackIdx];
       const bar = Math.floor(s / 16);
@@ -2215,26 +2545,42 @@ window.QUESTION_DATA = {
       const chord = tr.chords[bar];
       const root = tr.bassRoots[bar];
       const isFillBar = bar === 7 || bar === 15;
+      const isBuild = bar >= 4 && bar < 8;
       const isChorus = bar >= 8;
+      const isClimax = bar >= 12;
 
+      // 1. Bar Downbeat Layers: Poly Pad + Sub-Octave Drone + Strings + Choir + Brass
       if (i === 0) {
         this.bgmPad(chord, t, stepDur * 15.8);
         this.bgmSubDrone(root, t, stepDur * 15.6);
-        if (isChorus || bar === 4) {
+        if (isBuild || isChorus) {
+          this.bgmStrings(chord, t, stepDur * 15.4);
           this.bgmBrass(chord, t, stepDur * 15.2);
         }
+        if (isChorus) {
+          this.bgmChoir(chord, t, stepDur * 15.2);
+        }
       }
+
+      // 2. Noise Uplifter Riser into Drop
       if ((bar === 7 || bar === 15) && i === 0) {
         this.bgmRiser(t, stepDur * 15.6);
       }
+
+      // 3. Massive 808 Sub-Drop Boom + Crash Cymbal at Chorus Drop & Loop Restart!
       if (s === 0 || s === 128) {
-        this.noise(0.95, 0.25, 5400, 'highpass', 0, this.bgmPre, t);
-        this.noise(0.75, 0.22, 4600, 'highpass', 0, this.reverbIn, t);
+        this.bgmSubDrop(t);
+        this.noise(1.05, 0.27, 5200, 'highpass', 0, this.bgmPre, t);
+        this.noise(0.85, 0.24, 4400, 'highpass', 0, this.reverbIn, t);
       }
 
+      // 4. Heavy Drums + Stereo Claps + Tom Rolls + Climax Ride Cymbal Pulse
       const extraKick = (this.trackIdx === 2 && (i === 10 || i === 14)) || (isChorus && i === 14 && !isFillBar);
       if (i % 4 === 0 || extraKick) {
         this.bgmKick(t, stepDur);
+      }
+      if (isClimax && i % 4 === 0 && !isFillBar) {
+        this.noise(0.24, 0.085, 6800, 'highpass', 0, this.bgmPre, t, 0.5); // shimmering ride pulse
       }
       if (i === 4 || i === 12) {
         this.bgmSnare(t, 1.0, true);
@@ -2251,6 +2597,7 @@ window.QUESTION_DATA = {
         this.noise(0.036, 0.085, 9600, 'highpass', 0, this.bgmPre, t, -0.4);
       }
 
+      // 5. Heavy Driving 16th Synthwave Bassline
       const bassPattern = this.trackIdx === 2
         ? [0, 0, 12, 0, 0, 12, 0, 12, 0, 0, 12, 0, 7, 12, 0, 12]
         : [0, 12, 0, 12, 0, 12, 7, 12, 0, 12, 0, 12, 0, 12, 7, 12];
@@ -2258,22 +2605,32 @@ window.QUESTION_DATA = {
         this.bgmBass(root + bassPattern[i], t, stepDur * 0.88, i % 4 === 2);
       }
 
+      // 6. TB-303 Acid Counter-Groove (Builds & Chorus)
+      if ((isBuild || isChorus) && !isFillBar && (i === 3 || i === 6 || i === 11 || i === 14)) {
+        const acidNote = root + (i === 6 ? 19 : i === 14 ? 24 : 12);
+        this.bgmAcid303(acidNote, t, stepDur * 1.15, i < 8 ? -0.52 : 0.52);
+      }
+
+      // 7. Distorted Cyber Power-Chord Guitar Stabs
       if (!isFillBar) {
         if (i === 0 || (isChorus && (i === 6 || i === 12)) || (!isChorus && i === 10)) {
           this.bgmPowerStab(root, t, stepDur * (i === 0 ? 3.2 : 2.1), i === 6 ? -0.45 : i === 12 ? 0.45 : 0);
         }
       }
 
+      // 8. DX7 FM Crystal Bell Sparkles
       if (i === 2 || i === 10 || (isChorus && i === 14)) {
         const bellMidi = chord[(i === 2 ? 2 : i === 10 ? 3 : 1) % chord.length] + 24;
         this.bgmBell(bellMidi, t, stepDur * 3.8, i === 2 ? -0.55 : 0.55);
       }
 
+      // 9. Sparkling Stereo 16th Arpeggio
       const arpOrder = [0, 1, 2, 3, 2, 1, 3, 2];
       const arpMidi = chord[arpOrder[i % 8]] + (isChorus ? 24 : 12);
       const pan = (i % 2 === 0 ? -0.6 : 0.6);
       this.bgmArp(arpMidi, t, stepDur * 0.78, pan);
 
+      // 10. 5-Voice Unison SuperSaw Lead & Counter-Harmony (exact track melody!)
       const lNote = this.leadMap.get(s);
       if (lNote) {
         this.bgmLead(lNote[0], t, lNote[1] * stepDur * 0.96, false, isChorus);
@@ -2569,16 +2926,18 @@ window.QUESTION_DATA = {
 
 
 /* =========================================================================
- * ENGLISH TETRIS: CYBER EDITION - Core Tetris Engine (AAA Visuals + Physics)
- *  - Ultra-glossy 3D Beveled Cyber Crystal Blocks
- *  - High-Speed Animated Hard Drop (↓) with Plasma Wake & Impact Shockwave Rings
- *  - Space / ↑ / X = Clockwise Rotation (SRS + Wall Kicks), Z = CCW
- *  - Soft Drop Removed (↓ launches high-speed hard drop)
- *  - Rich Scoring: T-Spin, Back-to-Back, All Clear, Combo, Rank (D..SSS), Breakdown
+ * ENGLISH TETRIS: CYBER EDITION - Guideline Engine + CYBER ZONE
+ *  - Strict 1.0s Grounded Move/Spin Window (NEVER resets on move or rotate!)
+ *    * From the instant a piece lands (via gravity or ↓ plunge), you get 1.0s
+ *      to slide/rotate/T-Spin; changing position does NOT reset the timer.
+ *    * Pressing ↓ a 2nd time while grounded immediately locks the piece.
+ *  - Fixed pro tuning: DAS 140ms, ARR 30ms, Lock 1.0s, Ghost ON, Guides ON
+ *  - 5-Piece NEXT, SRS CW/CCW/180°, True T-Spin Full/Mini, CYBER ZONE
+ *  - 12-Tier Prestige Rank Ladder: D -> C -> B -> A -> S -> SS -> SSS -> X -> XX -> EX -> Ω -> ∞
  * ========================================================================= */
 (function () {
   const COLS = 10, ROWS = 22, HIDDEN = 2, VIS = 20, CELL = 30;
-  const DAS = 0.14, ARR = 0.03, LOCK_DELAY = 0.5, MAX_RESETS = 15, CLEAR_TIME = 0.34;
+  const DAS = 0.14, ARR = 0.03, LOCK_DELAY = 1.0, CLEAR_TIME = 0.34;
 
   const SHAPES = {
     I: [[0, 0, 0, 0], [1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0]],
@@ -2591,9 +2950,10 @@ window.QUESTION_DATA = {
   };
   const COLORS = {
     I: '#00f0ff', O: '#ffe600', T: '#c84bff', S: '#39ff14',
-    Z: '#ff2e63', J: '#3d7bff', L: '#ff8c1a', G: '#515b7a',
+    Z: '#ff2e63', J: '#3d7bff', L: '#ff8c1a', G: '#515b7a', ZONE: '#ffd94a',
   };
 
+  // Standard SRS Kick Tables
   const K = {
     '01': [[0, 0], [-1, 0], [-1, 1], [0, -2], [-1, -2]], '10': [[0, 0], [1, 0], [1, -1], [0, 2], [1, 2]],
     '12': [[0, 0], [1, 0], [1, -1], [0, 2], [1, 2]], '21': [[0, 0], [-1, 0], [-1, 1], [0, -2], [-1, -2]],
@@ -2606,15 +2966,28 @@ window.QUESTION_DATA = {
     '23': [[0, 0], [2, 0], [-1, 0], [2, 1], [-1, -2]], '32': [[0, 0], [-2, 0], [1, 0], [-2, -1], [1, 2]],
     '30': [[0, 0], [1, 0], [-2, 0], [1, -2], [-2, 1]], '03': [[0, 0], [-1, 0], [2, 0], [-1, -2], [2, 1]],
   };
+  // SRS+ 180° Kick Tables
+  const K180 = {
+    '02': [[0, 0], [0, 1], [1, 1], [-1, 1], [1, 0], [-1, 0]],
+    '20': [[0, 0], [0, -1], [-1, -1], [1, -1], [-1, 0], [1, 0]],
+    '13': [[0, 0], [1, 0], [1, 2], [1, 1], [0, 2], [0, 1]],
+    '31': [[0, 0], [-1, 0], [-1, 2], [-1, 1], [0, 2], [0, 1]],
+  };
 
+  /* 12-Tier Prestige Rank Ladder (Expanded above SSS -> X, XX, EX, Ω, ∞!) */
   const RANKS = [
-    { name: 'D', min: 0, color: '#8a99bd' },
-    { name: 'C', min: 2000, color: '#00f0ff' },
-    { name: 'B', min: 6000, color: '#39ff14' },
-    { name: 'A', min: 15000, color: '#ffe600' },
-    { name: 'S', min: 30000, color: '#ff8c1a' },
-    { name: 'SS', min: 55000, color: '#ff2bd6' },
-    { name: 'SSS', min: 90000, color: '#ff2e63' },
+    { name: 'D',   title: 'ROOKIE',        min: 0,      color: '#8a99bd', tier: 0 },
+    { name: 'C',   title: 'RUNNER',        min: 2000,   color: '#00f0ff', tier: 0 },
+    { name: 'B',   title: 'HACKER',        min: 6000,   color: '#39ff14', tier: 0 },
+    { name: 'A',   title: 'ACE',           min: 15000,  color: '#ffe600', tier: 0 },
+    { name: 'S',   title: 'ELITE',         min: 30000,  color: '#ff8c1a', tier: 1 },
+    { name: 'SS',  title: 'PHANTOM',       min: 55000,  color: '#ff2bd6', tier: 1 },
+    { name: 'SSS', title: 'LEGEND',        min: 90000,  color: '#ff2e63', tier: 2 },
+    { name: 'X',   title: 'CYBER MASTER',  min: 140000, color: '#c45cff', tier: 2 },
+    { name: 'XX',  title: 'GRANDMASTER',   min: 210000, color: '#00ffd5', tier: 2 },
+    { name: 'EX',  title: 'EMPEROR',       min: 300000, color: '#ffd700', tier: 3 },
+    { name: 'Ω',   title: 'OVERLORD',      min: 450000, color: '#ff66ff', tier: 3 },
+    { name: '∞',   title: 'CYBER GOD',     min: 700000, color: '#ffffff', tier: 4 },
   ];
 
   function getRankInfo(score) {
@@ -2625,50 +2998,52 @@ window.QUESTION_DATA = {
     const cur = RANKS[idx];
     const next = RANKS[idx + 1] || null;
     const pct = next ? Math.min(100, ((score - cur.min) / (next.min - cur.min)) * 100) : 100;
-    return { idx, name: cur.name, color: cur.color, nextMin: next ? next.min : null, pct };
+    return {
+      idx,
+      name: cur.name,
+      title: cur.title,
+      color: cur.color,
+      tier: cur.tier,
+      nextName: next ? next.name : null,
+      nextMin: next ? next.min : null,
+      pct,
+    };
   }
 
   const rotCW = (m) => m.map((row, r) => row.map((_, c) => m[m.length - 1 - c][r]));
   const rotCCW = (m) => m.map((row, r) => row.map((_, c) => m[c][m.length - 1 - r]));
+  const rot180 = (m) => rotCW(rotCW(m));
 
   function hexA(hex, a) {
     const n = parseInt(hex.slice(1), 16);
     return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
   }
 
-  /* Glossy 3D Beveled Neon Crystal Block */
-  function drawBlock(ctx, x, y, s, color, alpha = 1) {
+  function drawBlock(ctx, x, y, s, color, alpha = 1, isZoneRow = false) {
     ctx.globalAlpha = alpha;
-    // Outer neon frame
     ctx.fillStyle = color;
     ctx.fillRect(x + 1, y + 1, s - 2, s - 2);
-    // Deep jewel dark bevel
-    ctx.fillStyle = 'rgba(4, 6, 18, 0.56)';
+    ctx.fillStyle = isZoneRow ? 'rgba(40, 22, 0, 0.35)' : 'rgba(4, 6, 18, 0.56)';
     ctx.fillRect(x + 3.5, y + 3.5, s - 7, s - 7);
-    // Glowing inner plasma core
     const g = ctx.createLinearGradient(x, y, x + s, y + s);
-    g.addColorStop(0, hexA(color, 0.92));
-    g.addColorStop(0.5, hexA(color, 0.42));
-    g.addColorStop(1, hexA(color, 0.8));
+    g.addColorStop(0, isZoneRow ? 'rgba(255, 255, 220, 0.95)' : hexA(color, 0.92));
+    g.addColorStop(0.5, hexA(color, isZoneRow ? 0.65 : 0.42));
+    g.addColorStop(1, hexA(color, 0.85));
     ctx.fillStyle = g;
     ctx.fillRect(x + 5, y + 5, s - 10, s - 10);
-    // Glossy diagonal glass sheen (top-left triangle)
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
     ctx.beginPath();
     ctx.moveTo(x + 2, y + 2);
     ctx.lineTo(x + s - 2, y + 2);
     ctx.lineTo(x + 2, y + s * 0.62);
     ctx.closePath();
     ctx.fill();
-    // Crisp top/left bright rim
-    ctx.fillStyle = 'rgba(255,255,255,0.72)';
+    ctx.fillStyle = 'rgba(255,255,255,0.76)';
     ctx.fillRect(x + 1, y + 1, s - 2, Math.max(2, s * 0.08));
     ctx.fillRect(x + 1, y + 1, Math.max(2, s * 0.08), s - 2);
-    // Bottom/right subtle dark rim
     ctx.fillStyle = 'rgba(0,0,0,0.45)';
     ctx.fillRect(x + 1, y + s - 3, s - 2, 2);
     ctx.fillRect(x + s - 3, y + 1, 2, s - 2);
-    // Specular diamond catchlight
     ctx.fillStyle = 'rgba(255,255,255,0.92)';
     ctx.fillRect(x + s * 0.2, y + s * 0.2, Math.max(2, s * 0.14), Math.max(2, s * 0.14));
     ctx.globalAlpha = 1;
@@ -2710,8 +3085,8 @@ window.QUESTION_DATA = {
         cv.style.height = h + 'px';
       };
       set(this.cv, COLS * CELL, VIS * CELL);
-      set(this.hcv, 160, 88);
-      set(this.ncv, 160, 276);
+      set(this.hcv, 160, 74);
+      set(this.ncv, 160, 286);
     }
 
     start(stage, startLevel) {
@@ -2723,11 +3098,14 @@ window.QUESTION_DATA = {
       this.queue = [];
       this.fillQueue();
       this.hold = null;
+      this.holdBonus = false;
       this.holdUsed = false;
       this.score = 0;
       this.rankIdx = 0;
       this.breakdown = { line: 0, drop: 0, quizMult: 0, speedBonus: 0 };
       this.lines = 0;
+      this.piecesPlaced = 0;
+      this.playTime = 0;
       this.level = startLevel;
       this.combo = -1;
       this.maxCombo = 0;
@@ -2735,6 +3113,14 @@ window.QUESTION_DATA = {
       this.speedMult = 1;
       this.penalties = 0;
       this.bonusNext = false;
+
+      // CYBER ZONE
+      this.zoneGauge = 0;
+      this.zoneActive = false;
+      this.zoneTime = 0;
+      this.zoneMaxTime = 0;
+      this.zoneLines = 0;
+
       this.held = { left: false, right: false };
       this.dasDir = 0; this.dasT = 0; this.arrT = 0;
       this.gravT = 0;
@@ -2763,7 +3149,7 @@ window.QUESTION_DATA = {
     }
 
     fillQueue() {
-      while (this.queue.length < 7) {
+      while (this.queue.length < 10) {
         if (!this.bag.length) {
           this.bag = Object.keys(SHAPES);
           for (let i = this.bag.length - 1; i > 0; i--) {
@@ -2786,22 +3172,30 @@ window.QUESTION_DATA = {
         visualY: type === 'I' ? 1 : 2,
         plungeStartY: 0,
         plungeVel: 0,
+        landed: false,   // Becomes true the first instant it touches the floor!
+        landGrace: 0,    // 0.08s anti-accident guard for 2nd ↓ press
       };
     }
 
-    spawn(type) {
+    spawn(type, forceBonus = false) {
       if (!type) { type = this.queue.shift(); this.fillQueue(); }
       const p = this.makePiece(type);
-      p.bonus = false;
-      if (this.bonusNext && type === 'I') { p.bonus = true; this.bonusNext = false; }
+      p.bonus = !!forceBonus;
+      if (!forceBonus && this.bonusNext && type === 'I') { p.bonus = true; this.bonusNext = false; }
       let ok = false;
       for (let dy = 0; dy <= 2; dy++) {
         if (!this.collide(p.m, p.x, p.y - dy)) { p.y -= dy; p.visualY = p.y; ok = true; break; }
       }
       this.piece = p;
       this.lastMoveWasRotate = false;
-      this.lockT = 0; this.lockResets = 0; this.lowestY = p.y; this.gravT = 0;
-      if (!ok) { this.gameOver(); return; }
+      this.lastKickIndex = 0;
+      this.lockT = 0;
+      this.gravT = 0;
+      if (!ok) {
+        if (this.zoneActive) this.endZone();
+        else this.gameOver();
+        return;
+      }
       this.hooks.hud();
     }
 
@@ -2815,36 +3209,39 @@ window.QUESTION_DATA = {
       return false;
     }
 
-    grounded() { return this.collide(this.piece.m, this.piece.x, this.piece.y + 1); }
+    grounded() { return this.piece && this.collide(this.piece.m, this.piece.x, this.piece.y + 1); }
 
-    resetLock() {
-      if (this.grounded() && this.lockResets < MAX_RESETS) { this.lockT = 0; this.lockResets++; }
-    }
-
+    /* Move without resetting lockT! */
     tryMove(dx, dy) {
       const p = this.piece;
       if (!p || p.plunging || this.collide(p.m, p.x + dx, p.y + dy)) return false;
       p.x += dx; p.y += dy; p.visualY = p.y;
       this.lastMoveWasRotate = false;
-      if (p.y > this.lowestY) { this.lowestY = p.y; this.lockResets = 0; this.lockT = 0; }
-      if (dx) this.resetLock();
       return true;
     }
 
+    /* Full SRS CW / CCW / 180° Rotation without resetting lockT! */
     rotate(dir) {
       const p = this.piece;
       if (!p || p.plunging || this.state !== 'playing') return;
       if (p.type === 'O') { Sound.rotate(); return; }
-      const to = (p.rot + dir + 4) % 4;
-      const nm = dir > 0 ? rotCW(p.m) : rotCCW(p.m);
-      const kicks = (p.type === 'I' ? KI : K)['' + p.rot + to];
-      for (const [kx, ky] of kicks) {
+      let to, nm, kicks;
+      if (dir === 2) {
+        to = (p.rot + 2) % 4;
+        nm = rot180(p.m);
+        kicks = K180['' + p.rot + to] || [[0, 0]];
+      } else {
+        to = (p.rot + dir + 4) % 4;
+        nm = dir > 0 ? rotCW(p.m) : rotCCW(p.m);
+        kicks = (p.type === 'I' ? KI : K)['' + p.rot + to];
+      }
+      for (let ki = 0; ki < kicks.length; ki++) {
+        const [kx, ky] = kicks[ki];
         if (!this.collide(nm, p.x + kx, p.y - ky)) {
           p.m = nm; p.x += kx; p.y -= ky; p.visualY = p.y; p.rot = to;
           this.lastMoveWasRotate = true;
-          if (p.y > this.lowestY) { this.lowestY = p.y; this.lockResets = 0; }
-          this.resetLock();
-          Sound.rotate();
+          this.lastKickIndex = ki;
+          if (dir === 2) Sound.rotate180(); else Sound.rotate();
           return;
         }
       }
@@ -2857,72 +3254,165 @@ window.QUESTION_DATA = {
       return y;
     }
 
+    /* High-Speed Hard Drop (↓):
+     * - In air: high-speed plunge -> touches floor -> starts STRICT 1.0s non-resetting timer!
+     * - Already grounded (after 0.08s guard): instant confirm lock!
+     */
     hardDrop() {
       const p = this.piece;
       if (!p || p.plunging || this.state !== 'playing') return;
       const gy = this.ghostY();
-      if (gy <= p.y) { this.impactAndLock(); return; }
+      if (gy <= p.y) {
+        if (p.landGrace <= 0) {
+          this.spawnImpactFX(p, false);
+          this.lockPiece();
+        }
+        return;
+      }
       p.plunging = true;
       p.plungeStartY = p.y;
       p.visualY = p.y;
-      p.plungeVel = 56;
+      p.plungeVel = 58;
       Sound.plungeStart();
     }
 
-    impactAndLock() {
-      const p = this.piece;
-      if (!p) return;
-      Sound.hardDrop();
-      this.shake = Math.max(this.shake, 6);
+    spawnImpactFX(p, heavy = false) {
+      if (heavy) Sound.hardDrop();
+      else Sound.lock();
+      this.shake = Math.max(this.shake, heavy ? 5.5 : 3);
       let sumX = 0, maxY = 0, cnt = 0;
       p.m.forEach((row, r) => row.forEach((v, c) => {
         if (!v) return;
         const px = (p.x + c) * CELL + CELL / 2;
         const py = (p.y + r - HIDDEN + 1) * CELL;
         sumX += px; maxY = Math.max(maxY, py); cnt++;
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < (heavy ? 4 : 2); i++) {
           this.addParticle(
-            px + (Math.random() - 0.5) * CELL,
-            py,
-            (Math.random() - 0.5) * 200,
-            -50 - Math.random() * 250,
-            COLORS[p.type],
-            0.52,
-            3.4
+            px + (Math.random() - 0.5) * CELL, py,
+            (Math.random() - 0.5) * 190, -45 - Math.random() * 230,
+            COLORS[p.type], 0.48, 3.2
           );
         }
       }));
-      if (cnt) {
-        this.shockwaves.push({ x: sumX / cnt, y: maxY, r: 8, maxR: 88, color: COLORS[p.type], life: 0.34, max: 0.34 });
+      if (cnt && heavy) {
+        this.shockwaves.push({ x: sumX / cnt, y: maxY, r: 8, maxR: 84, color: COLORS[p.type], life: 0.34, max: 0.34 });
       }
-      this.lockPiece();
     }
 
     doHold() {
       if (!this.piece || this.piece.plunging || this.holdUsed || this.state !== 'playing') return;
       const cur = this.piece.type;
-      if (this.piece.bonus) this.bonusNext = true;
+      const curBonus = !!this.piece.bonus;
       Sound.hold();
       this.holdUsed = true;
-      if (this.hold) { const h = this.hold; this.hold = cur; this.spawn(h); }
-      else { this.hold = cur; this.spawn(); }
+      if (this.hold) {
+        const h = this.hold, hb = this.holdBonus;
+        this.hold = cur; this.holdBonus = curBonus;
+        this.spawn(h, hb);
+      } else {
+        this.hold = cur; this.holdBonus = curBonus;
+        this.spawn();
+      }
       this.holdUsed = true;
     }
 
     detectTSpin(p) {
-      if (p.type !== 'T' || !this.lastMoveWasRotate) return false;
+      if (p.type !== 'T' || !this.lastMoveWasRotate) return null;
       const cx = p.x + 1, cy = p.y + 1;
-      let corners = 0;
-      for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const check = (dx, dy) => {
         const bx = cx + dx, by = cy + dy;
-        if (bx < 0 || bx >= COLS || by >= ROWS || (by >= 0 && this.board[by][bx])) corners++;
+        return bx < 0 || bx >= COLS || by >= ROWS || (by >= 0 && !!this.board[by][bx]);
+      };
+      const tl = check(-1, -1), tr = check(1, -1), bl = check(-1, 1), br = check(1, 1);
+      const count = (tl ? 1 : 0) + (tr ? 1 : 0) + (bl ? 1 : 0) + (br ? 1 : 0);
+      if (count < 3) return null;
+      const fronts = [[tl, tr], [tr, br], [br, bl], [bl, tl]][p.rot];
+      const frontCount = (fronts[0] ? 1 : 0) + (fronts[1] ? 1 : 0);
+      return (frontCount === 2 || this.lastKickIndex === 4) ? 'full' : 'mini';
+    }
+
+    /* ==================== CYBER ZONE ==================== */
+    chargeZone(amount) {
+      if (this.zoneActive) return;
+      const prev = this.zoneGauge;
+      this.zoneGauge = Math.min(100, this.zoneGauge + amount);
+      if (prev < 100 && this.zoneGauge >= 100) {
+        this.hooks.text('ZONE MAX READY! [E]', 'fx-rank');
       }
-      return corners >= 3;
+      this.hooks.hud();
+    }
+
+    activateZone() {
+      if (this.state !== 'playing') return;
+      if (this.zoneActive) { this.endZone(); return; }
+      if (this.zoneGauge < 50) return;
+      this.zoneActive = true;
+      this.zoneMaxTime = 5 + (this.zoneGauge / 100) * 8;
+      this.zoneTime = this.zoneMaxTime;
+      this.zoneGauge = 0;
+      this.zoneLines = 0;
+      Sound.zoneStart();
+      Sound.setZoneMode(true);
+      this.shake = 7;
+      this.hooks.text('CYBER ZONE ACTIVE!!', 'fx-rank');
+      this.hooks.hud();
+    }
+
+    endZone() {
+      if (!this.zoneActive) return;
+      this.zoneActive = false;
+      this.zoneTime = 0;
+      Sound.setZoneMode(false);
+
+      const zRows = [];
+      for (let r = 0; r < ROWS; r++) {
+        if (this.board[r].every((v) => v === 'ZONE')) zRows.push(r);
+      }
+      this.zoneLines = 0;
+
+      if (!zRows.length) {
+        this.hooks.text('ZONE END', 'fx-level');
+        this.hooks.hud();
+        return;
+      }
+
+      this.piece = null; // Hide falling piece cleanly during mega detonation
+      const n = zRows.length;
+      const zoneNames = [
+        '', 'ZONE SINGLE', 'ZONE DOUBLE', 'ZONE TRIPLE', 'ZONE TETRIS!',
+        'PENTATRIS!!', 'HEXATRIS!!', 'HEPTATRIS!!', 'OCTATRIS!!',
+        'NONATRIS!!', 'DECATRIS!!', 'UNDECATRIS!!', 'DODECATRIS!!',
+      ];
+      const name = zoneNames[n] || ('ULTIMATRIS ×' + n + '!!');
+      const base = Math.round((n * 350 + n * n * 140) * this.level * this.stageMult);
+
+      this.pendingBase = base;
+      this.pendingLines = n;
+      this.pendingTSpin = null;
+      this.pendingB2B = n >= 4;
+      this.clearRows = zRows;
+      this.clearT = 0;
+      this.state = 'clearing';
+      Sound.zoneDetonate(n);
+      this.shake = Math.min(22, 10 + n * 2);
+
+      zRows.forEach((r) => {
+        const cy = (r - HIDDEN) * CELL + CELL / 2;
+        this.shockwaves.push({ x: COLS * CELL / 2, y: cy, r: 20, maxR: 280, color: '#ffe600', life: 0.58, max: 0.58 });
+        for (let c = 0; c < COLS; c++) {
+          for (let i = 0; i < 6; i++) {
+            this.addParticle(c * CELL + CELL / 2, cy, (Math.random() - 0.5) * 460, -Math.random() * 360, '#ffe600', 0.85, 3.8);
+          }
+        }
+      });
+      this.hooks.text(name, 'fx-tetris');
+      this.hooks.hud();
     }
 
     lockPiece() {
       const p = this.piece;
-      const isTSpin = this.detectTSpin(p);
+      if (!p) return;
+      const tspin = this.detectTSpin(p);
       let allHidden = true;
       p.m.forEach((row, r) => row.forEach((v, c) => {
         if (!v) return;
@@ -2932,16 +3422,39 @@ window.QUESTION_DATA = {
       }));
       this.piece = null;
       this.holdUsed = false;
-      if (allHidden) { this.gameOver(); return; }
+      this.piecesPlaced++;
+      if (allHidden) {
+        if (this.zoneActive) { this.endZone(); return; }
+        this.gameOver();
+        return;
+      }
 
       const rows = [];
-      for (let r = 0; r < ROWS; r++) if (this.board[r].every((v) => v)) rows.push(r);
+      for (let r = 0; r < ROWS; r++) {
+        if (this.board[r].every((v) => v && v !== 'ZONE')) rows.push(r);
+      }
+
+      if (this.zoneActive) {
+        if (rows.length) {
+          this.board = this.board.filter((_, r) => !rows.includes(r));
+          for (let i = 0; i < rows.length; i++) this.board.push(Array(COLS).fill('ZONE'));
+          this.zoneLines += rows.length;
+          Sound.zoneLineBank(this.zoneLines);
+          this.shake = Math.max(this.shake, 5);
+          this.hooks.text('ZONE +' + rows.length + ' (' + this.zoneLines + ' LINES!)', 'fx-bonus');
+        } else {
+          Sound.lock();
+        }
+        this.spawn();
+        return;
+      }
+
       if (!rows.length) {
         this.combo = -1;
-        if (isTSpin) {
-          const tPts = Math.round(400 * this.level * this.stageMult);
+        if (tspin) {
+          const tPts = Math.round((tspin === 'full' ? 400 : 100) * this.level * this.stageMult);
           this.addScore(tPts, 'line');
-          this.hooks.text('T-SPIN! +' + tPts, 'fx-combo');
+          this.hooks.text((tspin === 'mini' ? 'T-SPIN MINI! +' : 'T-SPIN! +') + tPts, 'fx-combo');
         }
         Sound.lock();
         this.spawn();
@@ -2952,8 +3465,12 @@ window.QUESTION_DATA = {
       this.combo++;
       this.maxCombo = Math.max(this.maxCombo, this.combo);
 
-      const difficult = n === 4 || isTSpin;
-      let base = (isTSpin ? [0, 800, 1200, 1600, 2000][n] : [0, 100, 300, 500, 800][n]) * this.level;
+      const difficult = n === 4 || !!tspin;
+      let base;
+      if (tspin === 'full') base = [0, 800, 1200, 1600, 2000][n] * this.level;
+      else if (tspin === 'mini') base = [0, 200, 400, 800, 1200][n] * this.level;
+      else base = [0, 100, 300, 500, 800][n] * this.level;
+
       let b2bApplied = false;
       if (difficult) {
         this.b2b++;
@@ -2964,13 +3481,13 @@ window.QUESTION_DATA = {
       const comboPts = this.combo > 0 ? 50 * this.combo * this.level : 0;
       this.pendingBase = Math.round((base + comboPts) * this.stageMult);
       this.pendingLines = n;
-      this.pendingTSpin = isTSpin;
+      this.pendingTSpin = tspin;
       this.pendingB2B = b2bApplied;
 
       this.clearRows = rows;
       this.clearT = 0;
       this.state = 'clearing';
-      Sound.lineClear(n, isTSpin, b2bApplied);
+      Sound.lineClear(n, !!tspin, b2bApplied);
       this.shake = Math.max(this.shake, 5 + n * 4.5);
 
       rows.forEach((r) => {
@@ -2980,24 +3497,21 @@ window.QUESTION_DATA = {
           const col = COLORS[this.board[r][c]] || '#fff';
           for (let i = 0; i < 5 + n; i++) {
             this.addParticle(
-              c * CELL + CELL / 2,
-              cy,
+              c * CELL + CELL / 2, cy,
               (Math.random() - 0.5) * (340 + n * 130),
               -Math.random() * (280 + n * 90),
-              col,
-              0.65 + Math.random() * 0.65,
-              2.2 + Math.random() * 4.2
+              col, 0.65 + Math.random() * 0.65, 2.2 + Math.random() * 4.2
             );
           }
         }
       });
 
-      const label = isTSpin
-        ? 'T-SPIN ' + ['', 'SINGLE!', 'DOUBLE!', 'TRIPLE!'][n]
+      const label = tspin
+        ? (tspin === 'mini' ? 'T-SPIN MINI ' : 'T-SPIN ') + ['', 'SINGLE!', 'DOUBLE!', 'TRIPLE!'][n]
         : ['', 'SINGLE', 'DOUBLE', 'TRIPLE', 'TETRIS!!'][n];
-      this.hooks.text(label, n >= 4 || isTSpin ? 'fx-tetris' : 'fx-line');
+      this.hooks.text(label, n >= 4 || tspin ? 'fx-tetris' : 'fx-line');
       if (b2bApplied) setTimeout(() => this.hooks.text('BACK-TO-BACK ×1.5', 'fx-combo'), 120);
-      else if (this.combo > 0) setTimeout(() => this.hooks.text(this.combo + ' COMBO!', 'fx-combo'), 150);
+      else if (this.combo > 0) setTimeout(() => this.hooks.text(this.combo + ' REN COMBO!', 'fx-combo'), 150);
     }
 
     finishClear() {
@@ -3010,7 +3524,7 @@ window.QUESTION_DATA = {
       if (allClear) {
         const acPts = Math.round(3000 * this.level * this.stageMult);
         this.pendingBase += acPts;
-        this.hooks.text('ALL CLEAR!! +' + acPts, 'fx-tetris');
+        this.hooks.text('PERFECT CLEAR!! +' + acPts, 'fx-tetris');
       }
 
       const prevLevel = this.level;
@@ -3044,13 +3558,14 @@ window.QUESTION_DATA = {
 
       if (ok) {
         const multGain = Math.round(this.pendingBase * (mult - 1));
-        const timePts = Math.round(tLeft * 120 * this.level);
+        const timePts = Math.round(tLeft * 90 * this.level);
         const diffPts = [0, 0, 250, 500][qLv] || 0;
         const streakFactor = 1 + Math.min(1.5, Math.max(0, streak - 1) * 0.15);
         const extraGain = Math.round((timePts + diffPts) * streakFactor * this.stageMult);
 
         this.addScore(multGain, 'quizMult');
         this.addScore(extraGain, 'speedBonus');
+        this.chargeZone(tLeft >= 6.0 ? 35 : 25);
 
         const totalGain = this.pendingBase + multGain + extraGain;
         this.queue.unshift('I');
@@ -3081,6 +3596,8 @@ window.QUESTION_DATA = {
 
     gameOver() {
       if (this.state === 'over') return;
+      this.zoneActive = false;
+      Sound.setZoneMode(false);
       this.state = 'over';
       this.overT = 0;
       Sound.stopBGM();
@@ -3093,6 +3610,7 @@ window.QUESTION_DATA = {
       return Math.pow(0.8 - (lv - 1) * 0.007, lv - 1) * this.speedMult;
     }
 
+    getPPS() { return this.playTime > 0.5 ? (this.piecesPlaced / this.playTime) : 0; }
     getRank() { return getRankInfo(this.score); }
 
     press(action) {
@@ -3111,8 +3629,10 @@ window.QUESTION_DATA = {
         }
         case 'cw': this.rotate(1); break;
         case 'ccw': this.rotate(-1); break;
+        case 'rot180': this.rotate(2); break;
         case 'hard': this.hardDrop(); break;
         case 'hold': this.doHold(); break;
+        case 'zone': this.activateZone(); break;
       }
     }
 
@@ -3171,12 +3691,21 @@ window.QUESTION_DATA = {
       }
       if (this.state !== 'playing' || !this.piece) return;
 
-      const p = this.piece;
+      this.playTime += dt;
 
+      if (this.zoneActive) {
+        this.zoneTime -= dt;
+        if (this.zoneTime <= 0) { this.endZone(); return; }
+      }
+
+      const p = this.piece;
+      if (p.landGrace > 0) p.landGrace -= dt;
+
+      // High-Speed Plunge State -> lands & begins STRICT non-resetting 1.0s countdown!
       if (p.plunging) {
         const gy = this.ghostY();
         const prevRow = Math.floor(p.visualY);
-        p.plungeVel = Math.min(96, p.plungeVel + 190 * dt);
+        p.plungeVel = Math.min(98, p.plungeVel + 195 * dt);
         p.visualY += p.plungeVel * dt;
 
         const col = COLORS[p.type];
@@ -3197,12 +3726,15 @@ window.QUESTION_DATA = {
           p.y = gy;
           p.visualY = gy;
           p.plunging = false;
-          this.impactAndLock();
+          if (!p.landed) { p.landed = true; this.lockT = 0; }
+          p.landGrace = 0.08;
+          this.spawnImpactFX(p, true);
         }
         this.hooks.hudScore && this.hooks.hudScore();
         return;
       }
 
+      // Fixed DAS / ARR horizontal movement
       if (this.dasDir) {
         this.dasT += dt;
         if (this.dasT >= DAS) {
@@ -3217,18 +3749,33 @@ window.QUESTION_DATA = {
         }
       }
 
-      const g = this.gravityInterval();
-      this.gravT += dt;
-      while (this.gravT >= g) {
-        this.gravT -= g;
-        if (this.gravT > 1) this.gravT = 0;
-        if (!this.tryMove(0, 1)) break;
+      // Natural Gravity (frozen during CYBER ZONE!)
+      if (!this.zoneActive) {
+        const g = this.gravityInterval();
+        this.gravT += dt;
+        while (this.gravT >= g) {
+          this.gravT -= g;
+          if (this.gravT > 1) this.gravT = 0;
+          if (!this.tryMove(0, 1)) break;
+        }
       }
 
-      if (this.grounded()) {
+      // STRICT 1.0-Second Non-Resetting Countdown from the moment the piece first lands!
+      if (!p.landed && this.grounded()) {
+        p.landed = true;
+        this.lockT = 0;
+      }
+      if (p.landed) {
         this.lockT += dt;
-        if (this.lockT >= LOCK_DELAY) this.lockPiece();
-      } else this.lockT = 0;
+        if (this.lockT >= LOCK_DELAY) {
+          // If slid off a ledge mid-countdown, settle cleanly onto floor before locking
+          if (!this.grounded()) {
+            const gy = this.ghostY();
+            p.y = gy; p.visualY = gy;
+          }
+          this.lockPiece();
+        }
+      }
 
       this.hooks.hudScore && this.hooks.hudScore();
     }
@@ -3237,32 +3784,39 @@ window.QUESTION_DATA = {
       const ctx = this.ctx, W = COLS * CELL, H = VIS * CELL;
       ctx.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
 
-      // Deep cyber glass field backdrop
       const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-      bgGrad.addColorStop(0, '#040614');
-      bgGrad.addColorStop(0.55, '#070a22');
-      bgGrad.addColorStop(1, '#0b0620');
+      if (this.zoneActive) {
+        bgGrad.addColorStop(0, '#14082c');
+        bgGrad.addColorStop(0.55, '#1d0d3d');
+        bgGrad.addColorStop(1, '#261808');
+      } else {
+        bgGrad.addColorStop(0, '#040614');
+        bgGrad.addColorStop(0.55, '#070a22');
+        bgGrad.addColorStop(1, '#0b0620');
+      }
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Precision neon grid + subtle intersection dots
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.08)';
+      ctx.strokeStyle = this.zoneActive ? 'rgba(255, 220, 70, 0.14)' : 'rgba(0, 240, 255, 0.08)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let c = 1; c < COLS; c++) { ctx.moveTo(c * CELL + 0.5, 0); ctx.lineTo(c * CELL + 0.5, H); }
       for (let r = 1; r < VIS; r++) { ctx.moveTo(0, r * CELL + 0.5); ctx.lineTo(W, r * CELL + 0.5); }
       ctx.stroke();
 
-      ctx.fillStyle = 'rgba(0, 240, 255, 0.18)';
-      for (let c = 1; c < COLS; c++) {
-        for (let r = 1; r < VIS; r++) {
-          ctx.fillRect(c * CELL - 0.5, r * CELL - 0.5, 2, 2);
-        }
-      }
+      ctx.fillStyle = this.zoneActive ? 'rgba(255, 220, 70, 0.28)' : 'rgba(0, 240, 255, 0.18)';
+      for (let c = 1; c < COLS; c++) for (let r = 1; r < VIS; r++) ctx.fillRect(c * CELL - 0.5, r * CELL - 0.5, 2, 2);
 
       if (!this.board) return;
 
-      // Danger zone warning overlay
+      if (this.zoneActive) {
+        const pct = Math.max(0, this.zoneTime / Math.max(0.1, this.zoneMaxTime));
+        ctx.fillStyle = 'rgba(255, 215, 64, 0.2)';
+        ctx.fillRect(0, 0, W, 6);
+        ctx.fillStyle = '#ffe600';
+        ctx.fillRect(0, 0, W * pct, 6);
+      }
+
       let danger = false;
       for (let r = HIDDEN; r < HIDDEN + 4; r++) if (this.board[r].some((v) => v)) danger = true;
       if (danger && this.state !== 'over') {
@@ -3272,9 +3826,26 @@ window.QUESTION_DATA = {
         gr.addColorStop(1, 'rgba(255, 30, 80, 0)');
         ctx.fillStyle = gr;
         ctx.fillRect(0, 0, W, 150);
+
+        if (this.queue && this.queue[0]) {
+          const nextP = this.makePiece(this.queue[0]);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 46, 99, ' + (0.35 + Math.sin(this.time * 12) * 0.25) + ')';
+          ctx.lineWidth = 2;
+          nextP.m.forEach((row, r) => row.forEach((v, c) => {
+            if (!v) return;
+            const vy = nextP.y + r - HIDDEN;
+            if (vy < 0) return;
+            const x = (nextP.x + c) * CELL, y = vy * CELL;
+            ctx.beginPath();
+            ctx.moveTo(x + 6, y + 6); ctx.lineTo(x + CELL - 6, y + CELL - 6);
+            ctx.moveTo(x + CELL - 6, y + 6); ctx.lineTo(x + 6, y + CELL - 6);
+            ctx.stroke();
+          }));
+          ctx.restore();
+        }
       }
 
-      // Locked blocks & laser clear flash
       const overRows = this.state === 'over' ? Math.floor(Math.min(1, this.overT / 0.9) * VIS) : 0;
       for (let r = HIDDEN; r < ROWS; r++) {
         const vr = r - HIDDEN;
@@ -3284,7 +3855,7 @@ window.QUESTION_DATA = {
           if (!v) continue;
           let col = COLORS[v];
           if (overRows && vr >= VIS - overRows) col = '#333a4d';
-          drawBlock(ctx, c * CELL, vr * CELL, CELL, col);
+          drawBlock(ctx, c * CELL, vr * CELL, CELL, col, 1, v === 'ZONE');
         }
         if (clearing) {
           const t = this.clearT / CLEAR_TIME;
@@ -3298,12 +3869,28 @@ window.QUESTION_DATA = {
         }
       }
 
-      // Ghost + Plunge Plasma Wake + Active Piece
       const p = this.piece;
       if (p && this.state === 'playing') {
         const gy = this.ghostY(), col = COLORS[p.type];
 
-        // Holographic Ghost Frame
+        // Vertical drop guide rails (fixed ON)
+        if (!p.plunging && gy > p.y) {
+          let minC = 99, maxC = -1, minR = 99, maxR = -1;
+          p.m.forEach((row, r) => row.forEach((v, c) => {
+            if (v) { minC = Math.min(minC, c); maxC = Math.max(maxC, c); minR = Math.min(minR, r); maxR = Math.max(maxR, r); }
+          }));
+          const rx = (p.x + minC) * CELL;
+          const rw = (maxC - minC + 1) * CELL;
+          const ry = Math.max(0, (p.y + minR - HIDDEN) * CELL);
+          const rb = (gy + maxR - HIDDEN + 1) * CELL;
+          const railGrad = ctx.createLinearGradient(0, ry, 0, rb);
+          railGrad.addColorStop(0, hexA(col, 0.02));
+          railGrad.addColorStop(1, hexA(col, 0.09));
+          ctx.fillStyle = railGrad;
+          ctx.fillRect(rx, ry, rw, rb - ry);
+        }
+
+        // Ghost piece (fixed ON)
         p.m.forEach((row, r) => row.forEach((v, c) => {
           if (!v) return;
           const vy = gy + r - HIDDEN;
@@ -3311,7 +3898,7 @@ window.QUESTION_DATA = {
           const x = (p.x + c) * CELL, y = vy * CELL;
           ctx.fillStyle = hexA(col, 0.11);
           ctx.fillRect(x + 2, y + 2, CELL - 4, CELL - 4);
-          ctx.strokeStyle = hexA(col, 0.8);
+          ctx.strokeStyle = hexA(col, 0.82);
           ctx.lineWidth = 1.8;
           ctx.strokeRect(x + 2.5, y + 2.5, CELL - 5, CELL - 5);
         }));
@@ -3339,10 +3926,11 @@ window.QUESTION_DATA = {
         }
 
         // Active Piece
+        const lockRatio = p.landed ? Math.min(1, this.lockT / LOCK_DELAY) : 0;
         ctx.save();
         ctx.shadowColor = p.plunging || p.bonus ? '#ffffff' : col;
         ctx.shadowBlur = p.plunging ? 28 : p.bonus ? 24 + Math.sin(this.time * 10) * 8 : 16;
-        const lockFade = !p.plunging && this.grounded() ? 1 - (this.lockT / LOCK_DELAY) * 0.32 : 1;
+        const lockFade = p.landed ? 1 - lockRatio * 0.28 : 1;
         const baseY = p.plunging ? p.visualY : p.y;
         p.m.forEach((row, r) => row.forEach((v, c) => {
           if (!v) return;
@@ -3351,9 +3939,23 @@ window.QUESTION_DATA = {
           drawBlock(ctx, (p.x + c) * CELL, vy * CELL, CELL, col, lockFade);
         }));
         ctx.restore();
+
+        // Linear Non-Resetting 1.0s Lock Countdown Bar directly underneath landed piece
+        if (p.landed && lockRatio > 0.01) {
+          let minC = 99, maxC = -1, maxR = -1;
+          p.m.forEach((row, r) => row.forEach((v, c) => {
+            if (v) { minC = Math.min(minC, c); maxC = Math.max(maxC, c); maxR = Math.max(maxR, r); }
+          }));
+          const bx = (p.x + minC) * CELL + 2;
+          const bw = (maxC - minC + 1) * CELL - 4;
+          const by = Math.min(H - 5, (p.y + maxR - HIDDEN + 1) * CELL - 4);
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.78)';
+          ctx.fillRect(bx, by, bw, 4);
+          ctx.fillStyle = lockRatio > 0.68 ? '#ff2e63' : '#f8ff3a';
+          ctx.fillRect(bx, by, bw * Math.max(0, 1 - lockRatio), 4);
+        }
       }
 
-      // Expanding Neon Shockwave Rings
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       for (const sw of this.shockwaves) {
@@ -3365,7 +3967,6 @@ window.QUESTION_DATA = {
         ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
         ctx.stroke();
       }
-      // Additive Neon Sparks
       for (const pt of this.particles) {
         ctx.globalAlpha = Math.max(0, pt.life / pt.max);
         ctx.fillStyle = pt.color;
@@ -3380,29 +3981,36 @@ window.QUESTION_DATA = {
     renderSide() {
       const h = this.hctx;
       h.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
-      h.clearRect(0, 0, 160, 88);
-      if (this.hold) drawMini(h, this.hold, 80, 44, 23, this.holdUsed ? 0.3 : 1);
+      h.clearRect(0, 0, 160, 74);
+      if (this.hold) drawMini(h, this.hold, 80, 37, 21, this.holdUsed ? 0.3 : 1);
 
       const n = this.nctx;
       n.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
-      n.clearRect(0, 0, 160, 276);
+      n.clearRect(0, 0, 160, 286);
       if (!this.queue) return;
-      for (let i = 0; i < 3; i++) {
+      const slots = [
+        { cy: 36, size: 22, alpha: 1.0 },
+        { cy: 98, size: 17, alpha: 0.9 },
+        { cy: 148, size: 16, alpha: 0.8 },
+        { cy: 198, size: 15, alpha: 0.7 },
+        { cy: 248, size: 14, alpha: 0.6 },
+      ];
+      for (let i = 0; i < 5; i++) {
         const t = this.queue[i];
         if (!t) continue;
-        const cy = i === 0 ? 52 : 52 + 36 + i * 72;
+        const sl = slots[i];
         if (i === 0 && this.bonusNext && t === 'I') {
           n.save();
           n.shadowColor = '#fff';
           n.shadowBlur = 18 + Math.sin(this.time * 10) * 6;
-          drawMini(n, t, 80, cy, 25);
+          drawMini(n, t, 80, sl.cy, sl.size);
           n.restore();
         } else {
-          drawMini(n, t, 80, cy, i === 0 ? 25 : 19, i === 0 ? 1 : 0.82);
+          drawMini(n, t, 80, sl.cy, sl.size, sl.alpha);
         }
         if (i === 0) {
-          n.strokeStyle = 'rgba(0,240,255,0.28)';
-          n.beginPath(); n.moveTo(15, 106.5); n.lineTo(145, 106.5); n.stroke();
+          n.strokeStyle = 'rgba(0,240,255,0.3)';
+          n.beginPath(); n.moveTo(14, 68.5); n.lineTo(146, 68.5); n.stroke();
         }
       }
     }
@@ -3410,47 +4018,78 @@ window.QUESTION_DATA = {
 
   window.Game = Game;
   window.getRankInfo = getRankInfo;
+  window.RANK_LADDER = RANKS;
 })();
 
 
 /* =========================================================================
- * UI Controller, Title Telemetry, BGM Preview, Score Leaderboard & Controls
+ * UI Controller (100% Material Symbols, Zero Emojis):
+ *  - 8.0s Quiz Timer + Web Speech API Native Pronunciation
+ *  - CYBER ZONE HUD Gauge & Trigger ([E] key / Click)
+ *  - Streamlined Settings Modal (BGM Vol / SFX Vol / Native Speech ON-OFF only!)
+ *  - 12-Tier Prestige Rank System (D .. SSS -> X -> XX -> EX -> Ω -> ∞)
+ *  - Review Drill Mode + Score Leaderboard + Stale-Timer Race Protection
  * ========================================================================= */
 (function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const QUIZ_TIME = 5.0;
+  const ms = (id, cls = '') => '<svg class="ms' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#ms-' + id + '"/></svg>';
+  const starRow = (n) => Array.from({ length: 3 }, (_, i) => ms(i < n ? 'star' : 'star-outline', 'ms-xs')).join('');
+
+  const QUIZ_TIME = 8.0;
 
   const STAGES = {
-    1: { name: 'STAGE 01', icon: '⚡', stars: '★★☆', title: '難関＆必修 英単語', desc: '文脈穴埋め・紛らわしい語識別', count: QUIZ_COUNTS.vocab + '語', level: 1, color: 'cyan' },
-    2: { name: 'STAGE 02', icon: '⚙', stars: '★★☆', title: '不規則動詞＆時制応用', desc: '受動態・現在完了・活用トラップ', count: QUIZ_COUNTS.irregular + '問', level: 1, color: 'magenta' },
-    3: { name: 'STAGE 03', icon: '◆', stars: '★★★', title: '重要熟語・入試構文', desc: '比較・仮定法・間接疑問・前置詞', count: QUIZ_COUNTS.idiom + '問', level: 1, color: 'yellow' },
-    4: { name: 'STAGE 04', icon: '☠', stars: '★★★', title: '総合 EXTREME', desc: '全ジャンル難問優先 ＆ SCORE ×1.25', count: QUIZ_COUNTS.total + '問', level: 6, color: 'red' },
+    1: { name: 'STAGE 01', icon: 'bolt', stars: 2, title: '難関＆必修 英単語', desc: '文脈穴埋め・紛らわしい語識別', count: QUIZ_COUNTS.vocab + '語', level: 1, color: 'cyan' },
+    2: { name: 'STAGE 02', icon: 'sync', stars: 2, title: '不規則動詞＆時制応用', desc: '受動態・現在完了・活用トラップ', count: QUIZ_COUNTS.irregular + '問', level: 1, color: 'magenta' },
+    3: { name: 'STAGE 03', icon: 'hub', stars: 3, title: '重要熟語・入試構文', desc: '比較・仮定法・間接疑問・前置詞', count: QUIZ_COUNTS.idiom + '問', level: 1, color: 'yellow' },
+    4: { name: 'STAGE 04', icon: 'fire', stars: 3, title: '総合 EXTREME', desc: '全ジャンル難問優先 ＆ SCORE ×1.25', count: QUIZ_COUNTS.total + '問', level: 6, color: 'red' },
+    5: { name: 'DRILL', icon: 'target', stars: 3, title: '弱点特訓モード', desc: '間違えた単語だけ集中出題＆克服！', count: '復習特訓', level: 2, color: 'magenta' },
   };
 
-  /* ---------- Storage ---------- */
+  /* ---------- Storage & Simplified Settings (Volumes + Speech ONLY) ---------- */
   const HS_KEY = 'etetris_highscores_v2';
   const REV_KEY = 'etetris_review_v2';
   const LB_KEY = 'etetris_leaderboard_v1';
   const NAME_KEY = 'etetris_player_name';
+  const CFG_KEY = 'etetris_settings_v2';
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
 
   let highs = load(HS_KEY, {});
   let reviewAll = load(REV_KEY, []);
   let leaderboard = load(LB_KEY, []);
   let playerName = localStorage.getItem(NAME_KEY) || 'CYBER';
+  let cfg = Object.assign({ speech: true, bgmVol: 45, sfxVol: 94 }, load(CFG_KEY, {}));
   let currentRunId = null;
   let rkFilter = 0;
 
   const saveReview = () => localStorage.setItem(REV_KEY, JSON.stringify(reviewAll.slice(0, 250)));
   const saveLB = () => localStorage.setItem(LB_KEY, JSON.stringify(leaderboard.slice(0, 60)));
+  const saveCfg = () => localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+
+  /* ---------- Native English Speech Synthesis (Web Speech API) ---------- */
+  function stopSpeech() {
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function speakEn(text) {
+    if (!text || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text).replace(/___/g, 'blank'));
+      u.lang = 'en-US';
+      u.rate = 0.96;
+      u.volume = Sound.muted ? 0 : 0.95;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
 
   /* ---------- State ---------- */
   let screen = 'title';
+  let prevScreenBeforeSettings = 'title';
   let stage = 1, deck = null;
   let eng = { correct: 0, total: 0, streak: 0, maxStreak: 0 };
   let missed = [];
   let quiz = null;
+  let quizTimerId = null;
   let displayScore = 0;
 
   const game = new Game(
@@ -3463,6 +4102,7 @@ window.QUESTION_DATA = {
       gameOver: showResult,
     }
   );
+  Sound.setVolumes(cfg.bgmVol / 100, cfg.sfxVol / 100);
 
   /* ---------- Responsive Scaling ---------- */
   function fit() {
@@ -3474,24 +4114,58 @@ window.QUESTION_DATA = {
   window.addEventListener('resize', fit);
   fit();
 
-  /* ---------- HUD & Live Score Animation ---------- */
+  /* ---------- Rank Style Helper (Supports Prestige Tiers up to ∞) ---------- */
+  function rankTierClass(tier) {
+    if (tier >= 4) return ' rk-god';
+    if (tier === 3) return ' rk-imperial';
+    if (tier === 2) return ' rk-prism';
+    return '';
+  }
+
+  /* ---------- HUD & Live Score / Zone / PPS ---------- */
   let lastTargetScore = -1;
   function updateScoreTarget() {
-    if (game.score === lastTargetScore) return;
-    lastTargetScore = game.score;
-    const hs = Math.max(highs[stage] || 0, game.score);
-    $('hiscore').textContent = hs.toLocaleString();
-    const r = game.getRank();
-    const rb = $('rank-badge');
-    rb.textContent = r.name;
-    rb.className = 'rank-badge' + (r.name === 'SSS' ? ' sss' : '');
-    rb.style.color = r.color;
-    rb.style.borderColor = r.color;
-    rb.style.boxShadow = '0 0 12px ' + r.color + '66, inset 0 0 12px ' + r.color + '44';
-    $('rank-bar').style.width = r.pct.toFixed(1) + '%';
-    $('rank-bar').style.background = 'linear-gradient(90deg, ' + r.color + ', #ffffff)';
-    $('rank-bar').style.boxShadow = '0 0 10px ' + r.color;
-    $('rank-next').textContent = r.nextMin ? 'NEXT ' + r.nextMin.toLocaleString() : '★ MAX RANK ★';
+    if (game.score !== lastTargetScore) {
+      lastTargetScore = game.score;
+      const hs = Math.max(highs[stage] || 0, game.score);
+      $('hiscore').textContent = hs.toLocaleString();
+      const r = game.getRank();
+      const rb = $('rank-badge');
+      rb.textContent = r.name;
+      rb.title = r.name + ' — ' + r.title;
+      rb.className = 'rank-badge' + rankTierClass(r.tier);
+      rb.style.color = r.color;
+      rb.style.borderColor = r.color;
+      rb.style.boxShadow = '0 0 14px ' + r.color + '88, inset 0 0 12px ' + r.color + '44';
+      $('rank-bar').style.width = r.pct.toFixed(1) + '%';
+      $('rank-bar').style.background = 'linear-gradient(90deg, ' + r.color + ', #ffffff)';
+      $('rank-bar').style.boxShadow = '0 0 10px ' + r.color;
+      $('rank-next').textContent = r.nextMin ? ('NEXT ' + r.nextName + ' ' + r.nextMin.toLocaleString()) : 'MAX RANK: CYBER GOD';
+    }
+    $('pps').textContent = game.getPPS().toFixed(2);
+    updateZoneHud();
+  }
+
+  function updateZoneHud() {
+    const btn = $('btn-zone');
+    const bar = $('zone-bar');
+    const lbl = $('zone-lbl');
+    if (game.zoneActive) {
+      const pct = Math.max(0, (game.zoneTime / Math.max(0.1, game.zoneMaxTime)) * 100);
+      bar.style.width = pct.toFixed(1) + '%';
+      btn.classList.add('active');
+      btn.classList.remove('ready');
+      lbl.innerHTML = ms('bolt', 'ms-xs') + ' ZONE ACTIVE ' + game.zoneTime.toFixed(1) + 's (' + game.zoneLines + 'L)';
+    } else {
+      bar.style.width = game.zoneGauge.toFixed(0) + '%';
+      btn.classList.remove('active');
+      const ready = game.zoneGauge >= 50;
+      btn.classList.toggle('ready', ready);
+      lbl.innerHTML = ready
+        ? (ms('bolt', 'ms-xs') + ' ZONE READY! [E] (' + Math.round(game.zoneGauge) + '%)')
+        : ('ZONE GAUGE ' + Math.round(game.zoneGauge) + '%');
+    }
+    $('board-wrap').classList.toggle('in-zone', !!game.zoneActive);
   }
 
   function tickScoreRoll(dt) {
@@ -3518,6 +4192,7 @@ window.QUESTION_DATA = {
     const sp = Math.round((1 / game.speedMult - 1) * 100);
     $('chip-speed').textContent = 'SPEED +' + sp + '%';
     $('chip-speed').classList.toggle('on', sp > 0);
+    updateZoneHud();
   }
 
   function floatText(txt, cls) {
@@ -3528,31 +4203,31 @@ window.QUESTION_DATA = {
     setTimeout(() => d.remove(), 1450);
   }
 
-  /* ---------- Title & Luxury Stage Cards ---------- */
+  /* ---------- Title & Stage Cards ---------- */
   function buildTitle() {
     const maxHi = Math.max(0, ...Object.values(highs));
     const bestRk = maxHi > 0 ? getRankInfo(maxHi) : null;
     $('tele-q').textContent = QUIZ_COUNTS.total + ' QUESTIONS';
     $('tele-best').innerHTML = bestRk
-      ? '<span style="color:' + bestRk.color + '">[' + bestRk.name + ']</span> ' + maxHi.toLocaleString()
+      ? '<span style="color:' + bestRk.color + '">[' + esc(bestRk.name) + ']</span> ' + maxHi.toLocaleString()
       : 'NO RECORD';
 
-    $('stages').innerHTML = Object.keys(STAGES).map((k) => {
+    $('stages').innerHTML = [1, 2, 3, 4].map((k) => {
       const s = STAGES[k];
       const hi = highs[k] || 0;
       const rk = hi > 0 ? getRankInfo(hi) : null;
       return (
         '<button class="stage-card c-' + s.color + '" data-stage="' + k + '">' +
         '<div class="sc-top">' +
-          '<span class="sc-badge">' + s.icon + ' ' + s.name + '</span>' +
-          '<span class="sc-stars">' + s.stars + '</span>' +
+          '<span class="sc-badge">' + ms(s.icon, 'ms-sm') + ' ' + s.name + '</span>' +
+          '<span class="sc-stars">' + starRow(s.stars) + '</span>' +
         '</div>' +
         '<span class="sc-key">' + k + '</span>' +
         '<span class="sc-title">' + s.title + '</span>' +
         '<span class="sc-desc">' + s.desc + '</span>' +
         '<span class="sc-meta">' +
-          '<span class="sc-cnt">' + s.count + (k === '4' ? ' / LV6' : '') + '</span>' +
-          '<span class="sc-hi">HI ' + hi.toLocaleString() + (rk ? ' <em style="color:' + rk.color + '">[' + rk.name + ']</em>' : '') + '</span>' +
+          '<span class="sc-cnt">' + s.count + (k === 4 ? ' / LV6' : '') + '</span>' +
+          '<span class="sc-hi">HI ' + hi.toLocaleString() + (rk ? ' <em style="color:' + rk.color + '">[' + esc(rk.name) + ']</em>' : '') + '</span>' +
         '</span>' +
         '</button>'
       );
@@ -3567,22 +4242,32 @@ window.QUESTION_DATA = {
 
   function show(id, on) { $(id).classList.toggle('hidden', !on); }
 
+  function clearQuizState() {
+    clearTimeout(quizTimerId);
+    quizTimerId = null;
+    quiz = null;
+    stopSpeech();
+  }
+
   function goTitle() {
+    clearQuizState();
     screen = 'title';
     document.body.classList.add('on-title');
     Sound.stopBGM();
+    Sound.setZoneMode(false);
     Sound.muffle(false);
-    ['result', 'pause', 'quiz', 'review', 'ranking'].forEach((id) => show(id, false));
+    ['result', 'pause', 'quiz', 'review', 'ranking', 'settings'].forEach((id) => show(id, false));
     buildTitle();
     show('title', true);
     game.state = 'idle';
   }
 
   function startGame(st) {
+    clearQuizState();
     Sound.init();
     document.body.classList.remove('on-title');
     stage = st;
-    deck = new QuizDeck(st);
+    deck = new QuizDeck(st, st === 5 ? reviewAll : null);
     eng = { correct: 0, total: 0, streak: 0, maxStreak: 0 };
     missed = [];
     displayScore = 0;
@@ -3592,34 +4277,36 @@ window.QUESTION_DATA = {
     Sound.stopBGM();
     refreshBgmButtons();
 
-    ['title', 'result', 'pause', 'quiz', 'review', 'ranking'].forEach((id) => show(id, false));
-    $('stage-label').innerHTML = '<b>' + STAGES[st].name + '</b> ' + STAGES[st].title + (st === 4 ? ' <em>×1.25</em>' : '');
+    ['title', 'result', 'pause', 'quiz', 'review', 'ranking', 'settings'].forEach((id) => show(id, false));
+    $('stage-label').innerHTML = ms(STAGES[st].icon, 'ms-sm') + ' <b>' + STAGES[st].name + '</b> ' + STAGES[st].title + (st === 4 ? ' <em>×1.25</em>' : '');
     $('stage-label').className = 'stage-label c-' + STAGES[st].color;
     screen = 'game';
     game.start(st, STAGES[st].level);
     Sound.start();
     Sound.setTempo(game.level);
+    Sound.setZoneMode(false);
     Sound.muffle(false);
     Sound.startBGM();
     refreshBgmButtons();
-    floatText('READY GO!', 'fx-level');
+    floatText(st === 5 ? 'DRILL START!' : 'READY GO!', 'fx-level');
   }
 
-  /* ---------- High-Difficulty Quiz Flow ---------- */
+  /* ---------- 8-Second Quiz Flow + Native Speech ---------- */
   function openQuiz(info) {
     const q = deck.next(game.level);
-    const mult = info.lines + 1;
-    const stars = '★'.repeat(q.lv || 2) + '☆'.repeat(3 - (q.lv || 2));
-    const lvText = ['', 'STANDARD', 'HARD +250', 'EXTREME +500'][q.lv || 2];
+    const mult = Math.min(10, info.lines + 1);
+    const lv = q.lv || 2;
+    const lvText = ['', 'STANDARD', 'HARD +250', 'EXTREME +500'][lv];
 
     quiz = { q, mult, info, t: QUIZ_TIME, answered: false, guard: 0.22, lastTick: QUIZ_TIME };
     $('quiz-tag').textContent = q.tag;
-    $('quiz-diff').textContent = stars + ' ' + lvText;
-    $('quiz-diff').className = 'quiz-diff lv-' + (q.lv || 2);
+    $('quiz-diff').innerHTML = starRow(lv) + ' ' + lvText;
+    $('quiz-diff').className = 'quiz-diff lv-' + lv;
     $('quiz-mult').innerHTML = 'SCORE ×' + mult + ' <small>(' + info.base.toLocaleString() + ' → ' + (info.base * mult).toLocaleString() + ' + 即答点)</small>';
     $('quiz-prompt').innerHTML = q.prompt;
     $('quiz-sub').textContent = q.sub;
     $('quiz-mult-foot').textContent = mult;
+    $('quiz-time').textContent = QUIZ_TIME.toFixed(1);
     $('quiz-opts').innerHTML = q.options.map((o, i) =>
       '<button class="opt' + (q.enOpts ? ' en' : '') + '" data-i="' + i + '">' +
       '<span class="opt-k">' + (i + 1) + '</span><span class="opt-t">' + esc(o) + '</span></button>'
@@ -3629,6 +4316,7 @@ window.QUESTION_DATA = {
     $('quiz-result').innerHTML = '';
     $('quiz-box').className = 'quiz-box';
     $('quiz-bar').style.width = '100%';
+    $('quiz-bar').className = 'timer-bar';
     show('quiz', true);
     Sound.quizOpen();
     Sound.muffle(true);
@@ -3636,9 +4324,10 @@ window.QUESTION_DATA = {
 
   function answer(i) {
     if (!quiz || quiz.answered || quiz.guard > 0) return;
-    quiz.answered = true;
-    const q = quiz.q, ok = i === q.correctIndex;
-    const tLeft = Math.max(0, quiz.t);
+    const curQuiz = quiz;
+    curQuiz.answered = true;
+    const q = curQuiz.q, ok = i === q.correctIndex;
+    const tLeft = Math.max(0, curQuiz.t);
     eng.total++;
 
     const btns = $('quiz-opts').querySelectorAll('.opt');
@@ -3656,14 +4345,24 @@ window.QUESTION_DATA = {
       Sound.correct(eng.streak);
       $('quiz-box').classList.add('is-correct');
 
-      const fastTag = tLeft >= 3.5 ? '⚡ INSTANT! ' : '⏱ QUICK ';
-      const timePts = Math.round(tLeft * 120 * game.level);
+      const fastIcon = tLeft >= 6.0 ? (ms('bolt', 'ms-sm') + ' INSTANT! ') : (ms('timer', 'ms-sm') + ' QUICK ');
+      const timePts = Math.round(tLeft * 90 * game.level);
       const diffPts = [0, 0, 250, 500][q.lv || 1];
+      const zoneAdd = tLeft >= 6.0 ? '+35%' : '+25%';
+
+      let masteredNote = '';
+      if (stage === 5) {
+        const idx = reviewAll.findIndex((r) => r.en === q.review.en);
+        if (idx >= 0) { reviewAll.splice(idx, 1); saveReview(); masteredNote = ' ／ ' + ms('target', 'ms-sm') + ' 弱点克服！'; }
+      }
+
       res.className = 'quiz-result show ok';
       res.innerHTML =
         '<b>CORRECT!</b>' +
-        '<span>SCORE ×' + quiz.mult + ' ＋ ' + fastTag + '+' + timePts + (diffPts ? ' ＋ 難問 +' + diffPts : '') + '</span>' +
-        '<span>次のツモは <em>I-MINO</em> 確定！' + (eng.streak >= 2 ? ' 🔥 <em>' + eng.streak + ' STREAK</em>' : '') + '</span>';
+        '<span>SCORE ×' + curQuiz.mult + ' ＋ ' + fastIcon + '+' + timePts + (diffPts ? ' ＋ 難問 +' + diffPts : '') + '</span>' +
+        '<span>次ツモ <em>I-MINO</em> 確定 ／ ' + ms('bolt', 'ms-sm') + ' ZONE <em>' + zoneAdd + '</em>' +
+        (eng.streak >= 2 ? (' ' + ms('fire', 'ms-sm') + ' ' + eng.streak + '連勝') : '') + masteredNote + '</span>';
+      if (cfg.speech) speakEn(q.review.speak || q.review.en);
     } else {
       eng.streak = 0;
       Sound.wrong();
@@ -3674,6 +4373,8 @@ window.QUESTION_DATA = {
         '<span>正解: <em>' + esc(q.options[q.correctIndex]) + '</em></span>' +
         '<span class="small">' + esc(q.review.en) + ' ＝ ' + esc(q.review.ja) + '</span>';
 
+      if (cfg.speech) speakEn(q.review.speak || q.review.en);
+
       if (!missed.some((m) => m.en === q.review.en)) {
         missed.push(Object.assign({ tag: q.tag }, q.review));
       }
@@ -3682,22 +4383,26 @@ window.QUESTION_DATA = {
       if (ex) {
         ex.count++;
         ex.answer = q.review.answer;
+        ex.speak = q.review.speak || q.review.en;
         reviewAll = [ex].concat(reviewAll.filter((r) => r !== ex));
       } else {
-        reviewAll.unshift({ key, tag: q.tag, en: q.review.en, ja: q.review.ja, answer: q.review.answer, count: 1 });
+        reviewAll.unshift({ key, tag: q.tag, en: q.review.en, ja: q.review.ja, speak: q.review.speak || q.review.en, answer: q.review.answer, count: 1 });
       }
       saveReview();
       deck.requeue(q.entry);
     }
 
-    const payload = { ok, mult: quiz.mult, tLeft, qLv: q.lv || 1, streak: eng.streak };
-    setTimeout(() => {
+    const payload = { ok, mult: curQuiz.mult, tLeft, qLv: q.lv || 1, streak: eng.streak };
+    clearTimeout(quizTimerId);
+    quizTimerId = setTimeout(() => {
+      if (quiz !== curQuiz) return; // Guard against stale timer after restart/title
       show('quiz', false);
       Sound.muffle(false);
       quiz = null;
+      quizTimerId = null;
       if (screen === 'game') game.resolveQuiz(payload);
       updateHud();
-    }, ok ? 950 : 1850);
+    }, ok ? 1050 : 1950);
   }
 
   function updateQuiz(dt) {
@@ -3706,14 +4411,14 @@ window.QUESTION_DATA = {
     quiz.t -= dt;
     const t = Math.max(0, quiz.t);
     $('quiz-bar').style.width = (t / QUIZ_TIME) * 100 + '%';
-    $('quiz-bar').className = 'timer-bar' + (t < 1.7 ? ' danger' : t < 3 ? ' warn' : '');
+    $('quiz-bar').className = 'timer-bar' + (t < 2.5 ? ' danger' : t < 4.5 ? ' warn' : '');
     $('quiz-time').textContent = t.toFixed(1);
-    if (Math.ceil(t) < Math.ceil(quiz.lastTick) && t < 3) Sound.tick();
+    if (Math.ceil(t) < Math.ceil(quiz.lastTick) && t <= 3) Sound.tick();
     quiz.lastTick = t;
     if (quiz.t <= 0) { quiz.guard = 0; answer(-1); }
   }
 
-  /* ---------- Pause ---------- */
+  /* ---------- Pause & Streamlined Settings ---------- */
   function pause() {
     if (screen !== 'game' || game.state !== 'playing') return;
     screen = 'paused';
@@ -3726,6 +4431,37 @@ window.QUESTION_DATA = {
     screen = 'game';
     show('pause', false);
     Sound.startBGM();
+    if (game.zoneActive) Sound.setZoneMode(true);
+  }
+
+  function openSettings() {
+    prevScreenBeforeSettings = screen;
+    screen = 'settings';
+    show('title', false);
+    show('pause', false);
+    $('cfg-speech').checked = !!cfg.speech;
+    $('cfg-bgm').value = String(cfg.bgmVol);
+    $('cfg-bgm-v').textContent = cfg.bgmVol + '%';
+    $('cfg-sfx').value = String(cfg.sfxVol);
+    $('cfg-sfx-v').textContent = cfg.sfxVol + '%';
+    show('settings', true);
+  }
+
+  function closeSettings() {
+    show('settings', false);
+    screen = prevScreenBeforeSettings;
+    if (screen === 'title') show('title', true);
+    else if (screen === 'paused') show('pause', true);
+  }
+
+  function syncSettingsFromUI() {
+    cfg.speech = $('cfg-speech').checked;
+    cfg.bgmVol = +$('cfg-bgm').value;
+    cfg.sfxVol = +$('cfg-sfx').value;
+    $('cfg-bgm-v').textContent = cfg.bgmVol + '%';
+    $('cfg-sfx-v').textContent = cfg.sfxVol + '%';
+    saveCfg();
+    Sound.setVolumes(cfg.bgmVol / 100, cfg.sfxVol / 100);
   }
 
   /* ---------- Result & Score Leaderboard ---------- */
@@ -3743,13 +4479,14 @@ window.QUESTION_DATA = {
     if (currentRunId) {
       const found = leaderboard.find((e) => e.id === currentRunId);
       if (found) found.name = cleanName;
-    } else if (game.score > 0) {
+    } else if (game.score > 0 && stage <= 4) {
       currentRunId = Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       leaderboard.push({
         id: currentRunId,
         name: cleanName,
         score: game.score,
         rank: rk.name,
+        rankTier: rk.tier,
         rankColor: rk.color,
         stage,
         lines: game.lines,
@@ -3764,31 +4501,32 @@ window.QUESTION_DATA = {
   }
 
   function showResult() {
+    clearQuizState();
     screen = 'result';
-    const isNew = game.score > (highs[stage] || 0);
+    const isNew = stage <= 4 && game.score > (highs[stage] || 0);
     if (isNew) {
       highs[stage] = game.score;
       localStorage.setItem(HS_KEY, JSON.stringify(highs));
     }
     recordScoreEntry(playerName);
-    if (game.score > 0) tellParent('kosa-tetris', { score: game.score, stage, lines: game.lines });
+    if (stage <= 4 && game.score > 0) tellParent('kosa-tetris', { score: game.score, stage, lines: game.lines });
 
     const rk = game.getRank();
     $('r-stage').textContent = STAGES[stage].name + ' — ' + STAGES[stage].title;
     $('r-rank').textContent = rk.name;
-    $('r-rank').className = rk.name === 'SSS' ? 'sss' : '';
+    $('r-rank').className = rankTierClass(rk.tier).trim();
     $('r-rank').style.color = rk.color;
     $('r-rank').style.textShadow = '0 0 20px ' + rk.color;
+    $('r-rank-title').textContent = rk.title;
     $('r-score').textContent = game.score.toLocaleString();
     $('r-lines').textContent = game.lines;
     $('r-rate').textContent = eng.total ? Math.round((eng.correct / eng.total) * 100) + '%' : '--';
     $('r-rate-sub').textContent = eng.correct + ' / ' + eng.total + ' 正解 (最大' + eng.maxStreak + '連続)';
     $('r-level').textContent = game.level;
     $('r-combo').textContent = Math.max(0, game.maxCombo);
-    $('r-high').textContent = (highs[stage] || 0).toLocaleString();
+    $('r-high').textContent = (highs[stage] || game.score).toLocaleString();
     show('new-record', isNew);
 
-    // Visual Score Breakdown with percentage bars
     const bd = game.breakdown;
     const total = Math.max(1, game.score);
     const setBd = (id, barId, val) => {
@@ -3802,25 +4540,44 @@ window.QUESTION_DATA = {
 
     $('r-name').value = playerName;
     const stageRankIdx = leaderboard.filter((e) => e.stage === stage).findIndex((e) => e.id === currentRunId);
-    $('r-rank-pos').textContent = stageRankIdx >= 0
-      ? ('🏆 ' + STAGES[stage].name + ' 第' + (stageRankIdx + 1) + '位 に記録済み！')
-      : 'ランキング記録';
+    $('r-rank-pos').innerHTML = stageRankIdx >= 0
+      ? (ms('trophy', 'ms-sm') + ' ' + STAGES[stage].name + ' 第' + (stageRankIdx + 1) + '位 に記録済み！')
+      : (stage === 5 ? (ms('target', 'ms-sm') + ' 弱点特訓モード完了！') : 'ランキング記録');
 
     $('r-review').innerHTML = missed.map((m) =>
-      '<tr><td class="en">' + esc(m.en) + '<small>' + esc(m.tag) + '</small></td><td>' + esc(m.ja) + '</td><td class="ans">' + esc(m.answer) + '</td></tr>'
+      '<tr>' +
+      '<td class="en"><button class="spk-btn" data-spk="' + esc(m.speak || m.en) + '" title="英語発音を聞く">' + ms('vol-on', 'ms-xs') + '</button> ' + esc(m.en) + '<small>' + esc(m.tag) + '</small></td>' +
+      '<td>' + esc(m.ja) + '</td><td class="ans">' + esc(m.answer) + '</td></tr>'
     ).join('');
+    bindSpeakButtons($('r-review'));
     show('r-review-table', missed.length > 0);
-    $('r-perfect').textContent = eng.total === 0
-      ? 'ラインを消すと高難度英語クイズ（ENGLISH BOOST）が発動します！'
-      : '全問正解！ PERFECT CYBER MASTER!! 🎉';
+    $('r-perfect').innerHTML = eng.total === 0
+      ? 'ラインを消すと高難度英語クイズ（8秒）が発動します！'
+      : (ms('celebration', 'ms-sm') + ' 全問正解！ PERFECT CYBER MASTER!!');
     show('r-perfect', missed.length === 0);
     show('result', true);
   }
 
-  /* ---------- Score Ranking Modal ---------- */
-  /* ---------- 友達ランキング（アプリの「English Tetris」から埋め込まれたときだけ働く） ---------- */
+  function bindSpeakButtons(root) {
+    root.querySelectorAll('.spk-btn').forEach((b) => {
+      b.addEventListener('click', () => speakEn(b.dataset.spk));
+    });
+  }
+
+  /* ---------- Score Ranking Modal + 12-Tier Prestige Rank Ladder ---------- */
+  function renderRankLegend() {
+    const el = $('rk-legend');
+    if (!el || !window.RANK_LADDER) return;
+    el.innerHTML = window.RANK_LADDER.map((r) =>
+      '<span class="rkl-pill' + rankTierClass(r.tier) + '" style="color:' + r.color + ';border-color:' + r.color + '" title="' + r.title + ' (' + r.min.toLocaleString() + '+)">' +
+      '<b style="color:' + r.color + '">' + esc(r.name) + '</b><small>' + (r.min >= 1000 ? (r.min / 1000) + 'k' : '0') + '</small></span>'
+    ).join('');
+  }
+
+  /* ---------- 友達とのランキング（アプリの中で遊んだときだけ、友達の点数が届く） ---------- */
   const inFrame = window.parent !== window;
-  let rkFriends = null;
+  let rkFriends = null;   // null = まだ届いていない
+  let rkFriendsMsg = '';
   function tellParent(type, data) {
     if (!inFrame) return;
     try { window.parent.postMessage(Object.assign({ type }, data || {}), '*'); } catch (e) { }
@@ -3829,58 +4586,45 @@ window.QUESTION_DATA = {
     const d = e.data;
     if (!d || d.type !== 'kosa-tetris-friends' || e.source !== window.parent) return;
     rkFriends = Array.isArray(d.rows) ? d.rows.slice(0, 300) : [];
-    if (rkFilter === 'f') renderRanking();
+    rkFriendsMsg = typeof d.msg === 'string' ? d.msg.slice(0, 80) : '';
+    if (screen === 'ranking') renderRanking();
   });
   tellParent('kosa-tetris-ready');
 
   function renderRanking() {
-    $('rk-tabs').querySelectorAll('button').forEach((b) => {
-      b.classList.toggle('active', b.dataset.st === String(rkFilter));
-    });
-    const medals = ['🥇', '🥈', '🥉'];
-    if (rkFilter === 'f') {
-      if (rkFriends === null) {
-        $('rk-body').innerHTML = '<tr><td colspan="8" class="empty">' + (inFrame ? '友達のスコアを読み込んでいます…' : '友達のランキングは、アプリの中で遊ぶと見られます') + '</td></tr>';
-        return;
-      }
-      const flist = rkFriends.slice().sort((a, b) => b.score - a.score).slice(0, 10);
-      $('rk-body').innerHTML = flist.length
-        ? flist.map((e, idx) => {
-            const rk = getRankInfo(e.score);
-            return '<tr class="' + (e.me ? 'me' : '') + (idx < 3 ? ' top-' + (idx + 1) : '') + '">' +
-              '<td class="rk-num">' + (medals[idx] ? medals[idx] + ' ' : '#') + (idx + 1) + '</td>' +
-              '<td class="en">' + esc(e.me ? 'あなた' : String(e.name || '名前なし')) + '</td>' +
-              '<td class="rk-sc">' + Math.round(Number(e.score) || 0).toLocaleString() + '</td>' +
-              '<td><span class="rk-grade" style="color:' + esc(rk.color) + ';border-color:' + esc(rk.color) + '">' + esc(rk.name) + '</span></td>' +
-              '<td>S' + esc(String(e.stage || '-')) + '</td>' +
-              '<td>–</td><td>–</td><td class="dim">–</td>' +
-              '</tr>';
-          }).join('')
-        : '<tr><td colspan="8" class="empty">友達のスコアがまだありません。</td></tr>';
+    renderRankLegend();
+    const medalColors = ['#ffd700', '#d8e4f5', '#f4a261'];
+    if (rkFriends === null) {
+      $('rk-body').innerHTML = '<tr><td colspan="8" class="empty">' + (inFrame ? '友達のスコアを読み込んでいます…' : '友達のランキングは、アプリの中で遊ぶと見られます') + '</td></tr>';
       return;
     }
-    const list = (rkFilter ? leaderboard.filter((e) => e.stage === rkFilter) : leaderboard).slice(0, 10);
+    const list = rkFriends.slice().sort((a, b) => b.score - a.score).slice(0, 10);
     $('rk-body').innerHTML = list.length
-      ? list.map((e, idx) =>
-          '<tr class="' + (e.id === currentRunId ? 'me' : '') + (idx < 3 ? ' top-' + (idx + 1) : '') + '">' +
-          '<td class="rk-num">' + (medals[idx] ? medals[idx] + ' ' : '#') + (idx + 1) + '</td>' +
-          '<td class="en">' + esc(e.name) + '</td>' +
-          '<td class="rk-sc">' + e.score.toLocaleString() + '</td>' +
-          '<td><span class="rk-grade" style="color:' + esc(e.rankColor || '#00f0ff') + ';border-color:' + esc(e.rankColor || '#00f0ff') + '">' + esc(e.rank) + '</span></td>' +
-          '<td>S' + e.stage + '</td>' +
-          '<td>' + e.lines + '</td>' +
-          '<td>' + esc(e.rate) + '</td>' +
-          '<td class="dim">' + esc(e.date) + '</td>' +
-          '</tr>'
-        ).join('')
-      : '<tr><td colspan="8" class="empty">まだスコア記録がありません。プレイしてハイスコアを刻もう！</td></tr>';
+      ? list.map((e, idx) => {
+          const rInfo = getRankInfo(e.score);
+          const posHtml = idx < 3
+            ? ('<span style="color:' + medalColors[idx] + '">' + ms('medal', 'ms-sm') + '</span> #' + (idx + 1))
+            : ('#' + (idx + 1));
+          return (
+            '<tr class="' + (e.me ? 'me' : '') + (idx < 3 ? ' top-' + (idx + 1) : '') + '">' +
+            '<td class="rk-num">' + posHtml + '</td>' +
+            '<td class="en">' + esc(e.me ? 'あなた' : String(e.name || '名前なし')) + '</td>' +
+            '<td class="rk-sc">' + Math.round(Number(e.score) || 0).toLocaleString() + '</td>' +
+            '<td><span class="rk-grade' + rankTierClass(rInfo.tier) + '" style="color:' + esc(rInfo.color) + ';border-color:' + esc(rInfo.color) + '">' + esc(rInfo.name) + '</span></td>' +
+            '<td>S' + esc(String(e.stage || '-')) + '</td>' +
+            '<td>–</td><td>–</td><td class="dim">–</td>' +
+            '</tr>'
+          );
+        }).join('')
+      : '<tr><td colspan="8" class="empty">' + esc(rkFriendsMsg || '友達のスコアがまだありません。') + '</td></tr>';
   }
 
-  function openRanking(filterStage = 0) {
-    rkFilter = filterStage;
+  function openRanking() {
     screen = 'ranking';
     show('title', false);
     show('result', false);
+    rkFriends = null;
+    tellParent('kosa-tetris-want-friends');   // いちばん新しい友達の点数を、アプリに頼む
     renderRanking();
     show('ranking', true);
   }
@@ -3890,27 +4634,32 @@ window.QUESTION_DATA = {
     screen = 'review';
     $('rv-body').innerHTML = reviewAll.length
       ? reviewAll.map((m) =>
-          '<tr><td class="en">' + esc(m.en) + '<small>' + esc(m.tag) + '</small></td>' +
+          '<tr>' +
+          '<td class="en"><button class="spk-btn" data-spk="' + esc(m.speak || m.en) + '" title="英語発音を聞く">' + ms('vol-on', 'ms-xs') + '</button> ' + esc(m.en) + '<small>' + esc(m.tag) + '</small></td>' +
           '<td>' + esc(m.ja) + '</td><td class="ans">' + esc(m.answer) + '</td>' +
           '<td class="cnt">×' + m.count + '</td></tr>'
         ).join('')
       : '<tr><td colspan="4" class="empty">まだ間違えた問題はありません。</td></tr>';
+    bindSpeakButtons($('rv-body'));
+    $('btn-rv-drill').disabled = reviewAll.length === 0;
     show('title', false);
     show('review', true);
   }
 
-  /* ---------- Audio & Title BGM Preview Controls ---------- */
+  /* ---------- Audio Controls (Material Symbols) ---------- */
   function refreshMute() {
-    $('btn-mute').textContent = Sound.muted ? '🔇' : '🔊';
-    $('btn-mute2').textContent = Sound.muted ? '🔇 SOUND OFF' : '🔊 SOUND ON';
+    $('btn-mute').innerHTML = ms(Sound.muted ? 'vol-off' : 'vol-on');
+    $('btn-mute2').innerHTML = ms(Sound.muted ? 'vol-off' : 'vol-on', 'ms-sm') + (Sound.muted ? ' SOUND OFF' : ' SOUND ON');
   }
   function refreshBgmButtons() {
-    const label = '🎵 BGM ' + Sound.getTrackName();
-    $('btn-bgm').textContent = label;
-    $('btn-bgm2').textContent = label;
+    const label = ms('music', 'ms-sm') + ' BGM ' + esc(Sound.getTrackName());
+    $('btn-bgm').innerHTML = label;
+    $('btn-bgm2').innerHTML = label;
     const prevBtn = $('btn-bgm-prev');
     if (prevBtn) {
-      prevBtn.textContent = Sound.bgmOn ? '⏹ 試聴停止' : '🎧 BGM試聴';
+      prevBtn.innerHTML = Sound.bgmOn
+        ? (ms('stop', 'ms-sm') + ' 試聴停止')
+        : (ms('headphones', 'ms-sm') + ' BGM試聴');
       prevBtn.classList.toggle('playing', !!Sound.bgmOn);
     }
   }
@@ -3953,30 +4702,27 @@ window.QUESTION_DATA = {
   $('btn-title').addEventListener('click', goTitle);
   $('btn-review').addEventListener('click', openReview);
   $('btn-rv-back').addEventListener('click', goTitle);
+  $('btn-rv-drill').addEventListener('click', () => { if (reviewAll.length) startGame(5); });
   $('btn-rv-clear').addEventListener('click', () => {
     if (confirm('復習リストをすべて消去しますか？')) { reviewAll = []; saveReview(); openReview(); }
   });
-  $('btn-ranking').addEventListener('click', () => openRanking(0));
-  $('btn-r-ranking').addEventListener('click', () => openRanking(stage));
+  $('btn-ranking').addEventListener('click', () => openRanking());
+  $('btn-r-ranking').addEventListener('click', () => openRanking());
   $('btn-rk-back').addEventListener('click', goTitle);
-  $('btn-rk-clear').addEventListener('click', () => {
-    if (confirm('ランキング記録をリセットしますか？')) {
-      leaderboard = []; highs = {};
-      saveLB(); localStorage.setItem(HS_KEY, JSON.stringify(highs));
-      renderRanking();
-    }
-  });
-  $('rk-tabs').querySelectorAll('button').forEach((b) => {
-    b.addEventListener('click', () => {
-      rkFilter = b.dataset.st === 'f' ? 'f' : +b.dataset.st;
-      if (rkFilter === 'f') { rkFriends = null; tellParent('kosa-tetris-want-friends'); }
-      Sound.init(); Sound.select(); renderRanking();
-    });
-  });
   $('btn-save-name').addEventListener('click', () => {
     recordScoreEntry($('r-name').value);
-    $('btn-save-name').textContent = '✓ 保存完了';
+    $('btn-save-name').innerHTML = ms('check', 'ms-xs') + ' 保存完了';
     setTimeout(() => { $('btn-save-name').textContent = '名前更新'; }, 1200);
+  });
+  $('btn-zone').addEventListener('click', (e) => { e.currentTarget.blur(); game.activateZone(); });
+  $('btn-quiz-spk').addEventListener('click', () => { if (quiz) speakEn(quiz.q.review.speak || quiz.q.review.en); });
+
+  $('btn-settings').addEventListener('click', openSettings);
+  $('btn-pause-settings').addEventListener('click', openSettings);
+  $('btn-cfg-close').addEventListener('click', closeSettings);
+  ['cfg-speech', 'cfg-bgm', 'cfg-sfx'].forEach((id) => {
+    $(id).addEventListener('input', syncSettingsFromUI);
+    $(id).addEventListener('change', syncSettingsFromUI);
   });
 
   /* ---------- Keyboard Mapping ---------- */
@@ -3988,11 +4734,13 @@ window.QUESTION_DATA = {
     ArrowUp: 'cw',
     KeyX: 'cw',
     KeyZ: 'ccw',
+    KeyA: 'rot180',
     KeyC: 'hold',
     ShiftLeft: 'hold',
     ShiftRight: 'hold',
+    KeyE: 'zone',
   };
-  const NOREPEAT = { hard: 1, cw: 1, ccw: 1, hold: 1, left: 1, right: 1 };
+  const NOREPEAT = { hard: 1, cw: 1, ccw: 1, rot180: 1, hold: 1, zone: 1, left: 1, right: 1 };
 
   window.addEventListener('keydown', (e) => {
     if (document.activeElement && document.activeElement.tagName === 'INPUT') {
@@ -4007,6 +4755,10 @@ window.QUESTION_DATA = {
     if (code === 'KeyM') { toggleMute(); return; }
     if (code === 'KeyB' && !e.repeat) { cycleBgm(); return; }
 
+    if (screen === 'settings') {
+      if (code === 'Escape' || code === 'Enter') closeSettings();
+      return;
+    }
     if (screen === 'title') {
       const n = { Digit1: 1, Digit2: 2, Digit3: 3, Digit4: 4, Numpad1: 1, Numpad2: 2, Numpad3: 3, Numpad4: 4 }[code];
       if (n) startGame(n);
@@ -4078,6 +4830,7 @@ window.QUESTION_DATA = {
     game,
     startGame,
     openRanking,
+    openSettings,
     get quiz() { return quiz; },
     answer,
     get screen() { return screen; },

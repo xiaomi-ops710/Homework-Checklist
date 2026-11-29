@@ -4013,8 +4013,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.5.8'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.5.8';
+const RELEASE_VER = '18.5.9'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.5.9';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -5205,6 +5205,7 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.5.9', d: '2026/11/29 19:00', t: 'English Tetrisのスコアランキング', n: ['English Tetrisのスコアランキングを、友達とのランキングだけにしました（ステージごとのタブはなくなりました）', '友達は、いちばん高い点数の1行で並びます'] },
   { v: '18.5.8', d: '2026/11/29 18:45', t: 'English Tetrisの友達ランキング', n: ['English Tetrisの友達との比較を、ゲームの「スコアランキング」の画面（FRIENDSのタブ）で見られるようにしました'] },
   { v: '18.5.7', d: '2026/11/29 18:20', t: 'English Tetris', n: ['ツールに「English Tetris」を追加しました（レベル9で解放）', 'English Tetrisのランキングに「FRIENDS」を追加しました。友達の最高点と比べられます'] },
   { v: '18.5.6', d: '2026/11/28 22:30', t: '図鑑の並びと教科の削除', n: ['図鑑の魚を、レア → 激レア → 超激レア → 伝説レアの順に並べ直しました', '全物質コンプリートの数を、元素ラボの反応の数（130種類）に合わせました', '考査と教科の設定で、教科を一覧からそのまま削除できるようにしました'] },
@@ -19030,15 +19031,18 @@ function ttStatHtml() { const v = ttStat(); return `<span>最高点 <b>${v.best}
 // 友達の最高点（ステージごと）。友達の「進み具合」（friendStats）の mg.tk から読む
 const TT_RANK = { rows: null, err: false, busy: false, at: 0 };
 // ゲームに渡す点数：自分と友達の、ステージごとの最高点
+// ゲームに渡す点数：自分と友達ごとに、いちばん高い点の1行（ステージも入れる）
 function ttRows() {
   const st = ttStat(), nm = growMine(growGet()).name, out = [];
-  for (const k of TT_STAGES) { const s = Number(st.bs[k]) || 0; if (s > 0) out.push({ name: nm, score: s, stage: k, me: true }); }
-  for (const r of (TT_RANK.rows || [])) for (const k of TT_STAGES) { const s = Number(r.bs[k]) || 0; if (s > 0) out.push({ name: r.name, score: s, stage: k, me: false }); }
+  const top = bs => { let t = null; for (const k of TT_STAGES) { const s = Number((bs || {})[k]) || 0; if (s > 0 && (!t || s > t.score)) t = { score: s, stage: k }; } return t; };
+  const me = top(st.bs); if (me) out.push({ name: nm, score: me.score, stage: me.stage, me: true });
+  for (const r of (TT_RANK.rows || [])) { const f = top(r.bs); if (f) out.push({ name: r.name, score: f.score, stage: f.stage, me: false }); }
   return out;
 }
 function ttPostFriends() {
   const fr = document.querySelector('#ttframe iframe'); if (!fr || !fr.contentWindow) return;
-  try { fr.contentWindow.postMessage({ type: 'kosa-tetris-friends', rows: ttRows() }, '*'); } catch (x) { }
+  const msg = !CLOUD.user ? 'Googleログインすると、友達と比べられます' : ((TT_RANK.rows && TT_RANK.rows.length) ? '' : '友達のスコアがまだありません。「進み具合を友達に見せる」をオンにすると、ここに並びます');
+  try { fr.contentWindow.postMessage({ type: 'kosa-tetris-friends', rows: ttRows(), msg }, '*'); } catch (x) { }
 }
 // 友達の点数は、ゲームの「スコアランキング」（FRIENDSのタブ）に出す。ツールの画面には出さない
 function ttRankRedraw() { ttPostFriends(); }
@@ -19085,7 +19089,7 @@ function tetrisHtml() {
   if (!toolHas('tetris')) return `<div class="rk-lock card mg-lux"><span class="rk-lk">${ms('lock', '', 'font-size:56px')}</span><h3>English Tetrisは、レベル${TT_LV}で解放されます</h3><p class="muted">いまはレベル${lv}です。あと${TT_LV - lv}レベルです。</p>${lvNextHtml(TT_LV)}</div>`;
   return `<div class="ps"><div class="card ps-st" id="ttstat">${ttStatHtml()}</div><div class="ps-bar"><button type="button" class="btn tonal sm" data-act="ttreload">${ms('refresh')}読み直す</button><button type="button" class="btn tonal sm" id="ttfb" data-act="ttfull">${ms('fullscreen')}全画面</button></div>
   <div class="ps-frame" id="ttframe"><iframe src="games/tetris.html" title="English Tetris"></iframe></div>
-  <p class="muted ps-note" style="margin:10px 4px 0">画面の中のボタンやキーで操作します。キーで遊ぶときは、先に画面をタップしてください。友達との比べ方は、ゲームの「スコアランキング」→「FRIENDS」で見られます。</p></div>`;
+  <p class="muted ps-note" style="margin:10px 4px 0">画面の中のボタンやキーで操作します。キーで遊ぶときは、先に画面をタップしてください。友達との比べ方は、ゲームの「スコアランキング」で見られます。</p></div>`;
 }
 
 /* ====================== 元素シューティング（17.35）：「元素インベーダー ULTRA」を games/invader.html から埋め込む ====================== */
