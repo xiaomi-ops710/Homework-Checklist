@@ -892,6 +892,12 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
   <div id="ranking" class="overlay screen hidden">
     <div class="result-box">
       <h2 class="neon-title"><svg class="ms"><use href="#ms-trophy"/></svg> SCORE RANKING</h2>
+      <div id="rk-tabs" class="rk-tabs">
+        <button data-st="1">Stage 1</button>
+        <button data-st="2">Stage 2</button>
+        <button data-st="3">Stage 3</button>
+        <button data-st="4">Stage 4</button>
+      </div>
       <div id="rk-legend" class="rk-legend" title="全12段階ランク基準"></div>
       <div class="review-wrap tall">
         <table class="review-table">
@@ -4594,11 +4600,14 @@ window.QUESTION_DATA = {
   function renderRanking() {
     renderRankLegend();
     const medalColors = ['#ffd700', '#d8e4f5', '#f4a261'];
+    $('rk-tabs').querySelectorAll('button').forEach((b) => {
+      b.classList.toggle('active', +b.dataset.st === rkFilter);
+    });
     if (rkFriends === null) {
       $('rk-body').innerHTML = '<tr><td colspan="8" class="empty">' + (inFrame ? '友達のスコアを読み込んでいます…' : '友達のランキングは、アプリの中で遊ぶと見られます') + '</td></tr>';
       return;
     }
-    const list = rkFriends.slice().sort((a, b) => b.score - a.score).slice(0, 10);
+    const list = rkFriends.filter((e) => e.stage === rkFilter).sort((a, b) => b.score - a.score).slice(0, 10);
     $('rk-body').innerHTML = list.length
       ? list.map((e, idx) => {
           const rInfo = getRankInfo(e.score);
@@ -4616,10 +4625,12 @@ window.QUESTION_DATA = {
             '</tr>'
           );
         }).join('')
-      : '<tr><td colspan="8" class="empty">' + esc(rkFriendsMsg || '友達のスコアがまだありません。') + '</td></tr>';
+      : '<tr><td colspan="8" class="empty">' + esc(rkFriendsMsg && !rkFriends.length ? rkFriendsMsg : ('Stage ' + rkFilter + ' の友達のスコアがまだありません。')) + '</td></tr>';
   }
 
-  function openRanking() {
+  function openRanking(filterStage) {
+    // 開いたときは、いまのステージ（1〜4）のタブを選ぶ。ステージ以外のときは Stage 1
+    rkFilter = filterStage >= 1 && filterStage <= 4 ? filterStage : (stage >= 1 && stage <= 4 ? stage : 1);
     screen = 'ranking';
     show('title', false);
     show('result', false);
@@ -4707,8 +4718,11 @@ window.QUESTION_DATA = {
     if (confirm('復習リストをすべて消去しますか？')) { reviewAll = []; saveReview(); openReview(); }
   });
   $('btn-ranking').addEventListener('click', () => openRanking());
-  $('btn-r-ranking').addEventListener('click', () => openRanking());
+  $('btn-r-ranking').addEventListener('click', () => openRanking(stage <= 4 ? stage : 0));
   $('btn-rk-back').addEventListener('click', goTitle);
+  $('rk-tabs').querySelectorAll('button').forEach((b) => {
+    b.addEventListener('click', () => { rkFilter = +b.dataset.st; Sound.init(); Sound.select(); renderRanking(); });
+  });
   $('btn-save-name').addEventListener('click', () => {
     recordScoreEntry($('r-name').value);
     $('btn-save-name').innerHTML = ms('check', 'ms-xs') + ' 保存完了';
