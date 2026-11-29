@@ -4013,8 +4013,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.5.7'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.5.7';
+const RELEASE_VER = '18.5.8'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.5.8';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -5205,6 +5205,7 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.5.8', d: '2026/11/29 18:45', t: 'English Tetrisの友達ランキング', n: ['English Tetrisの友達との比較を、ゲームの「スコアランキング」の画面（FRIENDSのタブ）で見られるようにしました'] },
   { v: '18.5.7', d: '2026/11/29 18:20', t: 'English Tetris', n: ['ツールに「English Tetris」を追加しました（レベル9で解放）', 'English Tetrisのランキングに「FRIENDS」を追加しました。友達の最高点と比べられます'] },
   { v: '18.5.6', d: '2026/11/28 22:30', t: '図鑑の並びと教科の削除', n: ['図鑑の魚を、レア → 激レア → 超激レア → 伝説レアの順に並べ直しました', '全物質コンプリートの数を、元素ラボの反応の数（130種類）に合わせました', '考査と教科の設定で、教科を一覧からそのまま削除できるようにしました'] },
   { v: '18.5.5', d: '2026/11/28 18:00', t: '機能追加', n: ['修正：魚を売ったあと、同期が入るとXPが戻ってしまうことがある不具合を直しました', '追加：水槽を買えるようになりました（水槽は4つまで。1つの水槽には、魚を20匹まで入ります）', '修正：魚のミキサーで、魚の絵の位置がずれて見える不具合を直しました', '変更：水族館の見た目を作り直しました（金の額縁・看板・木の台・水槽の切り替え）'] },
@@ -19039,16 +19040,8 @@ function ttPostFriends() {
   const fr = document.querySelector('#ttframe iframe'); if (!fr || !fr.contentWindow) return;
   try { fr.contentWindow.postMessage({ type: 'kosa-tetris-friends', rows: ttRows() }, '*'); } catch (x) { }
 }
-function ttRankInner() {
-  const head = `<b class="mg-rh">${ms('group')}友達との最高点ランキング</b>`;
-  if (!CLOUD.user) return head + `<p class="muted" style="font-weight:500;margin:6px 0 0">友達と比べるには、Googleログインが必要です</p>`;
-  if (TT_RANK.err) return head + `<p class="muted" style="font-weight:500;margin:6px 0">友達の情報を読めませんでした。「更新」を押してください。</p><button class="btn text xs" data-act="ttrank">${ms('refresh')}更新</button>`;
-  if (!TT_RANK.rows) return head + `<p class="muted" style="font-weight:500;margin:6px 0 0">読み込み中…</p>`;
-  const list = [{ name: growMine(growGet()).name, score: ttStat().best, me: true }, ...TT_RANK.rows.map(r => ({ name: r.name, score: ttBest(r.bs), me: false }))].sort((x, y) => y.score - x.score);
-  const note = TT_RANK.rows.length ? '' : `<p class="muted" style="font-weight:500;margin:6px 0 0">まだ友達がいません。「友達を見る・追加」から追加すると、ここで比べられます。</p>`;
-  return head + list.map((r, i) => `<div class="mg-rrow ${r.me ? 'me' : ''}"><span class="mg-rn">${medalHtml(i)}</span><b>${r.me ? 'あなた' : esc(r.name)}</b><span class="mg-rv">${r.score} 点</span></div>`).join('') + note + `<div class="fh-f" style="margin-top:8px"><button class="btn text xs" data-act="ttrank">${ms('refresh')}更新</button></div>`;
-}
-function ttRankRedraw() { const el = document.getElementById('ttrank'); if (el) el.innerHTML = ttRankInner(); ttPostFriends(); }
+// 友達の点数は、ゲームの「スコアランキング」（FRIENDSのタブ）に出す。ツールの画面には出さない
+function ttRankRedraw() { ttPostFriends(); }
 async function ttRankLoad(force) {
   if (!CLOUD.user || TT_RANK.busy || (!force && TT_RANK.rows && Date.now() - TT_RANK.at < 60000)) return ttRankRedraw();
   if (!growGet().friends.length) { TT_RANK.rows = []; TT_RANK.err = false; TT_RANK.at = Date.now(); return ttRankRedraw(); }
@@ -19061,7 +19054,7 @@ async function ttRankLoad(force) {
   } catch (e) { TT_RANK.err = true; }
   TT_RANK.busy = false; ttRankRedraw();
 }
-TPAINT.tetris = () => { if (document.getElementById('ttrank')) ttRankLoad(); };
+TPAINT.tetris = () => { if (document.getElementById('ttframe')) ttRankLoad(); };
 // ゲームの結果を受け取って保存する（0点の挑戦は数えない）。ゲームからの連絡：準備できた・友達の点数がほしい
 window.addEventListener('message', e => {
   const d = e.data; if (!d || typeof d.type !== 'string' || d.type.indexOf('kosa-tetris') !== 0) return;
@@ -19086,13 +19079,13 @@ window.addEventListener('message', e => {
 function ttFullOn(on) { gameFull('tt', on); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('ttov')) ttFullOn(false); });
 function ttReload() { const i = document.querySelector('#ttframe iframe'); if (i) i.src = 'games/tetris.html?r=' + Date.now(); }
-Object.assign(ACT, { ttfull() { ttFullOn(!document.getElementById('ttov')); }, ttreload() { ttReload(); }, ttrank() { ttRankLoad(true); } });
+Object.assign(ACT, { ttfull() { ttFullOn(!document.getElementById('ttov')); }, ttreload() { ttReload(); } });
 function tetrisHtml() {
   const lv = level().L;
   if (!toolHas('tetris')) return `<div class="rk-lock card mg-lux"><span class="rk-lk">${ms('lock', '', 'font-size:56px')}</span><h3>English Tetrisは、レベル${TT_LV}で解放されます</h3><p class="muted">いまはレベル${lv}です。あと${TT_LV - lv}レベルです。</p>${lvNextHtml(TT_LV)}</div>`;
-  return `<div class="ps"><div class="card ps-st" id="ttstat">${ttStatHtml()}</div><div class="card grk" id="ttrank">${ttRankInner()}</div><div class="ps-bar"><button type="button" class="btn tonal sm" data-act="ttreload">${ms('refresh')}読み直す</button><button type="button" class="btn tonal sm" id="ttfb" data-act="ttfull">${ms('fullscreen')}全画面</button></div>
+  return `<div class="ps"><div class="card ps-st" id="ttstat">${ttStatHtml()}</div><div class="ps-bar"><button type="button" class="btn tonal sm" data-act="ttreload">${ms('refresh')}読み直す</button><button type="button" class="btn tonal sm" id="ttfb" data-act="ttfull">${ms('fullscreen')}全画面</button></div>
   <div class="ps-frame" id="ttframe"><iframe src="games/tetris.html" title="English Tetris"></iframe></div>
-  <p class="muted ps-note" style="margin:10px 4px 0">画面の中のボタンやキーで操作します。キーで遊ぶときは、先に画面をタップしてください。うまく動かないときは「読み直す」を押してください。</p></div>`;
+  <p class="muted ps-note" style="margin:10px 4px 0">画面の中のボタンやキーで操作します。キーで遊ぶときは、先に画面をタップしてください。友達との比べ方は、ゲームの「スコアランキング」→「FRIENDS」で見られます。</p></div>`;
 }
 
 /* ====================== 元素シューティング（17.35）：「元素インベーダー ULTRA」を games/invader.html から埋め込む ====================== */
