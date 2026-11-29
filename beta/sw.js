@@ -1,6 +1,6 @@
 // バージョン番号：index.html の STABLE_VER / BETA_VER と同じ値にする（ベータ版は /beta/ の中で、BETA_VER を使う）
 const STABLE_VER = '18.3.1';
-const BETA_VER = '18.5.6';
+const BETA_VER = '18.5.7';
 const APP_VERSION = self.location.pathname.includes('/beta/') ? BETA_VER : STABLE_VER;
 // ベータ版（beta/ の中）と正式版（いちばん上）は、別々のキャッシュを使う（互いに消し合わないように）
 const BETA = self.location.pathname.includes('/beta/');
@@ -9,7 +9,7 @@ const V = PFX + APP_VERSION;
 // フォント用のキャッシュは、バージョンが変わっても消さない（更新のあと最初に開くときも、すぐに表示できるように）
 const FC = 'kosa-fonts';
 const CORE = ['./', 'index.html', 'firebase-config.js'];
-const EXTRA = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'kanji-db.js', 'games/invader.html', 'games/merge.html', 'assets/volcano-bg.jpg', 'assets/lava-tile.jpg'];
+const EXTRA = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'kanji-db.js', 'games/invader.html', 'games/merge.html', 'games/tetris.html', 'assets/volcano-bg.jpg', 'assets/lava-tile.jpg'];
 const FONT = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
 // 取り込むときは、ブラウザのキャッシュ（GitHub Pages は10分間キャッシュさせる）を使わず、必ずサーバーから取る。
 // そうしないと、新しいバージョンのキャッシュに「古い index.html」が入ってしまい、更新しても反映されない。
