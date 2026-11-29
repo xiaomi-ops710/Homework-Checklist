@@ -4013,8 +4013,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.5.9'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.5.9';
+const RELEASE_VER = '18.6.0'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.6.0';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -4901,6 +4901,7 @@ const renderCore = render;
 render = function () { renderCore(); totopSync(); };
 let setKeyLast = '', pswPrevState = {};
 function render() {
+  gameFullSync();   // 全画面の枠が消えていたら、先に片づける（「戻す」ボタンが残らないように）
   tabLogWatch(); lbNoticeShow(); syncChoiceShow();
   // 古いサブページの状態を、先に消す（消す前に判定すると、AIの画面が全画面にならないことがあった）
   if (ui.sub && ui.subTab !== ui.tab) { ui.sub = ''; ui.stack = []; }
@@ -5205,6 +5206,7 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.6.0', d: '2026/11/29 19:30', t: '動きの安定化・English Tetrisの友達ランキング', n: ['「戻す」ボタンが、ゲームを閉じたあとも画面の右上に残ってしまう不具合を直しました', 'English Tetrisのスコアランキングで、友達との比較をステージごと（Stage 1〜4）に見られるようにしました', '教科を追加するとき、ボタンを続けて押すと同じ教科が増えてしまう不具合を直しました', '教科の名前は、20文字までで保存されるようにしました', 'ゲームの全画面や画面の切り替えを、安定して動くように直しました'] },
   { v: '18.5.9', d: '2026/11/29 19:00', t: 'English Tetrisのスコアランキング', n: ['English Tetrisのスコアランキングを、友達とのランキングだけにしました（ステージごとのタブはなくなりました）', '友達は、いちばん高い点数の1行で並びます'] },
   { v: '18.5.8', d: '2026/11/29 18:45', t: 'English Tetrisの友達ランキング', n: ['English Tetrisの友達との比較を、ゲームの「スコアランキング」の画面（FRIENDSのタブ）で見られるようにしました'] },
   { v: '18.5.7', d: '2026/11/29 18:20', t: 'English Tetris', n: ['ツールに「English Tetris」を追加しました（レベル9で解放）', 'English Tetrisのランキングに「FRIENDS」を追加しました。友達の最高点と比べられます'] },
@@ -6439,7 +6441,7 @@ function subjDlg(id) {
   };
   $('#f').onsubmit = ev => {
     ev.preventDefault();
-    const fd = new FormData(ev.target), name = (fd.get('name') || '').trim();
+    const fd = new FormData(ev.target), name = (fd.get('name') || '').trim().slice(0, 20);   // 画面の上限（20文字）は、入力だけでなく保存でも守る
     if (!name) return err('教科名を入力してください');
     const num = k => { const v = parseFloat(fd.get(k)); return isNaN(v) ? null : v; }, full = num('full') || 100, goal = num('goal'), score = num('score');
     if ((goal !== null && goal > full) || (score !== null && score > full)) return err('満点より大きい点数は入力できません');
@@ -17794,11 +17796,24 @@ window.addEventListener('message', e => {
   checkBadges(false); save(); frChanged();
 });
 // 全画面：枠を画面いっぱいに広げる。iframe は作り直さないので、ゲームは途中から続く
-const gameOv = () => !!(document.getElementById('psov') || document.getElementById('rkov') || document.getElementById('mgov'));
+// 全画面のゲームが開いているか（ゲームの種類が増えても、ここを直さなくてよいように GF_STATE で見る）
+const gameOv = () => { gameFullSync(); return Object.keys(GF_STATE).length > 0; };
 // 全画面：枠（iframe）は動かさず、その場のまま画面いっぱいに広げる。
 // 枠を別の場所へ動かすと読み込み直しになり、ゲームの途中経過が消えてしまうため。
 const GF_STATE = {};
+// 全画面の後片づけ：枠（ゲーム）が画面から消えた（タブや画面が変わった・描き直された）ときは、「戻す」ボタンと保存したスタイルを元に戻す。
+// 片づけないと、「戻す」ボタンが画面の右上に残り続け、次に全画面にできなくなる
+function gameFullSync() {
+  for (const k of Object.keys(GF_STATE)) {
+    const st = GF_STATE[k];
+    // 枠がまだ画面にあり、開いたときと同じ画面（タブ・ツール）のあいだは、全画面を続ける。画面が変わったら、全画面も閉じる
+    if (st.f && st.f.isConnected && st.tab === ui.tab && st.tool === ui.tool) continue;
+    for (const [el, sv] of st.saved) { if (!el.isConnected) continue; if (sv === null) el.removeAttribute('style'); else el.setAttribute('style', sv); }
+    st.ph.remove(); st.ov.remove(); delete GF_STATE[k];
+  }
+}
 function gameFull(k, on) {
+  gameFullSync();
   const f = document.getElementById(k + 'frame'); if (!f) return;
   const st = GF_STATE[k];
   if (on && !st) {
@@ -17819,7 +17834,7 @@ function gameFull(k, on) {
     if (k !== 'mg') ov.appendChild(bt); // 元素マージは、左上のホームボタンで戻る
     document.body.appendChild(ov);
     f.classList.add('ps-pin', 'ps-full');
-    GF_STATE[k] = { ph, ov, saved };
+    GF_STATE[k] = { ph, ov, saved, f, tab: ui.tab, tool: ui.tool };
     psFocusFrame(f.querySelector('iframe'));
   } else if (!on && st) {
     f.classList.remove('ps-pin', 'ps-full');
@@ -19030,13 +19045,11 @@ function ttBest(bs) { return TT_STAGES.reduce((m, k) => Math.max(m, Number((bs |
 function ttStatHtml() { const v = ttStat(); return `<span>最高点 <b>${v.best}</b></span><span>挑戦 <b>${v.plays || 0}</b>回</span>`; }
 // 友達の最高点（ステージごと）。友達の「進み具合」（friendStats）の mg.tk から読む
 const TT_RANK = { rows: null, err: false, busy: false, at: 0 };
-// ゲームに渡す点数：自分と友達の、ステージごとの最高点
-// ゲームに渡す点数：自分と友達ごとに、いちばん高い点の1行（ステージも入れる）
+// ゲームに渡す点数：自分と友達の、ステージごとの最高点（ゲームでステージのタブを選んで並べる）
 function ttRows() {
   const st = ttStat(), nm = growMine(growGet()).name, out = [];
-  const top = bs => { let t = null; for (const k of TT_STAGES) { const s = Number((bs || {})[k]) || 0; if (s > 0 && (!t || s > t.score)) t = { score: s, stage: k }; } return t; };
-  const me = top(st.bs); if (me) out.push({ name: nm, score: me.score, stage: me.stage, me: true });
-  for (const r of (TT_RANK.rows || [])) { const f = top(r.bs); if (f) out.push({ name: r.name, score: f.score, stage: f.stage, me: false }); }
+  for (const k of TT_STAGES) { const s = Number(st.bs[k]) || 0; if (s > 0) out.push({ name: nm, score: s, stage: k, me: true }); }
+  for (const r of (TT_RANK.rows || [])) for (const k of TT_STAGES) { const s = Number((r.bs || {})[k]) || 0; if (s > 0) out.push({ name: r.name, score: s, stage: k, me: false }); }
   return out;
 }
 function ttPostFriends() {
@@ -19089,7 +19102,7 @@ function tetrisHtml() {
   if (!toolHas('tetris')) return `<div class="rk-lock card mg-lux"><span class="rk-lk">${ms('lock', '', 'font-size:56px')}</span><h3>English Tetrisは、レベル${TT_LV}で解放されます</h3><p class="muted">いまはレベル${lv}です。あと${TT_LV - lv}レベルです。</p>${lvNextHtml(TT_LV)}</div>`;
   return `<div class="ps"><div class="card ps-st" id="ttstat">${ttStatHtml()}</div><div class="ps-bar"><button type="button" class="btn tonal sm" data-act="ttreload">${ms('refresh')}読み直す</button><button type="button" class="btn tonal sm" id="ttfb" data-act="ttfull">${ms('fullscreen')}全画面</button></div>
   <div class="ps-frame" id="ttframe"><iframe src="games/tetris.html" title="English Tetris"></iframe></div>
-  <p class="muted ps-note" style="margin:10px 4px 0">画面の中のボタンやキーで操作します。キーで遊ぶときは、先に画面をタップしてください。友達との比べ方は、ゲームの「スコアランキング」で見られます。</p></div>`;
+  <p class="muted ps-note" style="margin:10px 4px 0">画面の中のボタンやキーで操作します。キーで遊ぶときは、先に画面をタップしてください。友達との比べ方は、ゲームの「スコアランキング」で、ステージごとに見られます。</p></div>`;
 }
 
 /* ====================== 元素シューティング（17.35）：「元素インベーダー ULTRA」を games/invader.html から埋め込む ====================== */
@@ -19133,6 +19146,13 @@ function psReload() { const i = document.querySelector('#psframe iframe'); if (i
 Object.assign(ACT, { psfull() { psFullOn(!document.getElementById('psov')); }, psreload() { psReload(); } });
 
 
+// 二重送信の防止（すべてのフォーム）：同じフォームが 0.7 秒以内にもう一度送られたら、2回目は無視する（連打で同じデータが増えないように）
+document.addEventListener('submit', e => {
+  const f = e.target; if (!f || f.tagName !== 'FORM') return;
+  const now = Date.now();
+  if (f._kosaSubAt && now - f._kosaSubAt < 700) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+  f._kosaSubAt = now;
+}, true);
 bootApp();
 </script>
 </body>
