@@ -4013,8 +4013,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.5.6'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.5.6';
+const RELEASE_VER = '18.5.7'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.5.7';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -5205,6 +5205,7 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.5.7', d: '2026/11/29 18:20', t: 'English Tetris', n: ['ツールに「English Tetris」を追加しました（レベル9で解放）', 'English Tetrisのランキングに「FRIENDS」を追加しました。友達の最高点と比べられます'] },
   { v: '18.5.6', d: '2026/11/28 22:30', t: '図鑑の並びと教科の削除', n: ['図鑑の魚を、レア → 激レア → 超激レア → 伝説レアの順に並べ直しました', '全物質コンプリートの数を、元素ラボの反応の数（130種類）に合わせました', '考査と教科の設定で、教科を一覧からそのまま削除できるようにしました'] },
   { v: '18.5.5', d: '2026/11/28 18:00', t: '機能追加', n: ['修正：魚を売ったあと、同期が入るとXPが戻ってしまうことがある不具合を直しました', '追加：水槽を買えるようになりました（水槽は4つまで。1つの水槽には、魚を20匹まで入ります）', '修正：魚のミキサーで、魚の絵の位置がずれて見える不具合を直しました', '変更：水族館の見た目を作り直しました（金の額縁・看板・木の台・水槽の切り替え）'] },
   { v: '18.5.4', d: '2026/11/28 12:30', t: '機能追加', n: ['変更：ナビゲーションの表示を、iPadでは「左」「下」「コンパクト」から選べるようにしました（スマホは下のバーです）', '改善：コンパクトのとき、左上の「≡」だけを出し、開くとプラスボタンも出るようにしました。ボタンがタブに重ならないようにしました', '改善：背景を変えたとき、ホームのオーロラも消えるようにしました', '追加：実績を追加しました（図鑑500問・正解2000問・石高2万・20000ページ・レベル60）'] },
@@ -9013,7 +9014,7 @@ function trHtml() {
   <p class="muted" style="font-size:.8rem;margin-top:10px">入力した文章がGoogleのAIに送られます。個人情報は入力しないでください。</p>`;
 }
 function engFrame(topic) { return `<div class="gr-frame"><iframe src="games/grammar.html?topic=${topic}" title="英語の文法 ${topic}" style="width:100%;height:78vh;min-height:520px;border:0;border-radius:18px;background:transparent"></iframe></div>`; }
-const TOOLS = [['music', '音楽', 'library_music', '端末の音楽や、YouTubeで探した曲を、アプリの中でずっと流せる', 300, 'e'], ['aiquiz', 'AI小テスト', 'quiz', 'テーマを決めると、AIが4択の問題をつくる', 285, 'b'], ['calc', '電卓', 'calculate', '関数電卓つき・計算履歴を保存', 222, 'a'], ['graph', '関数グラフ', 'show_chart', '式を入れてグラフを描く', 150, 'a'], ['cur', '通貨計算', 'currency_exchange', '為替レートで金額を換算', 40, 'a'], ['tr', '翻訳', 'translate', 'AIで14の言語に翻訳', 280, 'a'], ['unit', '単位換算', 'straighten', '長さ・重さ・温度などを換算', 190, 'a'], ['math', '数学ツール', 'function', '素因数分解・方程式・進数', 260, 'c'], ['frac', '分数計算', 'pie_chart', '分数のたし算・ひき算・約分', 20, 'c'], ['shape', '図形の計算', 'square_foot', '面積・体積・三平方の定理', 120, 'c'], ['date', '日付計算', 'event', '日数の差・○日後の日付', 330, 'a'],
+const TOOLS = [['tetris', 'English Tetris', 'sports_esports', 'テトリスでラインを消しながら、英語のクイズに答える（レベル9で解放）', 330, 'b'], ['music', '音楽', 'library_music', '端末の音楽や、YouTubeで探した曲を、アプリの中でずっと流せる', 300, 'e'], ['aiquiz', 'AI小テスト', 'quiz', 'テーマを決めると、AIが4択の問題をつくる', 285, 'b'], ['calc', '電卓', 'calculate', '関数電卓つき・計算履歴を保存', 222, 'a'], ['graph', '関数グラフ', 'show_chart', '式を入れてグラフを描く', 150, 'a'], ['cur', '通貨計算', 'currency_exchange', '為替レートで金額を換算', 40, 'a'], ['tr', '翻訳', 'translate', 'AIで14の言語に翻訳', 280, 'a'], ['unit', '単位換算', 'straighten', '長さ・重さ・温度などを換算', 190, 'a'], ['math', '数学ツール', 'function', '素因数分解・方程式・進数', 260, 'c'], ['frac', '分数計算', 'pie_chart', '分数のたし算・ひき算・約分', 20, 'c'], ['shape', '図形の計算', 'square_foot', '面積・体積・三平方の定理', 120, 'c'], ['date', '日付計算', 'event', '日数の差・○日後の日付', 330, 'a'],
   ['sim', '連立方程式', 'equal', '2元・3元の連立1次方程式', 205, 'c'], ['poly', '展開・因数分解', 'superscript', '式の展開と、二次式の因数分解', 280, 'c'], ['stat', '統計', 'analytics', '平均・中央値・分散・標準偏差', 160, 'c'], ['comb', '順列・組合せ', 'shuffle', 'nPr・nCr・階乗など', 35, 'c'], ['line', '座標と直線', 'polyline', '2点間の距離・直線の式', 95, 'c'], ['trig', '三角比', 'change_history', 'sin・cos・tanと直角三角形', 345, 'c'], ['sqrt', '平方根', 'functions', '√の簡単化と近似値', 240, 'c'], ['seq', '数列', 'format_list_numbered', '等差数列・等比数列', 15, 'c'],
   ['board', '板書', 'photo_library', '撮った黒板・ホワイトボードを見返し、AIで要点をまとめる', 205, 'c'], ['kanji', '漢字練習', 'draw', '漢字を書いて練習。読みと二字熟語もわかる', 20, 'b'], ['gram', '国語文法', 'auto_stories', '表を隠して覚え、テストで確かめる。活用・音便・品詞', 285, 'b'], ['focus', '集中タイマー', 'timer', '時間を区切って、集中と休憩をくり返す', 210, 'b'], ['card', '単語帳', 'style', 'カードをめくって暗記', 340, 'b'], ['sheet', '暗記シート', 'visibility_off', '赤シートで用語を隠して確認', 10, 'b'], ['rekida', '歴打', 'keyboard', '中学歴史のタイピング。石高を集めて天下をめざす（レベル5で解放）', 25, 'b'], ['merge', '元素マージ', 'bubble_chart', '同じ元素をくっつけて進化させるパズル（レベル7で解放）', 210, 'b'],
   ['shiri', 'しりとり', 'forum', 'AIと対戦、または友達とオンラインで対戦（レベル7で解放）', 300, 'b'], ['quiz', '暗記クイズ', 'quiz', '県庁所在地・元素記号・不規則動詞', 200, 'b'], 
@@ -9165,7 +9166,7 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'shq')
 
 /* ツールを教科ごとに分ける（ここにないツールは「勉強」に入る） */
 const TOOL_SUBJ = { math: '数学', frac: '数学', shape: '数学', sim: '数学', poly: '数学', stat: '数学', comb: '数学', line: '数学', trig: '数学', sqrt: '数学', seq: '数学', gcd: '数学', quad: '数学', graph: '数学', pct: '数学',
-  eigo: '英語', verbs: '英語', tr: '英語', 'eng-inf': '英語', 'eng-ger': '英語', 'eng-cmp': '英語', 'eng-pp': '英語',
+  tetris: '英語', eigo: '英語', verbs: '英語', tr: '英語', 'eng-inf': '英語', 'eng-ger': '英語', 'eng-cmp': '英語', 'eng-pp': '英語',
   rika: '理科', res: '理科', iden: '理科', ptable: '理科', merge: '理科', unit: '理科',
   shusho: '社会', jnen: '社会', sekai: '社会', nenpyo: '社会', nengo: '社会', jisa: '社会', rekida: '社会',
   kanji: '国語', gram: '国語', calc: '数学' };
@@ -9189,7 +9190,7 @@ function viewTools() {
       + (subNow === 'all' ? sec('人気', 'local_fire_department', '#e11d48', ['card', 'merge', 'rekida', 'ptable'].map(id => TOOLS.find(x => x[0] === id))) : '')
       + SUBJ_ORDER.filter(([name]) => subNow === 'all' || name === SUB_OF[subNow]).map(([name, icon, col]) => { const list = TOOLS.filter(t => subjOf(t) === name); return list.length ? sec(name, icon, col, byPop(list)) : ''; }).join('');
   }
-  const T = TOOLS.find(x => x[0] === tl), body = { shusho: shushoHtml, board: boardHtml, kanji: kjHtml, gram: gramHtml, rekida: rekidaHtml, merge: mergeHtml, shiri: shiriHtml, calc: calcHtml, graph: graphHtml, cur: curHtml, tr: trHtml, card: cardsHtml, sheet: sheetHtml, unit: unitHtml, math: mathHtml, frac: fracHtml, sim: simHtml, poly: polyHtml, stat: statHtml, comb: combHtml, line: lineHtml, trig: trigHtml, sqrt: sqrtHtml, seq: seqHtml, shape: shapeHtml, date: dateHtml, quiz: quizHtml, formula: formulaHtml, ptable: ptableHtml, verbs: verbsHtml, pct: pctHtml, sw: swHtml, tbl: tblHtml, memo: memoHtml, sensei: snHtml, aiquiz: aqHtml, music: muHtml, focus: focusToolHtml, rika: rikaHtml, jnen: jnenHtml, sekai: sekaiHtml, nenpyo: nenpyoHtml, eigo: engHtml, 'eng-inf': () => engFrame('infinitive'), 'eng-ger': () => engFrame('gerund'), 'eng-cmp': () => engFrame('comparison'), 'eng-pp': () => engFrame('present-perfect'), nengo: nengoHtml, jisa: jisaHtml, gcd: gcdHtml, quad: quadHtml, mol: molHtml, res: resHtml, iden: idenHtml }[tl]();
+  const T = TOOLS.find(x => x[0] === tl), body = { shusho: shushoHtml, board: boardHtml, kanji: kjHtml, gram: gramHtml, rekida: rekidaHtml, merge: mergeHtml, tetris: tetrisHtml, shiri: shiriHtml, calc: calcHtml, graph: graphHtml, cur: curHtml, tr: trHtml, card: cardsHtml, sheet: sheetHtml, unit: unitHtml, math: mathHtml, frac: fracHtml, sim: simHtml, poly: polyHtml, stat: statHtml, comb: combHtml, line: lineHtml, trig: trigHtml, sqrt: sqrtHtml, seq: seqHtml, shape: shapeHtml, date: dateHtml, quiz: quizHtml, formula: formulaHtml, ptable: ptableHtml, verbs: verbsHtml, pct: pctHtml, sw: swHtml, tbl: tblHtml, memo: memoHtml, sensei: snHtml, aiquiz: aqHtml, music: muHtml, focus: focusToolHtml, rika: rikaHtml, jnen: jnenHtml, sekai: sekaiHtml, nenpyo: nenpyoHtml, eigo: engHtml, 'eng-inf': () => engFrame('infinitive'), 'eng-ger': () => engFrame('gerund'), 'eng-cmp': () => engFrame('comparison'), 'eng-pp': () => engFrame('present-perfect'), nengo: nengoHtml, jisa: jisaHtml, gcd: gcdHtml, quad: quadHtml, mol: molHtml, res: resHtml, iden: idenHtml }[tl]();
   return `<div class="tbar"><button class="ibtn" data-act="toolback" aria-label="ツール一覧へ戻る">${ms('arrow_back')}</button><h2>${ms(T[2])}${T[1]}</h2>${tl === 'card' ? wcTbarActs() : ''}</div><div class="tbody tb-${tl} ${tl === 'graph' && FNG.kbOpen ? 'gkb' : ''}"><div class="tool-${tl}">${body}</div></div>`;
 }
 /* ===== 単語帳：複数の単語帳・めくる／スワイプのアニメーション・写真から追加 ===== */
@@ -15872,7 +15873,7 @@ const FR_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 function growCode(g) { if (!g.code) g.code = Array.from({ length: 6 }, () => FR_CHARS[Math.floor(Math.random() * FR_CHARS.length)]).join(''); return g.code; }
 function growWeek() { const nb = parse(today()), from = ymd(new Date(nb.getFullYear(), nb.getMonth(), nb.getDate() - 6)), to = today(); let min = 0, pg = 0; for (const k in S.log) if (k >= from && k <= to) { min += S.log[k].m || 0; pg += S.log[k].a || 0; } return { min, pg }; }
 function growPct() { const tot = S.tasks.reduce((a, t) => a + (t.total || 0), 0), dn = S.tasks.reduce((a, t) => a + Math.min(t.done || 0, t.total || 0), 0); return tot ? Math.round(dn / tot * 100) : 0; }
-function growMine(g) { const w = growWeek(); return { code: growCode(g), name: g.nick || (CLOUD.user && CLOUD.user.displayName) || '名前なし', av: safeAv(g.av), lv: totals().lv, pct: growPct(), wkMin: w.min, wkPg: w.pg, tt: totals().min, typed: S.typed || 0, iv: invStat().best || 0, rk: rkStat().best || 0, mg: mgStat().best || 0, mgBd: mgStat().bd || {}, fi: fshExPublic() }; }
+function growMine(g) { const w = growWeek(); return { code: growCode(g), name: g.nick || (CLOUD.user && CLOUD.user.displayName) || '名前なし', av: safeAv(g.av), lv: totals().lv, pct: growPct(), wkMin: w.min, wkPg: w.pg, tt: totals().min, typed: S.typed || 0, iv: invStat().best || 0, rk: rkStat().best || 0, mg: mgStat().best || 0, mgBd: mgStat().bd || {}, tk: ttStat(), fi: fshExPublic() }; }
 async function growUnpublish() { const { fs, db } = CLOUD.fb; await fs.deleteDoc(fs.doc(db, 'friendStats', growGet().code)); }
 async function growAddFriend(code) {
   code = String(code || '').trim().toUpperCase(); if (!code) return;
@@ -16105,7 +16106,7 @@ Object.assign(ACT, {
 const FRR = { at: 0, html: '', seq: 0 };
 let PUB_AT = 0;
 let PUB_SIG = '';
-const growSig = m => JSON.stringify([m.lv, m.pct, m.wkMin, m.wkPg, m.tt, m.typed, m.iv, m.rk, m.mg, m.mgBd, m.fi]);
+const growSig = m => JSON.stringify([m.lv, m.pct, m.wkMin, m.wkPg, m.tt, m.typed, m.iv, m.rk, m.mg, m.mgBd, m.tk, m.fi]);
 let GPUB_T = 0;
 // 変わったら4秒後に送る（10分待たない）。上がっても下がっても、友達の画面に反映される
 function growPubSoon() { try { if (!CLOUD.user || !growGet().shared) return; clearTimeout(GPUB_T); GPUB_T = setTimeout(() => { const g = growGet(); if (CLOUD.user && g.shared && growSig(growMine(g)) !== PUB_SIG) growPublish().catch(() => { clearTimeout(GPUB_T); GPUB_T = setTimeout(growPubSoon, 20000); }); }, 4000); } catch (e) { } }   // 友達に見せる内容を、最後に送った時刻
@@ -16206,7 +16207,7 @@ async function growPublish() {
   const { fs, db } = CLOUD.fb, ref = fs.doc(db, 'friendStats', m.code);
   const base = { owner: CLOUD.user.uid, name: m.name, lv: m.lv, pct: m.pct, wkMin: m.wkMin, wkPg: m.wkPg, t: Date.now() };
   const ext = { ...base, tt: m.tt, typed: m.typed, fr: g.friends.slice(0, 30).map(f => ({ o: String(f.uid || ''), c: String(f.code || ''), n: String(f.name || '').slice(0, 20) })) };
-  const full = { ...ext, iv: m.iv || 0, rk: m.rk || 0, mg: { v: MG_VER, b: m.mg || 0, bd: m.mgBd || {}, rs: RK_SEASON, fi: m.fi || [] } };
+  const full = { ...ext, iv: m.iv || 0, rk: m.rk || 0, mg: { v: MG_VER, b: m.mg || 0, bd: m.mgBd || {}, rs: RK_SEASON, fi: m.fi || [], tk: { v: TT_VER, b: (m.tk && m.tk.best) || 0, bs: (m.tk && m.tk.bs) || {} } } };
   // 新しい項目 → 点数を抜いた項目 → 名前とアイコン → 名前と進み具合だけ（ルールが古いときも、最低限は届く）
   const tries = m.av ? [{ ...full, av: m.av }, { ...ext, av: m.av }, full, ext, base] : [full, ext, base];
   let err = null;
@@ -17745,6 +17746,8 @@ const CHEAT = {
   ivRun: (score, hits) => hits >= 0 && hits <= 3000 && score >= 0 && score <= hits * 150 + 1000,
   // 元素マージ：1回の合成は最大2117点（Lv.11）。Lvから上限を決める
   mgRun: (score, lv) => lv >= 1 && lv <= 11 && score >= 0 && score <= 2200 * Math.pow(2, lv) + 3000,
+  // English Tetris：1回の点数は、消した行数から上限を決める（1行あたり最大2万点＋基本の余裕）
+  ttRun: (score, lines) => lines >= 0 && lines <= 100000 && score >= 0 && score <= lines * 20000 + 200000,
   // ページ：1回の操作で増やせる上限
   pgJump: d => Math.abs(d) <= PG_TASK_MAX,
   flag(k) { try { S.cheat = S.cheat || {}; S.cheat[k] = (S.cheat[k] || 0) + 1; } catch (e) { } },
@@ -18656,7 +18659,8 @@ const TOOL_SHOP = { merge: { n: '元素マージ', c: 500, d: 'レベル7にな�
 function toolOwned(id) { return (growGet().owned.tool || []).includes(id); }
 // レベルで使えるツール（買っていなくても、レベルに達していれば使える＝購入済み）
 const SHIRI_LV = 7;
-const TOOL_LV = { merge: MG_LV, shiri: SHIRI_LV };
+const TT_LV = 9;
+const TOOL_LV = { merge: MG_LV, shiri: SHIRI_LV, tetris: TT_LV };
 function toolHas(id) { return toolOwned(id) || (!!TOOL_LV[id] && level().L >= TOOL_LV[id]); }
 // 難易度の版（MG_VER）が変わると、最高点・最高の元素・友達との最高点は数え直す（挑戦回数は残す）
 const MG_VER = 3;
@@ -19008,6 +19012,88 @@ async function mgRankLoad(force) {
 }
 TPAINT.merge = () => { if (document.getElementById('mgrank')) mgRankLoad(); };
 TPAINT.rekida = () => { grkLoad(); };
+
+/* ====================== English Tetris（18.5.7）：レベル9で解放。games/tetris.html を埋め込み、最高点を友達と比べる ====================== */
+const TT_VER = 1, TT_CAP = 10000000, TT_STAGES = [1, 2, 3, 4];
+// 記録（ゲームから届いた結果を保存する。ステージごとの最高点を、友達と比べるために使う）
+function ttStat() {
+  let v = {}; try { v = JSON.parse(localStorage.getItem('kosa-tetris') || '{}') || {}; } catch (e) { v = {}; }
+  if (v.ttv !== TT_VER) v = { plays: v.plays || 0, ttv: TT_VER };
+  v.bs = Object.assign({}, v.bs || {});
+  for (const k of TT_STAGES) v.bs[k] = Math.max(0, Math.min(Number(v.bs[k]) || 0, TT_CAP));
+  v.best = ttBest(v.bs);
+  return v;
+}
+function ttBest(bs) { return TT_STAGES.reduce((m, k) => Math.max(m, Number((bs || {})[k]) || 0), 0); }
+function ttStatHtml() { const v = ttStat(); return `<span>最高点 <b>${v.best}</b></span><span>挑戦 <b>${v.plays || 0}</b>回</span>`; }
+// 友達の最高点（ステージごと）。友達の「進み具合」（friendStats）の mg.tk から読む
+const TT_RANK = { rows: null, err: false, busy: false, at: 0 };
+// ゲームに渡す点数：自分と友達の、ステージごとの最高点
+function ttRows() {
+  const st = ttStat(), nm = growMine(growGet()).name, out = [];
+  for (const k of TT_STAGES) { const s = Number(st.bs[k]) || 0; if (s > 0) out.push({ name: nm, score: s, stage: k, me: true }); }
+  for (const r of (TT_RANK.rows || [])) for (const k of TT_STAGES) { const s = Number(r.bs[k]) || 0; if (s > 0) out.push({ name: r.name, score: s, stage: k, me: false }); }
+  return out;
+}
+function ttPostFriends() {
+  const fr = document.querySelector('#ttframe iframe'); if (!fr || !fr.contentWindow) return;
+  try { fr.contentWindow.postMessage({ type: 'kosa-tetris-friends', rows: ttRows() }, '*'); } catch (x) { }
+}
+function ttRankInner() {
+  const head = `<b class="mg-rh">${ms('group')}友達との最高点ランキング</b>`;
+  if (!CLOUD.user) return head + `<p class="muted" style="font-weight:500;margin:6px 0 0">友達と比べるには、Googleログインが必要です</p>`;
+  if (TT_RANK.err) return head + `<p class="muted" style="font-weight:500;margin:6px 0">友達の情報を読めませんでした。「更新」を押してください。</p><button class="btn text xs" data-act="ttrank">${ms('refresh')}更新</button>`;
+  if (!TT_RANK.rows) return head + `<p class="muted" style="font-weight:500;margin:6px 0 0">読み込み中…</p>`;
+  const list = [{ name: growMine(growGet()).name, score: ttStat().best, me: true }, ...TT_RANK.rows.map(r => ({ name: r.name, score: ttBest(r.bs), me: false }))].sort((x, y) => y.score - x.score);
+  const note = TT_RANK.rows.length ? '' : `<p class="muted" style="font-weight:500;margin:6px 0 0">まだ友達がいません。「友達を見る・追加」から追加すると、ここで比べられます。</p>`;
+  return head + list.map((r, i) => `<div class="mg-rrow ${r.me ? 'me' : ''}"><span class="mg-rn">${medalHtml(i)}</span><b>${r.me ? 'あなた' : esc(r.name)}</b><span class="mg-rv">${r.score} 点</span></div>`).join('') + note + `<div class="fh-f" style="margin-top:8px"><button class="btn text xs" data-act="ttrank">${ms('refresh')}更新</button></div>`;
+}
+function ttRankRedraw() { const el = document.getElementById('ttrank'); if (el) el.innerHTML = ttRankInner(); ttPostFriends(); }
+async function ttRankLoad(force) {
+  if (!CLOUD.user || TT_RANK.busy || (!force && TT_RANK.rows && Date.now() - TT_RANK.at < 60000)) return ttRankRedraw();
+  if (!growGet().friends.length) { TT_RANK.rows = []; TT_RANK.err = false; TT_RANK.at = Date.now(); return ttRankRedraw(); }
+  TT_RANK.busy = true; TT_RANK.err = false; ttRankRedraw();
+  try {
+    const rows = await friendsLoad();
+    TT_RANK.rows = rows.filter(r => !r.fof && r.data && !r.err && r.data.mg && typeof r.data.mg === 'object' && r.data.mg.tk && r.data.mg.tk.v === TT_VER)
+      .map(r => ({ name: String(r.data.name || r.f.name || '名前なし'), bs: (r.data.mg.tk.bs && typeof r.data.mg.tk.bs === 'object') ? r.data.mg.tk.bs : {} }));
+    TT_RANK.at = Date.now();
+  } catch (e) { TT_RANK.err = true; }
+  TT_RANK.busy = false; ttRankRedraw();
+}
+TPAINT.tetris = () => { if (document.getElementById('ttrank')) ttRankLoad(); };
+// ゲームの結果を受け取って保存する（0点の挑戦は数えない）。ゲームからの連絡：準備できた・友達の点数がほしい
+window.addEventListener('message', e => {
+  const d = e.data; if (!d || typeof d.type !== 'string' || d.type.indexOf('kosa-tetris') !== 0) return;
+  const fr = document.querySelector('#ttframe iframe'); if (!fr || e.source !== fr.contentWindow) return;
+  if (d.type === 'kosa-tetris-ready') { ttPostFriends(); return; }
+  if (d.type === 'kosa-tetris-want-friends') { ttRankLoad(true); return; }
+  if (d.type !== 'kosa-tetris') return;
+  const score = Math.max(0, Math.min(TT_CAP, Math.floor(Number(d.score) || 0)));
+  const lines = Math.max(0, Math.min(100000, Math.floor(Number(d.lines) || 0)));
+  const stg = TT_STAGES.includes(Math.floor(Number(d.stage))) ? Math.floor(Number(d.stage)) : 1;
+  if (score <= 0) return;
+  if (!CHEAT.ttRun(score, lines)) { CHEAT.flag('tt'); save(); return; }
+  actLog('tt', `${score}点 S${stg}・${lines}行`);
+  const v = ttStat();
+  v.plays = (v.plays || 0) + 1; v.bs[stg] = Math.max(v.bs[stg] || 0, score); v.best = ttBest(v.bs);
+  try { localStorage.setItem('kosa-tetris', JSON.stringify(v)); } catch (x) { }
+  const el = document.getElementById('ttstat'); if (el) el.innerHTML = ttStatHtml();
+  checkBadges(false); save(); frChanged();
+  ttRankLoad(true);
+  growPubSoon();   // 友達に見せるがオンなら、点数を送る（ほかの記録と同じ仕組み）
+});
+function ttFullOn(on) { gameFull('tt', on); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('ttov')) ttFullOn(false); });
+function ttReload() { const i = document.querySelector('#ttframe iframe'); if (i) i.src = 'games/tetris.html?r=' + Date.now(); }
+Object.assign(ACT, { ttfull() { ttFullOn(!document.getElementById('ttov')); }, ttreload() { ttReload(); }, ttrank() { ttRankLoad(true); } });
+function tetrisHtml() {
+  const lv = level().L;
+  if (!toolHas('tetris')) return `<div class="rk-lock card mg-lux"><span class="rk-lk">${ms('lock', '', 'font-size:56px')}</span><h3>English Tetrisは、レベル${TT_LV}で解放されます</h3><p class="muted">いまはレベル${lv}です。あと${TT_LV - lv}レベルです。</p>${lvNextHtml(TT_LV)}</div>`;
+  return `<div class="ps"><div class="card ps-st" id="ttstat">${ttStatHtml()}</div><div class="card grk" id="ttrank">${ttRankInner()}</div><div class="ps-bar"><button type="button" class="btn tonal sm" data-act="ttreload">${ms('refresh')}読み直す</button><button type="button" class="btn tonal sm" id="ttfb" data-act="ttfull">${ms('fullscreen')}全画面</button></div>
+  <div class="ps-frame" id="ttframe"><iframe src="games/tetris.html" title="English Tetris"></iframe></div>
+  <p class="muted ps-note" style="margin:10px 4px 0">画面の中のボタンやキーで操作します。キーで遊ぶときは、先に画面をタップしてください。うまく動かないときは「読み直す」を押してください。</p></div>`;
+}
 
 /* ====================== 元素シューティング（17.35）：「元素インベーダー ULTRA」を games/invader.html から埋め込む ====================== */
 // 点数の保存（実績「シューティング100点」などで使う）。新しいゲームでは、この値は更新されない
