@@ -180,8 +180,11 @@ service cloud.firestore {
         && (!('url' in request.resource.data) || request.resource.data.url.size() <= 500)
         && (!('note' in request.resource.data) || request.resource.data.note.size() <= 300);
       allow update: if request.auth != null && request.auth.uid == 'ZAvLKJMPhScz0896tQDhOhdkWrW2'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cancel','ct','reply','rt'])
-        && (!('reply' in request.resource.data) || request.resource.data.reply.size() <= 300);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cancel','ct','reply','rt','ed','title','tk','start','end','url','req','due','note','date','tm'])
+        && (!('reply' in request.resource.data) || request.resource.data.reply.size() <= 300)
+        && (!('title' in request.resource.data) || request.resource.data.title.size() <= 60)
+        && (!('note' in request.resource.data) || request.resource.data.note.size() <= 300)
+        && (!('url' in request.resource.data) || request.resource.data.url.size() <= 500);
       allow delete: if request.auth != null && request.auth.uid == 'ZAvLKJMPhScz0896tQDhOhdkWrW2';
     }
 
@@ -195,8 +198,11 @@ service cloud.firestore {
         && (!('url' in request.resource.data) || request.resource.data.url.size() <= 500)
         && (!('note' in request.resource.data) || request.resource.data.note.size() <= 300);
       allow update: if request.auth != null && request.auth.uid == 'ZAvLKJMPhScz0896tQDhOhdkWrW2'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cancel','ct','reply','rt'])
-        && (!('reply' in request.resource.data) || request.resource.data.reply.size() <= 300);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cancel','ct','reply','rt','ed','title','tk','start','end','url','req','due','note','date','tm'])
+        && (!('reply' in request.resource.data) || request.resource.data.reply.size() <= 300)
+        && (!('title' in request.resource.data) || request.resource.data.title.size() <= 60)
+        && (!('note' in request.resource.data) || request.resource.data.note.size() <= 300)
+        && (!('url' in request.resource.data) || request.resource.data.url.size() <= 500);
       allow delete: if request.auth != null && request.auth.uid == 'ZAvLKJMPhScz0896tQDhOhdkWrW2';
     }
 
