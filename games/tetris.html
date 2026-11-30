@@ -573,6 +573,32 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
 }
 ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, .45); border-radius: 4px; } ::-webkit-scrollbar-track { background: transparent; }
 
+  /* ===== v18.8.0: 軽量モード・単語帳の4択・実績 ===== */
+  body.lite *, body.lite *::before, body.lite *::after {
+    text-shadow: none !important; box-shadow: none !important; filter: none !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important;
+  }
+  .cfg-note { font-size: 12px; color: #9fb4e6; line-height: 1.5; margin: 2px 2px 0; }
+  .title-mode { margin: 0 auto 8px; padding: 5px 14px; font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #fff; text-align: center; width: fit-content; border-radius: 999px; background: linear-gradient(90deg, rgba(255, 43, 214, 0.35), rgba(0, 240, 255, 0.25)); border: 1px solid rgba(255, 43, 214, 0.6); }
+  .title-mode.soft { background: rgba(0, 240, 255, 0.08); border-color: rgba(0, 240, 255, 0.3); color: #c7d9ff; }
+  .ach-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; margin: 2px 0 8px; font-size: 13px; color: #c7d9ff; }
+  .ach-head b { font-family: var(--display); font-size: 20px; color: #ffe600; }
+  .ach-bar { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; width: 100%; margin-bottom: 12px; }
+  .ach-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #00f0ff, #ff2bd6); transition: width .3s; }
+  .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 8px; width: 100%; box-sizing: border-box; max-height: 52vh; overflow-y: auto; padding-right: 4px; }
+  .ach-card { display: flex; gap: 10px; align-items: flex-start; padding: 9px 11px; border-radius: 6px; background: rgba(0, 240, 255, 0.06); border: 1px solid rgba(0, 240, 255, 0.22); }
+  .ach-card .ac-ico { flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.06); color: #66769c; }
+  .ach-card.done { border-color: rgba(255, 230, 0, 0.6); background: linear-gradient(90deg, rgba(255, 230, 0, 0.14), rgba(255, 43, 214, 0.08)); }
+  .ach-card.done .ac-ico { background: linear-gradient(135deg, #ffe600, #ff8c1a); color: #1a1200; box-shadow: 0 0 12px rgba(255, 230, 0, 0.5); }
+  .ach-card b { display: block; font-size: 13px; color: #fff; }
+  .ach-card small { display: block; font-size: 11px; color: #9fb4e6; line-height: 1.45; }
+  .ach-card em { font-style: normal; font-size: 10px; color: #ffe600; }
+  .ach-card.locked b { color: #aab6d6; }
+  .ach-toast { position: fixed; left: 50%; top: 14px; transform: translate(-50%, -160%); z-index: 200; display: flex; gap: 10px; align-items: center; padding: 9px 18px 9px 10px; border-radius: 999px; background: rgba(10, 14, 38, 0.95); border: 1px solid #ffe600; box-shadow: 0 0 22px rgba(255, 230, 0, 0.4); color: #fff; font-size: 14px; font-weight: 700; pointer-events: none; max-width: 92vw; transition: transform .35s ease; }
+  .ach-toast.show { transform: translate(-50%, 0); }
+  .ach-toast .at-ico { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #ffe600, #ff8c1a); color: #1a1200; }
+  .ach-toast small { display: block; color: #ffe600; font-size: 10px; letter-spacing: 1px; }
   </style>
 </head>
 <body>
@@ -784,9 +810,11 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
       </div>
 
       <p class="tagline">8秒の <b>ENGLISH BOOST</b> でスコア爆上げ＆ <b>CYBER ZONE</b> 充電！ 最高ランク <b>∞ (CYBER GOD)</b> を目指せ！</p>
+      <div id="title-mode" class="title-mode hidden"></div>
       <div id="stages" class="stages"></div>
       <div class="title-btns">
         <button id="btn-ranking" class="btn btn-gold"><svg class="ms ms-sm"><use href="#ms-trophy"/></svg> スコアランキング</button>
+        <button id="btn-ach" class="btn btn-gold"><svg class="ms ms-sm"><use href="#ms-medal"/></svg> 実績 (<span id="ach-count">0</span>)</button>
         <button id="btn-review" class="btn"><svg class="ms ms-sm"><use href="#ms-book"/></svg> 復習リスト (<span id="review-count">0</span>)</button>
         <button id="btn-bgm-prev" class="btn btn-mag"><svg class="ms ms-sm"><use href="#ms-headphones"/></svg> BGM試聴</button>
         <button id="btn-bgm2" class="btn"><svg class="ms ms-sm"><use href="#ms-music"/></svg> BGM 1</button>
@@ -796,6 +824,8 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
       <p class="hint">クリック または 数字キー <kbd>1</kbd>〜<kbd>4</kbd> でステージ開始 ／ 復習リストから「弱点特訓モード」もプレイ可能</p>
     </div>
   </div>
+
+  <div id="ach-toast" class="ach-toast" aria-live="polite"></div>
 
   <!-- ===== PAUSE ===== -->
   <div id="pause" class="overlay screen hidden">
@@ -813,7 +843,7 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
   <div id="settings" class="overlay screen hidden">
     <div class="result-box" style="width:min(480px,94vw)">
       <h2 class="neon-title"><svg class="ms"><use href="#ms-settings"/></svg> SETTINGS</h2>
-      <p class="r-stage">サウンド音量および英語読み上げの設定</p>
+      <p class="r-stage">音量・読み上げ・出題・回転・軽量モードの設定</p>
       <div class="cfg-grid">
         <div class="cfg-row">
           <label><span><svg class="ms ms-xs"><use href="#ms-music"/></svg> BGM 音量</span><b id="cfg-bgm-v">45%</b></label>
@@ -826,6 +856,25 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
         <div class="cfg-row cfg-check">
           <label for="cfg-speech"><svg class="ms ms-sm"><use href="#ms-vol-on"/></svg> 英語ネイティブ発音（自動読上）</label>
           <input id="cfg-speech" type="checkbox" checked>
+        </div>
+        <div class="cfg-row">
+          <label for="cfg-qsrc"><span><svg class="ms ms-xs"><use href="#ms-book"/></svg> 出題</span></label>
+          <select id="cfg-qsrc">
+            <option value="eng">英語クイズ（標準）</option>
+            <option value="word">単語帳の4択（アプリで遊んだとき）</option>
+          </select>
+          <p id="cfg-qsrc-note" class="cfg-note"></p>
+        </div>
+        <div class="cfg-row">
+          <label for="cfg-rot"><span><svg class="ms ms-xs"><use href="#ms-sync"/></svg> 回転方向（↑・X・Space）</span></label>
+          <select id="cfg-rot">
+            <option value="cw">時計回り（Zで反時計回り）</option>
+            <option value="ccw">反時計回り（Zで時計回り）</option>
+          </select>
+        </div>
+        <div class="cfg-row cfg-check">
+          <label for="cfg-lite"><svg class="ms ms-sm"><use href="#ms-bolt"/></svg> 軽量モード（重い端末向け・演出を減らす）</label>
+          <input id="cfg-lite" type="checkbox">
         </div>
       </div>
       <div class="btns">
@@ -864,7 +913,7 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
         <div class="bd-item"><span>即答・難問・連続点</span><b id="bd-speed">0</b><div class="bd-track"><div id="bd-bar-speed" class="bd-fill c4"></div></div></div>
       </div>
 
-      <div class="name-bar">
+      <div class="name-bar" id="r-name-bar">
         <span id="r-rank-pos">ランキング記録</span>
         <div>
           <input id="r-name" type="text" maxlength="10" placeholder="PLAYER">
@@ -884,6 +933,19 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
         <button id="btn-retry" class="btn btn-primary"><svg class="ms ms-sm"><use href="#ms-replay"/></svg> RETRY [Enter]</button>
         <button id="btn-r-ranking" class="btn btn-gold"><svg class="ms ms-sm"><use href="#ms-trophy"/></svg> RANKING</button>
         <button id="btn-title" class="btn"><svg class="ms ms-sm"><use href="#ms-home"/></svg> TITLE [Esc]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ACHIEVEMENTS ===== -->
+  <div id="ach" class="overlay screen hidden">
+    <div class="result-box" style="width:min(760px,95vw)">
+      <h2 class="neon-title"><svg class="ms"><use href="#ms-medal"/></svg> ACHIEVEMENTS</h2>
+      <div class="ach-head"><span>解除した実績</span><span><b id="ach-done">0</b> / <span id="ach-total">0</span></span></div>
+      <div class="ach-bar"><i id="ach-bar"></i></div>
+      <div id="ach-grid" class="ach-grid"></div>
+      <div class="btns">
+        <button id="btn-ach-back" class="btn btn-primary"><svg class="ms ms-sm"><use href="#ms-back"/></svg> BACK</button>
       </div>
     </div>
   </div>
@@ -2704,9 +2766,11 @@ window.QUESTION_DATA = {
 
   const smoothBars = new Float32Array(40);
   let smoothBass = 0;
+  const LITE_ON = () => !!(window.ETLite && window.ETLite.on);
+  let bgSkip = false;
 
   function resize() {
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    dpr = Math.min(LITE_ON() ? 1 : 2, window.devicePixelRatio || 1);
     W = window.innerWidth;
     H = window.innerHeight;
     cv.width = Math.round(W * dpr);
@@ -2714,6 +2778,7 @@ window.QUESTION_DATA = {
     cv.style.width = W + 'px';
     cv.style.height = H + 'px';
   }
+  window.ETBgResize = resize;
   window.addEventListener('resize', resize);
   window.addEventListener('mousemove', (e) => {
     mx = (e.clientX / Math.max(1, W) - 0.5) * 2;
@@ -2722,6 +2787,7 @@ window.QUESTION_DATA = {
   resize();
 
   function renderBg(now) {
+    if (LITE_ON()) { bgSkip = !bgSkip; if (bgSkip) { requestAnimationFrame(renderBg); return; } }
     const t = now * 0.001;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -2823,7 +2889,7 @@ window.QUESTION_DATA = {
       ctx.fillStyle = fl.col;
       ctx.lineWidth = 1.6;
       ctx.shadowColor = fl.col;
-      ctx.shadowBlur = 12;
+      ctx.shadowBlur = LITE_ON() ? 0 : 12;
       const s = fl.scale;
       for (const [cx, cy] of fl.shape) {
         const bx = (cx - 1.5) * s, by = (cy - 0.5) * s;
@@ -2881,7 +2947,7 @@ window.QUESTION_DATA = {
     ctx.save();
     ctx.strokeStyle = 'rgba(0, 240, 255, ' + (0.55 + smoothBass * 0.4) + ')';
     ctx.shadowColor = '#00f0ff';
-    ctx.shadowBlur = 16 + smoothBass * 18;
+    ctx.shadowBlur = LITE_ON() ? 0 : 16 + smoothBass * 18;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(0, horizon);
@@ -3067,6 +3133,7 @@ window.QUESTION_DATA = {
     }));
   }
 
+  const LITE_ON = () => !!(window.ETLite && window.ETLite.on);
   class Game {
     constructor(els, hooks) {
       this.cv = els.board; this.ctx = this.cv.getContext('2d');
@@ -3310,6 +3377,7 @@ window.QUESTION_DATA = {
       const cur = this.piece.type;
       const curBonus = !!this.piece.bonus;
       Sound.hold();
+      this.emit('hold');
       this.holdUsed = true;
       if (this.hold) {
         const h = this.hold, hb = this.holdBonus;
@@ -3353,6 +3421,7 @@ window.QUESTION_DATA = {
       if (this.zoneActive) { this.endZone(); return; }
       if (this.zoneGauge < 50) return;
       this.zoneActive = true;
+      this.emit('zone');
       this.zoneMaxTime = 5 + (this.zoneGauge / 100) * 8;
       this.zoneTime = this.zoneMaxTime;
       this.zoneGauge = 0;
@@ -3549,6 +3618,7 @@ window.QUESTION_DATA = {
         combo: this.combo,
         b2b: this.pendingB2B,
         tspin: this.pendingTSpin,
+        pc: allClear,
       });
     }
 
@@ -3633,8 +3703,8 @@ window.QUESTION_DATA = {
           if (this.tryMove(d, 0)) Sound.move();
           break;
         }
-        case 'cw': this.rotate(1); break;
-        case 'ccw': this.rotate(-1); break;
+        case 'cw': this.rotate(window.ETRot || 1); break;
+        case 'ccw': this.rotate(-(window.ETRot || 1)); break;
         case 'rot180': this.rotate(2); break;
         case 'hard': this.hardDrop(); break;
         case 'hold': this.doHold(); break;
@@ -3655,8 +3725,10 @@ window.QUESTION_DATA = {
 
     releaseAll() { this.held = { left: false, right: false }; this.dasDir = 0; }
 
+    emit(n) { if (this.hooks.ev) this.hooks.ev(n); }
+
     addParticle(x, y, vx, vy, color, life, size) {
-      if (this.particles.length > 900) return;
+      if (this.particles.length > (LITE_ON() ? 120 : 900)) return;
       this.particles.push({ x, y, vx, vy, color, life, max: life, size });
     }
 
@@ -3674,6 +3746,7 @@ window.QUESTION_DATA = {
       }
       this.shockwaves = this.shockwaves.filter((s) => s.life > 0);
 
+      if (LITE_ON()) { this.shake = 0; if (this.shockwaves.length) this.shockwaves = []; }
       this.shake *= Math.pow(0.86, dt * 60);
       if (this.shake < 0.3) this.shake = 0;
       if (this.wrap) {
@@ -3935,7 +4008,7 @@ window.QUESTION_DATA = {
         const lockRatio = p.landed ? Math.min(1, this.lockT / LOCK_DELAY) : 0;
         ctx.save();
         ctx.shadowColor = p.plunging || p.bonus ? '#ffffff' : col;
-        ctx.shadowBlur = p.plunging ? 28 : p.bonus ? 24 + Math.sin(this.time * 10) * 8 : 16;
+        ctx.shadowBlur = LITE_ON() ? 0 : p.plunging ? 28 : p.bonus ? 24 + Math.sin(this.time * 10) * 8 : 16;
         const lockFade = p.landed ? 1 - lockRatio * 0.28 : 1;
         const baseY = p.plunging ? p.visualY : p.y;
         p.m.forEach((row, r) => row.forEach((v, c) => {
@@ -4008,7 +4081,7 @@ window.QUESTION_DATA = {
         if (i === 0 && this.bonusNext && t === 'I') {
           n.save();
           n.shadowColor = '#fff';
-          n.shadowBlur = 18 + Math.sin(this.time * 10) * 6;
+          n.shadowBlur = LITE_ON() ? 0 : 18 + Math.sin(this.time * 10) * 6;
           drawMini(n, t, 80, sl.cy, sl.size);
           n.restore();
         } else {
@@ -4064,13 +4137,224 @@ window.QUESTION_DATA = {
   let reviewAll = load(REV_KEY, []);
   let leaderboard = load(LB_KEY, []);
   let playerName = localStorage.getItem(NAME_KEY) || 'CYBER';
-  let cfg = Object.assign({ speech: true, bgmVol: 45, sfxVol: 94 }, load(CFG_KEY, {}));
+  let cfg = Object.assign({ speech: true, bgmVol: 45, sfxVol: 94, qsrc: 'eng', rot: 'cw', lite: false }, load(CFG_KEY, {}));
+  window.ETLite = { on: !!cfg.lite };
+  window.ETRot = cfg.rot === 'ccw' ? -1 : 1;
+  document.body.classList.toggle('lite', !!cfg.lite);
   let currentRunId = null;
   let rkFilter = 0;
 
   const saveReview = () => localStorage.setItem(REV_KEY, JSON.stringify(reviewAll.slice(0, 250)));
   const saveLB = () => localStorage.setItem(LB_KEY, JSON.stringify(leaderboard.slice(0, 60)));
   const saveCfg = () => localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+
+  /* ---------- 単語帳の4択（アプリの単語帳を受け取って出題） ---------- */
+  let wordsFromApp = [];
+  let runWord = false;   // いまのプレイが単語帳モードか（ランキングに載せない）
+  const wordModeOn = () => cfg.qsrc === 'word' && wordsFromApp.length >= 4 && new Set(wordsFromApp.map((w) => normKey(w.ja))).size >= 4;
+  const shuffleArr = (a) => {
+    const r = a.slice();
+    for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+    return r;
+  };
+  const normKey = (x) => String(x).trim().toLowerCase();
+  function pick4(correct, cands, n) {
+    const list = [correct];
+    const seen = new Set([normKey(correct)]);
+    cands.forEach((c) => {
+      if (!c || list.length >= n) return;
+      const k = normKey(c);
+      if (!seen.has(k)) { seen.add(k); list.push(c); }
+    });
+    return list.length >= n ? shuffleArr(list) : null;
+  }
+  class WordDeck {
+    constructor(stage, words, reviewTargets = null) {
+      this.stage = stage;
+      this.isDrill = stage === 5;
+      let items = words.slice();
+      if (this.isDrill && Array.isArray(reviewTargets) && reviewTargets.length) {
+        const t = new Set(reviewTargets.map((r) => r.en));
+        const m = items.filter((w) => t.has(w.en));
+        if (m.length) items = m;
+      }
+      this.items = items;
+      this.deck = shuffleArr(items);
+    }
+    next() {
+      for (let tries = 0; tries < this.items.length * 2 + 2; tries++) {
+        if (!this.deck.length) this.deck = shuffleArr(this.items);
+        const w = this.deck.shift();
+        const q = this.make(w);
+        if (q) { q.entry = w; return q; }
+      }
+      return null;
+    }
+    requeue(entry) {
+      const pos = Math.min(this.deck.length, 3 + Math.floor(Math.random() * 4));
+      this.deck.splice(pos, 0, entry);
+    }
+    make(w) {
+      const others = shuffleArr(this.items.filter((x) => x !== w));
+      const review = { en: w.en, ja: w.ja, speak: w.en, answer: w.en + ' ＝ ' + w.ja };
+      const enToJa = Math.random() < 0.5;   // 英語を見て意味を選ぶ／日本語を見て英単語を選ぶ
+      const correct = enToJa ? w.ja : w.en;
+      const opts = pick4(correct, others.map((x) => (enToJa ? x.ja : x.en)), 4);
+      if (!opts) return null;
+      return {
+        options: opts,
+        correctIndex: opts.indexOf(correct),
+        tag: 'WORD BOOK',
+        lv: 1,
+        prompt: enToJa
+          ? '<span class="q-big">' + esc(w.en) + '</span>'
+          : '<span class="q-big q-ja">' + esc(w.ja) + '</span>',
+        sub: enToJa ? 'この英単語の意味は？' : '正しい英単語はどれ？',
+        enOpts: !enToJa,
+        review,
+      };
+    }
+  }
+  function setWords(list) {
+    const out = [];
+    const seen = new Set();
+    (Array.isArray(list) ? list : []).forEach((w) => {
+      if (!w || typeof w.en !== 'string' || typeof w.ja !== 'string') return;
+      const en = w.en.trim().slice(0, 60), ja = w.ja.trim().slice(0, 60);
+      const k = normKey(en);
+      if (!en || !ja || seen.has(k) || out.length >= 400) return;
+      seen.add(k);
+      out.push({ en, ja });
+    });
+    wordsFromApp = out;
+    if (screen === 'title') buildTitle();
+    if (screen === 'settings') $('cfg-qsrc-note').textContent = cfgNoteText();
+  }
+  function cfgNoteText() {
+    if (cfg.qsrc !== 'word') return '英語クイズ（4択・3択）で出題します。';
+    if (wordsFromApp.length >= 4) return '単語帳の' + wordsFromApp.length + '語から4択で出題します。この場合、ランキングには載りません。';
+    return inFrame
+      ? '単語帳の単語を読み込み中です（4語以上あると使えます）。'
+      : 'アプリの中で遊ぶと、単語帳の単語で4択に挑戦できます（ランキングには載りません）。';
+  }
+  function applyLite() {
+    if (window.ETLite) window.ETLite.on = !!cfg.lite;
+    document.body.classList.toggle('lite', !!cfg.lite);
+    if (window.ETBgResize) window.ETBgResize();
+    fit();
+  }
+
+  /* ---------- 実績（この端末に保存。ゲームの中で解除されるとお知らせ） ---------- */
+  const ACH_KEY = 'etetris_ach_v1';
+  const ACH_STAT_KEY = 'etetris_ach_stat_v1';
+  let achDone = load(ACH_KEY, {});
+  let achS = Object.assign({
+    runs: 0, wordRuns: 0, lines: 0, tetris: 0, pc: 0, tspin: 0, maxCombo: 0,
+    quizOk: 0, quizNg: 0, instant: 0, bestStreak: 0, wordOk: 0, zones: 0, holds: 0,
+    best: 0, rankIdx: 0, mastered: 0, longRun: 0, stages: 0,
+  }, load(ACH_STAT_KEY, {}));
+  const ACHS = [
+    { id: 'play1', ico: 'star', name: 'はじめの一歩', desc: '初めてプレイする', ok: (s) => s.runs >= 1 },
+    { id: 'play10', ico: 'star', name: '常連', desc: '10回プレイする', ok: (s) => s.runs >= 10 },
+    { id: 'play50', ico: 'fire', name: 'テトリス中毒者', desc: '50回プレイする', ok: (s) => s.runs >= 50 },
+    { id: 'play200', ico: 'trophy', name: '殿堂入り', desc: '200回プレイする', ok: (s) => s.runs >= 200 },
+    { id: 'all4', ico: 'target', name: '全ステージ制覇', desc: 'Stage 1〜4 を全部遊ぶ', ok: (s) => (s.stages & 15) === 15 },
+    { id: 'long3', ico: 'timer', name: '3分サバイバル', desc: '1回のプレイを3分以上続ける', ok: (s) => s.longRun >= 180 },
+    { id: 'line1', ico: 'check', name: 'はじめてのライン', desc: 'ラインを1回消す', ok: (s) => s.lines >= 1 },
+    { id: 'line50', ico: 'sync', name: 'ライン職人', desc: '通算50ラインを消す', ok: (s) => s.lines >= 50 },
+    { id: 'line300', ico: 'bolt', name: 'ライン破壊神', desc: '通算300ラインを消す', ok: (s) => s.lines >= 300 },
+    { id: 'line1000', ico: 'medal', name: 'ライン狂', desc: '通算1000ラインを消す', ok: (s) => s.lines >= 1000 },
+    { id: 'tetris1', ico: 'bolt', name: 'テトリス！', desc: '一度に4ライン消す', ok: (s) => s.tetris >= 1 },
+    { id: 'tetris10', ico: 'bolt', name: 'テトリス中毒', desc: 'テトリス（4ライン）を10回決める', ok: (s) => s.tetris >= 10 },
+    { id: 'pc1', ico: 'celebration', name: 'パーフェクトクリア', desc: '盤面を全部消す', ok: (s) => s.pc >= 1 },
+    { id: 'pc5', ico: 'celebration', name: '完全制覇', desc: 'パーフェクトクリアを5回達成', ok: (s) => s.pc >= 5 },
+    { id: 'tspin1', ico: 'target', name: 'Tスピン', desc: 'Tスピンでラインを消す', ok: (s) => s.tspin >= 1 },
+    { id: 'tspin10', ico: 'target', name: 'Tスピン職人', desc: 'Tスピンを10回決める', ok: (s) => s.tspin >= 10 },
+    { id: 'combo3', ico: 'fire', name: 'コンボ3', desc: '3回連続でラインを消す', ok: (s) => s.maxCombo >= 3 },
+    { id: 'combo8', ico: 'fire', name: 'コンボ8', desc: '8回連続でラインを消す', ok: (s) => s.maxCombo >= 8 },
+    { id: 'combo15', ico: 'fire', name: 'コンボ15', desc: '15回連続でラインを消す', ok: (s) => s.maxCombo >= 15 },
+    { id: 'q1', ico: 'check', name: 'はじめての正解', desc: 'クイズに1問正解する', ok: (s) => s.quizOk >= 1 },
+    { id: 'q100', ico: 'book', name: '英単語マスター見習い', desc: '通算100問正解する', ok: (s) => s.quizOk >= 100 },
+    { id: 'q1000', ico: 'medal', name: '英単語マスター', desc: '通算1000問正解する', ok: (s) => s.quizOk >= 1000 },
+    { id: 'ng10', ico: 'book', name: '失敗から学ぶ', desc: 'クイズを10問まちがえる', ok: (s) => s.quizNg >= 10 },
+    { id: 'inst1', ico: 'bolt', name: '即答！', desc: '6秒以上残して正解する', ok: (s) => s.instant >= 1 },
+    { id: 'inst50', ico: 'bolt', name: '即答の達人', desc: '即答を50回決める', ok: (s) => s.instant >= 50 },
+    { id: 'streak5', ico: 'fire', name: '5連勝', desc: 'クイズを5問連続で正解する', ok: (s) => s.bestStreak >= 5 },
+    { id: 'streak20', ico: 'fire', name: '20連勝', desc: 'クイズを20問連続で正解する', ok: (s) => s.bestStreak >= 20 },
+    { id: 'streak50', ico: 'fire', name: '50連勝', desc: 'クイズを50問連続で正解する', ok: (s) => s.bestStreak >= 50 },
+    { id: 'zone1', ico: 'bolt', name: 'ZONE発動', desc: 'ZONEを1回使う', ok: (s) => s.zones >= 1 },
+    { id: 'zone30', ico: 'bolt', name: 'ZONE使い', desc: 'ZONEを30回使う', ok: (s) => s.zones >= 30 },
+    { id: 'hold50', ico: 'sync', name: 'ホールド上手', desc: 'ホールドを50回使う', ok: (s) => s.holds >= 50 },
+    { id: 'sc10k', ico: 'star', name: '1万点', desc: '1回のプレイで10,000点を取る', ok: (s) => s.best >= 10000 },
+    { id: 'sc100k', ico: 'star', name: '10万点', desc: '1回のプレイで100,000点を取る', ok: (s) => s.best >= 100000 },
+    { id: 'sc500k', ico: 'trophy', name: '50万点', desc: '1回のプレイで500,000点を取る', ok: (s) => s.best >= 500000 },
+    { id: 'rkA', ico: 'medal', name: 'ランクA', desc: 'ランク A 以上に到達する', ok: (s) => s.rankIdx >= 3 },
+    { id: 'rkSSS', ico: 'medal', name: 'ランクSSS', desc: 'ランク SSS 以上に到達する', ok: (s) => s.rankIdx >= 6 },
+    { id: 'rkGod', ico: 'trophy', name: 'CYBER GOD', desc: '最高ランク ∞ に到達する', ok: (s) => s.rankIdx >= 11 },
+    { id: 'word1', ico: 'book', name: '単語帳で挑戦', desc: '単語帳の4択で1回プレイする', ok: (s) => s.wordRuns >= 1 },
+    { id: 'word100', ico: 'book', name: '単語帳マスター', desc: '単語帳の4択で100問正解する', ok: (s) => s.wordOk >= 100 },
+    { id: 'mast1', ico: 'target', name: '弱点克服', desc: '復習リストの弱点問題を克服する', ok: (s) => s.mastered >= 1 },
+  ];
+  function achSave() {
+    try {
+      localStorage.setItem(ACH_KEY, JSON.stringify(achDone));
+      localStorage.setItem(ACH_STAT_KEY, JSON.stringify(achS));
+    } catch (e) { }
+  }
+  let achQueue = [];
+  let achToastBusy = false;
+  function achToastNext() {
+    if (achToastBusy || !achQueue.length) return;
+    achToastBusy = true;
+    const a = achQueue.shift();
+    const el = $('ach-toast');
+    el.innerHTML = '<span class="at-ico">' + ms(a.ico, 'ms-sm') + '</span><span><small>ACHIEVEMENT UNLOCKED</small>' + esc(a.name) + '</span>';
+    el.classList.add('show');
+    setTimeout(() => {
+      el.classList.remove('show');
+      setTimeout(() => { achToastBusy = false; achToastNext(); }, 380);
+    }, 2600);
+  }
+  function achCheck() {
+    const fresh = [];
+    ACHS.forEach((a) => {
+      if (!achDone[a.id] && a.ok(achS)) { achDone[a.id] = Date.now(); fresh.push(a); }
+    });
+    achSave();
+    if (fresh.length) { achQueue.push(...fresh); achToastNext(); }
+    if (screen === 'title') $('ach-count').textContent = Object.keys(achDone).length;
+  }
+  function achEmit(n) {
+    if (n === 'hold') achS.holds++;
+    else if (n === 'zone') achS.zones++;
+    achCheck();
+  }
+  function renderAch() {
+    const done = ACHS.filter((a) => achDone[a.id]).length;
+    $('ach-done').textContent = done;
+    $('ach-total').textContent = ACHS.length;
+    $('ach-bar').style.width = (done / ACHS.length) * 100 + '%';
+    $('ach-grid').innerHTML = ACHS.map((a) => {
+      const d = achDone[a.id];
+      return '<div class="ach-card' + (d ? ' done' : ' locked') + '">' +
+        '<span class="ac-ico">' + ms(a.ico, 'ms-sm') + '</span>' +
+        '<span><b>' + esc(a.name) + '</b><small>' + esc(a.desc) + '</small>' +
+        '<em>' + (d ? new Date(d).toLocaleDateString('ja-JP') + ' 解除' : '未解除') + '</em></span>' +
+        '</div>';
+    }).join('');
+  }
+  function openAch() {
+    Sound.init(); Sound.select();
+    screen = 'ach';
+    show('title', false);
+    renderAch();
+    show('ach', true);
+  }
+  function closeAch() {
+    show('ach', false);
+    goTitle();
+  }
+
 
   /* ---------- Native English Speech Synthesis (Web Speech API) ---------- */
   function stopSpeech() {
@@ -4106,6 +4390,7 @@ window.QUESTION_DATA = {
       text: floatText,
       lineClear: openQuiz,
       gameOver: showResult,
+      ev: achEmit,
     }
   );
   Sound.setVolumes(cfg.bgmVol / 100, cfg.sfxVol / 100);
@@ -4115,7 +4400,7 @@ window.QUESTION_DATA = {
     const W = 1040, H = 720;
     const s = Math.min(window.innerWidth / W, window.innerHeight / H);
     $('app').style.transform = 'translate(-50%,-50%) scale(' + s + ')';
-    game.resize(Math.min(3, (window.devicePixelRatio || 1) * Math.max(1, s)));
+    game.resize(window.ETLite && window.ETLite.on ? 1 : Math.min(3, (window.devicePixelRatio || 1) * Math.max(1, s)));
   }
   window.addEventListener('resize', fit);
   fit();
@@ -4211,6 +4496,13 @@ window.QUESTION_DATA = {
 
   /* ---------- Title & Stage Cards ---------- */
   function buildTitle() {
+    const wm = wordModeOn();
+    $('btn-ranking').classList.toggle('hidden', wm);
+    const tm = $('title-mode');
+    if (wm) { tm.className = 'title-mode'; tm.textContent = 'WORD BOOK MODE ・ 単語帳の4択 ／ ランキング対象外'; }
+    else if (cfg.qsrc === 'word') { tm.className = 'title-mode soft'; tm.textContent = '単語帳モード：アプリの中で遊ぶと、単語帳の単語が使えます'; }
+    else tm.className = 'title-mode hidden';
+    $('ach-count').textContent = Object.keys(achDone).length;
     const maxHi = Math.max(0, ...Object.values(highs));
     const bestRk = maxHi > 0 ? getRankInfo(maxHi) : null;
     $('tele-q').textContent = QUIZ_COUNTS.total + ' QUESTIONS';
@@ -4262,7 +4554,7 @@ window.QUESTION_DATA = {
     Sound.stopBGM();
     Sound.setZoneMode(false);
     Sound.muffle(false);
-    ['result', 'pause', 'quiz', 'review', 'ranking', 'settings'].forEach((id) => show(id, false));
+    ['result', 'pause', 'quiz', 'review', 'ranking', 'settings', 'ach'].forEach((id) => show(id, false));
     buildTitle();
     show('title', true);
     game.state = 'idle';
@@ -4273,7 +4565,12 @@ window.QUESTION_DATA = {
     Sound.init();
     document.body.classList.remove('on-title');
     stage = st;
-    deck = new QuizDeck(st, st === 5 ? reviewAll : null);
+    runWord = wordModeOn();
+    deck = runWord ? new WordDeck(st, wordsFromApp, st === 5 ? reviewAll : null) : new QuizDeck(st, st === 5 ? reviewAll : null);
+    if (st <= 4) achS.stages |= 1 << (st - 1);
+    achS.runs++;
+    if (runWord) achS.wordRuns++;
+    achCheck();
     eng = { correct: 0, total: 0, streak: 0, maxStreak: 0 };
     missed = [];
     displayScore = 0;
@@ -4283,7 +4580,7 @@ window.QUESTION_DATA = {
     Sound.stopBGM();
     refreshBgmButtons();
 
-    ['title', 'result', 'pause', 'quiz', 'review', 'ranking', 'settings'].forEach((id) => show(id, false));
+    ['title', 'result', 'pause', 'quiz', 'review', 'ranking', 'settings', 'ach'].forEach((id) => show(id, false));
     $('stage-label').innerHTML = ms(STAGES[st].icon, 'ms-sm') + ' <b>' + STAGES[st].name + '</b> ' + STAGES[st].title + (st === 4 ? ' <em>×1.25</em>' : '');
     $('stage-label').className = 'stage-label c-' + STAGES[st].color;
     screen = 'game';
@@ -4299,6 +4596,12 @@ window.QUESTION_DATA = {
 
   /* ---------- 8-Second Quiz Flow + Native Speech ---------- */
   function openQuiz(info) {
+    achS.lines += info.lines;
+    if (info.lines === 4) achS.tetris++;
+    if (info.pc) achS.pc++;
+    if (info.tspin) achS.tspin++;
+    achS.maxCombo = Math.max(achS.maxCombo, (info.combo || 0) + 1);
+    achCheck();
     const q = deck.next(game.level);
     const mult = Math.min(10, info.lines + 1);
     const lv = q.lv || 2;
@@ -4348,6 +4651,10 @@ window.QUESTION_DATA = {
       eng.correct++;
       eng.streak++;
       eng.maxStreak = Math.max(eng.maxStreak, eng.streak);
+      achS.quizOk++;
+      if (runWord) achS.wordOk++;
+      if (tLeft >= 6.0) achS.instant++;
+      achS.bestStreak = Math.max(achS.bestStreak, eng.streak);
       Sound.correct(eng.streak);
       $('quiz-box').classList.add('is-correct');
 
@@ -4359,7 +4666,7 @@ window.QUESTION_DATA = {
       let masteredNote = '';
       if (stage === 5) {
         const idx = reviewAll.findIndex((r) => r.en === q.review.en);
-        if (idx >= 0) { reviewAll.splice(idx, 1); saveReview(); masteredNote = ' ／ ' + ms('target', 'ms-sm') + ' 弱点克服！'; }
+        if (idx >= 0) { reviewAll.splice(idx, 1); achS.mastered++; saveReview(); masteredNote = ' ／ ' + ms('target', 'ms-sm') + ' 弱点克服！'; }
       }
 
       res.className = 'quiz-result show ok';
@@ -4371,6 +4678,7 @@ window.QUESTION_DATA = {
       if (cfg.speech) speakEn(q.review.speak || q.review.en);
     } else {
       eng.streak = 0;
+      achS.quizNg++;
       Sound.wrong();
       $('quiz-box').classList.add('is-wrong');
       res.className = 'quiz-result show ng';
@@ -4398,6 +4706,7 @@ window.QUESTION_DATA = {
       deck.requeue(q.entry);
     }
 
+    achCheck();
     const payload = { ok, mult: curQuiz.mult, tLeft, qLv: q.lv || 1, streak: eng.streak };
     clearTimeout(quizTimerId);
     quizTimerId = setTimeout(() => {
@@ -4450,13 +4759,17 @@ window.QUESTION_DATA = {
     $('cfg-bgm-v').textContent = cfg.bgmVol + '%';
     $('cfg-sfx').value = String(cfg.sfxVol);
     $('cfg-sfx-v').textContent = cfg.sfxVol + '%';
+    $('cfg-qsrc').value = cfg.qsrc === 'word' ? 'word' : 'eng';
+    $('cfg-rot').value = cfg.rot === 'ccw' ? 'ccw' : 'cw';
+    $('cfg-lite').checked = !!cfg.lite;
+    $('cfg-qsrc-note').textContent = cfgNoteText();
     show('settings', true);
   }
 
   function closeSettings() {
     show('settings', false);
     screen = prevScreenBeforeSettings;
-    if (screen === 'title') show('title', true);
+    if (screen === 'title') { show('title', true); buildTitle(); }
     else if (screen === 'paused') show('pause', true);
   }
 
@@ -4464,6 +4777,12 @@ window.QUESTION_DATA = {
     cfg.speech = $('cfg-speech').checked;
     cfg.bgmVol = +$('cfg-bgm').value;
     cfg.sfxVol = +$('cfg-sfx').value;
+    cfg.qsrc = $('cfg-qsrc').value === 'word' ? 'word' : 'eng';
+    cfg.rot = $('cfg-rot').value === 'ccw' ? 'ccw' : 'cw';
+    cfg.lite = $('cfg-lite').checked;
+    window.ETRot = cfg.rot === 'ccw' ? -1 : 1;
+    $('cfg-qsrc-note').textContent = cfgNoteText();
+    applyLite();
     $('cfg-bgm-v').textContent = cfg.bgmVol + '%';
     $('cfg-sfx-v').textContent = cfg.sfxVol + '%';
     saveCfg();
@@ -4472,6 +4791,7 @@ window.QUESTION_DATA = {
 
   /* ---------- Result & Score Leaderboard ---------- */
   function recordScoreEntry(name) {
+    if (runWord) return;
     const cleanName = (name || 'CYBER').trim().slice(0, 10) || 'CYBER';
     playerName = cleanName;
     localStorage.setItem(NAME_KEY, cleanName);
@@ -4509,16 +4829,22 @@ window.QUESTION_DATA = {
   function showResult() {
     clearQuizState();
     screen = 'result';
-    const isNew = stage <= 4 && game.score > (highs[stage] || 0);
+    const isNew = !runWord && stage <= 4 && game.score > (highs[stage] || 0);
     if (isNew) {
       highs[stage] = game.score;
       localStorage.setItem(HS_KEY, JSON.stringify(highs));
     }
-    recordScoreEntry(playerName);
-    if (stage <= 4 && game.score > 0) tellParent('kosa-tetris', { score: game.score, stage, lines: game.lines });
+    achS.best = Math.max(achS.best, game.score);
+    achS.longRun = Math.max(achS.longRun, Math.round(game.playTime || 0));
+    achS.rankIdx = Math.max(achS.rankIdx, game.getRank().idx);
+    achCheck();
+    if (!runWord) recordScoreEntry(playerName);
+    if (!runWord && stage <= 4 && game.score > 0) tellParent('kosa-tetris', { score: game.score, stage, lines: game.lines });
+    $('r-name-bar').classList.toggle('hidden', runWord);
+    $('btn-r-ranking').classList.toggle('hidden', runWord);
 
     const rk = game.getRank();
-    $('r-stage').textContent = STAGES[stage].name + ' — ' + STAGES[stage].title;
+    $('r-stage').textContent = STAGES[stage].name + ' — ' + STAGES[stage].title + (runWord ? '（単語帳モード・ランキング対象外）' : '');
     $('r-rank').textContent = rk.name;
     $('r-rank').className = rankTierClass(rk.tier).trim();
     $('r-rank').style.color = rk.color;
@@ -4590,12 +4916,15 @@ window.QUESTION_DATA = {
   }
   window.addEventListener('message', (e) => {
     const d = e.data;
-    if (!d || d.type !== 'kosa-tetris-friends' || e.source !== window.parent) return;
+    if (!d || e.source !== window.parent) return;
+    if (d.type === 'kosa-tetris-words') { setWords(d.words); return; }
+    if (d.type !== 'kosa-tetris-friends') return;
     rkFriends = Array.isArray(d.rows) ? d.rows.slice(0, 300) : [];
     rkFriendsMsg = typeof d.msg === 'string' ? d.msg.slice(0, 80) : '';
     if (screen === 'ranking') renderRanking();
   });
   tellParent('kosa-tetris-ready');
+  tellParent('kosa-tetris-want-words');   // 単語帳の単語を、アプリに頼む
 
   function renderRanking() {
     renderRankLegend();
@@ -4720,6 +5049,8 @@ window.QUESTION_DATA = {
   $('btn-ranking').addEventListener('click', () => openRanking());
   $('btn-r-ranking').addEventListener('click', () => openRanking(stage <= 4 ? stage : 0));
   $('btn-rk-back').addEventListener('click', goTitle);
+  $('btn-ach').addEventListener('click', openAch);
+  $('btn-ach-back').addEventListener('click', closeAch);
   $('rk-tabs').querySelectorAll('button').forEach((b) => {
     b.addEventListener('click', () => { rkFilter = +b.dataset.st; Sound.init(); Sound.select(); renderRanking(); });
   });
@@ -4734,7 +5065,7 @@ window.QUESTION_DATA = {
   $('btn-settings').addEventListener('click', openSettings);
   $('btn-pause-settings').addEventListener('click', openSettings);
   $('btn-cfg-close').addEventListener('click', closeSettings);
-  ['cfg-speech', 'cfg-bgm', 'cfg-sfx'].forEach((id) => {
+  ['cfg-speech', 'cfg-bgm', 'cfg-sfx', 'cfg-qsrc', 'cfg-rot', 'cfg-lite'].forEach((id) => {
     $(id).addEventListener('input', syncSettingsFromUI);
     $(id).addEventListener('change', syncSettingsFromUI);
   });
@@ -4820,6 +5151,7 @@ window.QUESTION_DATA = {
 
   /* ---------- Main Loop ---------- */
   let last = performance.now();
+  let liteTick = false;
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
@@ -4830,7 +5162,8 @@ window.QUESTION_DATA = {
     } else if (screen === 'result') {
       game.update(dt);
     }
-    game.render();
+    liteTick = !liteTick;
+    if (!(window.ETLite && window.ETLite.on) || liteTick) game.render();
     requestAnimationFrame(loop);
   }
 
