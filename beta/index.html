@@ -2100,6 +2100,32 @@ button.gr-ch .ms{font-size:18px}
 .adm-tt{flex:1;min-width:0;display:flex;flex-direction:column}
 .adm-tt b{font-size:14px}
 .adm-tt small{font-size:12px;opacity:.75}
+/* システム アップデートの画面（Androidの更新画面のように。上にアイコン、中央に内容、下に大きなボタン） */
+.upd2{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:min(70vh,600px);padding:6px 6px 2px}
+.upd2-more{position:absolute;top:0;right:0;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;z-index:2}
+.upd2-more:hover{background:rgba(127,127,127,.14)}
+.upd2-menu{position:absolute;top:46px;right:0;z-index:6;min-width:248px;display:flex;flex-direction:column;padding:6px;border-radius:16px;background:var(--surface,#fff);color:var(--ink,#1b1b1f);box-shadow:0 10px 30px rgba(0,0,0,.22);text-align:left}
+.upd2-menu button,.upd2-menu .upd2-mi{display:flex;align-items:center;gap:10px;padding:12px 12px;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;border-radius:10px;cursor:pointer;text-align:left}
+.upd2-menu button:hover{background:rgba(127,127,127,.12)}
+.upd2-mi{opacity:.75;font-size:13px}
+.upd2-ico{margin:34px 0 8px;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:var(--primary-soft,rgba(47,107,255,.12));color:var(--primary,#2f6bff)}
+.upd2-ico.error{background:rgba(220,38,38,.12);color:#dc2626}
+.upd2-ico.busy .ms{animation:upd2spin 1.6s linear infinite}
+@keyframes upd2spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.upd2-ico.busy .ms{animation:none}}
+.upd2-h{margin:12px 0 6px;font-size:22px;font-weight:700;line-height:1.35}
+.upd2-sub{margin:0;font-size:14px;line-height:1.7;opacity:.8;max-width:34em}
+.upd2-pct{margin:8px 0 0;font-size:13px;opacity:.85}
+.upd2-news{width:100%;margin:18px 0 0;text-align:left;padding:14px 16px;border-radius:20px;background:rgba(127,127,127,.09)}
+.upd2-news b{display:block;font-size:14px}
+.upd2-news small{display:block;opacity:.75;margin:2px 0 8px;font-size:12.5px}
+.upd2-news ul{margin:0;padding-left:18px;font-size:14px;line-height:1.75}
+.upd2-foot{width:100%;margin-top:auto;padding-top:20px;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.upd2-hist{align-self:center;border:0;background:transparent;color:var(--primary,#2f6bff);font:inherit;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.upd2-hist:hover{background:rgba(127,127,127,.1)}
+.upd2-cta{width:100%;min-height:58px;border:0;border-radius:30px;background:var(--primary,#2f6bff);color:#fff;font:inherit;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 8px 20px rgba(47,107,255,.25)}
+.upd2-cta:disabled{opacity:.6;cursor:default;box-shadow:none}
+.upd2 .ux-lin{width:100%;margin-top:14px}
 
 
 /* ===== 17.61：大きな画面のポップアップ・カードの追加・全画面 ===== */
@@ -4056,8 +4082,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.7.0'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.7.0';
+const RELEASE_VER = '18.7.1'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.7.1';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -4312,7 +4338,7 @@ let S = load();
 let ui = { tab: 'home', tsub: 'all', filter: 'all', sid: '', q: '', sort: 'due', period: 7, metric: 'pages', collapsed: {}, anim: false, fab: false, flash: null, cal: { y: new Date().getFullYear(), m: new Date().getMonth() }, sel: today() };
 let lastUndo = null;
 let _noSync = false;
-function save() { try { pushSyncSoon(); } catch (e) { } try { tlPush(); } catch (e) { } try { setStamp(); if (!_noSync) S.mt = Date.now(); trackDeletes(S); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('保存に失敗しました。容量を確認してください'); } if (!_noSync) cloudPush(); }
+function save() { try { pushSyncSoon(); } catch (e) { } try { shAutoSoon(); } catch (e) { } try { tlPush(); } catch (e) { } try { setStamp(); if (!_noSync) S.mt = Date.now(); trackDeletes(S); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('保存に失敗しました。容量を確認してください'); } if (!_noSync) cloudPush(); }
 setApplied();
 const snap = () => JSON.stringify(S);
 const activeExams = () => S.exams.filter(e => !e.arc);
@@ -4628,19 +4654,67 @@ document.addEventListener('change', admDraftSave, true);
 // 設定の「管理者」を開く（先生だけ）
 function admOpen() { ui.tab = 'settings'; ui.setCat = 'admin'; ui.setSub = ''; ui.setGo = 1; ui.adm = ui.adm || 'stu'; render(); }
 // 送った課題の記録（先生の端末に残す。取り消し・返信の相手を、ここから探す）
+// 直すために覚える内容（教科と種類は、送ったあとは変えません）
+function admPayloadOf(a) { const p = {}; ['kind', 'sub', 'title', 'tk', 'start', 'end', 'url', 'req', 'due', 'note', 'date', 'tm'].forEach(k => { if (a[k] !== undefined) p[k] = a[k]; }); return p; }
 function admSentAdd(a, to) {
   if (!Array.isArray(S.admSent)) S.admSent = [];
   const label = a.kind === 'event' ? `予定：${a.title}` : a.kind === 'exam' ? `考査日：${a.date}` : `課題：${a.sub}・${a.title}`;
   S.admSent = S.admSent.filter(x => x.id !== a.id);
-  S.admSent.push({ id: a.id, label: String(label).slice(0, 80), t: a.t, to, cx: 0, rp: '' });
+  S.admSent.push({ id: a.id, label: String(label).slice(0, 80), t: a.t, to, cx: 0, rp: '', p: admPayloadOf(a) });
   S.admSent = S.admSent.slice(-40); save();
 }
 function admSentHtml() {
   const L = (Array.isArray(S.admSent) ? S.admSent : []).slice().sort((x, y) => (y.t || 0) - (x.t || 0)).slice(0, 20);
   if (!L.length) return '<p class="muted" style="font-weight:500">送った課題はまだありません（届けると、ここに出ます）</p>';
-  return L.map(x => `<div class="adm-row adm-sent${x.cx ? ' cx' : ''}"><b>${esc(x.label)}</b><small>${esc(new Date(x.t).toLocaleDateString('ja-JP'))} ・ ${x.to === 'all' ? '全員' : `${x.to.length}人`}${x.cx ? ' ・ 取り消し済み' : ''}</small>${x.rp ? `<p class="adm-rp">返信：${esc(x.rp)}</p>` : ''}${x.cx ? '' : `<div class="admrow" style="margin-top:6px"><button type="button" class="btn tonal xs" data-act="admreply" data-id="${esc(x.id)}">${ms('reply')}返信</button><button type="button" class="btn xs" data-act="admcancel" data-id="${esc(x.id)}">${ms('undo')}取り消す</button></div>`}</div>`).join('');
+  return L.map(x => `<div class="adm-row adm-sent${x.cx ? ' cx' : ''}"><b>${esc(x.label)}</b><small>${esc(new Date(x.t).toLocaleDateString('ja-JP'))} ・ ${x.to === 'all' ? '全員' : `${x.to.length}人`}${x.cx ? ' ・ 取り消し済み' : ''}</small>${x.rp ? `<p class="adm-rp">返信：${esc(x.rp)}</p>` : ''}${x.cx ? '' : `<div class="admrow" style="margin-top:6px">${x.p ? `<button type="button" class="btn tonal xs" data-act="admedit" data-id="${esc(x.id)}">${ms('edit')}内容を直す</button>` : ''}<button type="button" class="btn tonal xs" data-act="admreply" data-id="${esc(x.id)}">${ms('reply')}返信</button><button type="button" class="btn xs" data-act="admcancel" data-id="${esc(x.id)}">${ms('undo')}取り消す</button></div>`}</div>`).join('');
 }
 // 送った課題の文書に、取り消し・返信を書く（先生だけが書けます）
+// 送った課題・予定・考査日の内容を直す（先生だけ）。直すと、届いている生徒の画面にも反映されます
+function admEditOpen(id) {
+  const x = (S.admSent || []).find(v => v.id === id); if (!x || !x.p || x.cx) return toast('この送信は、直せません');
+  const p = x.p, fld = (lb, html) => `<div class="fld"><label>${lb}</label>${html}</div>`;
+  let body = '';
+  if (p.kind === 'event') body = fld('予定の名前', `<input id="aeTitle" type="text" maxlength="40" value="${esc(p.title || '')}">`) + fld('日付', `<input id="aeDate" type="date" value="${esc(p.date || '')}">`) + fld('時刻（任意）', `<input id="aeTm" type="time" value="${esc(p.tm || '')}">`) + fld('メモ（任意）', `<input id="aeNote" type="text" maxlength="60" value="${esc(p.note || '')}">`);
+  else if (p.kind === 'exam') body = fld('テスト日（考査日）', `<input id="aeDate" type="date" value="${esc(p.date || '')}">`);
+  else body = fld('課題の名前', `<input id="aeTitle" type="text" maxlength="60" value="${esc(p.title || '')}">`)
+    + (p.tk === 'pg' ? fld('ページ範囲', `<div class="admrow"><input id="aeFrom" type="number" inputmode="numeric" min="1" max="9999" value="${esc(p.start || '')}" style="width:110px"><span>〜</span><input id="aeTo" type="number" inputmode="numeric" min="1" max="9999" value="${esc(p.end || '')}" style="width:110px"></div>`) : '')
+    + (p.tk === 'url' ? fld('URL', `<input id="aeUrl" type="url" inputmode="url" value="${esc(p.url || '')}">`) : '')
+    + fld('提出期限', `<input id="aeDue" type="date" value="${esc(p.due || '')}">`)
+    + `<label class="setrow"><span class="t">必須にする</span><span class="sw2"><input type="checkbox" id="aeReq" ${p.req ? 'checked' : ''}><span class="tr"><span class="th">${ms('check')}</span></span></span></label>`
+    + fld('メモ', `<textarea id="aeNote" maxlength="300" rows="3">${esc(p.note || '')}</textarea>`);
+  openDlg(`<h2>${ms('edit')}送った内容を直す</h2><p class="muted" style="font-weight:500;margin:-6px 0 12px;line-height:1.7">教科（${esc(p.sub || '')}）と種類は、変えられません。直すと、届いている生徒の画面にも反映されます。</p>${body}<div class="dact"><button type="button" class="btn text" data-act="close">やめる</button><span class="sp"></span><button type="button" class="btn" data-act="admeditgo" data-id="${esc(id)}">${ms('save')}直して反映する</button></div>`);
+  dlg.dataset.k = 'admedit';
+}
+async function admEditSave(id) {
+  const x = (S.admSent || []).find(v => v.id === id); if (!x || !x.p || x.cx) return toast('この送信は、直せません');
+  if (!CLOUD.fb || !CLOUD.user || !adminOn()) return toast('ログインしてください');
+  const v = k => ((document.getElementById(k) || {}).value || '').trim(), p = { ...x.p };
+  let body = {};
+  if (p.kind === 'event') {
+    const title = v('aeTitle').slice(0, 40); if (!title) return toast('予定の名前を入れてください');
+    if (!isRealDate(v('aeDate'))) return toast('日付を入れてください');
+    body = { title, date: v('aeDate'), tm: /^\d{2}:\d{2}$/.test(v('aeTm')) ? v('aeTm') : '', note: v('aeNote').slice(0, 60) };
+  } else if (p.kind === 'exam') {
+    if (!isRealDate(v('aeDate'))) return toast('テスト日を入れてください');
+    body = { date: v('aeDate') };
+  } else {
+    const title = v('aeTitle').slice(0, 60); if (!title) return toast('課題の名前を入れてください');
+    body = { title, req: !!(document.getElementById('aeReq') || {}).checked, due: isRealDate(v('aeDue')) ? v('aeDue') : '', note: v('aeNote').slice(0, 300) };
+    if (p.tk === 'pg') { const s0 = parseInt(v('aeFrom'), 10), e0 = parseInt(v('aeTo'), 10); if (!(s0 >= 1 && e0 >= s0)) return toast('ページ範囲を正しく入れてください'); body.start = s0; body.end = e0; }
+    if (p.tk === 'url') { const u = v('aeUrl'); if (!/^https?:\/\/\S+$/i.test(u)) return toast('URLは https:// から入れてください'); body.url = u.slice(0, 500); }
+  }
+  body.ed = Date.now();
+  try {
+    const n = await admSentWrite(x, body);
+    const total = x.to === 'all' ? 1 : x.to.length;
+    if (!n) return toast('直せませんでした。ルールの公開を確かめてください');
+    Object.assign(p, body); delete p.ed; x.p = p; x.ed = body.ed;
+    x.label = String(p.kind === 'event' ? `予定：${p.title}` : p.kind === 'exam' ? `考査日：${p.date}` : `課題：${p.sub}・${p.title}`).slice(0, 80);
+    save(); closeDlg(); render();
+    toast(n === total ? '直して反映しました' : `${n}人には反映できました（${total - n}人には届いていません。もう一度押してください）`);
+  } catch (e) { toast('直せませんでした。ルールの公開を確かめてください'); }
+}
+
 async function admSentWrite(x, body) {
   const { fs, db } = CLOUD.fb;
   const refs = x.to === 'all' ? [fs.doc(db, 'assignAll', x.id)] : x.to.map(u => fs.doc(db, 'assignUser', u, 'items', x.id));
@@ -5339,6 +5413,7 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.7.1', d: '2026/11/30 15:00', t: 'アップデート画面の作り直し・単語帳の最新の取り込みを直す', n: ['システム アップデートの画面を、Androidの更新画面のように作り直しました（中央に更新の内容、下に大きなボタン）', '新しい版を入れる前に、その版の更新内容を読めるようにしました', 'アップデートのあとに「新しくなった点」を出さないようにしました（更新履歴から見られます）', '単語帳の「最新を取り込む」で、相手が追加したカードが出ないことがある問題を直しました（共有の内容が、自動で新しくなります）'] },
   { v: '18.7.0', d: '2026/11/30 12:00', t: 'English Tetrisの見た目と、人気のツール', n: ['English Tetrisのアイコンを、クロスワードのマークに変えました', '人気のツールに、English Tetrisを入れました（単語帳は、人気から外しました）', 'English Tetrisの画面を、金色と夜空の見た目で豪華にしました'] },
   { v: '18.6.0', d: '2026/11/29 19:30', t: '動きの安定化・English Tetrisの友達ランキング', n: ['「戻す」ボタンが、ゲームを閉じたあとも画面の右上に残ってしまう不具合を直しました', 'English Tetrisのスコアランキングで、友達との比較をステージごと（Stage 1〜4）に見られるようにしました', '教科を追加するとき、ボタンを続けて押すと同じ教科が増えてしまう不具合を直しました', '教科の名前は、20文字までで保存されるようにしました', 'ゲームの全画面や画面の切り替えを、安定して動くように直しました'] },
   { v: '18.5.9', d: '2026/11/29 19:00', t: 'English Tetrisのスコアランキング', n: ['English Tetrisのスコアランキングを、友達とのランキングだけにしました（ステージごとのタブはなくなりました）', '友達は、いちばん高い点数の1行で並びます'] },
@@ -6322,7 +6397,7 @@ const SET_ITEMS = {
   ],
   info: [
     { id: 'ver', t: 'バージョン', s: '使い方・更新履歴', ic: 'info', body: () => `<div class="card"><div class="setrow"><span class="ric">${ms('info')}</span><span class="t">アプリのバージョン<small data-ytk style="display:block;width:fit-content;padding:8px 24px 8px 0;margin:-8px 0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation">v${verTxt(APP_VERSION)}</small></span></div>${setLnk('guide', 'help', '使い方', '機能と操作のしかた')}${setLnk('chlog', 'history', '更新履歴', 'これまでの変更内容')}</div>` },
-    { id: 'upd', t: 'システム アップデート', s: '更新の確認・自動更新・ベータ版', ic: 'system_update', noIll: true, body: () => { const [, ti, su] = updInfo(), av = UPD.state === 'available'; return `${updHero(av)}<h2 class="upd-h">${ti}</h2><p class="upd-p">${su}</p><div class="card"><button type="button" class="setrow setlnk" data-act="upd"><span class="t">${av ? 'アップデートをダウンロード' : 'アップデートを確認'}<small>${av ? '新しい版があります' : '最新かどうかを確かめます'}</small></span>${ms(av ? 'download' : 'refresh')}</button><div class="setrow"><span class="t">アプリのバージョン<small>v${verTxt(APP_VERSION)}</small></span></div></div><div class="card">${swRow('autoUpd', 'アップデートを自動で行う', '新しい版が見つかると、確認なしで自動的に更新します（タイマーの途中なら、終わってから）')}${swRow('noWhatsNew', 'アップデート後の更新内容を出さない', 'オンにすると、アップデートしたあとに「何が変わったか」の案内を出しません（更新の確認の画面からも変えられます）')}</div>${betaRowHtml()}`; } },
+    { id: 'upd', t: 'システム アップデート', s: '更新の確認・自動更新・ベータ版', ic: 'system_update', noIll: true, body: () => updBodyHtml() },
     { id: 'diag', t: '動作と診断', s: '動作の状態を確かめます', ic: 'troubleshoot', act: 'diag' },
   ],
 };
@@ -7559,6 +7634,29 @@ async function shStart(d, upd) {
     SHD.deck = d.id; shCodeDlg(d, !upd); if (upd) toast('共有の内容を更新しました');
   } catch (e) { shFail(e); }
 }
+// 共有中の単語帳：カードを変えると、共有の内容も自動で新しくします（相手が「最新を取り込む」を押したときに、いつも新しいものが届くように）
+var SHA = { t: 0, busy: false };
+function shAutoSoon() {
+  if (!CLOUD.user || !CLOUD.fb || !(S.decks || []).some(d => d.share)) return;
+  clearTimeout(SHA.t); SHA.t = setTimeout(shAutoRun, 4000);
+}
+async function shAutoRun() {
+  if (SHA.busy || !CLOUD.user || !CLOUD.fb) return; SHA.busy = true;
+  try {
+    const { fs, db } = CLOUD.fb;
+    for (const d of (S.decks || []).filter(x => x.share)) {
+      const cards = S.cards.filter(c => c.d === d.id).sort((a, b) => a.n - b.n).map(c => ({ f: c.f, b: c.b, ...(c.hint ? { h: c.hint } : {}) }));
+      if (!cards.length) continue;
+      const json = JSON.stringify(cards); if (new Blob([json]).size > 850000) continue;
+      const ref = fs.doc(db, 'shares', d.share), sn = await fs.getDoc(ref);
+      if (!sn.exists()) continue;                        // 共有をやめたあとは、作り直さない
+      const x = sn.data() || {};
+      if (x.owner !== CLOUD.user.uid || x.json === json) continue;
+      await fs.setDoc(ref, { owner: CLOUD.user.uid, name: d.name, hue: +d.hue || 0, n: cards.length, json, mt: Date.now() });
+    }
+  } catch (e) { } finally { SHA.busy = false; }
+}
+
 async function shStop(d) {
   if (!CLOUD.fb) return toast('同期サービスに接続できません');
   const { fs, db } = CLOUD.fb, ref = fs.doc(db, 'shares', d.share);
@@ -7584,7 +7682,7 @@ async function shLook(raw, pull) {
 function shPreview(x) {
   const ex = (S.decks || []).find(d => d.from === x.code), have = new Set(ex ? S.cards.filter(c => c.d === ex.id).map(wcKey) : []), fresh = x.cards.filter(c => !have.has(wcKey(c))).length;
   const smp = x.cards.slice(0, 3).map(c => `<li>${esc(c.f)}<span class="muted"> → ${esc(c.b)}</span></li>`).join('');
-  openDlg(`<h2>${ms('download')}「${esc(x.name)}」を取り込みますか？</h2><p class="muted" style="margin:-6px 0 10px;line-height:1.7">カードは ${x.cards.length}枚です。${ex ? `すでに取り込んだ単語帳「${esc(ex.name)}」があります（新しいカード ${fresh}枚）。「追加する」は新しいカードだけを足し、「置き換える」は中身を共有元と同じにします（覚えた印は、同じカードなら残ります）。` : '新しい単語帳として、追加します。'}</p><ul class="sh-smp">${smp}</ul>
+  openDlg(`<h2>${ms('download')}「${esc(x.name)}」を取り込みますか？</h2><p class="muted" style="margin:-6px 0 10px;line-height:1.7">カードは ${x.cards.length}枚です。${ex && !fresh ? `新しいカードは、まだありません（共有の最終更新：${x.mt ? new Date(x.mt).toLocaleString('ja-JP') : '不明'}）。相手が共有を更新すると、新しいカードが届きます。` : ''}${ex ? `すでに取り込んだ単語帳「${esc(ex.name)}」があります（新しいカード ${fresh}枚）。「追加する」は新しいカードだけを足し、「置き換える」は中身を共有元と同じにします（覚えた印は、同じカードなら残ります）。` : '新しい単語帳として、追加します。'}</p><ul class="sh-smp">${smp}</ul>
   <div class="dact" style="flex-wrap:wrap;gap:10px"><button type="button" class="btn text" data-act="close">やめる</button><span class="sp"></span>${ex ? `<button type="button" class="btn tonal" id="shr">置き換える</button><button type="button" class="btn" id="sha" ${fresh ? '' : 'disabled'}>${ms('add')}追加する</button>` : `<button type="button" class="btn" id="shn">${ms('download')}取り込む</button>`}</div>`);
   const go = (mode) => { closeDlg(); undoable(`「${x.name}」を取り込みました`, () => shApply(x, mode, ex)); airFx(`「${x.name}」を受け取りました`, `カード ${x.cards.length}枚`, 'style'); };
   if (ex) { $('#shr').onclick = () => go('rep'); $('#sha').onclick = () => go('add'); } else $('#shn').onclick = () => go('new');
@@ -14742,25 +14840,62 @@ document.addEventListener('change', e => {
   else if (t.dataset && t.dataset.un) { UN[t.dataset.un] = +t.value; render(); }
   else if (t.id === 'rstxt') { S.sheet = t.value; save(); }
 });
-function updHtml() {
-  const [ic, ti, su] = updInfo(), st = UPD.state, busy = st === 'installing' || st === 'checking', av = st === 'available';
-  const tone = st === 'error' ? 'err' : (av || st === 'latest') ? 'ok' : '';
+// システム アップデートの画面（Androidのシステム アップデートのように。上に更新のアイコン、中央に内容、下に大きなボタン）
+// 設定の中の項目と、更新のお知らせの画面（ダイアログ）の両方で、この同じ中身を使います
+function updBodyHtml() {
+  const [ic, ti, su] = updInfo(), st = UPD.state, busy = st === 'installing' || st === 'checking', av = st === 'available', err = st === 'error';
   const pct = st === 'installing' ? 100 : (UPD.prog == null ? 0 : UPD.prog);
   const known = st === 'installing' || UPD.prog != null;
-  const wave = busy ? `<div class="ux-lin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="更新の進み具合"><i style="width:${pct}%"></i></div><p class="ux-pct">${st === 'installing' ? '準備ができました。再読み込みします…' : (known ? '更新ファイルを取得中' : '更新の有無を確認しています…')}${known ? `　${pct}%` : ''}</p>` : '';
-  const chip = av && UPD.next ? `<span class="ux-chip">${ms('new_releases')}v${verTxt(APP_VERSION)} → v${UPD.next}</span>` : (busy || av ? '' : `<span class="ux-ver">v${verTxt(APP_VERSION)}</span>`);
-  const btns = av
-    ? `<button class="ux-btn p" data-act="reload">${ms('download')}今すぐ更新</button><button class="ux-btn x" data-act="chlog">${ms('history')}更新履歴</button>${betaUpdBtn()}<button class="ux-btn x" data-act="close">あとで</button>`
-    : `<button class="ux-btn t" data-act="updchk" ${busy ? 'disabled' : ''}>${ms('refresh')}更新を確認</button><button class="ux-btn x" data-act="chlog">${ms('history')}更新履歴を見る</button>${betaUpdBtn()}<button class="ux-btn x" data-act="wnoff">${ms(S.set && S.set.noWhatsNew ? 'notifications_active' : 'notifications_off')}${S.set && S.set.noWhatsNew ? '更新内容を出す' : '更新内容を出さない'}</button>${busy ? '' : `<button class="ux-btn x" data-act="hardrefresh">${ms('cleaning_services')}うまく更新されないとき</button>`}<button class="ux-btn x" data-act="close">閉じる</button>`;
-  return `<div class="ux" role="status" aria-live="polite">
-    <div class="ux-top"><img src="icon-192.png" alt="" width="32" height="32"><span>考査課題マネージャー</span></div>
-    <div class="ux-hero ${tone} ${busy ? 'busy' : ''}">${ms(ic, '', 'font-size:76px')}</div>
-    <h2 class="ux-h">${esc(ti)}</h2>
-    ${su ? `<p class="ux-p">${esc(su)}</p>` : ''}
-    ${chip}${wave}${updErrHtml()}
-    <div class="ux-btns">${btns}</div>
+  const wave = busy ? `<div class="ux-lin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="更新の進み具合"><i style="width:${pct}%"></i></div><p class="upd2-pct">${st === 'installing' ? '準備ができました。再読み込みします…' : (known ? `更新ファイルを取得中　${pct}%` : '更新の有無を確認しています…')}</p>` : '';
+  const sub = av && UPD.next ? `v${verTxt(UPD.next)} が利用できます。更新すると、アプリが再読み込みされます。入力済みのデータは消えません。` : (st === 'latest' ? `現在のバージョン v${verTxt(APP_VERSION)}・${updTime()}` : su);
+  const cta = av
+    ? `<button type="button" class="upd2-cta" data-act="reload">${ms('download')}ダウンロードしてインストール</button>`
+    : `<button type="button" class="upd2-cta" data-act="updchk" ${busy ? 'disabled' : ''}>${ms(busy ? 'progress_activity' : 'refresh')}${busy ? '確認しています…' : 'アップデートを確認'}</button>`;
+  return `<div class="upd2" role="status" aria-live="polite">
+    <button type="button" class="upd2-more" data-act="updmenu" aria-label="その他の操作" aria-expanded="${UPD.menu ? 'true' : 'false'}">${ms('more_vert')}</button>
+    ${UPD.menu ? updMenuHtml() : ''}
+    <div class="upd2-ico ${err ? 'error' : ''} ${busy ? 'busy' : ''}">${ms(err ? 'error' : (busy ? 'autorenew' : 'system_update'), '', 'font-size:64px')}</div>
+    <h2 class="upd2-h">${esc(ti)}</h2>
+    <p class="upd2-sub">${esc(sub)}</p>
+    ${wave}${updErrHtml()}
+    ${av ? updNewsHtml() : (st === 'latest' || st === 'idle' ? updCurNewsHtml() : '')}
+    <div class="upd2-foot">
+      <button type="button" class="upd2-hist" data-act="chlog">${ms('history')}更新履歴</button>
+      ${cta}
+      ${dlg.open && dlg.dataset.k === 'upd' ? '<button type="button" class="upd2-hist" data-act="close">閉じる</button>' : ''}
+    </div>
   </div>`;
 }
+function updMenuHtml() {
+  const items = [];
+  if (IS_BETA) items.push(`<button type="button" data-act="betaback">${ms('undo')}正式版に戻る</button>`);
+  else if (BETA_OK) items.push(`<button type="button" data-act="betago">${ms('science')}ベータ版を使う</button>`);
+  else if (adminOn()) items.push(`<span class="upd2-mi">${ms('science')}${esc(betaStatusTxt())}</span>`);
+  items.push(`<button type="button" data-act="updauto">${ms(autoUpdOn() ? 'toggle_on' : 'toggle_off')}アップデートを自動で行う</button>`);
+  if (UPD.state !== 'installing' && UPD.state !== 'checking') items.push(`<button type="button" data-act="hardrefresh">${ms('cleaning_services')}うまく更新されないとき</button>`);
+  return `<div class="upd2-menu" role="menu">${items.join('')}</div>`;
+}
+// 更新の内容の札（この版：いま開いている版の、いちばん新しい更新）
+function updNewsCard(e, title) {
+  if (!e) return '';
+  const lines = (e.n || []).slice(0, 6).map(x => `<li>${esc(x)}</li>`).join('');
+  return `<div class="upd2-news"><b>${esc(title)}</b><small>v${esc(verTxt(e.v))}・${esc(e.t || '')}</small>${lines ? `<ul>${lines}</ul>` : ''}</div>`;
+}
+function updCurNewsHtml() { return updNewsCard(changelogList()[0], 'いまの版の更新内容'); }
+// 新しい版の更新内容：配信されている版の updates.json（リリースのときに作る）から。読めないときは、その旨を出します
+function updNewsHtml() {
+  if (UPD.news == null) { updNewsLoad(); return '<div class="upd2-news"><b>新しい版の更新内容</b><small>読み込んでいます…</small></div>'; }
+  if (!UPD.news.length) return '<div class="upd2-news"><b>新しい版の更新内容</b><small>まだ、読み込めませんでした。アップデートすると、新しくなった点を確かめられます。</small></div>';
+  return updNewsCard(UPD.news[0], '新しい版の更新内容');
+}
+function updNewsLoad() {
+  if (UPD.newsBusy || UPD.news != null) return;
+  UPD.newsBusy = true;
+  const url = new URL('updates.json', location.href); url.searchParams.set('t', String(Date.now()));
+  fetch(url.href, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { UPD.news = Array.isArray(j) ? j.filter(x => x && x.v) : []; })
+    .catch(() => { UPD.news = []; }).finally(() => { UPD.newsBusy = false; updRefresh(); });
+}
+function updHtml() { return updBodyHtml(); }
 function updDlg() {
   openDlg(updHtml()); dlg.dataset.k = 'upd'; if (UPD.state === 'idle') checkUpdate();
   // 開くたびに、ベータ版に登録されているかを確かめ直す（登録したあとでも、再読み込みせずに使えるように）
@@ -16436,7 +16571,7 @@ try {
   if (seen !== APP_VERSION) { localStorage.setItem(KEY, APP_VERSION);
     if (!switching && last && verCmp(APP_VERSION, last) > 0) {
       const rel = APP_VERSION === RELEASE_VER;
-      if (rel || !(S.set && S.set.noWhatsNew)) showWhenFree(() => whatsNewDlg(last, rel), 1100);
+      if (rel) showWhenFree(() => whatsNewDlg(last, rel), 1100);
     }
   }
 } catch (e) { }
@@ -16686,13 +16821,34 @@ function asgReply(rec, text) {
   t.note = (base ? base + '\n' : '') + '【先生の返信】' + text;
   t.note = t.note.slice(0, 300);
 }
+// 先生が直した課題・予定・考査日を、届いているものに反映する（進み具合があるときは、ページ・種類は変えない）
+function asgEdit(a, rec) {
+  if (rec.k === 'task') {
+    const t = S.tasks.find(x => x.id === rec.id); if (!t) return;
+    if (a.title) t.title = String(a.title).slice(0, 60);
+    t.req = !!a.req; t.due = ASG_ISO.test(a.due || '') ? a.due : ''; t.note = String(a.note || '').slice(0, 300);
+    if (!t.done) {
+      const tk = ['pg', 'chk', 'url'].includes(a.tk) ? a.tk : 'chk';
+      if (tk === 'pg') { const st = Math.max(1, parseInt(a.start, 10) || 1), en = Math.max(st, parseInt(a.end, 10) || st); t.start = st; t.total = en - st + 1; }
+      else t.total = 1;
+      t.kind = tk; t.segs = null; t.items = null;
+      t.url = tk === 'url' && /^https?:\/\//i.test(a.url || '') ? String(a.url).slice(0, 500) : '';
+    }
+  } else if (rec.k === 'ev') {
+    const ev = evAll().find(x => x.id === rec.id); if (!ev) return;
+    ev.t = String(a.title || '').slice(0, 40); if (ASG_ISO.test(a.date || '')) ev.d = a.date; ev.tm = a.tm || ''; ev.note = String(a.note || '').slice(0, 60);
+  } else if (rec.k === 'exam') {
+    const sj = subjects().find(x => x.id === rec.sid); if (sj && ASG_ISO.test(a.date || '')) sj.exam = a.date;
+  }
+}
+
 function asgApply() {
   if (!CLOUD.user || !S || CLOUD.first || CLOUD.hold) return;
   const seen = new Set(Array.isArray(S.asgDone) ? S.asgDone : []);
   S.asgRec = S.asgRec && typeof S.asgRec === 'object' ? S.asgRec : {};
   S.asgRep = S.asgRep && typeof S.asgRep === 'object' ? S.asgRep : {};
   const all = [...ASG.all, ...ASG.mine].filter(a => a && a.id);
-  let n = 0, c = 0, r = 0;
+  let n = 0, c = 0, r = 0, e = 0;
   for (const a of all) {
     if (seen.has(a.id)) continue;
     seen.add(a.id);
@@ -16706,13 +16862,19 @@ function asgApply() {
     try { notiAdd({ k: 'asgx:' + a.id, icon: 'assignment', text: '先生が、課題・予定を取り消しました', sub: String(a.title || a.date || '').slice(0, 40) }); } catch (e) { }
   }
   for (const a of all) {
+    const rec = S.asgRec[a.id];
+    if (!rec || a.cancel || !a.ed || (rec.ed || 0) >= a.ed) continue;
+    rec.ed = a.ed; asgEdit(a, rec); e++;
+    try { notiAdd({ k: 'asgu:' + a.id + ':' + a.ed, icon: 'edit', text: '先生が、届いた課題・予定を直しました', sub: String(a.title || a.date || '').slice(0, 40) }); } catch (x) { }
+  }
+  for (const a of all) {
     if (!a.reply || !a.rt || a.cancel || S.asgRep[a.id] === a.rt) continue;
     S.asgRep[a.id] = a.rt; r++;
     const rec = S.asgRec[a.id];
     if (rec && rec.k === 'task') asgReply(rec, String(a.reply).slice(0, 200));
     try { notiAdd({ k: 'asgr:' + a.id + ':' + a.rt, icon: 'chat', text: '先生から返信が届きました', sub: String(a.reply).slice(0, 80) }); } catch (e) { }
   }
-  if (!(n || c || r)) return;
+  if (!(n || c || r || e)) return;
   S.asgDone = [...seen].slice(-300);
   const ks = Object.keys(S.asgRec); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach(k => delete S.asgRec[k]);
   const kr = Object.keys(S.asgRep); if (kr.length > 300) kr.slice(0, kr.length - 300).forEach(k => delete S.asgRep[k]);
@@ -16720,7 +16882,8 @@ function asgApply() {
   if (n) toast(`先生から ${n} 件届きました`);
   if (c) toast('先生が、届いた課題・予定を取り消しました');
   if (r) toast('先生から返信が届きました');
-  if ((n || c || r) && !dlg.open && ui.tab !== 'settings') render();
+  if (e) toast('先生が、届いた課題・予定を直しました');
+  if ((n || c || r || e) && !dlg.open && ui.tab !== 'settings') render();
 }
 // 送る前に、いまのデータを同期する（送信のたびに、先に同期してから送る）
 async function admSyncFirst() {
@@ -18021,6 +18184,12 @@ Object.assign(ACT, {
   setlabheat() { ACT.labheat(); render(); },
   setlabreset() { confirmDlg('発見した物質の記録を消しますか？', '元素ラボで見つけた物質の一覧が、すべて消えます。', '消す', () => { LAB.found.clear(); labSaveFound(); render(); toast('記録を消しました'); }); },
 });
+Object.assign(ACT, {
+  updmenu() { UPD.menu = !UPD.menu; updRefresh(); },
+  updauto() { S.set = S.set || {}; S.set.autoUpd = !S.set.autoUpd; UPD.menu = false; save(); toast(S.set.autoUpd ? 'アップデートを自動で行うようにしました' : 'アップデートは、確認してから行うようにしました'); updRefresh(); },
+});
+document.addEventListener('click', e => { if (UPD.menu && !(e.target.closest && e.target.closest('.upd2-more,.upd2-menu'))) { UPD.menu = false; updRefresh(); } }, true);
+Object.assign(ACT, { admedit(id) { admEditOpen(id); }, admeditgo(id) { admEditSave(id); } });
 Object.assign(ACT, { admopen() { admOpen(); }, admlist() { admList(); }, admview(id) { admView(id); }, admlv() { admLvSet(); }, admlvreset() { admLvReset(); }, guarduse() { guardUse(); }, wcpat() { wcPatOpen(); }, wcpatset(id) { wcPatSet(id); } });
 Object.assign(ACT, {
   admtab(id) { ui.adm = ADM_TABS.some(x => x[0] === id) ? id : 'stu'; if (ui.adm !== 'stu') ui.admStu = ''; render(); },
