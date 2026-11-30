@@ -4082,8 +4082,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.7.1'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.7.1';
+const RELEASE_VER = '18.8.0'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.8.0';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -5413,6 +5413,13 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.8.0', d: '2026/11/30 18:00', t: 'English Tetrisの単語帳クイズ・軽量モード・回転方向・実績', n: [
+    '英語テトリスで、単語帳の単語の4択クイズに挑戦できるようになりました（設定の「出題」で選べます）',
+    '単語帳モードは、ランキングには載りません。「英語クイズ」を選べば、今までどおりランキングにも載ります',
+    '英語テトリスに「軽量モード」を追加しました（重い端末でも動きやすいように、演出を減らします）',
+    '英語テトリスの設定で、回転方向を「時計回り」か「反時計回り」から選べるようになりました',
+    '英語テトリスに実績を40個追加しました（タイトル画面の「実績」から見られます。達成すると、画面の上にお知らせが出ます）',
+  ] },
   { v: '18.7.1', d: '2026/11/30 15:00', t: 'アップデート画面の作り直し・単語帳の最新の取り込みを直す', n: ['システム アップデートの画面を、Androidの更新画面のように作り直しました（中央に更新の内容、下に大きなボタン）', '新しい版を入れる前に、その版の更新内容を読めるようにしました', 'アップデートのあとに「新しくなった点」を出さないようにしました（更新履歴から見られます）', '単語帳の「最新を取り込む」で、相手が追加したカードが出ないことがある問題を直しました（共有の内容が、自動で新しくなります）'] },
   { v: '18.7.0', d: '2026/11/30 12:00', t: 'English Tetrisの見た目と、人気のツール', n: ['English Tetrisのアイコンを、クロスワードのマークに変えました', '人気のツールに、English Tetrisを入れました（単語帳は、人気から外しました）', 'English Tetrisの画面を、金色と夜空の見た目で豪華にしました'] },
   { v: '18.6.0', d: '2026/11/29 19:30', t: '動きの安定化・English Tetrisの友達ランキング', n: ['「戻す」ボタンが、ゲームを閉じたあとも画面の右上に残ってしまう不具合を直しました', 'English Tetrisのスコアランキングで、友達との比較をステージごと（Stage 1〜4）に見られるようにしました', '教科を追加するとき、ボタンを続けて押すと同じ教科が増えてしまう不具合を直しました', '教科の名前は、20文字までで保存されるようにしました', 'ゲームの全画面や画面の切り替えを、安定して動くように直しました'] },
@@ -19391,6 +19398,26 @@ function ttPostFriends() {
   const msg = !CLOUD.user ? 'Googleログインすると、友達と比べられます' : ((TT_RANK.rows && TT_RANK.rows.length) ? '' : '友達のスコアがまだありません。「進み具合を友達に見せる」をオンにすると、ここに並びます');
   try { fr.contentWindow.postMessage({ type: 'kosa-tetris-friends', rows: ttRows(), msg }, '*'); } catch (x) { }
 }
+// 単語帳の単語を、英語テトリス（単語帳の4択）に渡す。英語と日本語が1枚ずつのカードだけ使う
+function ttWordsList() {
+  const isJa = (x) => /[ぁ-んァ-ヶ一-龠]/.test(x);
+  const isEn = (x) => /[A-Za-z]/.test(x) && !/[^\x20-\x7e\u2019'\-\s.,!?()\/&:;"]/.test(x);
+  const out = [], seen = new Set();
+  (S.cards || []).forEach(c => {
+    const f = String(c.f || '').trim(), b = String(c.b || '').trim();
+    let en = '', ja = '';
+    if (isEn(f) && isJa(b)) { en = f; ja = b; } else if (isEn(b) && isJa(f)) { en = b; ja = f; } else return;
+    const k = en.toLowerCase();
+    if (seen.has(k) || out.length >= 400) return;
+    seen.add(k);
+    out.push({ en: en.slice(0, 60), ja: ja.slice(0, 60) });
+  });
+  return out;
+}
+function ttPostWords() {
+  const fr = document.querySelector('#ttframe iframe'); if (!fr || !fr.contentWindow) return;
+  try { fr.contentWindow.postMessage({ type: 'kosa-tetris-words', words: ttWordsList() }, '*'); } catch (x) { }
+}
 // 友達の点数は、ゲームの「スコアランキング」（FRIENDSのタブ）に出す。ツールの画面には出さない
 function ttRankRedraw() { ttPostFriends(); }
 async function ttRankLoad(force) {
@@ -19412,6 +19439,7 @@ window.addEventListener('message', e => {
   const fr = document.querySelector('#ttframe iframe'); if (!fr || e.source !== fr.contentWindow) return;
   if (d.type === 'kosa-tetris-ready') { ttPostFriends(); return; }
   if (d.type === 'kosa-tetris-want-friends') { ttRankLoad(true); return; }
+  if (d.type === 'kosa-tetris-want-words') { ttPostWords(); return; }
   if (d.type !== 'kosa-tetris') return;
   const score = Math.max(0, Math.min(TT_CAP, Math.floor(Number(d.score) || 0)));
   const lines = Math.max(0, Math.min(100000, Math.floor(Number(d.lines) || 0)));
