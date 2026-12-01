@@ -3975,6 +3975,48 @@ body.ai-full #axw .gm-main{height:100%;min-height:0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sh-chip.on,:root:not([data-theme="light"]) .sh-seal{background:color-mix(in srgb,var(--c,var(--vermil)) 45%,#fff);color:#1a1410}}
 :root[data-theme="dark"] .sh-q input::placeholder{color:#b8ae9c;opacity:1}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sh-q input::placeholder{color:#b8ae9c;opacity:1}}
+
+/* ===== 18.8.1：スマホのタブバー（下へ下げ、選んだタブを楕円で囲んで滑らかに移動）・ホームの整理・背景の隙間・iPadの集中タイマー・AIの余白と背景・設定 ===== */
+#nav .nind{display:none}
+html{background-color:var(--bg)}
+/* 引っぱったとき（上・左右の端）も背景が途切れないように、背景を少しはみ出させる */
+#hbg,html[data-vol] body::before,html[data-tid=matcha]:not([data-hbg]) body::before{inset:-12% -8%}
+@media (max-width:699px){
+  html:not([data-nav=bottom]) body.set-full #nav{border-radius:36px!important}
+  #nav{bottom:calc(env(safe-area-inset-bottom,0px) * .4 + 12px)!important;left:12px!important;right:12px!important;padding:6px!important;border-radius:36px!important}
+  #nav .nind{display:block;position:absolute;z-index:0;left:0;top:6px;bottom:6px;height:auto;border-radius:30px;background:var(--pc);pointer-events:none;transition:transform .55s var(--spring),width .42s var(--smooth),opacity .25s var(--smooth)}
+  html[data-vol] #nav .nind{background:linear-gradient(135deg,#ffb347,#ff5a1f 60%,#b82c0a);box-shadow:0 0 14px rgba(255,100,30,.55)}
+  html[data-tid=matcha] #nav .nind{background:#6f9a3a}
+  #nav .ni{position:relative;z-index:1;flex:1 1 0!important;min-width:0;height:100%;justify-content:center;gap:3px;border-radius:30px}
+  #nav .ni .pw{position:static;display:block;width:auto!important;height:auto!important;margin:0}
+  #nav .ni .pill,html[data-vol] #nav .ni.on .pill,html[data-tid=matcha] #nav .ni.on .pill{position:static!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;color:inherit!important;border-radius:0!important;overflow:visible!important;transform:none!important}
+  #nav .ni.on{color:var(--on-pc)!important}
+  html[data-vol] #nav .ni.on{color:#fff8ee!important}
+  html[data-tid=matcha] #nav .ni.on{color:#fff!important}
+  #nav .ni .nl{font-size:.72rem!important}
+  #nav .ni.on .nl{font-weight:700}
+  /* 設定の画面：タブバーの四角をやめ、スマホでも丸く */
+  html:not([data-nav=bottom]) body.set-full #nav .nind{border-radius:30px}
+  /* ホーム：上の部分を詰めて、コンパクトに */
+  .greet{gap:8px 10px!important}
+  .greet h1{font-size:1.5rem!important;line-height:1.2!important}
+  .greet h1.tip{font-size:.95rem!important;line-height:1.4!important}
+  .greet .pillchip{height:34px!important;padding:0 12px!important;font-size:.8rem!important}
+  /* AIに質問：上の余白を減らし、タブバーの後ろまで背景をつける */
+  body.ai-full #main{top:0!important;bottom:0!important;padding-bottom:0!important}
+  body.ai-full #axw.gm{height:100%!important;max-height:none!important}
+  body.ai-full #axw .gm-top{padding-top:calc(env(safe-area-inset-top,0px) + 6px)!important;padding-bottom:4px!important}
+  body.ai-full #axw .gm-main{padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px) * .4 + 24px)}
+  /* 設定：行を少し詰めて、スマホで窮屈にならないように */
+  .set-cat{min-height:64px!important;padding:8px 12px 8px 10px!important;gap:12px!important}
+  .set-cat.on{border-radius:32px}
+  .set-page .srow{padding:10px 14px}
+  .set-page.set-det .srow{min-height:60px!important;padding:10px 14px!important}
+}
+/* 集中タイマー（iPad）：円と、中の動く形を大きく */
+@media (min-width:700px){
+  .focus .f-ring,#focus .f-ring{--rs:min(84vw,max(220px,calc(100vh - 380px)),820px)!important;width:var(--rs)!important}
+}
 </style>
 </head>
 
@@ -4082,8 +4124,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.8.0'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.8.0';
+const RELEASE_VER = '18.8.1'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.8.1';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -5205,8 +5247,22 @@ function renderNav() {
   const cur = navCur();
   const nav = $('#nav'); if (nav.parentElement !== document.body) document.body.appendChild(nav); nav.classList.toggle('many', items.length > 8);
   const navFresh = NAVL.last !== cur; NAVL.last = cur;
-  nav.innerHTML = items.map(id => { const [l, i] = navInfo(id); const on = cur === id, b = id === 'home' && bt; return `<button class="ni ${on ? 'on' : ''} ${on && navFresh ? 'fresh' : ''}" data-act="tab" data-id="${id}" title="${l}" aria-label="${l}${b ? `（${bt}）` : ''}" ${on ? 'aria-current="page"' : ''}><span class="pw"><span class="pill">${i === 'auto_awesome' ? gem(24, false) : ms(i)}</span>${b ? `<b class="nbadge ${bhot ? 'hot' : ''}">${bt}</b>` : ''}${id === 'ai' && !aiOpened() ? '<b class=\"nbadge new\">New</b>' : ''}</span><span class="nl">${l}</span></button>`; }).join('') + (isPhoneUI() ? '' : notiNavBtn());
-  kbSync(); navFit();
+  nav.querySelectorAll(':scope > .ni').forEach(n => n.remove());
+  nav.insertAdjacentHTML('beforeend', items.map(id => { const [l, i] = navInfo(id); const on = cur === id, b = id === 'home' && bt; return `<button class="ni ${on ? 'on' : ''} ${on && navFresh ? 'fresh' : ''}" data-act="tab" data-id="${id}" title="${l}" aria-label="${l}${b ? `（${bt}）` : ''}" ${on ? 'aria-current="page"' : ''}><span class="pw"><span class="pill">${i === 'auto_awesome' ? gem(24, false) : ms(i)}</span>${b ? `<b class="nbadge ${bhot ? 'hot' : ''}">${bt}</b>` : ''}${id === 'ai' && !aiOpened() ? '<b class=\"nbadge new\">New</b>' : ''}</span><span class="nl">${l}</span></button>`; }).join('') + (isPhoneUI() ? '' : notiNavBtn()));
+  kbSync(); navFit(); navInd();
+}
+// スマホの下のバー：選んでいるタブの楕円は1つだけ置き、タブを選ぶと、その楕円が滑らかに動いて移る
+const NAVI = { ready: false };
+function navInd() {
+  const nav = $('#nav'); if (!nav) return;
+  let ind = nav.querySelector(':scope > .nind');
+  if (!ind) { ind = document.createElement('span'); ind.className = 'nind'; ind.setAttribute('aria-hidden', 'true'); nav.insertBefore(ind, nav.firstChild); }
+  const on = nav.querySelector(':scope > .ni.on');
+  if (!on || !matchMedia('(max-width:699px)').matches) { ind.style.opacity = '0'; return; }
+  const w = on.offsetWidth + 'px', x = `translate3d(${on.offsetLeft}px,0,0)`;
+  if (!NAVI.ready) { ind.style.transition = 'none'; ind.style.width = w; ind.style.transform = x; void ind.offsetWidth; ind.style.transition = ''; NAVI.ready = true; }
+  else { ind.style.width = w; ind.style.transform = x; }
+  ind.style.opacity = '1';
 }
 // 下のバーの文字の出し分けは、文字の幅と項目数から計算して決めます（描き直しのたびに、高さが変わって位置が動かないように）
 const NAVM = { c: null };
@@ -5244,7 +5300,7 @@ document.addEventListener('focusout', () => setTimeout(kbSync, 150), true);
 document.addEventListener('close', () => setTimeout(kbSync, 0), true);   // ダイアログを閉じたときも、隠した状態が残らないように
 // 並んだボタンの文字が入りきらないときは、アイコンだけにする（data-fit を付けた並びが対象）
 function fitIcons() { document.querySelectorAll('[data-fit]').forEach(c => { c.classList.remove('ionly'); if (c.scrollWidth > c.clientWidth + 1) c.classList.add('ionly'); }); }
-window.addEventListener('resize', () => { navFit(); fitIcons(); }); window.addEventListener('orientationchange', () => setTimeout(() => { navFit(); fitIcons(); }, 300));
+window.addEventListener('resize', () => { navFit(); navInd(); fitIcons(); }); window.addEventListener('orientationchange', () => setTimeout(() => { navFit(); fitIcons(); }, 300));
 // 追加ボタン（＋）のメニュー。iPad（広い画面）と、スマホで中身が少しちがう
 function fabHtml(lay) {
   const fb = (act, icn, t) => `<button class="fabi" data-act="${act}">${ms(icn)}${t}</button>`;
@@ -5413,6 +5469,15 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.8.1', d: '2026/12/01 14:30', t: 'iPhoneのタブバー・ホームの見た目・集中タイマーの大きさを直す', n: [
+    'スマホ版の下のタブバーを、iPhoneのように少し下げ、角の丸い浮いたバーにしました',
+    'スマホ版のタブバーは、選んでいるタブのアイコンとタイトルが楕円で囲まれ、切り替えるとなめらかに動きます',
+    'スマホ版のホームの上の部分を整理して、コンパクトにしました',
+    'ツールの画面を下に引っぱったとき、上（Dynamic Island）や左右の端に背景の隙間が見えないようにしました',
+    'タブレットの集中タイマーの円とアニメーションを大きくしました',
+    'スマホ版の設定で、窮屈だった項目を見やすくしました。設定の画面でも、下のタブバーが四角くならないようにしました',
+    'スマホ版のAIに質問の画面で、上の余白を減らし、下のタブバーの後ろにも背景をつけました',
+  ] },
   { v: '18.8.0', d: '2026/11/30 18:00', t: 'English Tetrisの単語帳クイズ・軽量モード・回転方向・実績', n: [
     '英語テトリスで、単語帳の単語の4択クイズに挑戦できるようになりました（設定の「出題」で選べます）',
     '単語帳モードは、ランキングには載りません。「英語クイズ」を選べば、今までどおりランキングにも載ります',
