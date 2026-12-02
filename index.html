@@ -203,7 +203,8 @@ body.tmo #mchip.show{z-index:70;right:auto;left:0;right:0;margin:0 auto;width:ma
 .fsh-pick .ms{font-size:26px}
 .fsh-selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;margin:4px 0 8px;border-radius:14px;background:var(--pc);color:var(--on-pc);font-weight:600}
 .fsh-fig{margin:0;display:grid;justify-items:center;gap:2px;text-align:center}
-.fsh-fig.t3 svg,.fsh-fig.t4 svg{filter:drop-shadow(0 0 6px rgba(255,200,120,.6))}
+/* 伝説の魚の光は、SVGのfilterを使わず、うしろの光（背景のグラデーション）で出す（iPadのSafariで絵が消えることがあったため） */
+.fsh-fig.t3,.fsh-fig.t4{background:radial-gradient(closest-side,rgba(255,200,120,.3),rgba(255,200,120,0));border-radius:50%}
 .fsh-fig .fsh-tier{margin-top:2px}
 .fsh-fig small{font-size:.7rem;opacity:.8}
 /* ウインドウ表示（iPad・Stage Manager）：左上のウインドウのボタンの下に、操作を置く */
@@ -2822,6 +2823,11 @@ html.bg-idle #view .fsh-fw,html.bg-idle #view .fsh-fb,html.bg-idle #view .fsh-ta
 .fsh-stat{margin:14px 0 0}
 .fsh-gacha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
 .fsh-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+/* 水族館の画面（タブ）。スマホは1列、iPadの横は、左に水槽・右に魚と水の色を並べる */
+.fsh-page{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.fsh-split{display:grid;gap:18px}
+.fsh-l,.fsh-r{min-width:0}
+@media (min-width:1024px){.fsh-split{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:28px}.fsh-l{position:sticky;top:16px}.fsh-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 .fsh-h{margin:18px 0 8px;font-size:1rem}
 .fsh-themes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .fsh-th{appearance:none;border:0;cursor:pointer;padding:9px 12px;border-radius:14px;background:rgba(127,127,127,.12);color:inherit;font:inherit;font-weight:700;display:grid;gap:2px;text-align:left}
@@ -2838,6 +2844,8 @@ html.bg-idle #view .fsh-fw,html.bg-idle #view .fsh-fb,html.bg-idle #view .fsh-ta
 .fsh-info{flex:1;min-width:0;display:grid;gap:2px}
 .fsh-info small{opacity:.8}
 .fsh-acts{display:flex;flex-direction:column;gap:4px;flex:none}
+.fsh-wide{margin-top:22px;min-width:0}
+@media (min-width:1024px){.fsh-row{padding:12px 14px;gap:14px}.fsh-thumb{width:84px;height:52px}.fsh-thumb .fsh-svg{width:84px}.fsh-acts{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:min(320px,44%)}.fsh-info b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .fsh-tier{display:inline-block;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:999px;width:max-content}
 .fsh-tier.t1{background:#e4eefb;color:#2a5b8f}
 .fsh-tier.t2{background:#dff5e6;color:#1d6b3a}
@@ -2890,6 +2898,23 @@ html.bg-idle #view .fsh-fw,html.bg-idle #view .fsh-fb,html.bg-idle #view .fsh-ta
 .fg.t3 .fg-tag b,.fg.t4 .fg-tag b{background:linear-gradient(90deg,#ff5d6e,#ffd66b,#7dffb0,#7bb6ff,#d99bff);-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes fgTag{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes fgQuake{0%,100%{transform:none}20%{transform:translate(-4px,3px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(2px,2px)}}
+/* 豪華な演出：光の柱・きらきら・紙吹雪・伝説のオーラ（iPadは大きな舞台で見せる） */
+.fg-beam{position:absolute;left:50%;top:0;bottom:0;width:140px;margin-left:-70px;background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--gc) 60%,transparent) 48%,rgba(255,255,255,.5) 52%,transparent 100%);opacity:0;transform-origin:50% 60%;animation:fgBeam 1.3s ease-out 1.05s forwards;filter:blur(3px)}
+@keyframes fgBeam{0%{opacity:0;transform:scaleY(.15) scaleX(.6)}35%{opacity:1}100%{opacity:0;transform:scaleY(1.15) scaleX(1.3)}}
+.fg-spk{position:absolute;width:var(--ss);height:var(--ss);border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--gc);opacity:0;animation:fgSpk var(--sd) ease-in-out var(--sdl) infinite;z-index:1}
+@keyframes fgSpk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(45deg)}}
+.fg-conf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.fg-conf i{position:absolute;top:-16px;width:9px;height:15px;border-radius:2px;background:var(--c);opacity:0;animation:fgConf 2.6s cubic-bezier(.2,.6,.4,1) var(--cd) forwards}
+@keyframes fgConf{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translateY(480px) rotate(var(--cr)) translateX(20px)}}
+.fg.t4::before{content:"";position:absolute;inset:-25%;background:conic-gradient(from 0deg,#ff5e7a,#ffb84d,#f5f55a,#5ee38a,#4fb8ff,#a67bff,#ff5e7a);opacity:.22;filter:blur(28px);animation:fgSpin 7s linear infinite;pointer-events:none}
+.fg.t4 .fg-beam{filter:blur(2px) saturate(1.6)}
+@media (min-width:1024px){.fg{height:min(560px,72vh)}.fg-fish{width:min(340px,40vw)}.fg-tag b{font-size:1.7rem}.fg-tag span{font-size:1.05rem}}
+/* 演出は、画面いっぱいの暗い舞台で見せる（dialog の枠と余白をなくす） */
+#dlg.fg-host{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;padding:0;background:#05040f}
+#dlg.fg-host .dlg{width:100%;max-width:none;height:100%;margin:0;padding:0;border-radius:0;background:#05040f;box-shadow:none;display:grid;place-items:center}
+#dlg.fg-host .fg{width:100%;height:100%;margin:0;border-radius:0}
+#dlg.fg-host .fg-foot{bottom:max(18px,env(safe-area-inset-bottom))}
+#dlg.fg-host .fg-tag{bottom:max(112px,calc(96px + env(safe-area-inset-bottom)))}
 .fg-foot{position:absolute;left:0;right:0;bottom:8px;text-align:center;z-index:4}
 .lb-card{text-align:center;display:grid;justify-items:center;gap:6px;padding:10px 4px 4px}
 .lb-ic{width:88px;height:88px;border-radius:30px;display:grid;place-items:center;background:var(--pc);color:var(--on-pc);box-shadow:0 14px 30px -12px var(--primary);animation:lbPop .7s var(--spring) both}
@@ -3561,6 +3586,10 @@ body.ai-full #view{flex:1;min-height:0;height:100%;display:flex;flex-direction:c
 html:has(body.ai-full){overflow:hidden;height:100%}
 body.ai-full #axw.gm{flex:1;min-height:0;height:100%;max-height:none;grid-template-rows:minmax(0,1fr)}
 body.ai-full #axw .gm-main{height:100%;min-height:0}
+/* 英文法ドリル：全画面。iframe が画面の高さいっぱいに広がり、親の画面は動かない（下までスクロールしても、画面が上にずれない） */
+body.ai-full .tb-eng-drill,body.ai-full .tb-eng-drill .tool-eng-drill,body.ai-full .gr-frame{flex:1;min-height:0;display:flex;flex-direction:column;padding:0;margin:0}
+body.ai-full .gr-frame iframe{flex:1;height:auto!important;min-height:0;border-radius:0!important}
+html:has(body.ai-full) .tb-eng-drill{overscroll-behavior:none}
 /* 余白をなくして、端まで広げる */
 #axw .gm-log>.ax-m,#axw .gm-sug,#axw .gm-in,#axw .ai-att{width:calc(100% - 32px);max-width:none;margin-left:auto;margin-right:auto}
 #axw .gm-log>.ax-m{margin-bottom:18px}
@@ -4030,14 +4059,26 @@ html{background-color:var(--bg)}
 .adm-prog .ap-t small{grid-column:1/-1;color:var(--on-v);font-weight:500}
 </style>
 <style id="v1884">
-.xph{margin-top:14px}.xph-n{font-weight:500;margin:4px 0 8px;font-size:.82rem}
+/* 経験値履歴の画面（タブ）。行の種類の名前は xr- で始める（.lv などの共通の名前と混ざらないように） */
+.xph-page{display:grid;gap:12px}
+.xph-n{font-weight:500;margin:4px 0 8px;font-size:.82rem}
+.xph-top{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xph-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.xph-tab{border:0;border-radius:999px;padding:8px 14px;background:var(--s2);color:var(--on-v);font:inherit;font-weight:700;cursor:pointer}
+.xph-tab.on{background:var(--pc);color:var(--on-pc)}
 .xph-l{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.xph-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:var(--s2)}
-.xph-r>i{color:var(--primary)}.xph-r.sp>i{color:#b3261e}.xph-r.sale>i{color:#1e8e3e}
-.xph-r b{display:block;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.xph-r small{color:var(--on-v);font-size:.74rem}
-.xph-r em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;color:#1e8e3e}
-.xph-r.sp em{color:#b3261e}
+.xph-r{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px;padding:9px 14px;border-radius:18px;background:var(--s2)}
+.xph-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pc);color:var(--on-pc);font-style:normal}
+.xph-r.xr-sp .xph-ic{background:#ffe0dc;color:#b3261e}
+.xph-r.xr-sale .xph-ic{background:#d6f5df;color:#1e8e3e}
+.xph-t{min-width:0}
+.xph-t b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xph-t small{display:block;color:var(--on-v);font-size:.76rem;margin-top:2px;line-height:1.4}
+.xph-r em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;color:#1e8e3e;font-size:1rem}
+.xph-r.xr-sp em{color:#b3261e}
+.xph-empty{padding:20px 4px}
+@media (min-width:700px){.ach-btns{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1024px){.xph-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.xph-top{max-width:820px}}
 @media (prefers-reduced-motion: no-preference){.xph-r{animation:xphIn .32s ease both}@keyframes xphIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 .wx-selbar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;margin:4px 0 8px;border-radius:18px;background:color-mix(in srgb,var(--primary) 14%,var(--s1));box-shadow:0 2px 10px rgba(0,0,0,.08);animation:wxSelIn .25s ease both}
 .wx-selbar>b{font-size:.9rem}.wx-selbtns{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
@@ -4162,8 +4203,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.8.5'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.8.5';
+const RELEASE_VER = '18.8.6'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.8.6';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -5291,7 +5332,8 @@ function render() {
   // 古いサブページの状態を、先に消す（消す前に判定すると、AIの画面が全画面にならないことがあった）
   if (ui.sub && ui.subTab !== ui.tab) { ui.sub = ''; ui.stack = []; }
   // 全画面の切り替えは、ゲームの画面が開いていても必ず行う（ゲームの後にAIタブへ来ても余白が出ないように）
-  document.body.classList.toggle('ai-full', ui.tab === 'ai' && !(ui.sub && ui.subTab === 'ai'));
+  // 英文法ドリルも、AIタブと同じ全画面（左のタブバーは残す）
+  document.body.classList.toggle('ai-full', (ui.tab === 'ai' || (ui.tab === 'tools' && ui.tool === 'eng-drill')) && !(ui.sub && ui.subTab === ui.tab));
   winSync();
   document.body.classList.toggle('set-full', ui.tab === 'settings');   // AIタブは全画面（右上のアカウント等を隠す）。ショップなどの下のページを開いたときは、通常の画面に戻す
   if (gameOv()) return;   // 全画面のゲーム中は、画面を描き直さない（ゲームの枠を守る）
@@ -5606,6 +5648,7 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.8.6', d: '2026/12/03 00:00', t: '水族館・経験値履歴・英文法ドリルを使いやすくする', n: ['経験値履歴を「実績・レベル」のタブにしました（ショップ・全実績の隣から開けます）', '水族館をポップアップからタブにしました（ホームのカードや「実績・レベル」から開けます）。iPadの大きな画面に合わせて、見やすく広げました', '水族館の魚の一覧で、ボタンと文字が重なる問題を直しました', '伝説レアの魚が、友だちの水槽で白く出てしまう問題を直しました', 'ガチャの演出を、画面いっぱいで豪華にしました', '英文法ドリルを、AIのタブのように画面いっぱいに出すようにしました（左上の「もどる」ボタンつき）。下までスクロールしたとき、画面全体が上にずれる問題も直しました'] },
   { v: '18.8.5', d: '2026/12/02 22:30', t: '英文法ドリル・単語帳・更新の画面を直す', n: ['英文法の「不定詞」「動名詞」「比較級・最上級」「現在完了」を、ひとつの「英文法ドリル」にまとめました（問題も増えています）', '単語帳で、番号の範囲のせいで学習に0枚と出てしまう問題を直しました（合わなくなった範囲は、自動で解除されます）', '更新のとき、「更新しています…」が2回出てしまう問題を直しました', 'English Tetrisを少し変えました'] },
   { v: '18.8.4', d: '2026/12/02 21:00', t: 'XPの表示と、履歴・集中タイマー・単語帳を改善', n: [
     'もっているXPの表示を、どの画面でも同じ数字にしました（買い物やエサで減ります）',
@@ -6344,8 +6387,8 @@ function achBigHtml() {
 }
 // 全画面の移動（実績・ショップ・友達と比較）。タブを変えたら、自動で元に戻る
 function subGo(k) { if (ui.sub) (ui.stack = ui.stack || []).push(ui.sub); else ui.stack = []; ui.sub = k; ui.subTab = ui.tab; ui.vin = true; ui.dir = 1; render(); scrollTo(0, 0); }
-const SUB_T = { ach: ['実績・レベル', 'emoji_events'], achall: ['実績', 'workspace_premium'], shop: ['XPショップ', 'storefront'], friends: ['友達と比較', 'group'], bgprev: ['背景のプレビュー', 'wallpaper'] };
-const SUB_V = { ach: () => achPage(), achall: () => achAllPage(), shop: () => shopPage(), friends: () => friendsPage(), bgprev: () => bgPrevPage() };
+const SUB_T = { ach: ['実績・レベル', 'emoji_events'], achall: ['実績', 'workspace_premium'], shop: ['XPショップ', 'storefront'], friends: ['友達と比較', 'group'], bgprev: ['背景のプレビュー', 'wallpaper'], xph: ['経験値履歴', 'history'], fsh: ['水族館', 'set_meal'] };
+const SUB_V = { ach: () => achPage(), achall: () => achAllPage(), shop: () => shopPage(), friends: () => friendsPage(), bgprev: () => bgPrevPage(), xph: () => xpHistPage(), fsh: () => fshPageHtml() };
 function subView() {
   const t = SUB_T[ui.sub], f = SUB_V[ui.sub]; if (!t || !f) return '';
   return `<div class="subbar"><button type="button" class="ibtn" data-act="subback" aria-label="戻る">${ms('arrow_back')}</button><h2>${ms(t[1])}${t[0]}</h2>${ui.sub === 'ach' || ui.sub === 'achall' ? `<button type="button" class="ibtn subhelp" data-act="achhelp" aria-label="ヘルプ" title="ヘルプ">${ms('help')}</button>` : ''}</div>` + f();
@@ -6444,18 +6487,24 @@ function xpHistRows() {
   for (const k of Object.keys(S0.fsold || {})) { const x = S0.fsold[k] || {}; rows.push({ t: +x.t || 0, d: +x.n || 0, kind: 'sale', lab: k === 'dex' ? '魚の図鑑コンプリート（ボーナス）' : (k === 'legacy' ? '以前に売った魚' : '魚を売った') }); }
   return rows.sort((x, y) => (y.t || 0) - (x.t || 0));
 }
-function xpHistHtml() {
-  const rows = xpHistRows(), show = rows.slice(0, 40);
+// 経験値履歴の画面（タブ）。すべて／経験値（レベル）／もっているXP の3つで見られる
+let XPH_TAB = 'all';
+function xpHistPage() {
+  const rows = xpHistRows(), tabs = [['all', 'すべて'], ['lv', '経験値'], ['xp', 'もっているXP']];
+  const list = rows.filter(r => XPH_TAB === 'all' || (XPH_TAB === 'lv' ? r.kind === 'lv' : r.kind !== 'lv'));
+  const show = list.slice(0, 60);
   const fmt = t => t ? new Date(t).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '日付なし';
   const item = r => {
     const ic = r.kind === 'sp' ? 'shopping_bag' : r.kind === 'sale' ? 'paid' : 'bolt';
-    const how = r.kind === 'lv' ? '経験値' : r.kind === 'sp' ? 'もっているXPから使った' : 'もっているXPに入った（経験値は増えません）';
-    return `<li class="xph-r ${r.kind}">${ms(ic)}<div><b>${esc(r.lab)}</b><small>${r.dayOnly ? '' : fmt(r.t) + '・'}${how}</small></div><em>${r.d > 0 ? '+' : ''}${r.d.toLocaleString('ja-JP')}</em></li>`;
+    const how = r.kind === 'lv' ? '経験値（レベルに入る）' : r.kind === 'sp' ? 'もっているXPから使った' : 'もっているXPに入った（経験値は増えません）';
+    return `<li class="xph-r xr-${r.kind}"><i class="xph-ic">${ms(ic)}</i><div class="xph-t"><b>${esc(r.lab)}</b><small>${r.dayOnly ? '' : fmt(r.t) + '・'}${how}</small></div><em>${r.d > 0 ? '+' : ''}${r.d.toLocaleString('ja-JP')}</em></li>`;
   };
-  return `<section class="xph" aria-label="XP獲得履歴"><h3 class="shop-h">XP獲得履歴</h3>` +
-    `<p class="muted xph-n">経験値（レベル用）は、使っても減りません。もっているXPは、ショップ・エサ・水槽で減り、魚を売ると増えます。</p>` +
-    (show.length ? `<ol class="xph-l">${show.map(item).join('')}</ol>` : '<p class="muted">まだ記録がありません</p>') +
-    (rows.length > 40 ? `<p class="muted xph-n">新しい順に40件まで表示しています（全${rows.length}件）</p>` : '') + `</section>`;
+  return `<div class="xph-page">` +
+    `<div class="xph-top"><div class="lvp-card lvp-lv"><small>経験値（レベルの元）</small><b>${Math.floor(totals().xp).toLocaleString('ja-JP')}</b><em>使っても減りません</em></div>` +
+    `<div class="lvp-card lvp-xp"><small>もっているXP</small><b>${spendXp().toLocaleString('ja-JP')}</b><em>ショップ・エサ・水槽で減ります</em></div></div>` +
+    `<div class="xph-tabs" role="tablist">${tabs.map(([k, t]) => `<button type="button" role="tab" class="xph-tab${XPH_TAB === k ? ' on' : ''}" aria-selected="${XPH_TAB === k}" data-act="xphtab" data-k="${k}">${t}</button>`).join('')}</div>` +
+    (show.length ? `<ol class="xph-l">${show.map(item).join('')}</ol>` : '<p class="muted xph-empty">まだ記録がありません</p>') +
+    (list.length > 60 ? `<p class="muted xph-n">新しい順に60件まで表示しています（全${list.length}件）</p>` : '') + `</div>`;
 }
 function achPage() {
   const lv = level(), pct = Math.max(0, Math.min(100, Math.round(lv.p * 100)));
@@ -6463,8 +6512,8 @@ function achPage() {
     `<div class="lvp-top"><div class="lvp-card lvp-lv"><small>いまのレベル</small><b>${lv.L}</b><em>${esc(titleOf(lv.L))}</em></div>` +
     `<div class="lvp-card lvp-xp"><small>もっているXP</small><b>${spendXp().toLocaleString('ja-JP')}</b><em>ショップで使えます</em></div></div>` +
     `<div class="lvp-next"><div class="lvp-nt"><span>次のレベル（Lv.${lv.L + 1}）まで</span><b>あと ${lv.need.toLocaleString('ja-JP')} XP</b></div><div class="lvp-bar"><i style="width:${pct}%"></i></div><small class="lvp-note">レベルは、いままでにためたXP（経験値 ${Math.floor(totals().xp).toLocaleString('ja-JP')}）の合計で上がります。使ったXPは、経験値は減りません。</small></div>` +
-    `<div class="ach-btns"><button type="button" class="ach-btn" data-act="shopopen">${ms('shopping_bag')}<span><b>ショップ</b><small>XPで背景・効果音・ツール</small></span></button><button type="button" class="ach-btn" data-act="achall">${ms('workspace_premium')}<span><b>全実績</b><small>${achDoneN().done} / ${achDoneN().all} 達成</small></span></button></div>` +
-    `${lvNextHtml()}${achNextHtml()}${xpHistHtml()}<h3 class="shop-h">レベルごとの特典</h3>${ladderHtml(lv.L)}</div>`;
+    `<div class="ach-btns"><button type="button" class="ach-btn" data-act="shopopen">${ms('shopping_bag')}<span><b>ショップ</b><small>XPで背景・効果音・ツール</small></span></button><button type="button" class="ach-btn" data-act="achall">${ms('workspace_premium')}<span><b>全実績</b><small>${achDoneN().done} / ${achDoneN().all} 達成</small></span></button><button type="button" class="ach-btn" data-act="xphopen">${ms('history')}<span><b>経験値履歴</b><small>もらった・使ったXP</small></span></button><button type="button" class="ach-btn" data-act="fshopen">${ms('set_meal')}<span><b>水族館</b><small>魚を育てて、展示する</small></span></button></div>` +
+    `${lvNextHtml()}${achNextHtml()}<h3 class="shop-h">レベルごとの特典</h3>${ladderHtml(lv.L)}</div>`;
 }
 // 全実績：マイクラの実績画面のように、左に進み具合、右に一覧（デザインはM3の角丸と色）
 function mcRow(x) {
@@ -9651,7 +9700,10 @@ function trHtml() {
   ${TR.out || TR.err ? `<div class="card" style="margin-top:12px">${TR.err ? `<p class="muted">${esc(TR.err)}</p>` : `<div class="trout">${esc(TR.out).replace(/\n/g, '<br>')}</div><div class="dact" style="margin:10px 0 0"><button class="btn text" data-act="trspeak">${ms('volume_up')}読み上げ</button><button class="btn text" data-act="trcopy">${ms('content_copy')}コピー</button></div>`}</div>` : ''}
   <p class="muted" style="font-size:.8rem;margin-top:10px">入力した文章がGoogleのAIに送られます。個人情報は入力しないでください。</p>`;
 }
-function engFrame(topic) { return `<div class="gr-frame"><iframe src="games/grammar.html?topic=${topic}" title="英語の文法 ${topic}" style="width:100%;height:78vh;min-height:520px;border:0;border-radius:18px;background:transparent"></iframe></div>`; }
+// 英文法ドリル：画面いっぱいに出す（AIタブと同じ全画面）。左上のもどるは、埋め込みの中にあり、この画面のツール一覧へ戻る
+function engFrame(topic) { return `<div class="gr-frame"><iframe src="games/grammar.html?topic=${topic}" title="英文法ドリル" style="width:100%;height:100%;border:0;display:block;background:transparent"></iframe></div>`; }
+// 英文法ドリルの中の「もどる」（ツール一覧へ戻る）
+window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.kosa === 'eng-back' && ui.tab === 'tools') ACT.toolback(); });
 const TOOLS = [['tetris', 'English Tetris', 'crossword', 'テトリスでラインを消しながら、英語のクイズに答える（レベル9で解放）', 330, 'b'], ['music', '音楽', 'library_music', '端末の音楽や、YouTubeで探した曲を、アプリの中でずっと流せる', 300, 'e'], ['aiquiz', 'AI小テスト', 'quiz', 'テーマを決めると、AIが4択の問題をつくる', 285, 'b'], ['calc', '電卓', 'calculate', '関数電卓つき・計算履歴を保存', 222, 'a'], ['graph', '関数グラフ', 'show_chart', '式を入れてグラフを描く', 150, 'a'], ['cur', '通貨計算', 'currency_exchange', '為替レートで金額を換算', 40, 'a'], ['tr', '翻訳', 'translate', 'AIで14の言語に翻訳', 280, 'a'], ['unit', '単位換算', 'straighten', '長さ・重さ・温度などを換算', 190, 'a'], ['math', '数学ツール', 'function', '素因数分解・方程式・進数', 260, 'c'], ['frac', '分数計算', 'pie_chart', '分数のたし算・ひき算・約分', 20, 'c'], ['shape', '図形の計算', 'square_foot', '面積・体積・三平方の定理', 120, 'c'], ['date', '日付計算', 'event', '日数の差・○日後の日付', 330, 'a'],
   ['sim', '連立方程式', 'equal', '2元・3元の連立1次方程式', 205, 'c'], ['poly', '展開・因数分解', 'superscript', '式の展開と、二次式の因数分解', 280, 'c'], ['stat', '統計', 'analytics', '平均・中央値・分散・標準偏差', 160, 'c'], ['comb', '順列・組合せ', 'shuffle', 'nPr・nCr・階乗など', 35, 'c'], ['line', '座標と直線', 'polyline', '2点間の距離・直線の式', 95, 'c'], ['trig', '三角比', 'change_history', 'sin・cos・tanと直角三角形', 345, 'c'], ['sqrt', '平方根', 'functions', '√の簡単化と近似値', 240, 'c'], ['seq', '数列', 'format_list_numbered', '等差数列・等比数列', 15, 'c'],
   ['board', '板書', 'photo_library', '撮った黒板・ホワイトボードを見返し、AIで要点をまとめる', 205, 'c'], ['kanji', '漢字練習', 'draw', '漢字を書いて練習。読みと二字熟語もわかる', 20, 'b'], ['gram', '国語文法', 'auto_stories', '表を隠して覚え、テストで確かめる。活用・音便・品詞', 285, 'b'], ['focus', '集中タイマー', 'timer', '時間を区切って、集中と休憩をくり返す', 210, 'b'], ['card', '単語帳', 'style', 'カードをめくって暗記', 340, 'b'], ['sheet', '暗記シート', 'visibility_off', '赤シートで用語を隠して確認', 10, 'b'], ['rekida', '歴打', 'keyboard', '中学歴史のタイピング。石高を集めて天下をめざす（レベル5で解放）', 25, 'b'], ['merge', '元素マージ', 'bubble_chart', '同じ元素をくっつけて進化させるパズル（レベル7で解放）', 210, 'b'],
@@ -9830,6 +9882,8 @@ function viewTools() {
       + SUBJ_ORDER.filter(([name]) => subNow === 'all' || name === SUB_OF[subNow]).map(([name, icon, col]) => { const list = TOOLS.filter(t => subjOf(t) === name); return list.length ? sec(name, icon, col, byPop(list)) : ''; }).join('');
   }
   const T = TOOLS.find(x => x[0] === tl), body = { shusho: shushoHtml, board: boardHtml, kanji: kjHtml, gram: gramHtml, rekida: rekidaHtml, merge: mergeHtml, tetris: tetrisHtml, shiri: shiriHtml, calc: calcHtml, graph: graphHtml, cur: curHtml, tr: trHtml, card: cardsHtml, sheet: sheetHtml, unit: unitHtml, math: mathHtml, frac: fracHtml, sim: simHtml, poly: polyHtml, stat: statHtml, comb: combHtml, line: lineHtml, trig: trigHtml, sqrt: sqrtHtml, seq: seqHtml, shape: shapeHtml, date: dateHtml, quiz: quizHtml, formula: formulaHtml, ptable: ptableHtml, verbs: verbsHtml, pct: pctHtml, sw: swHtml, tbl: tblHtml, memo: memoHtml, sensei: snHtml, aiquiz: aqHtml, music: muHtml, focus: focusToolHtml, rika: rikaHtml, jnen: jnenHtml, sekai: sekaiHtml, nenpyo: nenpyoHtml, eigo: engHtml, 'eng-drill': () => engFrame(''),nengo: nengoHtml, jisa: jisaHtml, gcd: gcdHtml, quad: quadHtml, mol: molHtml, res: resHtml, iden: idenHtml }[tl]();
+  // 英文法ドリルは、上のバーを出さず、画面いっぱいに使う（もどるは中の左上にある）
+  if (tl === 'eng-drill') return `<div class="tbody tb-eng-drill drill-full"><div class="tool-eng-drill">${body}</div></div>`;
   return `<div class="tbar"><button class="ibtn" data-act="toolback" aria-label="ツール一覧へ戻る">${ms('arrow_back')}</button><h2>${ms(T[2])}${T[1]}</h2>${tl === 'card' ? wcTbarActs() : ''}</div><div class="tbody tb-${tl} ${tl === 'graph' && FNG.kbOpen ? 'gkb' : ''}"><div class="tool-${tl}">${body}</div></div>`;
 }
 /* ===== 単語帳：複数の単語帳・めくる／スワイプのアニメーション・写真から追加 ===== */
@@ -14227,7 +14281,9 @@ document.addEventListener('keydown', e => {
 });
 Object.assign(ACT, { rerender() { render(); } });
 Object.assign(ACT, { stuxp(id) { admStuXp(id); }, stulv(id) { admStuLv(id); }, stupen(id) { admStuPen(id); } });
-Object.assign(ACT, { fshmixdlg() { fshMixDlg(); }, fshmix(id) { fshCombine(id); }, fshback() { fshOpen(); }, deckget(id) { deckGetNow(id); } });
+Object.assign(ACT, { fshmixdlg() { fshMixDlg(); }, fshmix(id) { fshCombine(id); }, fshback() { fshOpen(); }, deckget(id) { deckGetNow(id); },
+  xphopen() { if (ui.sub !== 'xph') subGo('xph'); },
+  xphtab(k) { XPH_TAB = k; render(); } });
 // アプリを開いている間は、5分ごとに自動で同期する（同期の選択が出ている間や、オフラインのときは送らない）
 setInterval(() => { try { if (CLOUD.user && CLOUD.fb && !CLOUD.hold && !CSYNC.busy && !document.hidden && navigator.onLine !== false) cloudPushNow(); } catch (e) { } }, 5 * 60 * 1000);
 // 単語帳：追加の3択、範囲の終わり
@@ -16094,7 +16150,8 @@ function fshFishSvg(s, gold, st) {
   const lat = `M${x0 + 24} ${cy - 1} L${x1 - 6} ${cy - 1}`;
   const ex = x0 + 9, ey = cy - 3;
   const fin = gold ? '#ffd966' : s.fin;
-  const finF = rain ? `url(#${k}b)` : `url(#${k}f)`;
+  // 塗りのあとの色は、グラデーションが使えないときの予備（絵が消えないように）
+  const finF = rain ? `url(#${k}b) #ffb3e6` : `url(#${k}f) ${fin}`;
   const dRays = [1, 2, 3].map(i => { const x = dA + (dB - dA) * i / 4; return `M${x.toFixed(1)} ${top + 5} L${(x + 2).toFixed(1)} ${(top - dh * 0.55).toFixed(1)}`; }).join('');
   const aRays = [1, 2].map(i => { const x = aA + (aB - aA) * i / 3; return `M${x.toFixed(1)} ${bot - 4} L${(x + 2).toFixed(1)} ${(bot + ah * 0.55).toFixed(1)}`; }).join('');
   const tRays = [-1, 0, 1].map(i => `M${tb + 2} ${cy} L${(tb + tlen - 2).toFixed(1)} ${(cy + i * tl * 0.8).toFixed(1)}`).join('');
@@ -16122,7 +16179,7 @@ function fshFishSvg(s, gold, st) {
     `<path d="${dor}" fill="${finF}" opacity=".86"/><path d="${dRays}" stroke="#000000" stroke-opacity=".16" stroke-width=".6"/>` +
     `<path d="${ana}" fill="${finF}" opacity=".82"/><path d="${aRays}" stroke="#000000" stroke-opacity=".15" stroke-width=".6"/>` +
     `<path d="${pel}" fill="${finF}" opacity=".8"/>` +
-    `<path d="${body}" fill="url(#${k}b)"/>` +
+    `<path d="${body}" fill="url(#${k}b) ${rain ? '#ffb3e6' : s.body}"/>` +
     `<g clip-path="url(#${k}c)">${pat}<rect x="0" y="0" width="${W}" height="${H}" fill="url(#${k}s)" opacity=".85"/>${sheen}<ellipse cx="${cx}" cy="${(bot - 4).toFixed(1)}" rx="${((x1 - x0) / 2.2).toFixed(1)}" ry="3.2" fill="#ffffff" opacity=".22"/><path d="M${x0} ${(top + 2).toFixed(1)} C${x0 + 18} ${(top - 1).toFixed(1)} ${x1 - 26} ${(top - 1).toFixed(1)} ${x1} ${(cy - 3).toFixed(1)}" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.2" fill="none"/></g>` +
     `<path d="${lat}" stroke="#ffffff" stroke-opacity=".28" stroke-width=".8" stroke-dasharray="1.2 1.6" fill="none"/>` +
     `<path d="${oper}" fill="#000000" fill-opacity=".14" stroke="#000000" stroke-opacity=".25" stroke-width=".7"/>` +
@@ -16192,23 +16249,28 @@ function fshFriendsHtml() {
   if (!rows.length) return mineHtml + '<h3 class="fsh-h">友達の展示</h3><p class="muted">友達の展示は、まだありません。魚を展示すると、友達に見せられます（「進み具合を友達に見せる」をオンにしているとき）</p>';
   return mineHtml + '<h3 class="fsh-h">友達の展示</h3>' + rows.map(r => `<div class="fsh-fr"><b>${esc(r.data.name || (r.f && r.f.name) || '名前なし')}</b><div class="fsh-fr-l">${r.data.mg.fi.slice(0, FSH_EX_MAX).map(fshFigHtml).join('')}</div></div>`).join('');
 }
-function fshOpen() {
-  if (CLOUD.user && !FR_HOME.rows) { try { frHomeLoad(false); } catch (e) { } }
+// 水族館は、タブ（全画面の画面）として開く。ここでは、その中身のHTMLを作る
+function fshPageHtml() {
   const a = fshGet(), sp = spendXp(), n = a.fish.length, ex = a.fish.filter(f => f.ex).length;
   const cur = fshCurTank(a), inT = fshInTank(a, cur), room = fshRoom(a), can = fshCanPull() && !!room;
-  const old = dlg.open && dlg.querySelector('.fsh-full') && dlg.querySelector('.dlg'), sc = old ? old.scrollTop : 0;
   const note = !room ? '水槽がいっぱいです。水槽を買うか、魚を売ると空きができます' : fshFreeOk() ? '今日は1回、無料で引けます（1日1回）。2回目からは 100 XP' : sp < FSH_PRICE ? `あと${FSH_PRICE - sp} XP で、1回引けます` : '1回 100 XP。出る魚は、下の確率です';
   const gal = a.tanks.map(t => { const c = fshInTank(a, t).length, on = t.id === cur.id; return `<button type="button" class="fsh-gtab${on ? ' on' : ''}" data-act="fshtank" data-id="${t.id}" aria-pressed="${on}"><b>${ms('water')}${esc(fshTankName(a, t))}</b><span>${c} / ${FSH_MAX} 匹</span><i class="fsh-capbar"><u style="width:${Math.round(c / FSH_MAX * 100)}%"></u></i></button>`; }).join('')
     + (a.tanks.length < FSH_TANK_MAX ? `<button type="button" class="fsh-gtab add" data-act="fshbuytank"><b>${ms('add')}水槽を買う</b><span>${FSH_TANK_PRICE[a.tanks.length]} XP</span></button>` : '');
   const themes = FSH_THEMES.map(t => { const own = a.own.includes(t.id), on = cur.th === t.id; return `<button type="button" class="fsh-th${on ? ' on' : ''}" data-act="fshtheme" data-id="${t.id}">${esc(t.n)}<small>${on ? '使用中' : own ? '持っている' : t.c + ' XP で買う'}</small></button>`; }).join('');
-  openDlg(`<div class="fsh-full"><div class="fsh-hd"><h2 class="fsh-title">${ms('set_meal')}水族館</h2><span class="sp" style="flex:1"></span><span class="pillchip">${ms('stars')}${sp} XP</span></div><div class="fsh-gal">${gal}</div>${fshCabinet(inT, true, cur.th, fshTankName(a, cur))}<p class="muted fsh-stat">この水槽 ${inT.length}/${FSH_MAX}匹・展示 ${ex}/${FSH_EX_MAX}（水族館の全部で ${n} 匹）</p><div class="fsh-gacha"><button type="button" class="btn" data-act="fshpull" ${can ? '' : 'disabled'}>${ms('casino')}${fshFreeOk() ? '魚ガチャ（今日は無料）' : '魚ガチャ（100 XP）'}</button><small class="muted">${note}</small></div><div class="fsh-tools"><button type="button" class="btn tonal sm" data-act="fshfeedall">${ms('set_meal')}稚魚に全部エサ（${FSH_FOOD_XP}XPずつ）</button><button type="button" class="btn tonal sm" data-act="fshdex">${ms('menu_book')}魚の図鑑</button><button type="button" class="btn tonal sm" data-act="fshmixdlg">${ms('blender')}ミキサー</button><button type="button" class="btn tonal sm" data-act="fshselm">${ms(FSH_SELM ? 'close' : 'checklist')}${FSH_SELM ? '選ぶのをやめる' : 'まとめて売る'}</button></div><h3 class="fsh-h">${esc(fshTankName(a, cur))}の水の色</h3><div class="fsh-themes">${themes}</div><details class="fsh-odds"><summary>魚の出る確率</summary><ul>${FSH_TIERS.map(t => `<li><span class="fsh-tier ${t.c}">${t.n}</span><b>${t.p}%</b><small>大人の売値 ${t.lo}〜${t.hi} XP</small></li>`).join('')}<li><span class="fsh-gold">色違い</span><b>4096分の1</b><small>全身が金色。売値は${FSH_GOLD_X}倍</small></li></ul></details><h3 class="fsh-h">もっている魚（全部 ${n} 匹）</h3>${fshSelBar(a)}<div class="fsh-list">${a.fish.map(fshRowHtml).join('') || '<p class="muted">まだ魚がいません。魚ガチャで、最初の魚を手に入れましょう</p>'}</div><h3 class="fsh-h">友達の水槽（展示）</h3>${fshFriendsHtml()}<div class="dact"><span class="sp"></span><button type="button" class="btn" data-act="close">とじる</button></div></div>`);
-  const nd = dlg.querySelector('.dlg'); if (nd && sc) nd.scrollTop = sc;
+  return `<div class="fsh-page"><div class="fsh-hd"><span class="sp" style="flex:1"></span><span class="pillchip">${ms('stars')}${sp} XP</span></div><div class="fsh-split"><div class="fsh-l"><div class="fsh-gal">${gal}</div>${fshCabinet(inT, true, cur.th, fshTankName(a, cur))}<p class="muted fsh-stat">この水槽 ${inT.length}/${FSH_MAX}匹・展示 ${ex}/${FSH_EX_MAX}（水族館の全部で ${n} 匹）</p><div class="fsh-gacha"><button type="button" class="btn" data-act="fshpull" ${can ? '' : 'disabled'}>${ms('casino')}${fshFreeOk() ? '魚ガチャ（今日は無料）' : '魚ガチャ（100 XP）'}</button><small class="muted">${note}</small></div><div class="fsh-tools"><button type="button" class="btn tonal sm" data-act="fshfeedall">${ms('set_meal')}稚魚に全部エサ（${FSH_FOOD_XP}XPずつ）</button><button type="button" class="btn tonal sm" data-act="fshdex">${ms('menu_book')}魚の図鑑</button><button type="button" class="btn tonal sm" data-act="fshmixdlg">${ms('blender')}ミキサー</button><button type="button" class="btn tonal sm" data-act="fshselm">${ms(FSH_SELM ? 'close' : 'checklist')}${FSH_SELM ? '選ぶのをやめる' : 'まとめて売る'}</button></div></div><div class="fsh-r"><h3 class="fsh-h">${esc(fshTankName(a, cur))}の水の色</h3><div class="fsh-themes">${themes}</div><details class="fsh-odds"><summary>魚の出る確率</summary><ul>${FSH_TIERS.map(t => `<li><span class="fsh-tier ${t.c}">${t.n}</span><b>${t.p}%</b><small>大人の売値 ${t.lo}〜${t.hi} XP</small></li>`).join('')}<li><span class="fsh-gold">色違い</span><b>4096分の1</b><small>全身が金色。売値は${FSH_GOLD_X}倍</small></li></ul></details></div></div><div class="fsh-wide"><h3 class="fsh-h">もっている魚（全部 ${n} 匹）</h3>${fshSelBar(a)}<div class="fsh-list">${a.fish.map(fshRowHtml).join('') || '<p class="muted">まだ魚がいません。魚ガチャで、最初の魚を手に入れましょう</p>'}</div><h3 class="fsh-h">友達の水槽（展示）</h3>${fshFriendsHtml()}</div></div>`;
+}
+// 水族館のタブを開く（すでに開いているときは、いまの中身を描き直す）
+function fshOpen() {
+  if (CLOUD.user && !FR_HOME.rows) { try { frHomeLoad(false); } catch (e) { } }
+  if (dlg.open) closeDlg();
+  const a = fshGet();
   FSH_SIG = a.fish.map(fshStage).join('');
+  if (ui.sub === 'fsh') render(); else subGo('fsh');
   if (!FSH_T) FSH_T = setInterval(fshTick, 30000);
 }
 let FSH_T = 0, FSH_SIG = '', FSH_FG = 0, FSH_LAST = null;
 // 育つ時間を見て、大人になったら画面を描き直す
-function fshTick() { if (!dlg.open || !dlg.querySelector('.fsh-full')) return; const sig = fshGet().fish.map(fshStage).join(''); if (sig !== FSH_SIG) { FSH_SIG = sig; try { render(); } catch (e) { } fshOpen(); } }
+function fshTick() { if (ui.sub !== 'fsh') return; const sig = fshGet().fish.map(fshStage).join(''); if (sig !== FSH_SIG) { FSH_SIG = sig; try { render(); } catch (e) { } } }
 
 // ガチャ：抽選して、演出 → 結果の順に見せる
 function fshPull() {
@@ -16235,13 +16297,18 @@ function fshGacha(f, info) {
   const s = fshSpec(f.s), T = FSH_TIERS[s.t], gold = !!f.g, tier = s.t;
   const burst = Array.from({ length: 30 }, (_, i) => `<i style="--an:${(i * 360 / 30 + fshHash('ga' + i) * 9).toFixed(1)}deg;--dist:${(110 + fshHash('gd' + i) * 120).toFixed(0)}px;--dl:${(1.1 + fshHash('gl' + i) * 0.12).toFixed(2)}s"></i>`).join('');
   const rings = [0, 0.18, 0.36].map(d => `<i class="fg-ring" style="animation-delay:${(1.1 + d).toFixed(2)}s"></i>`).join('');
-  openDlg(`<div class="fg t${tier}${gold ? ' gold' : ''}"><div class="fg-rays"></div><div class="fg-orb"></div><div class="fg-flash"></div>${rings}<div class="fg-burst">${burst}</div><div class="fg-fish">${fshFishSvg(s, gold, 'f')}</div><div class="fg-tag">${gold ? '<em>色違い！</em>' : ''}<b>${T.n}</b><span>${esc(s.n)}</span></div><div class="fg-foot"><button type="button" class="btn text" data-act="fshskip">スキップ</button></div></div>`);
+  // きらきら（ずっと光る星）と、レア以上の紙吹雪（伝説と金色は、もっと多い）
+  const spk = Array.from({ length: 26 }, (_, i) => `<i class="fg-spk" style="left:${(fshHash('sx' + i) * 96 + 2).toFixed(1)}%;top:${(fshHash('sy' + i) * 90 + 4).toFixed(1)}%;--sd:${(1.6 + fshHash('sd' + i) * 1.8).toFixed(2)}s;--sdl:${(1 + fshHash('sl' + i) * 1.4).toFixed(2)}s;--ss:${(4 + fshHash('ss' + i) * 6).toFixed(1)}px"></i>`).join('');
+  const confN = gold || tier === 3 ? 36 : 22, conf = tier >= 2 ? `<div class="fg-conf">${Array.from({ length: confN }, (_, i) => `<i style="left:${(fshHash('cx' + i) * 100).toFixed(1)}%;--c:${['#ff5e7a', '#ffb84d', '#f5f55a', '#5ee38a', '#4fb8ff', '#a67bff', '#ffffff'][i % 7]};--cd:${(1.25 + fshHash('cd' + i) * 1.3).toFixed(2)}s;--cr:${(fshHash('cr' + i) * 540 - 270).toFixed(0)}deg"></i>`).join('')}</div>` : '';
+  openDlg(`<div class="fg t${tier}${gold ? ' gold' : ''}"><div class="fg-rays"></div><div class="fg-beam"></div>${spk}<div class="fg-orb"></div><div class="fg-flash"></div>${rings}<div class="fg-burst">${burst}</div>${conf}<div class="fg-fish">${fshFishSvg(s, gold, 'f')}</div><div class="fg-tag">${gold ? '<em>色違い！</em>' : ''}<b>${T.n}</b><span>${esc(s.n)}</span></div><div class="fg-foot"><button type="button" class="btn text" data-act="fshskip">スキップ</button></div></div>`);
+  dlg.classList.add('ty-full', 'fg-host');   // 演出の間は、画面いっぱいの舞台にする（結果の画面は、いつもの枠に戻す）
   clearTimeout(FSH_FG);
   FSH_FG = setTimeout(() => { if (dlg.open && dlg.querySelector('.fg')) fshReveal(f, info); }, 4300);
 }
 function fshSkip() { clearTimeout(FSH_FG); if (FSH_LAST) fshReveal(FSH_LAST.f, FSH_LAST.info); }
 function fshReveal(f, info) {
   clearTimeout(FSH_FG);
+  dlg.classList.remove('fg-host');
   const s = fshSpec(f.s), T = FSH_TIERS[s.t], gold = !!f.g, leg = s.t >= 2, can = fshCanPull() && !!fshRoom(fshGet());
   const fresh = info && info.fresh, bonus = info && info.bonus;
   openDlg(`<div class="fsh-rev${leg ? ' leg' : ''}"><div class="fsh-rev-fish">${fshFishSvg(s, gold, 'f')}</div><div class="fsh-rev-t"><span class="fsh-tier ${T.c}">${T.n}</span><span class="fsh-stars" aria-hidden="true">${'★'.repeat(s.t + 1)}</span>${gold ? '<span class="fsh-gold">色違い</span>' : ''}${fresh ? '<span class="fsh-new">図鑑に新登録！</span>' : ''}</div><h2>${gold ? '金色の' : ''}${esc(s.n)}</h2><p>稚魚を水槽に入れました。2時間ほどで大人になります。大人になったときの売値は ${f.v * (gold ? FSH_GOLD_X : 1)} XP です</p>${bonus ? `<p class="fsh-bonus">図鑑コンプリート！ ${bonus} XP を受け取りました</p>` : ''}<div class="dact"><button type="button" class="btn tonal" data-act="fshopen">${ms('visibility')}水槽を見る</button>${can ? `<button type="button" class="btn" data-act="fshpull">${ms('casino')}もう一回（100 XP）</button>` : ''}</div><div class="dact"><span class="sp"></span><button type="button" class="btn text" data-act="close">とじる</button></div></div>`);
@@ -16285,7 +16352,7 @@ function fshFeed(id) {
   const gg = growGet(); buyAdd(FSH_FOOD_XP, 'エサ'); growPut(gg);
   f.b = (f.b || 0) + FSH_FOOD_MS; fshPut(a);
   toast(fshStage(f) === 'a' ? '大人になりました！' : `エサをあげました（あと${fshLeftTxt(fshLeft(f))}）`);
-  render(); if (dlg.open && dlg.querySelector('.fsh-full')) fshOpen();
+  render();
 }
 function fshFeedAll() {
   const a = fshGet(), fry = a.fish.filter(f => fshStage(f) === 'f');
@@ -16354,7 +16421,7 @@ function fshEx(id) {
   const a = fshGet(), f = a.fish.find(x => x.id === id); if (!f) return;
   if (!f.ex && a.fish.filter(x => x.ex).length >= FSH_EX_MAX) return toast(`展示は${FSH_EX_MAX}匹までです`);
   f.ex = !f.ex; fshPut(a); try { growPubSoon(); } catch (e) { }
-  toast(f.ex ? '展示しました。友達に見せられます' : '展示をやめました'); render(); if (dlg.open && dlg.querySelector('.fsh-full')) fshOpen();
+  toast(f.ex ? '展示しました。友達に見せられます' : '展示をやめました'); render();
 }
 // 友達に送るのは、展示の魚だけ（名前や数字は入れない）
 function fshExPublic() { return fshGet().fish.filter(f => f.ex).slice(0, FSH_EX_MAX).map(f => ({ s: f.s, g: f.g ? 1 : 0, st: fshStage(f) === 'a' ? 1 : 0, t: fshSpec(f.s).t, p: fshPrice(f) })); }

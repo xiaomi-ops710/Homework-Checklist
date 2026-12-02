@@ -75,6 +75,12 @@ ul{padding-left:20px;margin:6px 0}li{margin:5px 0}b,.key{color:var(--primary)}
 </head>
 <body>
 <div id="app"></div>
+<style>
+/* アプリの中に埋め込まれたとき（英文法ドリルのツール）は、余白を出さず、画面いっぱいに使う */
+html.embed #app{max-width:none;padding-top:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+html.embed .appbar{position:sticky;top:0;z-index:5;background:var(--bg)}
+@media (min-width:900px){html.embed .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 <script>
 (function(){
 "use strict";
@@ -475,6 +481,9 @@ function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.classNam
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 function clear(){ app.innerHTML=""; try{ window.scrollTo(0,0); }catch(e){} }
+// 左上の「もどる」：アプリの中（埋め込み）なら、ツール一覧へ戻るように親の画面へ伝える。単独で開いたときは、前の画面へ戻る
+function leaveDrill(){ if(window.parent!==window){ try{ window.parent.postMessage({kosa:"eng-back"}, location.origin); }catch(e){} } else { history.back(); } }
+if(window.parent!==window) document.documentElement.classList.add("embed");
 function topicBy(id){ for(var i=0;i<TOPICS.length;i++) if(TOPICS[i].id===id) return TOPICS[i]; return null; }
 function I(n){ return "<span class=\"ms\">"+n+"</span>"; }
 function norm(s){ return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?。]/g,"").replace(/\s+/g," ").trim(); }
@@ -526,7 +535,7 @@ function showVerbs(){
 /* ===== ホーム ===== */
 function showList(){
   clear(); setNav("home");
-  app.appendChild(bar("英文法ドリル <small>中2〜英検3級</small>",null));
+  app.appendChild(bar("英文法ドリル <small>中2〜英検3級</small>",leaveDrill));
   app.appendChild(el("p","lead","学びたい単元をえらぼう。解説を読んでから練習問題にチャレンジ！"));
   var tot=0,got=0; TOPICS.forEach(function(t){ tot+=t.questions.length; got+=Math.min(best(t.id),t.questions.length); });
   var h=el("div","card hero","<div class=\"hs\">学習の進み具合（各単元のベストスコア合計）</div><div class=\"hn\">"+got+"<small> / "+tot+" 問</small></div><div class=\"bar\"><i style=\"width:"+(tot?got/tot*100:0)+"%\"></i></div>");
