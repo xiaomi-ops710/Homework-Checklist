@@ -102,8 +102,8 @@ html[data-vol]::before{height:calc(100% + 870px);background-image:radial-gradien
 html[data-vol] .card{background:color-mix(in srgb,var(--s2) 80%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,120,50,.24),0 12px 30px rgba(90,15,0,.3)}
 html[data-vol][data-theme=light] .card{background:color-mix(in srgb,#fff 66%,transparent)}
 html[data-vol] h1,html[data-vol] h2{text-shadow:0 1px 2px rgba(0,0,0,.55)}
-html[data-vol] .focus{background:linear-gradient(rgba(24,7,2,.55),rgba(24,7,2,.78))}
-html[data-vol][data-theme=light] .focus{background:rgba(255,236,220,.72)}
+html[data-vol] .focus{background:linear-gradient(180deg,#2a0f06,#180702)}   /* 18.8.4：時計（集中タイマー）の背景を、透けないようにする */
+html[data-vol][data-theme=light] .focus{background:linear-gradient(180deg,#ffe9dc,#ffdcc8)}
 /* 溶岩のボタン：岩の割れ目から、ゆっくり光が流れる */
 html[data-vol] .btn:not(.text):not(.tonal):not(:disabled),html[data-vol] .ach-btn:not(:disabled){position:relative;overflow:hidden;color:#fff;border:0;background:linear-gradient(180deg,rgba(255,176,90,.28),rgba(110,16,0,.4));isolation:isolate;box-shadow:0 0 0 1px rgba(255,170,80,.55),0 8px 24px rgba(255,80,20,.45);text-shadow:0 1px 6px rgba(80,0,0,.85)}
 /* 溶岩の模様は、背景を動かさず、模様の箱ごと動かす（ボタンの中を描き直さないので軽い）。上の1本の光も、模様の上に重ねる */
@@ -4029,6 +4029,33 @@ html{background-color:var(--bg)}
 .adm-prog .ap-bar i{display:block;height:100%;background:var(--primary)}
 .adm-prog .ap-t small{grid-column:1/-1;color:var(--on-v);font-weight:500}
 </style>
+<style id="v1884">
+.xph{margin-top:14px}.xph-n{font-weight:500;margin:4px 0 8px;font-size:.82rem}
+.xph-l{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.xph-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:var(--s2)}
+.xph-r>i{color:var(--primary)}.xph-r.sp>i{color:#b3261e}.xph-r.sale>i{color:#1e8e3e}
+.xph-r b{display:block;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xph-r small{color:var(--on-v);font-size:.74rem}
+.xph-r em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;color:#1e8e3e}
+.xph-r.sp em{color:#b3261e}
+@media (prefers-reduced-motion: no-preference){.xph-r{animation:xphIn .32s ease both}@keyframes xphIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+.wx-selbar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;margin:4px 0 8px;border-radius:18px;background:color-mix(in srgb,var(--primary) 14%,var(--s1));box-shadow:0 2px 10px rgba(0,0,0,.08);animation:wxSelIn .25s ease both}
+.wx-selbar>b{font-size:.9rem}.wx-selbtns{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.wx-selbar .tchip.danger{color:#b3261e}
+.wx-r.pm{cursor:pointer;transition:background-color .2s ease,box-shadow .2s ease}.wx-r.pk{box-shadow:inset 0 0 0 2px var(--primary);background:color-mix(in srgb,var(--primary) 10%,var(--s1))}
+.wx-r.pm .wx-ck{color:var(--primary)}
+@keyframes wxSelIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wx-selbar{animation:none}}
+.adm-load{display:grid;justify-items:center;gap:10px;padding:18px 0 6px;text-align:center}
+.adm-skel{width:100%;display:grid;gap:8px;margin-top:6px}
+.adm-sk{display:block;height:56px;border-radius:18px;background:linear-gradient(90deg,var(--s2) 25%,var(--s3) 50%,var(--s2) 75%);background-size:200% 100%;animation:admShim 1.25s linear infinite}
+@keyframes admShim{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.adm-sk{animation:none}}
+#mini{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#mini.mv{outline:2px dashed color-mix(in srgb,var(--on-primary) 55%,transparent);outline-offset:4px}
+.mini-mv{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:0;padding:0;flex:none;background:color-mix(in srgb,var(--on-primary) 22%,transparent);color:var(--on-primary);touch-action:none;cursor:grab}
+.mini-mv .ms{font-size:20px}
+</style>
 </head>
 
 <body>
@@ -4135,8 +4162,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.8.3'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.8.3';
+const RELEASE_VER = '18.8.4'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.8.4';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -4704,7 +4731,7 @@ function admSendTab() {
 function admToolTab() {
   return `<div class="card adm-card"><div class="adm-sec-h">${ms('public')}<b>全員に対する設定</b></div>
     <p class="muted adm-p">ここで止めると、生徒全員が使えなくなります（先生は、いつも使えます）。一人だけ止めたいときは、「生徒」から、その生徒を開いてください。</p>
-    <div id="admToolAll" class="adm-list">${ui.admAllHtml || '<p class="muted">読み込み中…</p>'}</div></div>`;
+    <div id="admToolAll" class="adm-list">${ui.admAllHtml || admLoadHtml('ツールの利用状況を読み込んでいます…')}</div></div>`;
 }
 function admMeTab() {
   return `<div class="card adm-card"><div class="adm-sec-h">${ms('manage_accounts')}<b>自分の設定</b></div>
@@ -4843,10 +4870,12 @@ function admLvSet() {
   S.adminLv = v; save(); toast(`レベルを Lv.${v} にしました`); render();
 }
 function admLvReset() { delete S.adminLv; save(); toast('レベルを自動に戻しました'); render(); }
+// 読み込み中の表示：くるくる（回転）と、光る仮の行（18.8.4）
+function admLoadHtml(msg) { return `<div class="adm-load" role="status" aria-live="polite">${gspin(34)}<p class="muted" style="margin:0">${esc(msg)}</p><div class="adm-skel" aria-hidden="true"><span class="adm-sk"></span><span class="adm-sk"></span><span class="adm-sk"></span></div></div>`; }
 async function admList() {
   const el = document.getElementById('admList'); if (!el) return;
   if (!CLOUD.user || !CLOUD.fb) { el.innerHTML = '<p class="muted">ログインしてください</p>'; return; }
-  el.innerHTML = '<p class="muted">読み込み中…</p>';
+  el.innerHTML = admLoadHtml('生徒を読み込んでいます…');
   try {
     const { fs, db } = CLOUD.fb;
     const snap = await fs.getDocs(fs.query(fs.collection(db, 'users'), fs.limit(300)));
@@ -5042,9 +5071,9 @@ function actLogPg(t, d) { if (Date.now() - PG_LOG_AT < 60e3) return; PG_LOG_AT =
 function stuFixHtml(uid, sm, data) {
   const pen = data && data.pen && typeof data.pen === 'object' ? Object.values(data.pen) : [];
   const penHtml = pen.length ? `<ul class="adm-acts">${pen.map(p => `<li>${esc(p.why || '')}：「${esc(p.n || '')}」 -${+p.xp || 0} XP</li>`).join('')}</ul>` : '<p class="muted">不正の記録はありません</p>';
-  const adj = data && typeof data.adj === 'number' ? data.adj : 0;
+  const adj = data ? xlSumOf(data) : 0;
   return `<div class="fld" style="margin-bottom:12px"><div class="lbl">XP・レベルを直す（先生）</div><p class="muted" style="font-weight:500;margin:6px 0 10px">生徒のアプリを次に開いたときに、直ります。</p>
-  <div class="admrow"><input id="stuXp" type="number" inputmode="numeric" min="0" placeholder="XP（合計）" value="${sm.xp != null ? sm.xp : ''}" style="width:150px"><button type="button" class="btn tonal sm" data-act="stuxp" data-id="${esc(uid)}">XPを直す</button></div>
+  <div class="admrow"><input id="stuXp" data-base="${sm.xp != null ? sm.xp : ''}" type="number" inputmode="numeric" min="0" placeholder="XP（合計）" value="${sm.xp != null ? sm.xp : ''}" style="width:150px"><button type="button" class="btn tonal sm" data-act="stuxp" data-id="${esc(uid)}">XPを直す</button></div>
   <div class="admrow" style="margin-top:8px"><input id="stuLv" type="number" inputmode="numeric" min="1" max="400" placeholder="レベル" value="${sm.lv != null ? sm.lv : ''}" style="width:150px"><button type="button" class="btn tonal sm" data-act="stulv" data-id="${esc(uid)}">レベルを直す</button></div>
   <div class="admrow" style="margin-top:8px"><input id="stuPen" type="number" inputmode="numeric" min="1" max="100000" placeholder="減らすXP" style="width:120px"><input id="stuPenMsg" type="text" maxlength="80" placeholder="理由（生徒に出ます）" style="flex:1;min-width:140px"><button type="button" class="btn sm" data-act="stupen" data-id="${esc(uid)}">減らす</button></div>
   <p class="muted" style="font-weight:500;margin:8px 0 0">先生の直し（XPの補正）：${adj >= 0 ? '+' : ''}${adj}</p>
@@ -5056,17 +5085,22 @@ async function stuFixSend(uid, body, okMsg) {
   try { await fs.setDoc(fs.doc(db, 'stuFix', uid, 'items', id), { id, t: Date.now(), by: CLOUD.user.uid, ...body }); toast(okMsg); admView(uid); }
   catch (e) { toast('届けられませんでした。ルールの公開を確かめてください'); }
 }
+function admXpBase() { const el = document.getElementById('stuXp'), v = el ? el.dataset.base : ''; return v === '' || v == null || isNaN(+v) ? null : +v; }
 function admStuXp(uid) {
   const v = (document.getElementById('stuXp') || {}).value, n = Math.floor(Number(v));
   if (v === '' || v == null || !(n >= 0 && n <= 2000000000)) return toast('XPは 0〜2000000000 の数字で入れてください');
-  if (!confirm(`この生徒のXPを ${n} に直しますか？`)) return;
-  stuFixSend(uid, { mode: 'set', xp: n }, 'XPを届けました（生徒のアプリを開くと直ります）');
+  const base = admXpBase(); if (base == null) return toast('生徒のXPがまだ届いていないので、直せません。生徒のアプリを開いてから、もう一度');
+  const d = n - base; if (Math.abs(d) > 100000) return toast('一度に直せるのは、±100000 XPまでです');
+  if (!confirm(`この生徒のXPを ${base} から ${n} に直しますか？`)) return;
+  stuFixSend(uid, { mode: 'add', xp: d, msg: `先生が、XPを ${n} に直しました` }, 'XPを届けました（生徒のアプリを開くと直ります）');
 }
 function admStuLv(uid) {
   const v = (document.getElementById('stuLv') || {}).value, n = Math.floor(Number(v));
   if (v === '' || v == null || !(n >= 1 && n <= 400)) return toast('レベルは 1〜400 の数字で入れてください');
+  const base = admXpBase(); if (base == null) return toast('生徒のXPがまだ届いていないので、直せません。生徒のアプリを開いてから、もう一度');
+  const d = lvNeed(n) - base; if (Math.abs(d) > 100000) return toast('一度に直せるのは、±100000 XPまでです');
   if (!confirm(`この生徒のレベルを ${n} に直しますか？`)) return;
-  stuFixSend(uid, { mode: 'lvset', lv: n }, 'レベルを届けました（生徒のアプリを開くと直ります）');
+  stuFixSend(uid, { mode: 'add', xp: d, msg: `先生が、レベルを ${n} に直しました` }, 'レベルを届けました（生徒のアプリを開くと直ります）');
 }
 function admStuPen(uid) {
   const v = (document.getElementById('stuPen') || {}).value, n = Math.floor(Number(v)), msg = ((document.getElementById('stuPenMsg') || {}).value || '').trim().slice(0, 80);
@@ -5084,9 +5118,9 @@ function stuFixApply(sn) {
     seen.add(x.id);
     try {
       let m = '';
-      if (x.mode === 'set' && typeof x.xp === 'number') { const target = Math.max(0, Math.min(2e9, Math.floor(x.xp))); S.adj = Math.round(target - totals().xpRaw); m = `先生が、XPを ${target} に直しました`; }
-      else if (x.mode === 'lvset' && typeof x.lv === 'number') { const L = Math.max(1, Math.min(400, Math.floor(x.lv))); S.adj = Math.round(lvNeed(L) - totals().xpRaw); m = `先生が、レベルを ${L} に直しました`; }
-      else if (x.mode === 'add' && typeof x.xp === 'number') { S.adj = Math.round((S.adj || 0) + x.xp); m = String(x.msg || '先生から、XPが減らされました').slice(0, 80); }
+      if (x.mode === 'add' && typeof x.xp === 'number') { m = String(x.msg || '先生から、XPが直されました').slice(0, 80); xlPut(x.id, x.xp, m, x.t); }
+      else if (x.mode === 'set' && typeof x.xp === 'number') { const target = Math.max(0, Math.min(2e9, Math.floor(x.xp))); m = `先生が、XPを ${target} に直しました`; xlPut(x.id, target - totals().xp, m, x.t); }
+      else if (x.mode === 'lvset' && typeof x.lv === 'number') { const L = Math.max(1, Math.min(400, Math.floor(x.lv))); m = `先生が、レベルを ${L} に直しました`; xlPut(x.id, lvNeed(L) - totals().xp, m, x.t); }
       if (m) { msgs.push(m); n++; actLog('adm', m); }
     } catch (e) { }
   });
@@ -5103,6 +5137,9 @@ function lvTbl() { if (!LV_TBL) { LV_TBL = [0, 0]; for (let L = 2; L <= 400; L++
 function lvNeed(L) { const t = lvTbl(); return t[Math.max(1, Math.min(400, Math.floor(L)))] || 0; }
 // そのXPで、何レベルか
 function lvOf(xp) { const t = lvTbl(); let L = 1; while (L < 400 && t[L + 1] <= xp) L++; return L; }
+// 先生の直し・補正は、直しごとに1件ずつ残す（同じ直しは、何台で届いても一度だけ数える。消えたり、上書きされない）
+function xlSumOf(o) { let n = +((o && o.adj) || 0) || 0; const x = o && o.xl && typeof o.xl === 'object' ? o.xl : {}; for (const k in x) n += +((x[k] && x[k].d) || 0); return Math.round(n); }
+function xlPut(id, d, w, t) { if (!id) return; if (!S.xl || typeof S.xl !== 'object') S.xl = {}; S.xl[id] = { d: Math.round(+d || 0), w: String(w || '').slice(0, 80), t: +t || Date.now() }; }
 function totals() {
   let pages = 0, min = 0, best = 0;
   const flag = flagTaskIds(), adm = adminOn();
@@ -5112,7 +5149,7 @@ function totals() {
     a = adm ? Math.max(0, a) : Math.max(0, Math.min(a, PG_DAY_BASE + PG_PER_MIN * m));
     pages += a; min += m; best = Math.max(best, a);
   }
-  const ex = examTasks(), rq = ex.filter(t => t.req), xpAll = pages + min * 1 + taskXpCount(flag) * 20 + xpQuestXp() + achXpSum(), adjX = +S.adj || 0, xp = Math.max(0, xpAll + adjX);
+  const ex = examTasks(), rq = ex.filter(t => t.req), xpAll = pages + min * 1 + taskXpCount(flag) * 20 + xpQuestXp() + achXpSum(), adjX = xlSumOf(S), xp = Math.max(0, xpAll + adjX);
   const subDone = S.subjects.filter(s => { const ts = tasksOfSub(s.id); return ts.length && ts.every(isDone); }).length;
   return { pages, min, best, done: S.tasks.filter(isDone).length, streak: streak(), bestStreak: bestStreak(),
     subClear: subDone > 0, subDone, reqClear: rq.length > 0 && rq.every(isDone), xp, xpRaw: xpAll, lv: lvOf(xp),
@@ -5566,6 +5603,14 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.8.4', d: '2026/12/02 21:00', t: 'XPの表示と、履歴・集中タイマー・単語帳を改善', n: [
+    'もっているXPの表示を、どの画面でも同じ数字にしました（買い物やエサで減ります）',
+    '実績・レベルの画面に「XP獲得履歴」を出しました（経験値が増えたわけと、使ったXP・売ったXPがわかります）',
+    '魚を売ったXPや、2台で同時に使ったときの記録が、消えたり二重になったりしにくくしました',
+    '単語帳の一覧で、カードを選んで「覚えた」「覚えていない」「★」「削除」をまとめてできるようにしました',
+    '集中タイマーのチップを長押しすると「移動」ボタンが出て、好きな位置に動かせるようにしました（タブバーには重なりません）',
+    '火山テーマで、集中タイマーの背景が透けないようにしました',
+  ] },
   { v: '18.8.3', d: '2026/12/02 17:00', t: '同期ができなくなる問題を直す', n: [
     '18.8.2で同期（クラウドへの保存）ができなくなることがあった問題を直しました',
     '端末どうしで同じ内容を送り合って、いつまでも書き込みが続かないようにしました',
@@ -6369,14 +6414,53 @@ function achHelpHtml() {
   </div>
   <div class="dact"><button type="button" class="btn" data-act="close">閉じる</button></div>`;
 }
+// ===== XP獲得履歴（18.8.4）：経験値（レベル）と、もっているXPの動きを、時刻つきで並べる =====
+// 経験値の行の合計は、いまの経験値（レベルのもと）と一致する。もっているXPの行は、使った（−）と売った（＋）
+function xpHistRows() {
+  const flag = flagTaskIds(), adm = adminOn(), rows = [], S0 = S || {};
+  const dayT = k => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(k)); return m ? new Date(+m[1], +m[2] - 1, +m[3], 12).getTime() : 0; };
+  for (const k of Object.keys(S0.log || {})) {
+    const l = S0.log[k] || {}, m = adm ? (l.m || 0) : Math.min(l.m || 0, MIN_DAY_MAX); let a = l.a || 0;
+    for (const id in (l.t || {})) if (flag.has(id)) a -= l.t[id] || 0;
+    a = adm ? Math.max(0, a) : Math.max(0, Math.min(a, PG_DAY_BASE + PG_PER_MIN * m));
+    if (a + m > 0) rows.push({ t: dayT(k), d: a + m, kind: 'lv', dayOnly: true, lab: `${String(k).slice(5).replace('-', '/')}の勉強とページ（ページ ${a}・勉強 ${m}分）` });
+  }
+  const list = (S0.tasks || []).filter(t => t && isDone(t) && !flag.has(t.id)).sort((x, y) => (x.doneAt || x.at || 0) - (y.doneAt || y.at || 0));
+  const per = {};
+  for (const t of list) {
+    const day = new Date(t.doneAt || t.at || 0).toDateString(); per[day] = (per[day] || 0) + 1;
+    if (per[day] <= TASK_XP_DAY_MAX) rows.push({ t: t.doneAt || t.at || 0, d: 20, kind: 'lv', lab: `課題を完了：${String(t.title || '').slice(0, 30)}` });
+  }
+  for (const id of Object.keys(S0.badgeXp || {})) { const bd = BADGES.find(b => b[0] === id); rows.push({ t: +((S0.badges || {})[id]) || 0, d: +S0.badgeXp[id] || 0, kind: 'lv', lab: `実績「${bd ? bd[2] : id}」を達成` }); }
+  for (const id of Object.keys(S0.tetAch || {})) { const r = S0.tetAch[id] || {}; rows.push({ t: +r.t || 0, d: +r.xp || 0, kind: 'lv', lab: `テトリスの実績「${String(r.name || id).slice(0, 30)}」` }); }
+  for (const k of Object.keys(S0.xpq || {})) { const q = XP_Q.find(x => x.id === k.split('@')[0]); if (q) rows.push({ t: +S0.xpq[k] || 0, d: q.xp, kind: 'lv', lab: `ミッション「${q.n}」${k.includes('@') ? '（毎日）' : ''}` }); }
+  for (const k of Object.keys(S0.xl || {})) { const x = S0.xl[k] || {}; rows.push({ t: +x.t || 0, d: +x.d || 0, kind: 'lv', lab: x.w || '先生の直し' }); }
+  if (S0.adj) rows.push({ t: 0, d: Math.round(+S0.adj || 0), kind: 'lv', lab: '先生の直し（以前の分）' });
+  for (const x of (S0.buys || [])) if (x && x.c) rows.push({ t: +x.u || 0, d: -(+x.c || 0), kind: 'sp', lab: x.w || (x.id === 'legacy' ? '以前に使ったXP' : 'ショップなど') });
+  for (const k of Object.keys(S0.fsold || {})) { const x = S0.fsold[k] || {}; rows.push({ t: +x.t || 0, d: +x.n || 0, kind: 'sale', lab: k === 'dex' ? '魚の図鑑コンプリート（ボーナス）' : (k === 'legacy' ? '以前に売った魚' : '魚を売った') }); }
+  return rows.sort((x, y) => (y.t || 0) - (x.t || 0));
+}
+function xpHistHtml() {
+  const rows = xpHistRows(), show = rows.slice(0, 40);
+  const fmt = t => t ? new Date(t).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '日付なし';
+  const item = r => {
+    const ic = r.kind === 'sp' ? 'shopping_bag' : r.kind === 'sale' ? 'paid' : 'bolt';
+    const how = r.kind === 'lv' ? '経験値' : r.kind === 'sp' ? 'もっているXPから使った' : 'もっているXPに入った（経験値は増えません）';
+    return `<li class="xph-r ${r.kind}">${ms(ic)}<div><b>${esc(r.lab)}</b><small>${r.dayOnly ? '' : fmt(r.t) + '・'}${how}</small></div><em>${r.d > 0 ? '+' : ''}${r.d.toLocaleString('ja-JP')}</em></li>`;
+  };
+  return `<section class="xph" aria-label="XP獲得履歴"><h3 class="shop-h">XP獲得履歴</h3>` +
+    `<p class="muted xph-n">経験値（レベル用）は、使っても減りません。もっているXPは、ショップ・エサ・水槽で減り、魚を売ると増えます。</p>` +
+    (show.length ? `<ol class="xph-l">${show.map(item).join('')}</ol>` : '<p class="muted">まだ記録がありません</p>') +
+    (rows.length > 40 ? `<p class="muted xph-n">新しい順に40件まで表示しています（全${rows.length}件）</p>` : '') + `</section>`;
+}
 function achPage() {
   const lv = level(), pct = Math.max(0, Math.min(100, Math.round(lv.p * 100)));
   return `<div class="lvp">` +
     `<div class="lvp-top"><div class="lvp-card lvp-lv"><small>いまのレベル</small><b>${lv.L}</b><em>${esc(titleOf(lv.L))}</em></div>` +
     `<div class="lvp-card lvp-xp"><small>もっているXP</small><b>${spendXp().toLocaleString('ja-JP')}</b><em>ショップで使えます</em></div></div>` +
-    `<div class="lvp-next"><div class="lvp-nt"><span>次のレベル（Lv.${lv.L + 1}）まで</span><b>あと ${lv.need.toLocaleString('ja-JP')} XP</b></div><div class="lvp-bar"><i style="width:${pct}%"></i></div><small class="lvp-note">レベルは、いままでにためたXPの合計で上がります。使ったXPは、減りません。</small></div>` +
+    `<div class="lvp-next"><div class="lvp-nt"><span>次のレベル（Lv.${lv.L + 1}）まで</span><b>あと ${lv.need.toLocaleString('ja-JP')} XP</b></div><div class="lvp-bar"><i style="width:${pct}%"></i></div><small class="lvp-note">レベルは、いままでにためたXP（経験値 ${Math.floor(totals().xp).toLocaleString('ja-JP')}）の合計で上がります。使ったXPは、経験値は減りません。</small></div>` +
     `<div class="ach-btns"><button type="button" class="ach-btn" data-act="shopopen">${ms('shopping_bag')}<span><b>ショップ</b><small>XPで背景・効果音・ツール</small></span></button><button type="button" class="ach-btn" data-act="achall">${ms('workspace_premium')}<span><b>全実績</b><small>${achDoneN().done} / ${achDoneN().all} 達成</small></span></button></div>` +
-    `${lvNextHtml()}${achNextHtml()}<h3 class="shop-h">レベルごとの特典</h3>${ladderHtml(lv.L)}</div>`;
+    `${lvNextHtml()}${achNextHtml()}${xpHistHtml()}<h3 class="shop-h">レベルごとの特典</h3>${ladderHtml(lv.L)}</div>`;
 }
 // 全実績：マイクラの実績画面のように、左に進み具合、右に一覧（デザインはM3の角丸と色）
 function mcRow(x) {
@@ -7084,11 +7168,65 @@ function natStart(kind) {
 }
 document.addEventListener('input', e => { if (e.target.id === 'natvol') natVol(e.target.value / 100); });
 const timerReduced = () => reduced() || S.set.timerAnim === false;
-function renderMini() {
+function renderMini0() {
   const m = $('#mini'), show = !TM.open && (TM.min || TM.running || TM.remain < TM.total || !!NS.kind);
   m.classList.toggle('show', show);
-  m.innerHTML = `<button class="rp" data-act="fopen" style="display:flex;align-items:center;gap:10px;border-radius:24px;height:48px;padding-right:6px">${ms('timer', 'f')}<b id="mtime">${fmtT(TM.remain)}</b></button><button class="ibtn" data-act="fplay" aria-label="${TM.running ? '一時停止' : '再開'}">${ms(TM.running ? 'pause' : 'play_arrow', 'f')}</button>${NS.kind ? `<button class="ibtn" data-act="natoff" aria-label="自然の音を止める">${ms('music_off')}</button>` : ''}`;
+  m.innerHTML = `<button class="rp" data-act="fopen" style="display:flex;align-items:center;gap:10px;border-radius:24px;height:48px;padding-right:6px">${ms('timer', 'f')}<b id="mtime">${fmtT(TM.remain)}</b></button><button class="ibtn" data-act="fplay" aria-label="${TM.running ? '一時停止' : '再開'}">${ms(TM.running ? 'pause' : 'play_arrow', 'f')}</button>${NS.kind ? `<button class="ibtn" data-act="natoff" aria-label="自然の音を止める">${ms('music_off')}</button>` : ''}${MINI.mv ? `<button type="button" class="mini-mv" aria-label="ドラッグして好きな位置へ動かす">${ms('open_with')}</button>${miniPosGet() ? `<button type="button" class="mini-mv" data-act="minireset" aria-label="最初の位置にもどす">${ms('restart_alt')}</button>` : ''}` : ''}`;
 }
+/* ===== 集中タイマーのチップ（18.8.4）：長押しで「移動」を出し、好きな位置に置ける。タブバーには重ならない。位置は、この端末に覚える ===== */
+const MINI = { mv: false, lpT: 0, hideT: 0, held: false, cur: null };
+function miniPosGet() { try { const p = JSON.parse(localStorage.getItem('kosa-mini-pos') || 'null'); return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? p : null; } catch (e) { return null; } }
+function miniPosSet(p) { try { if (p) localStorage.setItem('kosa-mini-pos', JSON.stringify(p)); else localStorage.removeItem('kosa-mini-pos'); } catch (e) { } }
+// x は中心の横位置、y は上の位置（画面の中の px）。タブバーの上、画面の外に出ない位置に直す
+function miniClamp(x, y) {
+  const m = document.getElementById('mini'); if (!m) return { x, y };
+  const w = m.offsetWidth || 186, h = m.offsetHeight || 56, nav = document.getElementById('nav'), nr = nav && getComputedStyle(nav).display !== 'none' && nav.getBoundingClientRect().height ? nav.getBoundingClientRect() : null;
+  const minX = w / 2 + 8, maxX = innerWidth - w / 2 - 8, minY = 56, maxY = (nr && nr.height ? nr.top - 12 : innerHeight - 28) - h;
+  return { x: Math.min(maxX, Math.max(minX, x)), y: Math.max(minY, Math.min(y, Math.max(minY, maxY))) };
+}
+function miniApply() {
+  const m = document.getElementById('mini'); if (!m) return;
+  m.classList.toggle('mv', MINI.mv);
+  const p = miniPosGet(); if (!p) { m.style.left = ''; m.style.top = ''; m.style.bottom = ''; return; }
+  const c = miniClamp(p.x, p.y); m.style.left = c.x + 'px'; m.style.top = c.y + 'px'; m.style.bottom = 'auto';
+}
+function renderMini() { renderMini0(); miniApply(); }
+function miniHide() { if (!MINI.mv) return; MINI.mv = false; renderMini(); }
+function miniDragStart(e, h) {
+  e.preventDefault(); e.stopPropagation();
+  const m = document.getElementById('mini'); if (!m) return;
+  const r = m.getBoundingClientRect(), offX = e.clientX - (r.left + r.width / 2), offY = e.clientY - r.top;
+  clearTimeout(MINI.hideT);
+  const move = ev => { const c = miniClamp(ev.clientX - offX, ev.clientY - offY); MINI.cur = c; m.style.left = c.x + 'px'; m.style.top = c.y + 'px'; m.style.bottom = 'auto'; };
+  const up = () => {
+    window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+    if (MINI.cur) miniPosSet({ x: Math.round(MINI.cur.x), y: Math.round(MINI.cur.y) }); MINI.cur = null;
+    MINI.hideT = setTimeout(miniHide, 2500);
+  };
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+}
+(function miniInit() {
+  const m = document.getElementById('mini'); if (!m) return;
+  m.addEventListener('contextmenu', e => e.preventDefault());
+  // 長押しのあとのタップは、タイマーを開かない
+  m.addEventListener('click', e => { if (MINI.held) { MINI.held = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  m.addEventListener('pointerdown', e => {
+    const h = e.target.closest && e.target.closest('.mini-mv:not([data-act])');
+    if (h) { miniDragStart(e, h); return; }
+    MINI.held = false;
+    const x0 = e.clientX, y0 = e.clientY;
+    const stop = () => { clearTimeout(MINI.lpT); m.removeEventListener('pointermove', mv); m.removeEventListener('pointerup', stop); m.removeEventListener('pointercancel', stop); };
+    const mv = ev => { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) > 10) stop(); };
+    m.addEventListener('pointermove', mv); m.addEventListener('pointerup', stop); m.addEventListener('pointercancel', stop);
+    clearTimeout(MINI.lpT);
+    MINI.lpT = setTimeout(() => {
+      stop(); MINI.held = true; MINI.mv = true; renderMini();
+      clearTimeout(MINI.hideT); MINI.hideT = setTimeout(miniHide, 5000);
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) { }
+    }, 520);
+  });
+  window.addEventListener('resize', () => { if (miniPosGet()) miniApply(); });
+})();
 /* 画面の文字や線は、変わったときだけ書き換える（毎秒の書き換えで画面を描き直さないように） */
 function updateMini() { const e = $('#mtime'); if (!e) return; const v = fmtT(TM.remain); if (e.textContent !== v) e.textContent = v; }
 const flabelText = () => { if (TM.mode !== 'focus') return TM.mode === 'break' ? 'ひと休み' : 'ゆっくり長めの休憩'; const k = T(TM.tid); return k ? esc(k.title) : '集中タイマー'; };
@@ -7521,6 +7659,16 @@ const ACT = {
   },
   wcdel(id) { undoable('カードを削除しました', () => { S.cards = S.cards.filter(c => c.id !== id); }); },
   wcdelc(id) { closeDlg(); ACT.wcdel(id); },
+  wcpm() { WC.pm = !WC.pm; WC.pick = new Set(); toolsRefresh(); },
+  wcpick(id) { WC.pick = WC.pick || new Set(); if (WC.pick.has(id)) WC.pick.delete(id); else WC.pick.add(id); toolsRefresh(); },
+  wcpickall() { WC.pick = WC.pick || new Set(); const vis = wcVisible(), all = vis.length && vis.every(c => WC.pick.has(c.id)); vis.forEach(c => all ? WC.pick.delete(c.id) : WC.pick.add(c.id)); toolsRefresh(); },
+  wcselbulk(v) {
+    const pk = WC.pick || new Set(), list = wcAll().filter(c => pk.has(c.id)); if (!list.length) return toast('カードを選んでください');
+    const ids = new Set(list.map(c => c.id)), n = list.length;
+    if (v === 'del') return confirmDlg(`${n}枚のカードを削除しますか？`, '削除したあとで、「元に戻す」で戻せます', '削除', () => { WC.pm = false; WC.pick = new Set(); undoable(`${n}枚のカードを削除しました`, () => { S.cards = S.cards.filter(c => !ids.has(c.id)); }); });
+    if (v === 'star') { const on = list.every(c => c.s); list.forEach(c => { c.s = on ? 0 : 1; }); save(); toast(on ? `${n}枚の★を外しました` : `${n}枚に★をつけました`); return toolsRefresh(); }
+    const k = v === '1' ? 1 : 0; list.forEach(c => { c.k = k; }); save(); toast(k ? `${n}枚を「覚えた」にしました` : `${n}枚を「覚えていない」にしました`); toolsRefresh();
+  },
   wcedit(id) {
     const c = S.cards.find(x => x.id === id); if (!c) return;
     openDlg(`<h2>カードを編集</h2><form id="f" autocomplete="off"><div class="fld"><label for="ef">表（問題・単語）</label><textarea id="ef" class="trta" rows="2" maxlength="200">${esc(c.f)}</textarea></div><div class="fld"><label for="eb">裏（答え・意味）</label><textarea id="eb" class="trta" rows="3" maxlength="400">${esc(c.b)}</textarea></div><div class="fld"><label for="ed">単語帳</label><select id="ed" class="scin" style="width:100%">${S.decks.map(d => `<option value="${d.id}" ${d.id === c.d ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></div><div class="err" id="err"></div><div class="dact"><button type="button" class="btn text danger" data-act="wcdelc" data-id="${id}">削除</button><span class="sp"></span><button type="button" class="btn text" data-act="close">キャンセル</button><button class="btn" type="submit">${ms('check')}保存</button></div></form>`);
@@ -9802,17 +9950,36 @@ function wcFocusDom() {
   document.body.appendChild(e); wcFocusSeg(); wcPaint(false);
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && WC.focus && $('#wcf') && !dlg.open) ACT.wcfexit(); });
-function wcRows() {
+// 一覧に出しているカード（検索と並べ替えのあとの順）
+function wcVisible() {
   const q = WC.q.trim().toLowerCase(), key = { n: c => c.n, new: c => (c.k ? 1e6 : 0) + c.n, star: c => (c.s ? 0 : 1e6) + c.n, weak: c => -(c.m || 0) * 1e3 + c.n }[WC.sort] || (c => c.n);
-  const rows = wcAll().filter(c => !q || (c.f + ' ' + c.b).toLowerCase().includes(q) || String(c.n) === q).sort((a, b) => key(a) - key(b));
+  return wcAll().filter(c => !q || (c.f + ' ' + c.b).toLowerCase().includes(q) || String(c.n) === q).sort((a, b) => key(a) - key(b));
+}
+function wcRows() {
+  const rows = wcVisible(), pm = !!WC.pm, pk = WC.pick || new Set();
   if (!rows.length) return '<p class="muted" style="grid-column:1/-1;text-align:center;padding:24px 0">見つかりませんでした</p>';
-  return rows.map(c => `<div class="wx-r"><span class="wc-rn">${c.n}</span><button type="button" class="wx-ck ${c.k ? 'on' : ''}" data-act="wclk" data-id="${c.id}" aria-label="覚えたの切り替え" aria-pressed="${!!c.k}">${ms(c.k ? 'check' : 'radio_button_unchecked')}</button><button type="button" class="wx-st ${c.s ? 'on' : ''}" data-act="wcls" data-id="${c.id}" aria-label="★の切り替え" aria-pressed="${!!c.s}">${ms('star')}</button><button type="button" class="wx-tx" data-act="wcedit" data-id="${c.id}"><b>${esc(c.f)}</b><span>${esc(c.b)}</span></button>${(c.m || 0) >= 2 ? `<em class="wx-w" title="苦手">${ms('priority_high')}</em>` : '<i></i>'}</div>`).join('');
+  return rows.map(c => pm
+    ? `<div class="wx-r pm ${pk.has(c.id) ? 'pk' : ''}"><span class="wc-rn">${c.n}</span><button type="button" class="wx-ck ${pk.has(c.id) ? 'on' : ''}" data-act="wcpick" data-id="${c.id}" aria-label="${c.n}番を選ぶ" aria-pressed="${pk.has(c.id)}">${ms(pk.has(c.id) ? 'check_box' : 'check_box_outline_blank')}</button><button type="button" class="wx-st" disabled aria-hidden="true">${ms('star')}</button><button type="button" class="wx-tx" data-act="wcpick" data-id="${c.id}"><b>${esc(c.f)}</b><span>${esc(c.b)}</span></button>${(c.m || 0) >= 2 ? `<em class="wx-w" title="苦手">${ms('priority_high')}</em>` : '<i></i>'}</div>`
+    : `<div class="wx-r"><span class="wc-rn">${c.n}</span><button type="button" class="wx-ck ${c.k ? 'on' : ''}" data-act="wclk" data-id="${c.id}" aria-label="覚えたの切り替え" aria-pressed="${!!c.k}">${ms(c.k ? 'check' : 'radio_button_unchecked')}</button><button type="button" class="wx-st ${c.s ? 'on' : ''}" data-act="wcls" data-id="${c.id}" aria-label="★の切り替え" aria-pressed="${!!c.s}">${ms('star')}</button><button type="button" class="wx-tx" data-act="wcedit" data-id="${c.id}"><b>${esc(c.f)}</b><span>${esc(c.b)}</span></button>${(c.m || 0) >= 2 ? `<em class="wx-w" title="苦手">${ms('priority_high')}</em>` : '<i></i>'}</div>`).join('');
+}
+// 選んで操作の一覧：選んだカードに、まとめて同じ操作をする
+function wcSelBar() {
+  if (!WC.pm) return '';
+  const pk = WC.pick || new Set(), n = wcAll().filter(c => pk.has(c.id)).length, vis = wcVisible();
+  const all = vis.length && vis.every(c => pk.has(c.id));
+  return `<div class="wx-selbar" role="toolbar" aria-label="まとめて操作"><b>${n ? `${n}枚を選択中` : 'カードを選んでください'}</b><span class="wx-selbtns">` +
+    `<button type="button" class="tchip" data-act="wcpickall">${ms(all ? 'deselect' : 'select_all')}${all ? '選びを外す' : 'すべて選ぶ'}</button>` +
+    `<button type="button" class="tchip" data-act="wcselbulk" data-id="1" ${n ? '' : 'disabled'}>${ms('done_all')}覚えた</button>` +
+    `<button type="button" class="tchip" data-act="wcselbulk" data-id="0" ${n ? '' : 'disabled'}>${ms('restart_alt')}覚えていない</button>` +
+    `<button type="button" class="tchip" data-act="wcselbulk" data-id="star" ${n ? '' : 'disabled'}>${ms('star')}★</button>` +
+    `<button type="button" class="tchip danger" data-act="wcselbulk" data-id="del" ${n ? '' : 'disabled'}>${ms('delete')}削除</button>` +
+    `<button type="button" class="tchip" data-act="wcpm">${ms('close')}やめる</button></span></div>`;
 }
 function wcListTab() {
   if (!wcAll().length) return `<div id="wcstage">${wcStageHtml()}</div>`;
   return `<div class="wx-ls"><input id="wcq" type="search" placeholder="単語・意味・番号で検索" value="${esc(WC.q)}" autocomplete="off" enterkeyhint="search">
-  <div class="wc-opts">${[['n', '番号順'], ['new', '覚えていない順'], ['star', '★が先'], ['weak', '苦手が先']].map(([k, t]) => `<button class="tchip ${WC.sort === k ? 'on' : ''}" data-act="wcsort" data-id="${k}">${t}</button>`).join('')}</div>
-  <p class="muted wx-hint">${ms('touch_app')} 左のチェックで「覚えた」、★で「あとで見直す」を切り替えられます。文字をタップすると、編集できます。</p>
+  <div class="wc-opts">${[['n', '番号順'], ['new', '覚えていない順'], ['star', '★が先'], ['weak', '苦手が先']].map(([k, t]) => `<button class="tchip ${WC.sort === k ? 'on' : ''}" data-act="wcsort" data-id="${k}">${t}</button>`).join('')}<button class="tchip ${WC.pm ? 'on' : ''}" data-act="wcpm">${ms('checklist')}選んで操作</button></div>
+  ${wcSelBar()}<p class="muted wx-hint">${WC.pm ? '行をタップすると、選べます。選んだカードを、まとめて直せます。' : `${ms('touch_app')} 左のチェックで「覚えた」、★で「あとで見直す」を切り替えられます。文字をタップすると、編集できます。`}</p>
   <div id="wclist" class="wx-list stg">${wcRows()}</div>
   <div class="wx-bulk"><button class="btn tonal sm" data-act="wcsetall" data-id="1">${ms('done_all')}範囲内を、すべて「覚えた」に</button><button class="btn tonal sm" data-act="wcsetall" data-id="0">${ms('restart_alt')}範囲内を、すべて「覚えていない」に</button></div></div>`;
 }
@@ -15690,7 +15857,7 @@ function durList() { const base = (TM.mode === 'focus') ? [15, 25, 45, 60] : [3,
 const LV_REWARD = { 2: 'XPショップが使えるようになりました', 4: '友達ランキングの1〜3位に、金・銀・銅のメダルが出るようになりました', 5: '歴打が使えるようになりました', 6: '連続記録のお守りが使えるようになりました', 12: '単語帳のカードに模様を選べるようになりました', 15: '元素マージを始めるとき、EPが100もらえるようになりました' };
 // 買ったXPの記録。端末どうしで足し合わせる（以前の端末ごとの残高は、一度だけ「以前の記録」として入れる）
 function buysSum() { return (Array.isArray(S.buys) ? S.buys : []).reduce((q, x) => q + (+(x && x.c) || 0), 0); }
-function buyAdd(c) { const n = Math.max(0, Math.floor(+c || 0)); if (!n) return; if (!Array.isArray(S.buys)) S.buys = []; S.buys.push({ id: uid(), c: n, u: Date.now() }); save(); }
+function buyAdd(c, w) { const n = Math.max(0, Math.floor(+c || 0)); if (!n) return; if (!Array.isArray(S.buys)) S.buys = []; S.buys.push({ id: uid(), c: n, u: Date.now(), w: String(w || '').slice(0, 40) }); save(); }
 function spentNow(g) {
   if (!Array.isArray(S.buys)) S.buys = [];
   const old = Math.floor(+((g && g.spent) || 0));
@@ -15842,11 +16009,13 @@ const FSH_SHAPE = {
   flat: { x0: 22, x1: 92, top: 12, bot: 52, dh: 17, tl: 10, tlen: 16, ah: 15 },
   flow: { x0: 16, x1: 90, top: 20, bot: 44, dh: 15, tl: 17, tlen: 30, ah: 12 }
 };
+// 売ったXP（魚）は、1件ずつ残す（同じ売り方が2台で重なっても、消えない・二重にならない）
+function fshEarnNow(a) { const sold = S.fsold && typeof S.fsold === 'object' ? S.fsold : {}; let n = 0; for (const k in sold) n += +((sold[k] && sold[k].n) || 0); return n + (sold.legacy ? 0 : (+(a && a.earn) || 0)); }
 const fshGet = () => {
   const a = S.fsh && typeof S.fsh === 'object' ? S.fsh : {};
   // 水槽（水族館の中の水槽）。古いデータは、水槽が1つ（t0）になる
   const tanks = Array.isArray(a.tanks) && a.tanks.length ? a.tanks.slice(0, FSH_TANK_MAX).map((t, i) => ({ id: String(t.id || 't' + i), th: t.th || 'basic', n: t.n || '' })) : [{ id: 't0', th: a.th || 'basic', n: '' }];
-  return { fish: Array.isArray(a.fish) ? a.fish : [], earn: +a.earn || 0, seen: a.seen && typeof a.seen === 'object' ? a.seen : {}, own: Array.isArray(a.own) ? a.own : ['basic'], th: a.th || 'basic', rw: !!a.rw, free: a.free || '', tanks, cur: tanks.some(t => t.id === a.cur) ? a.cur : tanks[0].id, t: +a.t || 0 };
+  return { fish: Array.isArray(S.fsfish) ? S.fsfish : (Array.isArray(a.fish) ? a.fish : []), earn: fshEarnNow(a), seen: a.seen && typeof a.seen === 'object' ? a.seen : {}, own: Array.isArray(a.own) ? a.own : ['basic'], th: a.th || 'basic', rw: !!a.rw, free: a.free || '', tanks, cur: tanks.some(t => t.id === a.cur) ? a.cur : tanks[0].id, t: +a.t || 0 };
 };
 // 魚ガチャは1日1回無料（その日の最初の1回）
 const fshFreeOk = () => fshGet().free !== today();
@@ -15859,7 +16028,13 @@ const fshTankName = (a, t) => t.n || `水槽${a.tanks.indexOf(t) + 1}`;
 // 新しい魚を入れられる水槽（いま見ている水槽を優先）。空きが無ければ null
 const fshRoom = a => { const cur = fshCurTank(a); if (fshInTank(a, cur).length < FSH_MAX) return cur; return a.tanks.find(t => fshInTank(a, t).length < FSH_MAX) || null; };
 // t は、保存した時刻（同期のとき、新しいほうを残すために使う）
-function fshPut(a) { S.fsh = { fish: a.fish, earn: a.earn, seen: a.seen, own: a.own, th: a.th, rw: a.rw, free: a.free || '', tanks: a.tanks, cur: a.cur, t: Date.now() }; save(); }
+function fshPut(a) {
+  const leg = +((S.fsh && S.fsh.earn) || 0);   // 古い記録の売ったXPは、1件にまとめて残す
+  if (leg > 0 && !(S.fsold && S.fsold.legacy)) { if (!S.fsold || typeof S.fsold !== 'object') S.fsold = {}; S.fsold.legacy = { n: Math.floor(leg), t: 0 }; }
+  S.fsfish = a.fish;   // 魚は、1匹ずつ（同期のときも、魚ごとに新しいほうを残す）
+  S.fsh = { seen: a.seen, own: a.own, th: a.th, rw: a.rw, free: a.free || '', tanks: a.tanks, cur: a.cur, t: Date.now() }; save();
+}
+function fshSold(n, key) { const v = Math.floor(+n || 0); if (!v) return; if (!S.fsold || typeof S.fsold !== 'object') S.fsold = {}; S.fsold[key || ('s' + uid())] = { n: v, t: Date.now() }; save(); }
 function fshEarn() { return fshGet().earn; }
 const fshSpec = id => FSH_SP.find(s => s.id === id) || FSH_SP[0];
 // 育った時間（エサで早めた分を足す）
@@ -16017,11 +16192,11 @@ function fshPull() {
   const T = FSH_TIERS[ti], pool = FSH_SP.filter(s => s.t === ti), sp2 = pool[Math.floor(Math.random() * pool.length)];
   const g = Math.random() < FSH_GOLD_P ? 1 : 0, v = T.lo + Math.floor(Math.random() * (T.hi - T.lo + 1));
   const f = { id: uid(), s: sp2.id, t: Date.now(), v, g, ex: false, b: 0, tk: room.id };
-  if (free) a.free = today(); else { const gg = growGet(); buyAdd(FSH_PRICE); growPut(gg); }
+  if (free) a.free = today(); else { const gg = growGet(); buyAdd(FSH_PRICE, '魚ガチャ'); growPut(gg); }
   const fresh = !a.seen[sp2.id];
   a.fish.push(f); a.seen[sp2.id] = Math.max(a.seen[sp2.id] || 0, g ? 2 : 1);
   let bonus = 0;
-  if (!a.rw && Object.keys(a.seen).length >= FSH_SP.length) { a.rw = true; a.earn += FSH_DEX_REWARD; bonus = FSH_DEX_REWARD; }
+  if (!a.rw && Object.keys(a.seen).length >= FSH_SP.length) { a.rw = true; fshSold(FSH_DEX_REWARD, 'dex'); bonus = FSH_DEX_REWARD; }
   fshPut(a); render();
   fshGacha(f, { fresh, bonus });
 }
@@ -16054,7 +16229,7 @@ function fshTheme(id) {
   const a = fshGet(), th = FSH_THEMES.find(t => t.id === id); if (!th) return;
   if (!a.own.includes(id)) {
     if (spendXp() < th.c) return toast(`XPが${th.c - spendXp()}足りません`);
-    const gg = growGet(); buyAdd(th.c); growPut(gg); a.own.push(id); toast(`${th.n}を買いました`);
+    const gg = growGet(); buyAdd(th.c, '水の色：' + th.n); growPut(gg); a.own.push(id); toast(`${th.n}を買いました`);
   }
   fshCurTank(a).th = id; a.th = id; fshPut(a); render(); fshOpen();
 }
@@ -16070,7 +16245,7 @@ function fshBuyTank() {
   if (spendXp() < price) return toast(`XPが${price - spendXp()}足りません`);
   confirmDlg('水槽を買いますか？', `${price} XP で、水槽をもう1つ増やします。1つの水槽には、魚を${FSH_MAX}匹まで入ります`, '買う', () => {
     const b = fshGet(); if (b.tanks.length >= FSH_TANK_MAX || spendXp() < price) return toast('買えませんでした');
-    const gg = growGet(); buyAdd(price); growPut(gg);
+    const gg = growGet(); buyAdd(price, '水槽を買った'); growPut(gg);
     const id = 't' + Date.now().toString(36);
     b.tanks.push({ id, th: 'basic', n: '' }); b.cur = id; fshPut(b); toast('水槽を買いました。魚は、この水槽に入ります'); render(); fshOpen();
   });
@@ -16079,7 +16254,7 @@ function fshFeed(id) {
   const a = fshGet(), f = a.fish.find(x => x.id === id); if (!f) return;
   if (fshStage(f) === 'a') return toast('もう大人です');
   if (spendXp() < FSH_FOOD_XP) return toast(`XPが${FSH_FOOD_XP - spendXp()}足りません`);
-  const gg = growGet(); buyAdd(FSH_FOOD_XP); growPut(gg);
+  const gg = growGet(); buyAdd(FSH_FOOD_XP, 'エサ'); growPut(gg);
   f.b = (f.b || 0) + FSH_FOOD_MS; fshPut(a);
   toast(fshStage(f) === 'a' ? '大人になりました！' : `エサをあげました（あと${fshLeftTxt(fshLeft(f))}）`);
   render(); if (dlg.open && dlg.querySelector('.fsh-full')) fshOpen();
@@ -16089,7 +16264,7 @@ function fshFeedAll() {
   if (!fry.length) return toast('稚魚がいません');
   const can = Math.min(fry.length, Math.floor(spendXp() / FSH_FOOD_XP));
   if (!can) return toast(`XPが足りません（エサは1匹 ${FSH_FOOD_XP} XP）`);
-  const gg = growGet(); buyAdd(can * FSH_FOOD_XP); growPut(gg);
+  const gg = growGet(); buyAdd(can * FSH_FOOD_XP, 'エサ（' + can + '匹）'); growPut(gg);
   fry.slice(0, can).forEach(f => { f.b = (f.b || 0) + FSH_FOOD_MS; });
   fshPut(a); toast(`${can}匹にエサをあげました`); render(); fshOpen();
 }
@@ -16104,7 +16279,7 @@ function fshSellMany() {
   if (!ids.size) return toast('売る魚を選んでください');
   const sum = a.fish.filter(f => ids.has(f.id)).reduce((q, f) => q + fshPrice(f), 0);
   confirmDlg(`${ids.size}匹を売りますか？`, `合計 ${sum} XP で売ります。売ったXPはショップで使えます（レベルは上がりません）`, '売る', () => {
-    const b = fshGet(); b.fish = b.fish.filter(x => !ids.has(x.id)); b.earn += sum; fshPut(b);
+    const b = fshGet(); b.fish = b.fish.filter(x => !ids.has(x.id)); fshPut(b); fshSold(sum);
     FSH_SEL.clear(); FSH_SELM = false; toast(`${ids.size}匹を、合計 ${sum} XP で売りました`); render(); fshOpen();
   });
 }
@@ -16113,7 +16288,7 @@ function fshSell(id) {
   if (f.ex) return toast('展示をやめてから売ってください');
   const pr = fshPrice(f), s = fshSpec(f.s);
   confirmDlg(`${s.n}を売りますか？`, `${fshStage(f) === 'a' ? '大人' : '稚魚'}として ${pr} XP で売ります。売ったXPはショップで使えます（レベルは上がりません）`, '売る', () => {
-    const b = fshGet(); b.fish = b.fish.filter(x => x.id !== id); b.earn += pr; fshPut(b); toast(`${pr} XP で売りました`); render(); fshOpen();
+    const b = fshGet(); b.fish = b.fish.filter(x => x.id !== id); fshPut(b); fshSold(pr); toast(`${pr} XP で売りました`); render(); fshOpen();
   });
 }
 // ミキサー：同じ魚を3匹入れると、1つ上のレアの魚が出ます（まれに、同じレアの別の魚）
@@ -16143,7 +16318,7 @@ function fshCombine(key) {
   const ids = new Set(pick.map(f => f.id)); a.fish = a.fish.filter(f => !ids.has(f.id));
   const f = { id: uid(), s: sp2.id, t: Date.now(), v, g, ex: false, b: 0, tk };
   a.fish.push(f); const fresh = !a.seen[sp2.id]; a.seen[sp2.id] = Math.max(a.seen[sp2.id] || 0, g ? 2 : 1);
-  let bonus = 0; if (!a.rw && Object.keys(a.seen).length >= FSH_SP.length) { a.rw = true; a.earn += FSH_DEX_REWARD; bonus = FSH_DEX_REWARD; }
+  let bonus = 0; if (!a.rw && Object.keys(a.seen).length >= FSH_SP.length) { a.rw = true; fshSold(FSH_DEX_REWARD, 'dex'); bonus = FSH_DEX_REWARD; }
   fshPut(a); closeDlg(); render();
   fshGacha(f, { fresh, bonus, mix: true });
 }
@@ -16459,7 +16634,7 @@ Object.assign(ACT, {
     if (shopHas(kind, id)) return;
     if (it.lv && !it.free && level().L < it.lv) return toast(`Lv.${it.lv}で解放されます`);
     const g = growGet(), sp = spendXp(); if (sp < it.c) return toast(`XPが${it.c - sp}足りません`);
-    buyAdd(it.c); g.owned[kind] = [...(g.owned[kind] || []), id]; g[kind] = id; if (kind === 'ai') AI.chat = null; growPut(g);
+    buyAdd(it.c, 'ショップ：' + it.n); g.owned[kind] = [...(g.owned[kind] || []), id]; g[kind] = id; if (kind === 'ai') AI.chat = null; growPut(g);
     applyHomeBg(); applyTheme(); if (kind === 'theme') volcanoFx(); tstyleSync(kind); toast(`${it.n}を買って、使い始めました`); shopRedraw();
   },
   shopeq(v) {
@@ -17141,7 +17316,7 @@ function admFormBind() {
 async function admTgLoad() {
   const el = document.getElementById('admTg'); if (!el) return;
   if (!CLOUD.user || !CLOUD.fb) { el.innerHTML = '<p class="muted">ログインしてください</p>'; return; }
-  el.innerHTML = '<p class="muted">読み込み中…</p>';
+  el.innerHTML = admLoadHtml('読み込んでいます…');
   try {
     const { fs, db } = CLOUD.fb;
     const snap = await fs.getDocs(fs.query(fs.collection(db, 'users'), fs.limit(300)));
@@ -18427,7 +18602,7 @@ Object.assign(ACT, {
 });
 document.addEventListener('click', e => { if (UPD.menu && !(e.target.closest && e.target.closest('.upd2-more,.upd2-menu'))) { UPD.menu = false; updRefresh(); } }, true);
 Object.assign(ACT, { admedit(id) { admEditOpen(id); }, admeditgo(id) { admEditSave(id); } });
-Object.assign(ACT, { admopen() { admOpen(); }, admlist() { admList(); }, admview(id) { admView(id); }, admlv() { admLvSet(); }, admlvreset() { admLvReset(); }, guarduse() { guardUse(); }, wcpat() { wcPatOpen(); }, wcpatset(id) { wcPatSet(id); } });
+Object.assign(ACT, { minireset() { miniPosSet(null); MINI.mv = false; renderMini(); toast('チップを、最初の位置にもどしました'); }, admopen() { admOpen(); }, admlist() { admList(); }, admview(id) { admView(id); }, admlv() { admLvSet(); }, admlvreset() { admLvReset(); }, guarduse() { guardUse(); }, wcpat() { wcPatOpen(); }, wcpatset(id) { wcPatSet(id); } });
 Object.assign(ACT, {
   admtab(id) { ui.adm = ADM_TABS.some(x => x[0] === id) ? id : 'stu'; if (ui.adm !== 'stu') ui.admStu = ''; render(); },
   admback() { ui.admStu = ''; ui.admDetHtml = ''; ui.admDetUid = ''; render(); },
@@ -19548,7 +19723,7 @@ Object.assign(ACT, {
     const it = TOOL_SHOP[id]; if (!it) return;
     if (toolHas(id)) return; const g = growGet();
     const sp = spendXp(); if (sp < it.c) return toast(`XPが${it.c - sp}足りません`);
-    buyAdd(it.c); g.owned.tool.push(id); growPut(g);
+    buyAdd(it.c, 'ツール：' + it.n); g.owned.tool.push(id); growPut(g);
     toast(`${it.n}を使えるようになりました`); shopRedraw(); toolsRefresh();
   },
   mgfull() { mgFullOn(!document.getElementById('mgov')); },
