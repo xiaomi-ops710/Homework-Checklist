@@ -579,26 +579,26 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
     backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
     animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important;
   }
+  body.lite .scanlines, body.lite .vignette { display: none; }   /* 軽量モード：全画面の重ね絵を外す */
   .cfg-note { font-size: 12px; color: #9fb4e6; line-height: 1.5; margin: 2px 2px 0; }
   .title-mode { margin: 0 auto 8px; padding: 5px 14px; font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #fff; text-align: center; width: fit-content; border-radius: 999px; background: linear-gradient(90deg, rgba(255, 43, 214, 0.35), rgba(0, 240, 255, 0.25)); border: 1px solid rgba(255, 43, 214, 0.6); }
   .title-mode.soft { background: rgba(0, 240, 255, 0.08); border-color: rgba(0, 240, 255, 0.3); color: #c7d9ff; }
-  .ach-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; margin: 2px 0 8px; font-size: 13px; color: #c7d9ff; }
-  .ach-head b { font-family: var(--display); font-size: 20px; color: #ffe600; }
-  .ach-bar { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; width: 100%; margin-bottom: 12px; }
-  .ach-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #00f0ff, #ff2bd6); transition: width .3s; }
-  .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 8px; width: 100%; box-sizing: border-box; max-height: 52vh; overflow-y: auto; padding-right: 4px; }
-  .ach-card { display: flex; gap: 10px; align-items: flex-start; padding: 9px 11px; border-radius: 6px; background: rgba(0, 240, 255, 0.06); border: 1px solid rgba(0, 240, 255, 0.22); }
-  .ach-card .ac-ico { flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.06); color: #66769c; }
-  .ach-card.done { border-color: rgba(255, 230, 0, 0.6); background: linear-gradient(90deg, rgba(255, 230, 0, 0.14), rgba(255, 43, 214, 0.08)); }
-  .ach-card.done .ac-ico { background: linear-gradient(135deg, #ffe600, #ff8c1a); color: #1a1200; box-shadow: 0 0 12px rgba(255, 230, 0, 0.5); }
-  .ach-card b { display: block; font-size: 13px; color: #fff; }
-  .ach-card small { display: block; font-size: 11px; color: #9fb4e6; line-height: 1.45; }
-  .ach-card em { font-style: normal; font-size: 10px; color: #ffe600; }
-  .ach-card.locked b { color: #aab6d6; }
   .ach-toast { position: fixed; left: 50%; top: 14px; transform: translate(-50%, -160%); z-index: 200; display: flex; gap: 10px; align-items: center; padding: 9px 18px 9px 10px; border-radius: 999px; background: rgba(10, 14, 38, 0.95); border: 1px solid #ffe600; box-shadow: 0 0 22px rgba(255, 230, 0, 0.4); color: #fff; font-size: 14px; font-weight: 700; pointer-events: none; max-width: 92vw; transition: transform .35s ease; }
   .ach-toast.show { transform: translate(-50%, 0); }
   .ach-toast .at-ico { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #ffe600, #ff8c1a); color: #1a1200; }
   .ach-toast small { display: block; color: #ffe600; font-size: 10px; letter-spacing: 1px; }
+  /* ---------- 単語帳の設定ボタン（ステージの右） ---------- */
+  .stage-row { display: flex; align-items: stretch; gap: 14px; margin-bottom: 18px; }
+  .stage-row .stages { flex: 1; min-width: 0; margin-bottom: 0; }
+  .btn-wb { flex: none; width: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 10px; white-space: normal; text-align: center; line-height: 1.35; }
+  .btn-wb .wb-main { display: inline-flex; align-items: center; gap: 5px; }
+  .btn-wb small { font-family: var(--mono); font-size: 11px; font-weight: 700; color: #c7d9ff; letter-spacing: .3px; line-height: 1.4; }
+  .btn-wb:hover small { color: #fff; }
+  @media (max-width: 600px) { .stage-row { flex-direction: column; } .btn-wb { width: 100%; flex-direction: row; } }
+  .wb-range { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .wb-range input { width: 92px; padding: 5px 8px; font-family: var(--mono); font-size: 14px; color: var(--yellow); background: #060a1e; border: 1px solid rgba(0, 240, 255, 0.5); border-radius: 3px; }
+  .wb-range input:disabled, .wb-range button:disabled { opacity: .4; cursor: not-allowed; }
+  .wb-range span { color: #c7d9ff; }
   </style>
 </head>
 <body>
@@ -811,10 +811,12 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
 
       <p class="tagline">8秒の <b>ENGLISH BOOST</b> でスコア爆上げ＆ <b>CYBER ZONE</b> 充電！ 最高ランク <b>∞ (CYBER GOD)</b> を目指せ！</p>
       <div id="title-mode" class="title-mode hidden"></div>
-      <div id="stages" class="stages"></div>
+      <div class="stage-row">
+        <div id="stages" class="stages"></div>
+        <button id="btn-wb" class="btn btn-wb" type="button"></button>
+      </div>
       <div class="title-btns">
         <button id="btn-ranking" class="btn btn-gold"><svg class="ms ms-sm"><use href="#ms-trophy"/></svg> スコアランキング</button>
-        <button id="btn-ach" class="btn btn-gold"><svg class="ms ms-sm"><use href="#ms-medal"/></svg> 実績 (<span id="ach-count">0</span>)</button>
         <button id="btn-review" class="btn"><svg class="ms ms-sm"><use href="#ms-book"/></svg> 復習リスト (<span id="review-count">0</span>)</button>
         <button id="btn-bgm-prev" class="btn btn-mag"><svg class="ms ms-sm"><use href="#ms-headphones"/></svg> BGM試聴</button>
         <button id="btn-bgm2" class="btn"><svg class="ms ms-sm"><use href="#ms-music"/></svg> BGM 1</button>
@@ -856,14 +858,6 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
         <div class="cfg-row cfg-check">
           <label for="cfg-speech"><svg class="ms ms-sm"><use href="#ms-vol-on"/></svg> 英語ネイティブ発音（自動読上）</label>
           <input id="cfg-speech" type="checkbox" checked>
-        </div>
-        <div class="cfg-row">
-          <label for="cfg-qsrc"><span><svg class="ms ms-xs"><use href="#ms-book"/></svg> 出題</span></label>
-          <select id="cfg-qsrc">
-            <option value="eng">英語クイズ（標準）</option>
-            <option value="word">単語帳の4択（アプリで遊んだとき）</option>
-          </select>
-          <p id="cfg-qsrc-note" class="cfg-note"></p>
         </div>
         <div class="cfg-row">
           <label for="cfg-rot"><span><svg class="ms ms-xs"><use href="#ms-sync"/></svg> 回転方向（↑・X・Space）</span></label>
@@ -937,20 +931,48 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
     </div>
   </div>
 
-  <!-- ===== ACHIEVEMENTS ===== -->
-  <div id="ach" class="overlay screen hidden">
-    <div class="result-box" style="width:min(760px,95vw)">
-      <h2 class="neon-title"><svg class="ms"><use href="#ms-medal"/></svg> ACHIEVEMENTS</h2>
-      <div class="ach-head"><span>解除した実績</span><span><b id="ach-done">0</b> / <span id="ach-total">0</span></span></div>
-      <div class="ach-bar"><i id="ach-bar"></i></div>
-      <div id="ach-grid" class="ach-grid"></div>
+  <!-- ===== 単語帳の設定（単語帳・範囲・出題の向き） ===== -->
+  <div id="wbcfg" class="overlay screen hidden">
+    <div class="result-box" style="width:min(580px,94vw)">
+      <h2 class="neon-title"><svg class="ms"><use href="#ms-book"/></svg> 単語帳の設定</h2>
+      <p class="r-stage">アプリの単語帳から、4択クイズで出題します（範囲は最低10語）</p>
+      <div class="cfg-grid">
+        <div class="cfg-row">
+          <label for="wb-mode"><span>出題</span></label>
+          <select id="wb-mode">
+            <option value="eng">英語クイズ（標準）</option>
+            <option value="word">単語帳の4択</option>
+          </select>
+          <p id="wb-mode-note" class="cfg-note"></p>
+        </div>
+        <div class="cfg-row">
+          <label for="wb-book"><span>単語帳</span></label>
+          <select id="wb-book"></select>
+        </div>
+        <div class="cfg-row">
+          <label for="wb-from"><span>範囲（何番から何番まで）</span></label>
+          <div class="wb-range">
+            <input id="wb-from" type="number" min="1" step="1" inputmode="numeric" aria-label="開始の番号">
+            <span>〜</span>
+            <input id="wb-to" type="number" min="1" step="1" inputmode="numeric" aria-label="終了の番号">
+            <button id="wb-all" class="btn btn-sm" type="button">全部</button>
+          </div>
+          <p id="wb-range-note" class="cfg-note"></p>
+        </div>
+        <div class="cfg-row">
+          <label for="wb-dir"><span>出題の向き</span></label>
+          <select id="wb-dir">
+            <option value="front">表を出題（答えは裏）</option>
+            <option value="back">裏を出題（答えは表）</option>
+          </select>
+        </div>
+      </div>
       <div class="btns">
-        <button id="btn-ach-back" class="btn btn-primary"><svg class="ms ms-sm"><use href="#ms-back"/></svg> BACK</button>
+        <button id="btn-wb-close" class="btn btn-primary"><svg class="ms ms-sm"><use href="#ms-check"/></svg> OK / CLOSE [Esc]</button>
       </div>
     </div>
   </div>
 
-  <!-- ===== SCORE RANKING SCREEN (12-Tier Prestige Ranks!) ===== -->
   <div id="ranking" class="overlay screen hidden">
     <div class="result-box">
       <h2 class="neon-title"><svg class="ms"><use href="#ms-trophy"/></svg> SCORE RANKING</h2>
@@ -2768,26 +2790,96 @@ window.QUESTION_DATA = {
   let smoothBass = 0;
   const LITE_ON = () => !!(window.ETLite && window.ETLite.on);
   let bgSkip = false;
+  let bgStatic = null;     // 軽量モード用の貼り絵（画面の大きさが変わったら作り直す）
+  let lastBassVar = '';
 
   function resize() {
-    dpr = Math.min(LITE_ON() ? 1 : 2, window.devicePixelRatio || 1);
+    // 軽量モードは背景を 0.6 倍の解像度で描いて、画面いっぱいに引き伸ばす（iPad の描画を軽くする）
+    dpr = LITE_ON() ? 0.6 : Math.min(2, window.devicePixelRatio || 1);
     W = window.innerWidth;
     H = window.innerHeight;
     cv.width = Math.round(W * dpr);
     cv.height = Math.round(H * dpr);
     cv.style.width = W + 'px';
     cv.style.height = H + 'px';
+    bgStatic = null;
   }
   window.ETBgResize = resize;
   window.addEventListener('resize', resize);
   window.addEventListener('mousemove', (e) => {
+    if (LITE_ON()) return;   // 軽量モードはマウスの視差を使わない
     mx = (e.clientX / Math.max(1, W) - 0.5) * 2;
     my = (e.clientY / Math.max(1, H) - 0.5) * 2;
   });
   resize();
 
+  // 軽量モード用：空・ハロー・太陽・床の地色は、画面の大きさが変わったときに1回だけ描いておく
+  function buildBgStatic() {
+    const c = document.createElement('canvas');
+    c.width = cv.width;
+    c.height = cv.height;
+    const g = c.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const horizon = H * 0.62;
+
+    const sky = g.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#02020a');
+    sky.addColorStop(0.38, '#080720');
+    sky.addColorStop(0.62, '#1d0836');
+    sky.addColorStop(0.65, '#090316');
+    sky.addColorStop(1, '#020208');
+    g.fillStyle = sky;
+    g.fillRect(0, 0, W, H);
+
+    const sunX = W * 0.5;
+    const sunR = Math.min(W, H) * 0.19;
+    const sunY = horizon - sunR * 0.28;
+    const halo = g.createRadialGradient(sunX, sunY, sunR * 0.1, sunX, sunY, sunR * 2.5);
+    halo.addColorStop(0, 'rgba(255, 43, 214, 0.28)');
+    halo.addColorStop(0.45, 'rgba(0, 240, 255, 0.1)');
+    halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    g.fillStyle = halo;
+    g.fillRect(0, 0, W, H);
+
+    g.save();
+    g.beginPath();
+    g.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+    g.clip();
+    const sunGrad = g.createLinearGradient(0, sunY - sunR, 0, sunY + sunR);
+    sunGrad.addColorStop(0, '#fff75e');
+    sunGrad.addColorStop(0.42, '#ff6a00');
+    sunGrad.addColorStop(0.78, '#ff2bd6');
+    sunGrad.addColorStop(1, '#5a189a');
+    g.globalAlpha = 0.34;
+    g.fillStyle = sunGrad;
+    g.fillRect(sunX - sunR, sunY - sunR, sunR * 2, sunR * 2);
+    g.globalCompositeOperation = 'destination-out';
+    for (let k = 0; k < 7; k++) {
+      const yCut = sunY + sunR * (0.08 + k * 0.13);
+      g.fillRect(sunX - sunR, yCut, sunR * 2, 2 + k * 1.6);
+    }
+    g.restore();
+
+    const floorGrad = g.createLinearGradient(0, horizon, 0, H);
+    floorGrad.addColorStop(0, 'rgba(255, 43, 214, 0.26)');
+    floorGrad.addColorStop(0.25, 'rgba(14, 6, 36, 0.92)');
+    floorGrad.addColorStop(1, '#03030c');
+    g.fillStyle = floorGrad;
+    g.fillRect(0, horizon, W, H - horizon);
+
+    g.strokeStyle = 'rgba(0, 240, 255, 0.55)';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(0, horizon);
+    g.lineTo(W, horizon);
+    g.stroke();
+    return c;
+  }
+
   function renderBg(now) {
-    if (LITE_ON()) { bgSkip = !bgSkip; if (bgSkip) { requestAnimationFrame(renderBg); return; } }
+    // 軽量モード：背景は30fps（1フレームおき）。盤面より軽く、動きは十分にわかる速さ
+    const lite = LITE_ON();
+    if (lite) { bgSkip = !bgSkip; if (bgSkip) { requestAnimationFrame(renderBg); return; } }
     const t = now * 0.001;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -2797,24 +2889,40 @@ window.QUESTION_DATA = {
     const activeAudio = window.Sound && window.Sound.bgmOn && !window.Sound.muted;
     smoothBass = smoothBass * 0.8 + rawBass * 0.2;
 
-    // Expose bass pulse CSS var for board & HUD reactive bloom!
-    document.documentElement.style.setProperty('--bass', smoothBass.toFixed(3));
+    // Expose bass pulse CSS var for board & HUD reactive bloom! （軽量モードでは書かない）
+    if (!lite) {
+      const bv = smoothBass.toFixed(3);
+      if (bv !== lastBassVar) { lastBassVar = bv; document.documentElement.style.setProperty('--bass', bv); }
+    }
 
-    // 1. Deep Space Synthwave Sky Gradient
-    const horizon = H * 0.62 + my * 10;
-    const sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#02020a');
-    sky.addColorStop(0.38, '#080720');
-    sky.addColorStop(0.62, '#1d0836');
-    sky.addColorStop(0.65, '#090316');
-    sky.addColorStop(1, '#020208');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, H);
+    // 軽量モードはマウスの視差を使わない（背景の絵を固定して貼れるように）
+    const px = lite ? 0 : mx, py = lite ? 0 : my;
+    const horizon = H * 0.62 + py * 10;
+    const sunR = Math.min(W, H) * (lite ? 0.19 : 0.19 + smoothBass * 0.035);
+    const sunX = W * 0.5 - px * 18;
+    const sunY = horizon - sunR * 0.28;
+
+    if (lite) {
+      if (!bgStatic) bgStatic = buildBgStatic();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(bgStatic, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    } else {
+      // 1. Deep Space Synthwave Sky Gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#02020a');
+      sky.addColorStop(0.38, '#080720');
+      sky.addColorStop(0.62, '#1d0836');
+      sky.addColorStop(0.65, '#090316');
+      sky.addColorStop(1, '#020208');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+    }
 
     // 2. Twinkling Cyber Starfield
     for (const st of stars) {
-      const sx = ((st.x * W - mx * 14 * st.z) % W + W) % W;
-      const sy = st.y * H - my * 8 * st.z;
+      const sx = ((st.x * W - px * 14 * st.z) % W + W) % W;
+      const sy = st.y * H - py * 8 * st.z;
       const a = 0.25 + 0.55 * Math.abs(Math.sin(t * (1.2 + st.z) + st.phase));
       ctx.globalAlpha = a;
       ctx.fillStyle = st.col;
@@ -2822,39 +2930,37 @@ window.QUESTION_DATA = {
     }
     ctx.globalAlpha = 1;
 
-    // 3. Holographic Retrowave Cyber Sun + Rotating HUD Rings on Horizon
-    const sunX = W * 0.5 - mx * 18;
-    const sunR = Math.min(W, H) * (0.19 + smoothBass * 0.035);
-    const sunY = horizon - sunR * 0.28;
+    // 3. Holographic Retrowave Cyber Sun （軽量モードは貼り絵に入っている）
+    if (!lite) {
+      // Outer ambient bloom
+      const halo = ctx.createRadialGradient(sunX, sunY, sunR * 0.1, sunX, sunY, sunR * 2.5);
+      halo.addColorStop(0, 'rgba(255, 43, 214, ' + (0.28 + smoothBass * 0.22) + ')');
+      halo.addColorStop(0.45, 'rgba(0, 240, 255, ' + (0.1 + smoothBass * 0.12) + ')');
+      halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, W, H);
 
-    // Outer ambient bloom
-    const halo = ctx.createRadialGradient(sunX, sunY, sunR * 0.1, sunX, sunY, sunR * 2.5);
-    halo.addColorStop(0, 'rgba(255, 43, 214, ' + (0.28 + smoothBass * 0.22) + ')');
-    halo.addColorStop(0.45, 'rgba(0, 240, 255, ' + (0.1 + smoothBass * 0.12) + ')');
-    halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = halo;
-    ctx.fillRect(0, 0, W, H);
-
-    // Sun disc with retrowave horizontal slice cutouts
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
-    ctx.clip();
-    const sunGrad = ctx.createLinearGradient(0, sunY - sunR, 0, sunY + sunR);
-    sunGrad.addColorStop(0, '#fff75e');
-    sunGrad.addColorStop(0.42, '#ff6a00');
-    sunGrad.addColorStop(0.78, '#ff2bd6');
-    sunGrad.addColorStop(1, '#5a189a');
-    ctx.globalAlpha = 0.34 + smoothBass * 0.16;
-    ctx.fillStyle = sunGrad;
-    ctx.fillRect(sunX - sunR, sunY - sunR, sunR * 2, sunR * 2);
-    // Horizontal scan cutouts
-    ctx.globalCompositeOperation = 'destination-out';
-    for (let k = 0; k < 7; k++) {
-      const yCut = sunY + sunR * (0.08 + k * 0.13);
-      ctx.fillRect(sunX - sunR, yCut, sunR * 2, 2 + k * 1.6);
+      // Sun disc with retrowave horizontal slice cutouts
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+      ctx.clip();
+      const sunGrad = ctx.createLinearGradient(0, sunY - sunR, 0, sunY + sunR);
+      sunGrad.addColorStop(0, '#fff75e');
+      sunGrad.addColorStop(0.42, '#ff6a00');
+      sunGrad.addColorStop(0.78, '#ff2bd6');
+      sunGrad.addColorStop(1, '#5a189a');
+      ctx.globalAlpha = 0.34 + smoothBass * 0.16;
+      ctx.fillStyle = sunGrad;
+      ctx.fillRect(sunX - sunR, sunY - sunR, sunR * 2, sunR * 2);
+      // Horizontal scan cutouts
+      ctx.globalCompositeOperation = 'destination-out';
+      for (let k = 0; k < 7; k++) {
+        const yCut = sunY + sunR * (0.08 + k * 0.13);
+        ctx.fillRect(sunX - sunR, yCut, sunR * 2, 2 + k * 1.6);
+      }
+      ctx.restore();
     }
-    ctx.restore();
 
     // Rotating Cyber HUD Rings around the Sun
     ctx.save();
@@ -2882,14 +2988,14 @@ window.QUESTION_DATA = {
       fl.rot += fl.vrot * 0.016;
 
       ctx.save();
-      ctx.translate((fl.x - 0.05) * W - mx * 24, fl.y * H - my * 14);
+      ctx.translate((fl.x - 0.05) * W - px * 24, fl.y * H - py * 14);
       ctx.rotate(fl.rot);
       ctx.globalAlpha = fl.alpha + smoothBass * 0.1;
       ctx.strokeStyle = fl.col;
       ctx.fillStyle = fl.col;
       ctx.lineWidth = 1.6;
       ctx.shadowColor = fl.col;
-      ctx.shadowBlur = LITE_ON() ? 0 : 12;
+      ctx.shadowBlur = lite ? 0 : 12;
       const s = fl.scale;
       for (const [cx, cy] of fl.shape) {
         const bx = (cx - 1.5) * s, by = (cy - 0.5) * s;
@@ -2907,14 +3013,16 @@ window.QUESTION_DATA = {
     ctx.rect(0, horizon, W, H - horizon);
     ctx.clip();
 
-    const floorGrad = ctx.createLinearGradient(0, horizon, 0, H);
-    floorGrad.addColorStop(0, 'rgba(255, 43, 214, 0.26)');
-    floorGrad.addColorStop(0.25, 'rgba(14, 6, 36, 0.92)');
-    floorGrad.addColorStop(1, '#03030c');
-    ctx.fillStyle = floorGrad;
-    ctx.fillRect(0, horizon, W, H - horizon);
+    if (!lite) {
+      const floorGrad = ctx.createLinearGradient(0, horizon, 0, H);
+      floorGrad.addColorStop(0, 'rgba(255, 43, 214, 0.26)');
+      floorGrad.addColorStop(0.25, 'rgba(14, 6, 36, 0.92)');
+      floorGrad.addColorStop(1, '#03030c');
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, horizon, W, H - horizon);
+    }
 
-    const vpX = W * 0.5 - mx * 30;
+    const vpX = W * 0.5 - px * 30;
     const gridSpeed = activeAudio ? 1.55 + smoothBass * 0.8 : 0.75;
     const zScroll = (t * gridSpeed) % 1;
 
@@ -2943,17 +3051,19 @@ window.QUESTION_DATA = {
     }
     ctx.restore();
 
-    // Glowing Horizon Neon Line
-    ctx.save();
-    ctx.strokeStyle = 'rgba(0, 240, 255, ' + (0.55 + smoothBass * 0.4) + ')';
-    ctx.shadowColor = '#00f0ff';
-    ctx.shadowBlur = LITE_ON() ? 0 : 16 + smoothBass * 18;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, horizon);
-    ctx.lineTo(W, horizon);
-    ctx.stroke();
-    ctx.restore();
+    // Glowing Horizon Neon Line （軽量モードは貼り絵に入っている）
+    if (!lite) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0, 240, 255, ' + (0.55 + smoothBass * 0.4) + ')';
+      ctx.shadowColor = '#00f0ff';
+      ctx.shadowBlur = 16 + smoothBass * 18;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, horizon);
+      ctx.lineTo(W, horizon);
+      ctx.stroke();
+      ctx.restore();
+    }
 
     // 6. REAL-TIME SYMMETRICAL AUDIO SPECTRUM EQUALIZER along bottom & horizon!
     const count = smoothBars.length;
@@ -3091,8 +3201,10 @@ window.QUESTION_DATA = {
     return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
   }
 
-  function drawBlock(ctx, x, y, s, color, alpha = 1, isZoneRow = false) {
-    ctx.globalAlpha = alpha;
+  // ブロック1マスの絵は、色ごとに1回だけ描いて貼る（毎フレームのグラデーション作成をやめる）
+  let blkRatio = 1;          // 盤面・横のパネルの描画倍率（Game.resize で合わせる）
+  const blockSprites = new Map();
+  function paintBlock(ctx, x, y, s, color, isZoneRow) {
     ctx.fillStyle = color;
     ctx.fillRect(x + 1, y + 1, s - 2, s - 2);
     ctx.fillStyle = isZoneRow ? 'rgba(40, 22, 0, 0.35)' : 'rgba(4, 6, 18, 0.56)';
@@ -3118,6 +3230,22 @@ window.QUESTION_DATA = {
     ctx.fillRect(x + s - 3, y + 1, 2, s - 2);
     ctx.fillStyle = 'rgba(255,255,255,0.92)';
     ctx.fillRect(x + s * 0.2, y + s * 0.2, Math.max(2, s * 0.14), Math.max(2, s * 0.14));
+  }
+  function blockSprite(color, isZoneRow, s) {
+    const key = color + (isZoneRow ? 'z' : '') + '|' + s + '|' + blkRatio;
+    let c = blockSprites.get(key);
+    if (c) return c;
+    c = document.createElement('canvas');
+    c.width = c.height = Math.max(1, Math.ceil(s * blkRatio));
+    const g = c.getContext('2d');
+    g.setTransform(blkRatio, 0, 0, blkRatio, 0, 0);
+    paintBlock(g, 0, 0, s, color, isZoneRow);
+    blockSprites.set(key, c);
+    return c;
+  }
+  function drawBlock(ctx, x, y, s, color, alpha = 1, isZoneRow = false) {
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(blockSprite(color, isZoneRow, s), x, y, s, s);
     ctx.globalAlpha = 1;
   }
 
@@ -3151,6 +3279,9 @@ window.QUESTION_DATA = {
 
     resize(ratio) {
       this.ratio = ratio;
+      blkRatio = ratio;
+      this.dirty = true;          // 大きさが変わったら、止まっている盤面も描き直す
+      this._sideSig = null;
       const set = (cv, w, h) => {
         cv.width = Math.round(w * ratio);
         cv.height = Math.round(h * ratio);
@@ -3728,7 +3859,7 @@ window.QUESTION_DATA = {
     emit(n) { if (this.hooks.ev) this.hooks.ev(n); }
 
     addParticle(x, y, vx, vy, color, life, size) {
-      if (this.particles.length > (LITE_ON() ? 120 : 900)) return;
+      if (this.particles.length > (LITE_ON() ? 30 : 900)) return;
       this.particles.push({ x, y, vx, vy, color, life, max: life, size });
     }
 
@@ -3749,10 +3880,11 @@ window.QUESTION_DATA = {
       if (LITE_ON()) { this.shake = 0; if (this.shockwaves.length) this.shockwaves = []; }
       this.shake *= Math.pow(0.86, dt * 60);
       if (this.shake < 0.3) this.shake = 0;
-      if (this.wrap) {
+      if (this.wrap && (this.shake || this._wrapT)) {
         const sx = (Math.random() - 0.5) * this.shake * 2;
         const sy = (Math.random() - 0.5) * this.shake * 2;
-        this.wrap.style.transform = this.shake ? 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px)' : '';
+        const v = this.shake ? 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px)' : '';
+        if (v !== this._wrapT) { this._wrapT = v; this.wrap.style.transform = v; }
       }
 
       if (this.state === 'clearing') {
@@ -3859,11 +3991,17 @@ window.QUESTION_DATA = {
       this.hooks.hudScore && this.hooks.hudScore();
     }
 
-    render() {
-      const ctx = this.ctx, W = COLS * CELL, H = VIS * CELL;
-      ctx.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
-
-      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    // 盤面の地色・格子・点を、オフスクリーンに1回だけ描いておく（ゾーン中と通常で作り分け）
+    staticLayer() {
+      const key = (this.zoneActive ? 'z' : 'n') + '|' + this.ratio;
+      if (this._sl && this._slKey === key) return this._sl;
+      const W = COLS * CELL, H = VIS * CELL;
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(W * this.ratio));
+      c.height = Math.max(1, Math.round(H * this.ratio));
+      const g = c.getContext('2d');
+      g.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
+      const bgGrad = g.createLinearGradient(0, 0, 0, H);
       if (this.zoneActive) {
         bgGrad.addColorStop(0, '#14082c');
         bgGrad.addColorStop(0.55, '#1d0d3d');
@@ -3873,18 +4011,28 @@ window.QUESTION_DATA = {
         bgGrad.addColorStop(0.55, '#070a22');
         bgGrad.addColorStop(1, '#0b0620');
       }
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, W, H);
+      g.fillStyle = bgGrad;
+      g.fillRect(0, 0, W, H);
 
-      ctx.strokeStyle = this.zoneActive ? 'rgba(255, 220, 70, 0.14)' : 'rgba(0, 240, 255, 0.08)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let c = 1; c < COLS; c++) { ctx.moveTo(c * CELL + 0.5, 0); ctx.lineTo(c * CELL + 0.5, H); }
-      for (let r = 1; r < VIS; r++) { ctx.moveTo(0, r * CELL + 0.5); ctx.lineTo(W, r * CELL + 0.5); }
-      ctx.stroke();
+      g.strokeStyle = this.zoneActive ? 'rgba(255, 220, 70, 0.14)' : 'rgba(0, 240, 255, 0.08)';
+      g.lineWidth = 1;
+      g.beginPath();
+      for (let c2 = 1; c2 < COLS; c2++) { g.moveTo(c2 * CELL + 0.5, 0); g.lineTo(c2 * CELL + 0.5, H); }
+      for (let r = 1; r < VIS; r++) { g.moveTo(0, r * CELL + 0.5); g.lineTo(W, r * CELL + 0.5); }
+      g.stroke();
 
-      ctx.fillStyle = this.zoneActive ? 'rgba(255, 220, 70, 0.28)' : 'rgba(0, 240, 255, 0.18)';
-      for (let c = 1; c < COLS; c++) for (let r = 1; r < VIS; r++) ctx.fillRect(c * CELL - 0.5, r * CELL - 0.5, 2, 2);
+      g.fillStyle = this.zoneActive ? 'rgba(255, 220, 70, 0.28)' : 'rgba(0, 240, 255, 0.18)';
+      for (let c2 = 1; c2 < COLS; c2++) for (let r = 1; r < VIS; r++) g.fillRect(c2 * CELL - 0.5, r * CELL - 0.5, 2, 2);
+      this._sl = c;
+      this._slKey = key;
+      return c;
+    }
+
+    render() {
+      const ctx = this.ctx, W = COLS * CELL, H = VIS * CELL;
+      ctx.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
+
+      ctx.drawImage(this.staticLayer(), 0, 0, W, H);   // 盤面の地色・格子・点は、変わったときだけ描いておく
 
       if (!this.board) return;
 
@@ -3907,7 +4055,8 @@ window.QUESTION_DATA = {
         ctx.fillRect(0, 0, W, 150);
 
         if (this.queue && this.queue[0]) {
-          const nextP = this.makePiece(this.queue[0]);
+          if (this._dpType !== this.queue[0]) { this._dpType = this.queue[0]; this._dp = this.makePiece(this.queue[0]); }
+          const nextP = this._dp;
           ctx.save();
           ctx.strokeStyle = 'rgba(255, 46, 99, ' + (0.35 + Math.sin(this.time * 12) * 0.25) + ')';
           ctx.lineWidth = 2;
@@ -3962,10 +4111,14 @@ window.QUESTION_DATA = {
           const rw = (maxC - minC + 1) * CELL;
           const ry = Math.max(0, (p.y + minR - HIDDEN) * CELL);
           const rb = (gy + maxR - HIDDEN + 1) * CELL;
-          const railGrad = ctx.createLinearGradient(0, ry, 0, rb);
-          railGrad.addColorStop(0, hexA(col, 0.02));
-          railGrad.addColorStop(1, hexA(col, 0.09));
-          ctx.fillStyle = railGrad;
+          if (LITE_ON()) {
+            ctx.fillStyle = hexA(col, 0.05);
+          } else {
+            const railGrad = ctx.createLinearGradient(0, ry, 0, rb);
+            railGrad.addColorStop(0, hexA(col, 0.02));
+            railGrad.addColorStop(1, hexA(col, 0.09));
+            ctx.fillStyle = railGrad;
+          }
           ctx.fillRect(rx, ry, rw, rb - ry);
         }
 
@@ -4058,6 +4211,10 @@ window.QUESTION_DATA = {
     }
 
     renderSide() {
+      // 横のパネル（HOLD・NEXT）は、中身が変わったときだけ描き直す（光る演出の時は毎回描く）
+      const sig = (this.queue ? this.queue.slice(0, 5).join('') : '') + '|' + this.hold + '|' + this.holdUsed + '|' + this.bonusNext + '|' + this.ratio;
+      if (sig === this._sideSig && !(this.bonusNext && !LITE_ON())) return;
+      this._sideSig = sig;
       const h = this.hctx;
       h.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
       h.clearRect(0, 0, 160, 74);
@@ -4137,7 +4294,7 @@ window.QUESTION_DATA = {
   let reviewAll = load(REV_KEY, []);
   let leaderboard = load(LB_KEY, []);
   let playerName = localStorage.getItem(NAME_KEY) || 'CYBER';
-  let cfg = Object.assign({ speech: true, bgmVol: 45, sfxVol: 94, qsrc: 'eng', rot: 'cw', lite: false }, load(CFG_KEY, {}));
+  let cfg = Object.assign({ speech: true, bgmVol: 45, sfxVol: 94, qsrc: 'eng', rot: 'cw', lite: false, wbBook: '', wbFrom: 1, wbTo: 0, wbDir: 'front' }, load(CFG_KEY, {}));
   window.ETLite = { on: !!cfg.lite };
   window.ETRot = cfg.rot === 'ccw' ? -1 : 1;
   document.body.classList.toggle('lite', !!cfg.lite);
@@ -4146,18 +4303,22 @@ window.QUESTION_DATA = {
 
   const saveReview = () => localStorage.setItem(REV_KEY, JSON.stringify(reviewAll.slice(0, 250)));
   const saveLB = () => localStorage.setItem(LB_KEY, JSON.stringify(leaderboard.slice(0, 60)));
-  const saveCfg = () => localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+  const saveCfg = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) { } };
 
-  /* ---------- 単語帳の4択（アプリの単語帳を受け取って出題） ---------- */
-  let wordsFromApp = [];
-  let runWord = false;   // いまのプレイが単語帳モードか（ランキングに載せない）
-  const wordModeOn = () => cfg.qsrc === 'word' && wordsFromApp.length >= 4 && new Set(wordsFromApp.map((w) => normKey(w.ja))).size >= 4;
+  /* ---------- 単語帳の4択（アプリの単語帳から、選んだ単語帳・範囲・向きで出題） ---------- */
+  // 単語帳の中身はアプリが持っている。ゲームは postMessage で一覧と単語を受け取る（下の message 受信を参照）
+  const DEF_BOOK = '_default';        // 単語帳の名前を送ってこないアプリ向けの、1冊だけの単語帳
+  const WB_MIN = 10;                  // 範囲に選べる最小の語数
+  let booksFromApp = null;            // [{id, name, n}]。null = アプリがまだ一覧を送っていない
+  const wordsByBook = {};             // 単語帳の id -> [{en, ja, fe}]（fe = 表が英語のとき true）
+  let runWord = false;                // いまのプレイが単語帳モードか（ランキングに載せない）
   const shuffleArr = (a) => {
     const r = a.slice();
     for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
     return r;
   };
   const normKey = (x) => String(x).trim().toLowerCase();
+  const clampN = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.floor(Number(v)) || lo));
   function pick4(correct, cands, n) {
     const list = [correct];
     const seen = new Set([normKey(correct)]);
@@ -4168,6 +4329,52 @@ window.QUESTION_DATA = {
     });
     return list.length >= n ? shuffleArr(list) : null;
   }
+
+  function bookList() {
+    if (booksFromApp !== null) return booksFromApp;
+    return wordsByBook[DEF_BOOK] ? [{ id: DEF_BOOK, name: '単語帳', n: wordsByBook[DEF_BOOK].length }] : [];
+  }
+  function curBookId() {
+    const list = bookList();
+    if (list.some((b) => b.id === cfg.wbBook)) return cfg.wbBook;
+    return list.length ? list[0].id : '';
+  }
+  function curBookName() { const b = bookList().find((x) => x.id === curBookId()); return b ? b.name : ''; }
+  // 単語が届いていないときは null。届いたら、その単語の数
+  function bookWords(id) { return id && wordsByBook[id] ? wordsByBook[id] : null; }
+  function bookCount(id) {
+    const w = bookWords(id);
+    if (w) return w.length;
+    const b = bookList().find((x) => x.id === id);
+    return b ? b.n : 0;
+  }
+  // 範囲（何番から何番まで）。10語未満の単語帳は範囲を選ばず、全部を使う
+  function rangeOf(n) {
+    if (n < WB_MIN) return { from: 1, to: n, fixed: true };
+    const from = clampN(cfg.wbFrom, 1, n - WB_MIN + 1);
+    const to = clampN(cfg.wbTo || n, from + WB_MIN - 1, n);
+    return { from, to, fixed: false };
+  }
+  function activeWords() {
+    const all = bookWords(curBookId());
+    if (!all) return [];
+    const r = rangeOf(all.length);
+    return all.slice(r.from - 1, r.to);
+  }
+  function usableWords(words) {
+    return words.length >= 4 &&
+      new Set(words.map((w) => normKey(w.ja))).size >= 4 &&
+      new Set(words.map((w) => normKey(w.en))).size >= 4;
+  }
+  const wordModeOn = () => cfg.qsrc === 'word' && usableWords(activeWords());
+  // 単語帳モードが使えない理由（表示用）。使えるなら空
+  function wbBlockReason() {
+    if (!bookList().length) return 'アプリに単語帳がありません';
+    if (!bookWords(curBookId())) return inFrame ? '単語帳を読み込み中です' : 'アプリの中で遊ぶと単語帳が使えます';
+    if (!usableWords(activeWords())) return '英語と日本語のカードが4語以上必要です';
+    return '';
+  }
+
   class WordDeck {
     constructor(stage, words, reviewTargets = null) {
       this.stage = stage;
@@ -4180,6 +4387,7 @@ window.QUESTION_DATA = {
       }
       this.items = items;
       this.deck = shuffleArr(items);
+      this.qFront = cfg.wbDir !== 'back';   // 表を出題するか（裏を出題するか）
     }
     next() {
       for (let tries = 0; tries < this.items.length * 2 + 2; tries++) {
@@ -4196,26 +4404,45 @@ window.QUESTION_DATA = {
     }
     make(w) {
       const others = shuffleArr(this.items.filter((x) => x !== w));
-      const review = { en: w.en, ja: w.ja, speak: w.en, answer: w.en + ' ＝ ' + w.ja };
-      const enToJa = Math.random() < 0.5;   // 英語を見て意味を選ぶ／日本語を見て英単語を選ぶ
-      const correct = enToJa ? w.ja : w.en;
-      const opts = pick4(correct, others.map((x) => (enToJa ? x.ja : x.en)), 4);
+      const enFront = w.fe !== false;
+      const qEn = this.qFront ? enFront : !enFront;   // 出題する面が英語か
+      const correct = qEn ? w.ja : w.en;              // 答えは、出題の反対の面
+      const opts = pick4(correct, others.map((x) => (qEn ? x.ja : x.en)), 4);
       if (!opts) return null;
       return {
         options: opts,
         correctIndex: opts.indexOf(correct),
         tag: 'WORD BOOK',
         lv: 1,
-        prompt: enToJa
+        prompt: qEn
           ? '<span class="q-big">' + esc(w.en) + '</span>'
           : '<span class="q-big q-ja">' + esc(w.ja) + '</span>',
-        sub: enToJa ? 'この英単語の意味は？' : '正しい英単語はどれ？',
-        enOpts: !enToJa,
-        review,
+        sub: qEn ? 'この英単語の意味は？' : '正しい英単語はどれ？',
+        enOpts: !qEn,
+        review: { en: w.en, ja: w.ja, speak: w.en, answer: w.en + ' ＝ ' + w.ja },
       };
     }
   }
-  function setWords(list) {
+
+  function setBooks(list) {
+    const out = [];
+    const seen = new Set();
+    (Array.isArray(list) ? list : []).forEach((b) => {
+      if (!b || typeof b.id !== 'string' || !b.id || seen.has(b.id)) return;
+      seen.add(b.id);
+      out.push({
+        id: b.id.slice(0, 80),
+        name: String(b.name || '').trim().slice(0, 30) || '名前なし',
+        n: Math.max(0, Math.floor(Number(b.n) || 0)),
+      });
+    });
+    booksFromApp = out.slice(0, 50);
+    const id = curBookId();
+    if (id !== cfg.wbBook) { cfg.wbBook = id; cfg.wbFrom = 1; cfg.wbTo = 0; saveCfg(); }
+    if (id && !bookWords(id)) tellParent('kosa-tetris-want-words', { book: id });
+    refreshWbUI();
+  }
+  function setWords(list, bookId) {
     const out = [];
     const seen = new Set();
     (Array.isArray(list) ? list : []).forEach((w) => {
@@ -4224,25 +4451,109 @@ window.QUESTION_DATA = {
       const k = normKey(en);
       if (!en || !ja || seen.has(k) || out.length >= 400) return;
       seen.add(k);
-      out.push({ en, ja });
+      out.push({ en, ja, fe: w.fe !== false });
     });
-    wordsFromApp = out;
-    if (screen === 'title') buildTitle();
-    if (screen === 'settings') $('cfg-qsrc-note').textContent = cfgNoteText();
+    const id = typeof bookId === 'string' && bookId ? bookId.slice(0, 80) : DEF_BOOK;
+    wordsByBook[id] = out;
+    refreshWbUI();
   }
-  function cfgNoteText() {
-    if (cfg.qsrc !== 'word') return '英語クイズ（4択・3択）で出題します。';
-    if (wordsFromApp.length >= 4) return '単語帳の' + wordsFromApp.length + '語から4択で出題します。この場合、ランキングには載りません。';
-    return inFrame
-      ? '単語帳の単語を読み込み中です（4語以上あると使えます）。'
-      : 'アプリの中で遊ぶと、単語帳の単語で4択に挑戦できます（ランキングには載りません）。';
+  function refreshWbUI() {
+    if (screen === 'wbcfg') wbRender();
+    else if (screen === 'title') buildTitle();
   }
+  function selectBook(id) {
+    cfg.wbBook = id;
+    cfg.wbFrom = 1;
+    cfg.wbTo = 0;
+    saveCfg();
+    if (id && !bookWords(id)) tellParent('kosa-tetris-want-words', { book: id });
+    wbRender();
+  }
+
   function applyLite() {
     if (window.ETLite) window.ETLite.on = !!cfg.lite;
     document.body.classList.toggle('lite', !!cfg.lite);
     if (window.ETBgResize) window.ETBgResize();
     fit();
   }
+
+  /* ---------- 単語帳の設定（単語帳・範囲・出題の向き）：タイトルの「単語帳の設定」から ---------- */
+  function wbSummary() {
+    if (cfg.qsrc !== 'word') return '出題：英語クイズ（標準）';
+    const reason = wbBlockReason();
+    if (reason) return '単語帳モード：' + reason;
+    const n = bookCount(curBookId());
+    const r = rangeOf(n);
+    return curBookName() + ' ・ ' + r.from + '〜' + r.to + '番 ・ ' + (cfg.wbDir === 'back' ? '裏→表' : '表→裏');
+  }
+  function openWb() {
+    Sound.init(); Sound.select();
+    screen = 'wbcfg';
+    show('title', false);
+    tellParent('kosa-tetris-want-books');   // 単語帳の一覧を、アプリに頼む（増えているかもしれない）
+    wbRender();
+    show('wbcfg', true);
+  }
+  function closeWb() {
+    show('wbcfg', false);
+    screen = 'title';
+    show('title', true);
+    buildTitle();
+  }
+  function wbRender() {
+    const books = bookList();
+    const id = curBookId();
+    const n = bookCount(id);
+    const loaded = !!bookWords(id);
+    $('wb-mode').value = cfg.qsrc === 'word' ? 'word' : 'eng';
+    $('wb-book').innerHTML = books.length
+      ? books.map((b) => '<option value="' + esc(b.id) + '">' + esc(b.name) + '（' + bookCount(b.id) + '語）</option>').join('')
+      : '<option value="">単語帳がありません</option>';
+    $('wb-book').value = id;
+    $('wb-book').disabled = !books.length;
+    $('wb-dir').value = cfg.wbDir === 'back' ? 'back' : 'front';
+
+    const r = loaded ? rangeOf(n) : { from: 1, to: n, fixed: true };
+    const rangeOff = !loaded || r.fixed;
+    $('wb-from').value = r.from;
+    $('wb-to').value = r.to;
+    $('wb-from').max = Math.max(1, n - WB_MIN + 1);
+    $('wb-to').min = Math.min(n, r.from + WB_MIN - 1);
+    $('wb-to').max = n;
+    $('wb-from').disabled = rangeOff;
+    $('wb-to').disabled = rangeOff;
+    $('wb-all').disabled = rangeOff;
+    let rnote;
+    if (!books.length) rnote = '単語帳がありません。アプリで単語帳にカードを作ると、ここで選べます。';
+    else if (!loaded) rnote = '単語帳を読み込み中です…';
+    else if (r.fixed) rnote = 'この単語帳は' + n + '語です。10語未満のため、範囲は選べず全部を使います。';
+    else rnote = r.from + '〜' + r.to + '番（' + (r.to - r.from + 1) + '語）を出題します。範囲は最低' + WB_MIN + '語です。';
+    $('wb-range-note').textContent = rnote;
+
+    const reason = wbBlockReason();
+    let mnote;
+    if (cfg.qsrc !== 'word') mnote = '英語クイズ（4択・3択）で出題します。';
+    else if (reason) mnote = '※ ' + reason + '。いまは英語クイズで出題します。';
+    else mnote = '単語帳の' + activeWords().length + '語から4択で出題します。この場合、ランキングには載りません。';
+    $('wb-mode-note').textContent = mnote;
+  }
+  function wbChanged() {
+    cfg.qsrc = $('wb-mode').value === 'word' ? 'word' : 'eng';
+    cfg.wbDir = $('wb-dir').value === 'back' ? 'back' : 'front';
+    const bid = $('wb-book').value;
+    if (bid && bid !== cfg.wbBook && bookList().some((b) => b.id === bid)) { selectBook(bid); return; }
+    const id = curBookId();
+    const n = bookCount(id);
+    if (bookWords(id) && n >= WB_MIN) {
+      const from = clampN($('wb-from').value, 1, n - WB_MIN + 1);
+      const to = clampN($('wb-to').value, from + WB_MIN - 1, n);
+      cfg.wbFrom = from;
+      cfg.wbTo = to === n ? 0 : to;   // 0 は「最後まで」
+    }
+    saveCfg();
+    wbRender();
+  }
+
 
   /* ---------- 実績（この端末に保存。ゲームの中で解除されるとお知らせ） ---------- */
   const ACH_KEY = 'etetris_ach_v1';
@@ -4315,44 +4626,51 @@ window.QUESTION_DATA = {
       setTimeout(() => { achToastBusy = false; achToastNext(); }, 380);
     }, 2600);
   }
+  // 実績の解除は、アプリの実績（XP）に数えてもらうため、この端末の localStorage に残す。
+  // キー 'kosa-tetris-ach' の中身： { "<id>": { "t": 解除時刻(ms), "name": "名前", "xp": 数字 } }
+  // 解除のたびに、アプリ（親ページ）へも postMessage で知らせる（type: 'kosa-tetris-ach'）。
+  const ACH_OUT_KEY = 'kosa-tetris-ach';
+  const ACH_XP = {
+    play1: 10, play10: 25, play50: 50, play200: 100, all4: 25, long3: 25,
+    line1: 10, line50: 25, line300: 50, line1000: 100, tetris1: 25, tetris10: 50,
+    pc1: 50, pc5: 100, tspin1: 25, tspin10: 50, combo3: 10, combo8: 25, combo15: 50,
+    q1: 10, q100: 25, q1000: 100, ng10: 10, inst1: 10, inst50: 25,
+    streak5: 25, streak20: 50, streak50: 100, zone1: 10, zone30: 25, hold50: 25,
+    sc10k: 25, sc100k: 50, sc500k: 100, rkA: 25, rkSSS: 50, rkGod: 100,
+    word1: 10, word100: 50, mast1: 25,
+  };
+  let achOut = (() => { const v = load(ACH_OUT_KEY, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; })();
+  function achOutSave() {
+    try { localStorage.setItem(ACH_OUT_KEY, JSON.stringify(achOut)); } catch (e) { }
+  }
+  (function achMigrate() {   // 以前の記録（解除の時刻だけ）を、新しい形に移す
+    let changed = false;
+    ACHS.forEach((a) => {
+      if (achDone[a.id] && !achOut[a.id]) { achOut[a.id] = { t: achDone[a.id], name: a.name, xp: ACH_XP[a.id] || 0 }; changed = true; }
+    });
+    if (changed) achOutSave();
+  })();
   function achCheck() {
     const fresh = [];
     ACHS.forEach((a) => {
       if (!achDone[a.id] && a.ok(achS)) { achDone[a.id] = Date.now(); fresh.push(a); }
     });
     achSave();
-    if (fresh.length) { achQueue.push(...fresh); achToastNext(); }
-    if (screen === 'title') $('ach-count').textContent = Object.keys(achDone).length;
+    if (fresh.length) {
+      fresh.forEach((a) => {
+        const rec = { t: achDone[a.id], name: a.name, xp: ACH_XP[a.id] || 0 };
+        achOut[a.id] = rec;
+        tellParent('kosa-tetris-ach', Object.assign({ id: a.id }, rec));
+      });
+      achOutSave();
+      achQueue.push(...fresh);
+      achToastNext();
+    }
   }
   function achEmit(n) {
     if (n === 'hold') achS.holds++;
     else if (n === 'zone') achS.zones++;
     achCheck();
-  }
-  function renderAch() {
-    const done = ACHS.filter((a) => achDone[a.id]).length;
-    $('ach-done').textContent = done;
-    $('ach-total').textContent = ACHS.length;
-    $('ach-bar').style.width = (done / ACHS.length) * 100 + '%';
-    $('ach-grid').innerHTML = ACHS.map((a) => {
-      const d = achDone[a.id];
-      return '<div class="ach-card' + (d ? ' done' : ' locked') + '">' +
-        '<span class="ac-ico">' + ms(a.ico, 'ms-sm') + '</span>' +
-        '<span><b>' + esc(a.name) + '</b><small>' + esc(a.desc) + '</small>' +
-        '<em>' + (d ? new Date(d).toLocaleDateString('ja-JP') + ' 解除' : '未解除') + '</em></span>' +
-        '</div>';
-    }).join('');
-  }
-  function openAch() {
-    Sound.init(); Sound.select();
-    screen = 'ach';
-    show('title', false);
-    renderAch();
-    show('ach', true);
-  }
-  function closeAch() {
-    show('ach', false);
-    goTitle();
   }
 
 
@@ -4414,6 +4732,11 @@ window.QUESTION_DATA = {
   }
 
   /* ---------- HUD & Live Score / Zone / PPS ---------- */
+  // 毎フレーム呼ばれるHUDは、値が変わったときだけ画面に書く（同じ文字を何度も書き直さない）
+  const setTxt = (el, v) => { if (el._t !== v) { el._t = v; el.textContent = v; } };
+  const setHtml = (el, v) => { if (el._h !== v) { el._h = v; el.innerHTML = v; } };
+  const setW = (el, v) => { if (el._w !== v) { el._w = v; el.style.width = v; } };
+  const setCls = (el, v) => { if (el._c !== v) { el._c = v; el.className = v; } };
   let lastTargetScore = -1;
   function updateScoreTarget() {
     if (game.score !== lastTargetScore) {
@@ -4433,7 +4756,7 @@ window.QUESTION_DATA = {
       $('rank-bar').style.boxShadow = '0 0 10px ' + r.color;
       $('rank-next').textContent = r.nextMin ? ('NEXT ' + r.nextName + ' ' + r.nextMin.toLocaleString()) : 'MAX RANK: CYBER GOD';
     }
-    $('pps').textContent = game.getPPS().toFixed(2);
+    setTxt($('pps'), game.getPPS().toFixed(2));
     updateZoneHud();
   }
 
@@ -4443,18 +4766,18 @@ window.QUESTION_DATA = {
     const lbl = $('zone-lbl');
     if (game.zoneActive) {
       const pct = Math.max(0, (game.zoneTime / Math.max(0.1, game.zoneMaxTime)) * 100);
-      bar.style.width = pct.toFixed(1) + '%';
+      setW(bar, pct.toFixed(1) + '%');
       btn.classList.add('active');
       btn.classList.remove('ready');
-      lbl.innerHTML = ms('bolt', 'ms-xs') + ' ZONE ACTIVE ' + game.zoneTime.toFixed(1) + 's (' + game.zoneLines + 'L)';
+      setHtml(lbl, ms('bolt', 'ms-xs') + ' ZONE ACTIVE ' + game.zoneTime.toFixed(1) + 's (' + game.zoneLines + 'L)');
     } else {
-      bar.style.width = game.zoneGauge.toFixed(0) + '%';
+      setW(bar, game.zoneGauge.toFixed(0) + '%');
       btn.classList.remove('active');
       const ready = game.zoneGauge >= 50;
       btn.classList.toggle('ready', ready);
-      lbl.innerHTML = ready
+      setHtml(lbl, ready
         ? (ms('bolt', 'ms-xs') + ' ZONE READY! [E] (' + Math.round(game.zoneGauge) + '%)')
-        : ('ZONE GAUGE ' + Math.round(game.zoneGauge) + '%');
+        : ('ZONE GAUGE ' + Math.round(game.zoneGauge) + '%'));
     }
     $('board-wrap').classList.toggle('in-zone', !!game.zoneActive);
   }
@@ -4500,9 +4823,8 @@ window.QUESTION_DATA = {
     $('btn-ranking').classList.toggle('hidden', wm);
     const tm = $('title-mode');
     if (wm) { tm.className = 'title-mode'; tm.textContent = 'WORD BOOK MODE ・ 単語帳の4択 ／ ランキング対象外'; }
-    else if (cfg.qsrc === 'word') { tm.className = 'title-mode soft'; tm.textContent = '単語帳モード：アプリの中で遊ぶと、単語帳の単語が使えます'; }
+    else if (cfg.qsrc === 'word') { tm.className = 'title-mode soft'; tm.textContent = '単語帳モード：' + wbBlockReason(); }
     else tm.className = 'title-mode hidden';
-    $('ach-count').textContent = Object.keys(achDone).length;
     const maxHi = Math.max(0, ...Object.values(highs));
     const bestRk = maxHi > 0 ? getRankInfo(maxHi) : null;
     $('tele-q').textContent = QUIZ_COUNTS.total + ' QUESTIONS';
@@ -4534,6 +4856,7 @@ window.QUESTION_DATA = {
       b.addEventListener('click', () => startGame(+b.dataset.stage));
       b.addEventListener('mouseenter', () => { Sound.init(); Sound.select(); });
     });
+    $('btn-wb').innerHTML = '<span class="wb-main">' + ms('book', 'ms-sm') + ' 単語帳の設定</span><small>' + esc(wbSummary()) + '</small>';
     $('review-count').textContent = reviewAll.length;
     refreshBgmButtons();
   }
@@ -4554,7 +4877,7 @@ window.QUESTION_DATA = {
     Sound.stopBGM();
     Sound.setZoneMode(false);
     Sound.muffle(false);
-    ['result', 'pause', 'quiz', 'review', 'ranking', 'settings', 'ach'].forEach((id) => show(id, false));
+    ['result', 'pause', 'quiz', 'review', 'ranking', 'settings', 'wbcfg'].forEach((id) => show(id, false));
     buildTitle();
     show('title', true);
     game.state = 'idle';
@@ -4566,7 +4889,7 @@ window.QUESTION_DATA = {
     document.body.classList.remove('on-title');
     stage = st;
     runWord = wordModeOn();
-    deck = runWord ? new WordDeck(st, wordsFromApp, st === 5 ? reviewAll : null) : new QuizDeck(st, st === 5 ? reviewAll : null);
+    deck = runWord ? new WordDeck(st, activeWords(), st === 5 ? reviewAll : null) : new QuizDeck(st, st === 5 ? reviewAll : null);
     if (st <= 4) achS.stages |= 1 << (st - 1);
     achS.runs++;
     if (runWord) achS.wordRuns++;
@@ -4580,7 +4903,7 @@ window.QUESTION_DATA = {
     Sound.stopBGM();
     refreshBgmButtons();
 
-    ['title', 'result', 'pause', 'quiz', 'review', 'ranking', 'settings', 'ach'].forEach((id) => show(id, false));
+    ['title', 'result', 'pause', 'quiz', 'review', 'ranking', 'settings', 'wbcfg'].forEach((id) => show(id, false));
     $('stage-label').innerHTML = ms(STAGES[st].icon, 'ms-sm') + ' <b>' + STAGES[st].name + '</b> ' + STAGES[st].title + (st === 4 ? ' <em>×1.25</em>' : '');
     $('stage-label').className = 'stage-label c-' + STAGES[st].color;
     screen = 'game';
@@ -4615,7 +4938,7 @@ window.QUESTION_DATA = {
     $('quiz-prompt').innerHTML = q.prompt;
     $('quiz-sub').textContent = q.sub;
     $('quiz-mult-foot').textContent = mult;
-    $('quiz-time').textContent = QUIZ_TIME.toFixed(1);
+    setTxt($('quiz-time'), QUIZ_TIME.toFixed(1));
     $('quiz-opts').innerHTML = q.options.map((o, i) =>
       '<button class="opt' + (q.enOpts ? ' en' : '') + '" data-i="' + i + '">' +
       '<span class="opt-k">' + (i + 1) + '</span><span class="opt-t">' + esc(o) + '</span></button>'
@@ -4624,8 +4947,8 @@ window.QUESTION_DATA = {
     $('quiz-result').className = 'quiz-result';
     $('quiz-result').innerHTML = '';
     $('quiz-box').className = 'quiz-box';
-    $('quiz-bar').style.width = '100%';
-    $('quiz-bar').className = 'timer-bar';
+    setW($('quiz-bar'), '100%');
+    setCls($('quiz-bar'), 'timer-bar');
     show('quiz', true);
     Sound.quizOpen();
     Sound.muffle(true);
@@ -4725,9 +5048,9 @@ window.QUESTION_DATA = {
     quiz.guard -= dt;
     quiz.t -= dt;
     const t = Math.max(0, quiz.t);
-    $('quiz-bar').style.width = (t / QUIZ_TIME) * 100 + '%';
-    $('quiz-bar').className = 'timer-bar' + (t < 2.5 ? ' danger' : t < 4.5 ? ' warn' : '');
-    $('quiz-time').textContent = t.toFixed(1);
+    setW($('quiz-bar'), (t / QUIZ_TIME) * 100 + '%');
+    setCls($('quiz-bar'), 'timer-bar' + (t < 2.5 ? ' danger' : t < 4.5 ? ' warn' : ''));
+    setTxt($('quiz-time'), t.toFixed(1));
     if (Math.ceil(t) < Math.ceil(quiz.lastTick) && t <= 3) Sound.tick();
     quiz.lastTick = t;
     if (quiz.t <= 0) { quiz.guard = 0; answer(-1); }
@@ -4759,10 +5082,8 @@ window.QUESTION_DATA = {
     $('cfg-bgm-v').textContent = cfg.bgmVol + '%';
     $('cfg-sfx').value = String(cfg.sfxVol);
     $('cfg-sfx-v').textContent = cfg.sfxVol + '%';
-    $('cfg-qsrc').value = cfg.qsrc === 'word' ? 'word' : 'eng';
     $('cfg-rot').value = cfg.rot === 'ccw' ? 'ccw' : 'cw';
     $('cfg-lite').checked = !!cfg.lite;
-    $('cfg-qsrc-note').textContent = cfgNoteText();
     show('settings', true);
   }
 
@@ -4777,11 +5098,9 @@ window.QUESTION_DATA = {
     cfg.speech = $('cfg-speech').checked;
     cfg.bgmVol = +$('cfg-bgm').value;
     cfg.sfxVol = +$('cfg-sfx').value;
-    cfg.qsrc = $('cfg-qsrc').value === 'word' ? 'word' : 'eng';
     cfg.rot = $('cfg-rot').value === 'ccw' ? 'ccw' : 'cw';
     cfg.lite = $('cfg-lite').checked;
     window.ETRot = cfg.rot === 'ccw' ? -1 : 1;
-    $('cfg-qsrc-note').textContent = cfgNoteText();
     applyLite();
     $('cfg-bgm-v').textContent = cfg.bgmVol + '%';
     $('cfg-sfx-v').textContent = cfg.sfxVol + '%';
@@ -4917,14 +5236,17 @@ window.QUESTION_DATA = {
   window.addEventListener('message', (e) => {
     const d = e.data;
     if (!d || e.source !== window.parent) return;
-    if (d.type === 'kosa-tetris-words') { setWords(d.words); return; }
+    if (d.type === 'kosa-tetris-words') { setWords(d.words, d.book); return; }
+    if (d.type === 'kosa-tetris-books') { setBooks(d.books); return; }
     if (d.type !== 'kosa-tetris-friends') return;
     rkFriends = Array.isArray(d.rows) ? d.rows.slice(0, 300) : [];
     rkFriendsMsg = typeof d.msg === 'string' ? d.msg.slice(0, 80) : '';
     if (screen === 'ranking') renderRanking();
   });
   tellParent('kosa-tetris-ready');
-  tellParent('kosa-tetris-want-words');   // 単語帳の単語を、アプリに頼む
+  tellParent('kosa-tetris-ach-all', { ach: achOut });   // これまでの実績（アプリが読み取る）
+  tellParent('kosa-tetris-want-books');   // 単語帳の一覧を、アプリに頼む
+  tellParent('kosa-tetris-want-words');   // 単語帳の単語を、アプリに頼む（一覧がないアプリ向け）
 
   function renderRanking() {
     renderRankLegend();
@@ -5049,8 +5371,10 @@ window.QUESTION_DATA = {
   $('btn-ranking').addEventListener('click', () => openRanking());
   $('btn-r-ranking').addEventListener('click', () => openRanking(stage <= 4 ? stage : 0));
   $('btn-rk-back').addEventListener('click', goTitle);
-  $('btn-ach').addEventListener('click', openAch);
-  $('btn-ach-back').addEventListener('click', closeAch);
+  $('btn-wb').addEventListener('click', openWb);
+  $('btn-wb-close').addEventListener('click', closeWb);
+  ['wb-mode', 'wb-book', 'wb-dir', 'wb-from', 'wb-to'].forEach((id) => $(id).addEventListener('change', wbChanged));
+  $('wb-all').addEventListener('click', () => { cfg.wbFrom = 1; cfg.wbTo = 0; saveCfg(); wbRender(); });
   $('rk-tabs').querySelectorAll('button').forEach((b) => {
     b.addEventListener('click', () => { rkFilter = +b.dataset.st; Sound.init(); Sound.select(); renderRanking(); });
   });
@@ -5065,7 +5389,7 @@ window.QUESTION_DATA = {
   $('btn-settings').addEventListener('click', openSettings);
   $('btn-pause-settings').addEventListener('click', openSettings);
   $('btn-cfg-close').addEventListener('click', closeSettings);
-  ['cfg-speech', 'cfg-bgm', 'cfg-sfx', 'cfg-qsrc', 'cfg-rot', 'cfg-lite'].forEach((id) => {
+  ['cfg-speech', 'cfg-bgm', 'cfg-sfx', 'cfg-rot', 'cfg-lite'].forEach((id) => {
     $(id).addEventListener('input', syncSettingsFromUI);
     $(id).addEventListener('change', syncSettingsFromUI);
   });
@@ -5089,9 +5413,11 @@ window.QUESTION_DATA = {
 
   window.addEventListener('keydown', (e) => {
     if (document.activeElement && document.activeElement.tagName === 'INPUT') {
-      if (e.code === 'Enter') {
+      if (e.code === 'Enter' && document.activeElement.id === 'r-name') {
         recordScoreEntry($('r-name').value);
         document.activeElement.blur();
+      } else if (e.code === 'Enter') {
+        document.activeElement.blur();   // 単語帳の範囲の数字など。確定して戻る
       }
       return;
     }
@@ -5100,6 +5426,10 @@ window.QUESTION_DATA = {
     if (code === 'KeyM') { toggleMute(); return; }
     if (code === 'KeyB' && !e.repeat) { cycleBgm(); return; }
 
+    if (screen === 'wbcfg') {
+      if (code === 'Escape') closeWb();
+      return;
+    }
     if (screen === 'settings') {
       if (code === 'Escape' || code === 'Enter') closeSettings();
       return;
@@ -5151,7 +5481,6 @@ window.QUESTION_DATA = {
 
   /* ---------- Main Loop ---------- */
   let last = performance.now();
-  let liteTick = false;
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
@@ -5162,8 +5491,8 @@ window.QUESTION_DATA = {
     } else if (screen === 'result') {
       game.update(dt);
     }
-    liteTick = !liteTick;
-    if (!(window.ETLite && window.ETLite.on) || liteTick) game.render();
+    // 盤面は、ゲーム中・結果画面・大きさが変わった直後だけ描く（タイトルや一時停止中は描き直さない）
+    if (game.dirty || screen === 'game' || screen === 'result') { game.render(); game.dirty = false; }
     requestAnimationFrame(loop);
   }
 
