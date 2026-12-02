@@ -3,78 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>英文法ドリル</title>
+<title>英文法ドリル 中2〜英検3級</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
 <style>
-:root{
-  --bg:#fff8f1; --surface:#ffffff; --surface2:#fdeedd; --text:#2b2118; --sub:#6e5f52;
-  --primary:#c2570c; --on-primary:#ffffff; --line:#ecd9c6;
-  --ok:#1b7f3b; --ok-bg:#dff5e4; --ng:#b3261e; --ng-bg:#fde3e0;
-  --shadow:0 1px 3px rgba(80,50,20,.15),0 2px 8px rgba(80,50,20,.08);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#1c1511; --surface:#2a211b; --surface2:#3a2d24; --text:#f4e8dc; --sub:#c2afa0;
-    --primary:#ffb77a; --on-primary:#3a1d00; --line:#4d3d31;
-    --ok:#7fdc97; --ok-bg:#1d3a26; --ng:#ffb4ab; --ng-bg:#4a2220;
-    --shadow:0 1px 3px rgba(0,0,0,.5);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#1c1511; --surface:#2a211b; --surface2:#3a2d24; --text:#f4e8dc; --sub:#c2afa0;
-  --primary:#ffb77a; --on-primary:#3a1d00; --line:#4d3d31;
-  --ok:#7fdc97; --ok-bg:#1d3a26; --ng:#ffb4ab; --ng-bg:#4a2220;
-  --shadow:0 1px 3px rgba(0,0,0,.5);
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.7;font-size:16px;-webkit-text-size-adjust:100%}
-#app{max-width:760px;margin:0 auto;padding:16px 16px 48px}
-h1{font-size:22px;margin:8px 0 4px}
-h2{font-size:18px;margin:20px 0 8px}
-h3{font-size:16px;margin:14px 0 6px}
-.lead{color:var(--sub);margin:0 0 16px;font-size:14px}
-.top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.btn{min-height:48px;min-width:48px;padding:0 20px;border:none;border-radius:24px;font:inherit;font-weight:700;cursor:pointer;background:var(--primary);color:var(--on-primary);box-shadow:var(--shadow)}
-.btn.sec{background:var(--surface2);color:var(--text);box-shadow:none;border:1px solid var(--line)}
-.btn:disabled{opacity:.45;cursor:default}
+:root{--bg:#fff8f4;--sc:#f8ebe0;--sch:#f0e0d3;--text:#201a16;--sub:#52443b;--primary:#9a4600;--on-primary:#fff;--pc:#ffdcc3;--on-pc:#311300;--line:#d8c2b6;--ok:#1b6c2f;--ok-bg:#c8f0cf;--ng:#ba1a1a;--ng-bg:#ffdad6;--shadow:0 1px 2px rgba(60,30,10,.2),0 2px 6px rgba(60,30,10,.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17120e;--sc:#241e19;--sch:#2f2823;--text:#ece0d9;--sub:#d8c2b6;--primary:#ffb68a;--on-primary:#522300;--pc:#753400;--on-pc:#ffdcc3;--line:#52443b;--ok:#8be59a;--ok-bg:#12381d;--ng:#ffb4ab;--ng-bg:#5a1a16;--shadow:0 1px 3px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg:#17120e;--sc:#241e19;--sch:#2f2823;--text:#ece0d9;--sub:#d8c2b6;--primary:#ffb68a;--on-primary:#522300;--pc:#753400;--on-pc:#ffdcc3;--line:#52443b;--ok:#8be59a;--ok-bg:#12381d;--ng:#ffb4ab;--ng-bg:#5a1a16;--shadow:0 1px 3px rgba(0,0,0,.6)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;line-height:1.7;font-size:16px;-webkit-text-size-adjust:100%}
+#app{max-width:760px;margin:0 auto;padding:0 16px calc(110px + env(safe-area-inset-bottom,0px))}
+.appbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;min-height:64px;padding:env(safe-area-inset-top,0px) 0 0;background:var(--bg)}
+.appbar .ttl{flex:1;font-size:22px;font-weight:700}.ttl small{font-size:13px;color:var(--sub);font-weight:600;margin-left:6px}
+.ib{width:48px;height:48px;border:none;border-radius:24px;background:transparent;color:var(--text);font-size:22px;cursor:pointer}.ib:active{background:var(--sch)}
+h2{font-size:18px;margin:22px 4px 6px}h3{font-size:17px;margin:4px 0 6px}
+.lead{color:var(--sub);margin:0 4px 12px;font-size:14px}
+.btn{min-height:48px;padding:0 24px;border:none;border-radius:24px;font:inherit;font-weight:700;cursor:pointer;background:var(--primary);color:var(--on-primary)}
+.btn.sec{background:var(--pc);color:var(--on-pc)}.btn.txt{background:transparent;color:var(--primary)}
+.btn:active{filter:brightness(.92)}.btn:disabled{opacity:.4;cursor:default}
 .btn.block{display:block;width:100%;margin-top:12px}
-.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin:12px 0}
-.topic{display:block;width:100%;text-align:left;font:inherit;color:inherit;border:none;cursor:pointer;min-height:96px;position:relative;padding-right:96px;border-left:8px solid hsl(var(--h) 70% 55%)}
-.topic .t{font-size:19px;font-weight:800}
-.topic .t small{font-size:12px;font-weight:600;color:var(--sub);margin-left:6px}
-.topic .d{font-size:14px;color:var(--sub);margin-top:2px}
-.badge{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:4px 12px;font-weight:800;font-size:15px;white-space:nowrap}
-.badge.done{background:var(--ok-bg);color:var(--ok);border-color:transparent}
-.ex{background:var(--surface2);border-radius:14px;padding:10px 14px;margin:8px 0}
-.ex .en{font-weight:700;font-size:17px;word-break:break-word}
-.ex .jp{font-size:14px;color:var(--sub)}
-ul{padding-left:20px;margin:6px 0}
-li{margin:4px 0}
-b,.key{color:var(--primary)}
-.tag{display:inline-block;background:var(--surface2);border-radius:10px;padding:1px 10px;margin:2px 4px 2px 0;font-weight:700}
-.qno{font-size:13px;color:var(--sub);font-weight:700}
-.q{font-size:18px;font-weight:700;margin:6px 0 4px}
-.qjp{font-size:14px;color:var(--sub);margin-bottom:8px}
-.choice{display:block;width:100%;min-height:52px;margin:8px 0;padding:10px 16px;text-align:left;font:inherit;font-size:17px;font-weight:600;color:var(--text);background:var(--surface);border:2px solid var(--line);border-radius:16px;cursor:pointer}
-.choice.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
-.choice.ng{background:var(--ng-bg);border-color:var(--ng);color:var(--ng)}
-.slot{min-height:56px;border:2px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.card{background:var(--sc);border-radius:24px;padding:18px;margin:12px 0}
+.hero{background:var(--pc);color:var(--on-pc)}.hs{font-size:14px;font-weight:700}.hn{font-size:40px;font-weight:800;line-height:1.2}.hn small{font-size:15px;font-weight:600}
+.topic{display:block;width:100%;text-align:left;font:inherit;color:inherit;border:none;cursor:pointer;min-height:92px;position:relative;padding-right:100px;border-left:8px solid hsl(var(--h) 65% 55%)}
+.topic:active{background:var(--sch)}.topic .t{font-size:19px;font-weight:800}.topic .t small{font-size:12px;color:var(--sub);margin-left:6px}.topic .d{font-size:14px;color:var(--sub);margin-top:2px}
+.badge{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:var(--sch);border-radius:12px;padding:4px 12px;font-weight:800;font-size:15px;white-space:nowrap}
+.badge.done{background:var(--ok-bg);color:var(--ok)}
+.ex{position:relative;background:var(--bg);border-radius:16px;padding:10px 52px 10px 14px;margin:8px 0}
+.ex .en{font-weight:700;font-size:17px;word-break:break-word}.ex .jp{font-size:14px;color:var(--sub)}
+.spk{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:none;border-radius:22px;background:transparent;font-size:20px;cursor:pointer}
+ul{padding-left:20px;margin:6px 0}li{margin:5px 0}b,.key{color:var(--primary)}
+.tag{display:inline-block;background:var(--pc);color:var(--on-pc);border-radius:10px;padding:1px 10px;margin:2px 4px 2px 0;font-weight:700}
+.qno{font-size:13px;color:var(--sub);font-weight:700}.q{font-size:19px;font-weight:700;margin:8px 0 4px}.qjp{font-size:14px;color:var(--sub);margin-bottom:8px}
+.choice{display:block;width:100%;min-height:54px;margin:8px 0;padding:10px 18px;text-align:left;font:inherit;font-size:17px;font-weight:600;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:16px;cursor:pointer}
+.choice.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.choice.ng{background:var(--ng-bg);border-color:var(--ng);color:var(--ng)}
+.inp{width:100%;min-height:54px;padding:8px 16px;font:inherit;font-size:19px;font-weight:600;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:16px;margin:8px 0}.inp:focus{outline:none;border-color:var(--primary)}
+.slot{min-height:58px;border:2px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .pool{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
-.chip.used{opacity:.25}
-.slot .chip{background:var(--surface2)}
-.fb{border-radius:16px;padding:12px 16px;margin-top:12px;font-size:15px}
-.fb.ok{background:var(--ok-bg);color:var(--ok)}
-.fb.ng{background:var(--ng-bg);color:var(--ng)}
-.fb .ans{font-weight:800;font-size:17px;color:var(--text)}
-.fb .why{color:var(--text);margin-top:4px}
-.score{font-size:48px;font-weight:900;text-align:center;color:var(--primary);margin:8px 0 0}
-.msg{text-align:center;color:var(--sub);margin-bottom:8px}
-.bar{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;margin:8px 0 4px}
-.bar i{display:block;height:100%;background:var(--primary)}
-.row{display:flex;gap:10px}
-.row .btn{flex:1}
-@media (min-width:700px){#app{padding:28px 24px 64px}h1{font-size:26px}.q{font-size:20px}}
+.chip{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:17px;font-weight:700;cursor:pointer}.chip.used{opacity:.25}.slot .chip{background:var(--pc);color:var(--on-pc);border-color:transparent}
+.fb{border-radius:16px;padding:12px 16px;margin-top:12px;font-size:15px}.fb.ok{background:var(--ok-bg);color:var(--ok)}.fb.ng{background:var(--ng-bg);color:var(--ng)}
+.fb .ans{font-weight:800;font-size:17px;color:var(--text)}.fb .why{color:var(--text);margin-top:4px}
+.score{font-size:52px;font-weight:900;text-align:center;color:var(--primary)}.msg{text-align:center;color:var(--sub);margin-bottom:8px}
+.bar{height:8px;background:var(--sch);border-radius:4px;overflow:hidden;margin:8px 0 4px}.hero .bar{background:rgba(255,255,255,.45)}.bar i{display:block;height:100%;background:var(--primary);border-radius:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1;min-width:140px}
+.wi{padding:8px 0;border-top:1px solid var(--line);font-size:15px}.wi:first-child{border-top:none}.wi small{color:var(--sub)}
+.stat{margin:10px 0}.stat .l{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;background:var(--sc);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1;border:none;background:transparent;color:var(--sub);font:inherit;font-size:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav .ind{width:64px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.nav .on{color:var(--text)}.nav .on .ind{background:var(--pc)}
+@media (min-width:700px){.q{font-size:21px}}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;vertical-align:middle;width:1em;overflow:hidden;font-feature-settings:"liga";font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.btn .ms{margin-right:6px;font-size:22px;vertical-align:-5px}.nav .on .ms{font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24}
+.fig{margin:8px 0 10px;background:var(--bg);border-radius:16px;padding:10px 8px 6px}.fig svg{display:block;width:100%;height:auto;max-height:190px}.fig text{fill:var(--text);font-family:inherit}.fig .s{fill:var(--sub)}.figc{font-size:13px;color:var(--sub);text-align:center;margin-top:2px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+#app>.card,#app>.lead,#app>h2{animation:rise .34s cubic-bezier(.2,.8,.2,1) both}
+#app>*:nth-child(3){animation-delay:.04s}#app>*:nth-child(4){animation-delay:.08s}#app>*:nth-child(5){animation-delay:.12s}#app>*:nth-child(6){animation-delay:.16s}#app>*:nth-child(n+7){animation-delay:.2s}
+.fb{animation:pop .25s ease both}.choice,.btn,.chip,.nav .ind{transition:background .2s,border-color .2s,transform .12s,opacity .2s}.btn:active,.choice:active,.chip:active{transform:scale(.97)}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.42);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s both}.modal.out{opacity:0;transition:opacity .18s}
+.sheet{background:var(--bg);width:100%;max-width:760px;max-height:86vh;border-radius:28px 28px 0 0;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;animation:up .3s cubic-bezier(.2,.8,.2,1) both}
+.mh{display:flex;align-items:center}.mt{flex:1;font-size:20px;font-weight:800;padding-left:4px}.vt{overflow:auto;flex:1;margin-top:4px}
+.vh,.vr{display:grid;grid-template-columns:1fr 1.25fr 1fr 1.2fr;gap:6px;width:100%;text-align:left;font:inherit;font-size:15px;color:inherit;background:none;border:none;border-top:1px solid var(--line);padding:9px 4px;align-items:center}
+.vr{cursor:pointer}.vr:active{background:var(--sc)}.vh{position:sticky;top:0;background:var(--bg);font-size:12px;font-weight:700;color:var(--sub);border-top:none}.vr b{color:var(--primary)}.vr small{color:var(--sub);font-size:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.chips{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}.fchip{min-height:36px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s}.fchip.on{background:var(--pc);color:var(--on-pc);border-color:transparent}.fchip .ms{font-size:18px;margin-right:4px;vertical-align:-3px}
+.spb{min-height:40px;padding:0 16px;margin-top:8px;font-size:14px}
+.vtog{display:flex;align-items:center;gap:6px;min-height:40px;margin:8px 0 0;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;align-self:flex-start;transition:background .2s}.vtog.on{background:var(--pc);color:var(--on-pc);border-color:transparent}.vtog .ms{font-size:20px}
+.mem .vr:not(.show) .m{color:transparent;background:var(--sch);border-radius:6px;user-select:none}.vr .m{transition:background .2s,color .2s}
 </style>
 </head>
 <body>
@@ -237,168 +233,455 @@ var TOPICS = [
 }
 ];
 
+/* ===== 追加データ（ヘルパー） ===== */
+function C(q,jp,ch,why){return {t:"c",q:q,jp:jp,ch:ch,a:0,why:why};}
+function O(jp,s,why){return {t:"o",jp:jp,words:s.split(" "),a:s,why:why};}
+function W(q,jp,a,why){return {t:"w",q:q,jp:jp,a:a,why:why};}
+function P(h,items,exs){return {h:h,items:items,ex:exs};}
+function T(id,title,en,hue,desc,explain,questions){return {id:id,title:title,en:en,hue:hue,desc:desc,explain:explain,questions:questions};}
+function tg(a){return a.map(function(x){return "<span class=\"tag\">"+x+"</span>";}).join("");}
+
+/* ===== 図（SVG）ヘルパー ===== */
+function tw(s){var w=0;for(var i=0;i<s.length;i++)w+=s.charCodeAt(i)>255?15:8.6;return w;}
+var HU=[18,200,340,100,55,285];
+function fig(svg,w,h,cap){return "<div class=\"fig\"><svg viewBox=\"0 0 "+w+" "+h+"\" role=\"img\" aria-label=\""+(cap||"図")+"\">"+svg+"</svg>"+(cap?"<div class=\"figc\">"+cap+"</div>":"")+"</div>";}
+function box(x,y,w,h,c){return "<rect x=\""+x+"\" y=\""+y+"\" width=\""+w+"\" height=\""+h+"\" rx=\"12\" fill=\"hsl("+c+" 70% 55% / .25)\" stroke=\"hsl("+c+" 65% 50%)\" stroke-width=\"2\"/>";}
+function tx(x,y,s,sz,cls){return "<text x=\""+x+"\" y=\""+y+"\" text-anchor=\"middle\" font-size=\""+sz+"\" font-weight=\"700\""+(cls?" class=\""+cls+"\"":"")+">"+s+"</text>";}
+/* 文の構造図：[文字, 小さい説明, 色番号] */
+function D(parts,cap){var x=6,o="";parts.forEach(function(p){var w=Math.max(tw(p[0])*1.1,tw(p[1]||"")*.75)+22,c=HU[(p[2]||0)%6];o+=box(x,10,w,58,c)+tx(x+w/2,36,p[0],16)+(p[1]?tx(x+w/2,57,p[1],11,"s"):"");x+=w+6;});return fig(o,x,78,cap);}
+/* 時間の流れ図：a,b は 0〜1（今は0.6）。a=b は点 */
+function TL(items,cap){var o="<line x1=\"10\" y1=\"78\" x2=\"330\" y2=\"78\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\".4\"/><line x1=\"200\" y1=\"26\" x2=\"200\" y2=\"92\" stroke=\"hsl(18 70% 50%)\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>"+tx(200,106,"今",12,"s")+tx(50,106,"過去",12,"s")+tx(290,106,"未来",12,"s");
+items.forEach(function(it){var x1=10+it.a*320,x2=10+it.b*320,c=it.h;if(it.b>it.a){o+="<rect x=\""+x1+"\" y=\"56\" width=\""+(x2-x1)+"\" height=\"20\" rx=\"10\" fill=\"hsl("+c+" 70% 55% / .35)\" stroke=\"hsl("+c+" 65% 50%)\" stroke-width=\"2\"/>"+tx((x1+x2)/2,48,it.t,13);}else{o+="<circle cx=\""+x1+"\" cy=\"66\" r=\"7\" fill=\"hsl("+c+" 70% 50%)\"/>"+tx(Math.min(Math.max(x1,40),300),36,it.t,13);}});return fig(o,340,116,cap);}
+/* 棒グラフ：[名前, 高さ(〜90), 注釈] */
+function BAR(items,cap){var o="",x=30;items.forEach(function(it,i){var h=it[1],c=HU[(i*2+1)%6];o+=box(x,110-h,60,h,c)+tx(x+30,126,it[0],13)+tx(x+30,104-h,it[2],13,"s");x+=90;});return fig(o,300,136,cap);}
+/* 能動態⇄受動態 */
+function SW(a,b,v1,v2,cap){function ar(y,r,v){var l=r?"<line x1=\"116\" y1=\""+y+"\" x2=\"220\" y2=\""+y+"\"":"<line x1=\"124\" y1=\""+y+"\" x2=\"228\" y2=\""+y+"\"";return l+" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\""+(r?"224,"+y+" 214,"+(y-5)+" 214,"+(y+5):"116,"+y+" 126,"+(y-5)+" 126,"+(y+5))+"\" fill=\"currentColor\"/>"+tx(170,y-6,v,12,"s");}
+return fig(box(10,10,100,38,HU[1])+tx(60,35,a,15)+box(230,10,100,38,HU[2])+tx(280,35,b,15)+ar(29,1,v1)+box(10,82,100,38,HU[2])+tx(60,107,b,15)+box(230,82,100,38,HU[1])+tx(280,107,a,15)+ar(101,0,v2),340,130,cap);}
+var THERE=fig("<rect x=\"20\" y=\"84\" width=\"130\" height=\"9\" rx=\"3\" fill=\"hsl(30 45% 45%)\"/><rect x=\"30\" y=\"93\" width=\"8\" height=\"16\" fill=\"hsl(30 45% 40%)\"/><rect x=\"132\" y=\"93\" width=\"8\" height=\"16\" fill=\"hsl(30 45% 40%)\"/><ellipse cx=\"82\" cy=\"68\" rx=\"24\" ry=\"15\" fill=\"hsl(28 80% 60%)\"/><circle cx=\"106\" cy=\"54\" r=\"12\" fill=\"hsl(28 80% 60%)\"/><polygon points=\"97,46 99,34 106,44\" fill=\"hsl(28 80% 60%)\"/><polygon points=\"108,44 114,34 116,48\" fill=\"hsl(28 80% 60%)\"/><circle cx=\"102\" cy=\"54\" r=\"1.8\" fill=\"#222\"/><circle cx=\"111\" cy=\"54\" r=\"1.8\" fill=\"#222\"/>"+tx(85,126,"There is a cat",13)+"<rect x=\"205\" y=\"78\" width=\"120\" height=\"28\" rx=\"6\" fill=\"hsl(30 45% 55% / .4)\" stroke=\"hsl(30 45% 45%)\" stroke-width=\"2\"/><circle cx=\"232\" cy=\"68\" r=\"13\" fill=\"hsl(0 70% 55%)\"/><circle cx=\"265\" cy=\"68\" r=\"13\" fill=\"hsl(0 70% 55%)\"/><circle cx=\"298\" cy=\"68\" r=\"13\" fill=\"hsl(0 70% 55%)\"/>"+tx(265,126,"There are three apples",13),340,134,"単数ならis、複数ならare（あとの名詞に合わせる）");
+
+/* 既存単元：解説の追加 */
+var MORE={
+"infinitive":[P("4. 疑問詞 + to ～ ／ 〈人〉to ～ ／ 形式主語",["<b>how to ～</b>「〜のしかた」、<b>what to ～</b>「何を〜すべきか」、<b>where to ～</b>「どこで〜すべきか」","<b>want 人 to ～</b>「人に〜してほしい」、<b>tell 人 to ～</b>「人に〜するように言う」、<b>ask 人 to ～</b>「人に〜するよう頼む」","<b>It is 形容詞 (for 人) to ～</b>「（人にとって）〜することは…だ」"],[ex("I know how to use this machine.","この機械の使い方を知っている。"),ex("I want you to come to the party.","あなたにパーティーに来てほしい。"),ex("It is difficult for me to get up early.","私にとって早起きは難しい。")])],
+"gerund":[P("4. 動名詞のはたらき",["<b>主語</b>：Swimming is fun.／<b>補語</b>：My hobby is taking pictures.","<b>前置詞のあと</b>は必ず -ing："+tg(["be good at","be interested in","thank you for","How about","without"]),"前置詞の目的語になれるのは動名詞だけで、to ～ は置けません。"],[ex("Thank you for helping me.","手伝ってくれてありがとう。"),ex("How about going to the park?","公園へ行くのはどうですか。"),ex("She is good at singing.","彼女は歌うのが得意です。")])],
+"comparison":[P("4. いろいろな比較表現",["<b>Which ... 比較級, A or B?</b>「AとBではどちらが…か」（人なら Who）","<b>not as ～ as ...</b>「…ほど〜ではない」","<b>one of the + 最上級 + 複数名詞</b>「最も〜な…の1つ」、<b>like A the best</b>「Aがいちばん好き」","<b>much / a lot + 比較級</b>「ずっと〜」（差の強調）"],[ex("Which is larger, Japan or Korea?","日本と韓国ではどちらが大きいですか。"),ex("He is one of the best players in the team.","彼はチームで最もじょうずな選手の1人です。"),ex("This bike is much cheaper than that one.","この自転車はあれよりずっと安い。")])],
+"present-perfect":[P("5. 否定文・疑問文と、過去形との違い",["否定文：<b>have / has + not + 過去分詞</b>（haven't / hasn't）","疑問文：<b>Have / Has + 主語 + 過去分詞 ～?</b>　答え：Yes, I have. / No, I haven't.","<b>yesterday / last week / ago / When ～?</b> など「過去の一点」を表す語は現在完了と一緒に使えません。その場合は過去形にします。"],[ex("I have not finished lunch yet.","私はまだ昼食を食べ終えていない。"),ex("I visited Kyoto last year.","私は去年京都を訪れた。（last year があるので過去形）")])]
+};
+/* 既存単元：問題の追加（末尾に追加。既存の番号は変えない） */
+var EXTRA={
+"infinitive":[C("I went to the park ___ soccer.","私はサッカーをするために公園へ行った。",["to play","playing","play","played"],"「〜するために」は to + 動詞の原形（目的）。"),C("I don't know what ___ next.","次に何をすればいいかわかりません。",["to do","doing","do","does"],"what to ～ は「何を〜したらよいか」。"),C("My mother told me ___ my room.","母は私に部屋をそうじするように言った。",["to clean","cleaning","clean","cleaned"],"tell 人 to ～ は「人に〜するように言う」。"),W("I want ___ my friend.","私は友達を助けたい。",["to help"],"want のあとは to + 動詞の原形です。"),O("彼女は私に早く起きるように言った。","She told me to get up early","tell 人 to ～ の形です。")],
+"gerund":[C("___ the guitar is fun.","ギターをひくことは楽しい。",["Playing","Play","Played","To playing"],"主語になる動名詞は Playing（〜すること）です。"),C("Thank you for ___ me.","私を助けてくれてありがとう。",["helping","to help","help","helped"],"前置詞のあとは -ing です。"),C("I'm good at ___ English.","私は英語を話すのが得意です。",["speaking","to speak","speak","spoke"],"be good at のあとは前置詞なので -ing です。"),W("She enjoys ___ (swim) in the sea.","彼女は海で泳ぐのを楽しむ。",["swimming"],"enjoy のあとは -ing。swim は m を重ねて swimming。")],
+"comparison":[C("Who is ___, Ken or Tom?","ケンとトムではどちらが背が高いですか。（tall）",["taller","tallest","more tall","tall"],"2人を比べるので比較級 taller です。"),C("I like summer ___ of all seasons.","私はすべての季節の中で夏がいちばん好きです。",["the best","better","good","the most good"],"like A the best「Aがいちばん好き」。"),C("This pen is not as ___ as that one.","このペンはあれほど高くない。（expensive）",["expensive","more expensive","most expensive","expensiver"],"as ～ as の間は原級です。"),O("この犬はあの犬より大きい。","This dog is bigger than that dog","big は g を重ねて bigger です。")],
+"present-perfect":[C("I ___ not finished my homework yet.","私はまだ宿題を終えていない。",["have","has","did","am"],"主語が I の現在完了の否定は have not です。"),C("How ___ have you studied English?","どのくらい英語を勉強していますか。",["long","many","much","often"],"期間をたずねるときは How long です。"),C("I have ___ my wallet.","私は財布をなくしてしまった。",["lost","lose","losing","loses"],"have のあとは過去分詞（lose - lost - lost）。"),O("あなたは今までに京都を訪れたことがありますか。","Have you ever visited Kyoto","経験をたずねる Have you ever + 過去分詞 ～? です。")]
+};
+/* ===== 英検3級までの補強（既存単元のMORE/EXTRA、他は後段で末尾追加） ===== */
+var X={
+"infinitive":{s:[
+P("5. something + 形容詞 + to ～／前置詞が残る形",["<b>something / anything / nothing + 形容詞 + to ～</b>：形容詞が先、to ～ があと。","形容詞的用法では<b>前置詞が残る</b>：a chair to sit <b>on</b>、a pen to write <b>with</b>、a friend to talk <b>with</b>"],[ex("I want something cold to drink.","冷たい飲み物がほしい。"),ex("I need a chair to sit on.","すわるためのいすが必要だ。"),ex("She has no friends to talk with.","彼女には話し相手がいない。")]),
+P("6. It is 形容詞 of 人 to ～／too ～ to／enough to",["<b>It is 形容詞 for 人 to ～</b>：難しい・簡単・大切など「（人にとって）〜することは…」","<b>It is 形容詞 of 人 to ～</b>：kind / nice / careless / wise など人の性格を表す形容詞のとき","<b>too + 形容詞 + to ～</b>「〜すぎて…できない」／<b>形容詞 + enough to ～</b>「…するのに十分〜」"],[ex("It is kind of you to help me.","手伝ってくれてありがとう（あなたは親切だ）。"),ex("It is difficult for me to read this book.","私にはこの本を読むのは難しい。"),ex("He is too tired to walk.","彼は疲れすぎて歩けない。"),ex("She is old enough to drive.","彼女は運転できる年齢だ。")]),
+P("7. 原形不定詞（make / let / help）",["<b>make / let / help + 人 + 動詞の原形</b>（to をつけない）","make「（強制的に）〜させる」／let「〜させてあげる（許可）」／help「〜するのを手伝う」（to ありも可）"],[ex("My mother made me clean my room.","母は私に部屋をそうじさせた。"),ex("Let me help you.","手伝わせて。"),ex("He helped me carry the box.","彼は私が箱を運ぶのを手伝ってくれた。")])
+],q:[C("I need a chair to sit ___.","すわるためのいすが必要だ。",["on","at","in","to"],"sit on a chair の前置詞 on が残ります。"),C("It is kind ___ you to help me.","手伝ってくれてありがとう。",["of","for","to","with"],"kind は人の性格を表すので of を使います。"),C("He is too tired ___ walk.","彼は疲れすぎて歩けない。",["to","for","that","so"],"too ～ to … で「〜すぎて…できない」。"),W("My mother made me ___ my room.","母は私に部屋をそうじさせた。",["clean"],"make + 人 + 原形（to なし）です。")]},
+"gerund":{s:[
+P("5. to ～ でも -ing でもほぼ同じ意味の動詞",["<b>like / love / hate / start / begin / continue</b> は、to ～ と -ing のどちらもほぼ同じ意味になります。","ただし、start / begin が進行形のときは to ～ を使います（It is beginning to rain.）。"],[ex("I like to swim. = I like swimming.","私は泳ぐのが好きだ。"),ex("It started to rain. = It started raining.","雨が降り始めた。")]),
+P("6. look forward to -ing",["<b>look forward to + -ing</b>「〜するのを楽しみに待つ」：この <b>to は前置詞</b>なので、あとは動名詞（名詞）。to + 原形ではありません。","同じ形：<b>be used to -ing</b>（〜するのに慣れている）"],[ex("I'm looking forward to seeing you.","あなたに会うのを楽しみにしています。"),ex("She is used to getting up early.","彼女は早起きに慣れている。")])
+],q:[C("I'm looking forward to ___ you.","あなたに会うのを楽しみにしています。",["seeing","see","saw","seen"],"look forward to の to は前置詞なので -ing です。"),C("She is used to ___ up early.","彼女は早起きに慣れている。",["getting","get","got","gets"],"be used to の to も前置詞なので -ing です。"),C("I like to swim. とほぼ同じ意味の文はどれ？","",["I like swimming.","I stop swimming.","I forget swimming.","I want swimming."],"like は to ～ でも -ing でも同じ意味です。")]},
+"comparison":{s:[
+P("5. つづりの変化ルール",["語尾が <b>e</b>：-r / -st だけつける（large → larger → largest）","<b>子音字 + y</b>：y を i に変えて -er / -est（easy → easier → easiest）","<b>短母音 + 子音字1つ</b>：子音字を重ねる（big → bigger → biggest、hot → hotter → hottest）"],[ex("This room is larger than that one.","この部屋はあれより広い。"),ex("It is the hottest day of the year.","今年いちばん暑い日だ。")]),
+P("6. 比較級 and 比較級",["<b>比較級 and 比較級</b>「だんだん〜」／長い語は <b>more and more + 原級</b>"],[ex("It is getting warmer and warmer.","だんだん暖かくなってきている。"),ex("The story became more and more interesting.","物語はだんだんおもしろくなった。")])
+],q:[C("This room is ___ than that one.","この部屋はあれより広い。（large）",["larger","largeer","more large","largest"],"e で終わる語は -r だけをつけます。"),C("It is the ___ day of the year.","今年いちばん暑い日だ。（hot）",["hottest","hotest","most hot","hoter"],"短母音 + 子音字は t を重ねて hottest。"),C("It is getting warmer and ___.","だんだん暖かくなってきている。",["warmer","warm","more warm","the warmest"],"「だんだん〜」は 比較級 and 比較級。")]},
+"present-perfect":{s:[
+P("6. have been to / have gone to / have been in",["<b>have been to ～</b>「〜へ行ったことがある（経験）／行ってきたところだ（完了）」→ 今はここにいる","<b>have gone to ～</b>「〜へ行ってしまった（結果）」→ 今はここにいない（主語は主に3人称）","<b>have been in ～</b>「ずっと〜にいる（継続）」"],[ex("I have been to Kyoto twice.","私は京都へ2回行ったことがある。（今はここ）"),ex("He has gone to Kyoto.","彼は京都へ行ってしまった。（今はここにいない）"),ex("She has been in Kyoto for a week.","彼女は1週間ずっと京都にいる。")])
+],q:[C("He is not here. He has ___ to America.","彼はアメリカへ行ってしまった。",["gone","been","went","going"],"今ここにいないので has gone to です。"),C("I have ___ to Kyoto twice.","私は京都へ2回行ったことがある。",["been","gone","went","going"],"経験で今はここにいるので have been to です。"),C("She has been ___ Kyoto for a week.","彼女は1週間ずっと京都にいる。",["in","to","at","on"],"継続は have been in ～ です。")]},
+"conjunction":{s:[
+P("4. if / whether「〜かどうか」",["<b>if / whether + 主語 + 動詞</b>「〜かどうか」（know / ask / wonder / tell などのあと）","<b>whether ～ or not</b> の形にもできます。whether は文の主語になる節でも使えます。","条件の if（もし〜なら）の中は未来でも現在形ですが、「〜かどうか」の if の中は未来なら will を使います。"],[ex("I don't know if he will come.","彼が来るかどうかわからない。"),ex("Please tell me whether it is true or not.","それが本当かどうか教えて。"),ex("If it rains, I will stay home.","もし雨なら家にいる。")]),
+P("5. 命令文, and / or ～",["<b>命令文, and ～</b>「…しなさい、そうすれば〜」","<b>命令文, or ～</b>「…しなさい、さもないと〜」"],[ex("Hurry up, and you will catch the bus.","急ぎなさい、そうすればバスに間に合う。"),ex("Hurry up, or you will miss the bus.","急ぎなさい、さもないとバスに乗り遅れる。")])
+],q:[C("I don't know ___ he will come.","彼が来るかどうかわからない。",["if","because","though","before"],"「〜かどうか」は if / whether。"),C("Hurry up, ___ you will catch the bus.","急ぎなさい、そうすればバスに間に合う。",["and","or","but","so"],"命令文, and ～ は「そうすれば」。"),C("Hurry up, ___ you will miss the bus.","急ぎなさい、さもないとバスに乗り遅れる。",["or","and","but","if"],"命令文, or ～ は「さもないと」。"),W("Please tell me ___ it is true or not.","それが本当かどうか教えて。",["whether"],"whether ～ or not の形です。")]},
+"passive":{s:[
+P("4. 助動詞つきの受け身",["<b>助動詞 + be + 過去分詞</b>：will be / can be / must be / should be ～","否定・疑問は助動詞で作ります：Can this be done? / It will not be finished."],[ex("The game will be held tomorrow.","試合は明日開かれる。"),ex("This book can be read by children.","この本は子どもにも読める。"),ex("The door must be closed.","ドアは閉められなければならない。")]),
+P("5. by 以外の前置詞を使う表現",["<b>be interested in</b> 〜に興味がある／<b>be surprised at</b> 〜に驚く／<b>be filled with</b> 〜でいっぱいだ／<b>be pleased with</b> 〜に満足している／<b>be covered with</b> 〜におおわれている"],[ex("I am interested in music.","私は音楽に興味がある。"),ex("We were surprised at the news.","私たちはその知らせに驚いた。"),ex("The box is filled with toys.","その箱はおもちゃでいっぱいだ。")])
+],q:[C("The game will ___ held tomorrow.","試合は明日開かれる。",["be","is","been","being"],"will + be + 過去分詞です。"),C("I am interested ___ music.","私は音楽に興味がある。",["in","at","with","by"],"be interested in ～ です。"),C("The box is filled ___ toys.","その箱はおもちゃでいっぱいだ。",["with","by","in","at"],"be filled with ～ です。"),W("We were surprised ___ the news.","私たちはその知らせに驚いた。",["at"],"be surprised at ～ です。")]},
+"modal":{s:[
+P("4. be able to",["<b>be able to + 原形</b>＝can「〜できる」。助動詞は2つ重ねられないので、<b>will can ×</b> → <b>will be able to ○</b>","過去は was / were able to、否定は not be able to。"],[ex("I can swim.","私は泳げる。"),ex("I will be able to swim next year.","来年は泳げるようになる。"),ex("She was able to pass the test.","彼女は試験に合格できた。")]),
+P("5. would like to ／ Would you like ～? ／ had better",["<b>I would like (to) ～ = I want (to) ～</b> のていねいな言い方。<b>Would you like ～?</b>「〜はいかがですか」（Yes, please. / No, thank you.）","<b>had better + 原形</b>「〜したほうがよい」（強い助言。否定は had better not）"],[ex("I'd like to visit Kyoto.","京都を訪れたいのですが。"),ex("Would you like some tea?","お茶はいかがですか。"),ex("You had better go to bed early.","早く寝たほうがいいよ。")])
+],q:[C("I ___ be able to swim next year.","来年は泳げるようになる。",["will","can","am","do"],"will can は不可。will be able to とします。"),C("Would you like ___ tea?　— Yes, please.","お茶はいかがですか。",["some","any","a few","many"],"勧誘の疑問文では some を使います。"),C("You had better ___ to the doctor.","医者に行ったほうがいいよ。",["go","to go","going","went"],"had better のあとは動詞の原形です。"),W("I'd ___ to visit Kyoto.","京都を訪れたいのですが。",["like"],"I would like to ～ は「〜したいのですが」。")]},
+"svoo":{s:[
+P("4. to と for の見分け方",["イメージ：<b>相手がいないとできない動作 → to</b>（give / show / send / tell / teach / lend など、渡す相手が必要）","<b>1人でもできる動作 → for</b>（buy / make / cook / get / find など、相手のために行う）"],[ex("She showed her ticket to the guard.","彼女は係員にチケットを見せた。"),ex("My father cooked dinner for us.","父は私たちに夕食を作ってくれた。")])
+],q:[C("She showed her ticket ___ the guard.","彼女は係員にチケットを見せた。",["to","for","at","of"],"show は相手が必要な動作なので to。"),C("My father cooked dinner ___ us.","父は私たちに夕食を作ってくれた。",["for","to","at","of"],"cook は1人でもできる動作なので for。"),C("I sent a letter ___ my friend.","私は友達に手紙を送った。",["to","for","of","at"],"send は相手が必要な動作なので to。")]}
+};
+["infinitive","gerund","comparison","present-perfect"].forEach(function(id){ MORE[id]=(MORE[id]||[]).concat(X[id].s); EXTRA[id]=(EXTRA[id]||[]).concat(X[id].q); });
+
+TOPICS.forEach(function(t){ (MORE[t.id]||[]).forEach(function(s){t.explain.push(s);}); (EXTRA[t.id]||[]).forEach(function(q){t.questions.push(q);}); });
+
+/* 新しい単元 */
+TOPICS.push(
+T("past","過去形・過去進行形","Past Tense",340,"規則・不規則動詞、was / were、「〜していた」",[
+P("1. 一般動詞の過去形",["<b>規則動詞</b>：-ed をつける（play → played、like → liked）／y を i に（study → studied）／語尾の子音を重ねる（stop → stopped）","<b>不規則動詞</b>："+tg(["go → went","see → saw","eat → ate","have → had","make → made","buy → bought","take → took","come → came"]),"否定文：<b>did not (didn't) + 動詞の原形</b>／疑問文：<b>Did + 主語 + 動詞の原形 ～?</b>（動詞は原形に戻る！）"],[ex("I visited my grandmother yesterday.","私は昨日おばを訪ねた。"),ex("He didn't go to school last Friday.","彼は先週の金曜日、学校に行かなかった。"),ex("Did you watch TV last night?","昨夜テレビを見ましたか。")]),
+P("2. be動詞の過去形",["<b>was</b>：I / he / she / it / 単数　<b>were</b>：you / we / they / 複数","否定：<b>was not (wasn't) / were not (weren't)</b>、疑問：<b>Was / Were + 主語 ～?</b>"],[ex("She was tired last night.","彼女は昨夜疲れていた。"),ex("Were you at home then?","そのときあなたは家にいましたか。")]),
+P("3. 過去進行形「〜していた」",["<b>was / were + 動詞の -ing</b>：過去のある時点で「進行中だった」動作。","when や while と使い、「〜していたとき…した」と表せます。","疑問文：<b>Was / Were + 主語 + -ing ～?</b>"],[ex("I was watching TV when he called me.","彼が電話をくれたとき、私はテレビを見ていた。"),ex("What were you doing at nine?","9時に何をしていましたか。")])
+],[C("I ___ to the zoo yesterday.","私は昨日動物園へ行った。",["went","go","goes","going"],"go の過去形は不規則変化で went です。"),C("Did you ___ TV last night?","昨夜テレビを見ましたか。",["watch","watched","watching","watches"],"Did の疑問文では動詞は原形に戻ります。"),C("He ___ go to school last Friday.","彼は先週の金曜日、学校へ行かなかった。",["didn't","doesn't","wasn't","isn't"],"一般動詞の過去の否定は didn't + 原形です。"),C("They ___ at the park then.","彼らはそのとき公園にいた。",["were","was","are","did"],"主語が They なので were です。"),C("I ___ studying when you called me.","あなたが電話をくれたとき、私は勉強していた。",["was","were","am","did"],"主語 I の過去進行形は was + -ing です。"),C("What ___ you doing at nine last night?","昨夜9時に何をしていましたか。",["were","was","did","are"],"you の過去進行形は were + -ing です。"),C("She ___ a cake yesterday.","彼女は昨日ケーキを作った。",["made","maked","makes","making"],"make - made - made の不規則変化です。"),O("私は昨日、公園でサッカーをしました。","I played soccer in the park yesterday","play の過去形 played を使います。"),W("He ___ (study) English last night.","彼は昨夜英語を勉強した。",["studied"],"y を i に変えて -ed：studied。"),W("We ___ (be) very happy yesterday.","私たちは昨日とても幸せだった。",["were"],"主語が We の be動詞の過去形は were。")]),
+T("future","未来表現","Future",175,"will と be going to、未来の if / when",[
+P("1. will + 動詞の原形",["「〜するだろう（予想）」「〜します（その場で決めた意志）」。","否定：<b>will not (won't)</b>、疑問：<b>Will + 主語 + 原形 ～?</b>　答え：Yes, I will. / No, I won't.","短縮形：<b>I'll / you'll / he'll / she'll / we'll / they'll</b>"],[ex("It will rain tomorrow.","明日は雨が降るでしょう。"),ex("I'll help you.","手伝うよ。（今決めた）")]),
+P("2. be going to + 動詞の原形",["「〜するつもりだ（前から決めている予定）」「〜しそうだ（根拠のある予想）」。","<b>be動詞は主語で変化</b>：I am / he is / we are going to ～。疑問文は be を前に出します。"],[ex("I'm going to visit Kyoto next week.","私は来週京都を訪れるつもりです。"),ex("Look at the clouds. It is going to rain.","雲を見て。雨が降りそうだ。")]),
+P("3. 時・条件を表す文では現在形",["<b>if / when / before / after</b> が作る節の中は、未来のことでも<b>現在形</b>にします。","未来を表す語句：tomorrow / next week / this weekend / soon / in 2030"],[ex("If it rains tomorrow, I will stay home.","明日雨が降ったら、家にいます。"),ex("I will call you when I get home.","家に着いたら電話します。")])
+],[C("It ___ rain tomorrow.","明日は雨が降るでしょう。",["will","is","did","was"],"will + 動詞の原形で未来の予想を表します。"),C("I ___ going to visit Kyoto next week.","私は来週京都を訪れるつもりです。",["am","will","do","have"],"主語 I の be going to は am going to です。"),C("Will you help me?　— Yes, ___.","手伝ってくれますか。— はい。",["I will","I do","I am","I did"],"Will ～? には will で答えます。"),C("She will ___ a doctor.","彼女は医者になるだろう。",["be","is","being","been"],"will のあとは動詞の原形 be です。"),C("If it ___ tomorrow, I will stay home.","明日雨が降ったら、家にいます。",["rains","will rain","rained","is raining"],"if の節の中は未来でも現在形です。"),C("Look at the sky! It ___ rain.","空を見て！雨が降りそう。",["is going to","will to","goes to","was going"],"根拠のある予想は be going to ～ です。"),C("He is going ___ study abroad.","彼は留学するつもりだ。",["to","for","at","will"],"be going to + 動詞の原形です。"),O("私は明日友達に会うつもりです。","I am going to meet my friend tomorrow","be going to + 動詞の原形の語順です。"),O("あなたは明日ひまですか。","Will you be free tomorrow","Will + 主語 + 原形（be）の疑問文です。"),W("___ call you later. （I will の短縮形）","あとで電話するね。",["I'll"],"I will の短縮形は I'll です。")]),
+T("modal","助動詞","Modal Verbs",55,"can / may / must / should、have to、Shall I ～?",[
+P("1. can / may / must / should",["<b>can</b>〜できる／<b>may</b>〜してもよい・〜かもしれない／<b>must</b>〜しなければならない・〜にちがいない／<b>should</b>〜すべきだ（助言）","助動詞のあとは<b>動詞の原形</b>。主語が3人称単数でも s はつけません。","否定：cannot / may not / <b>must not（禁止）</b> / should not　疑問：助動詞を主語の前へ"],[ex("You must do your homework.","宿題をしなければならない。"),ex("He may be at home.","彼は家にいるかもしれない。"),ex("You should see a doctor.","医者に診てもらうべきだ。")]),
+P("2. have to と must の違い",["<b>have to</b>＝〜しなければならない（3人称単数は has to、過去は had to）","<b>don't have to</b>＝〜する必要はない（不必要）／<b>must not</b>＝〜してはいけない（禁止）→ 意味がまったく違います。"],[ex("I have to get up early.","私は早く起きなければならない。"),ex("You don't have to come.","来る必要はありません。"),ex("You must not run here.","ここで走ってはいけません。")]),
+P("3. 依頼・許可・申し出・提案",["<b>Can / Could you ～?</b>「〜してくれますか」（Could がていねい）／<b>Will you ～?</b>","<b>May I ～?</b>「〜してもいいですか」","<b>Shall I ～?</b>「〜しましょうか」（申し出）／<b>Shall we ～?</b>「〜しましょうか」（誘い）","答え方：Sure. / Of course. / All right. / Sorry, I can't."],[ex("Could you open the window?","窓を開けていただけますか。"),ex("Shall I carry your bag?","かばんを持ちましょうか。"),ex("Shall we go to the park?","公園へ行きましょうか。")])
+],[C("You ___ not run in the library.","図書館で走ってはいけません。",["must","have to","don't","should to"],"must not は「〜してはいけない」（禁止）です。"),C("You ___ have to come. It's not necessary.","来る必要はありません。",["don't","mustn't","can't","won't"],"don't have to は「〜する必要はない」です。"),C("She ___ to help her mother every day.","彼女は毎日母を手伝わなければならない。",["has","have","must","is"],"主語が She なので has to です。"),C("___ I open the window?　— Sure.","窓を開けてもいいですか。",["May","Shall","Will","Must"],"許可を求めるのは May I ～? です。"),C("___ I carry your bag?　— Yes, please.","かばんを持ちましょうか。",["Shall","Must","Do","Are"],"「〜しましょうか」の申し出は Shall I ～? です。"),C("___ we go to the park?","公園へ行きましょうか。（誘う）",["Shall","Must","Does","Are"],"Shall we ～? は誘いの表現です。"),C("You look tired. You ___ go to bed early.","疲れていそうだね。早く寝たほうがいいよ。",["should","can","are","will"],"助言には should を使います。"),C("He can ___ the piano.","彼はピアノをひくことができる。",["play","plays","playing","to play"],"助動詞のあとは動詞の原形（s はつけない）。"),O("ここで写真をとってはいけません。","You must not take pictures here","must not + 動詞の原形で禁止を表します。"),W("Could you ___ me?","手伝っていただけますか。",["help"],"Could you のあとは動詞の原形です。")]),
+T("passive","受け身（受動態）","Passive Voice",240,"be動詞 + 過去分詞、by ～、be made of / from",[
+P("1. かたち「〜される／〜された」",["<b>be動詞 + 過去分詞（+ by 〜）</b>。be動詞は主語と時制（is / am / are / was / were）で決まります。","能動態の<b>目的語</b>を主語にし、動作をした人は by 〜 で表します。"],[ex("English is spoken in many countries.","英語は多くの国で話されている。"),ex("This room was cleaned by Ken.","この部屋はケンによってそうじされた。")]),
+P("2. 否定文・疑問文",["否定：<b>be + not + 過去分詞</b>","疑問：<b>be を主語の前に</b>。Is English spoken in Canada?　答え：Yes, it is.","疑問詞つき：What language is spoken in Brazil?"],[ex("The window was not broken by me.","窓は私が割ったのではない。"),ex("Is this book read by many people?","この本は多くの人に読まれていますか。")]),
+P("3. by を使わない場合・よく使う表現",["行為者が不明・重要でないときは <b>by 〜 を省略</b>します。","<b>be made of</b>（材料：見てわかる）／<b>be made from</b>（原料：見てもわからない）","<b>be known to 〜</b>（〜に知られている）／<b>be covered with 〜</b>（〜でおおわれている）"],[ex("This table is made of wood.","このテーブルは木でできている。"),ex("Cheese is made from milk.","チーズは牛乳から作られる。"),ex("He is known to everyone.","彼はみんなに知られている。")])
+],[C("English ___ in many countries.","英語は多くの国で話されている。",["is spoken","speaks","is speaking","spoken"],"be動詞 + 過去分詞の受け身です。"),C("This room ___ cleaned by Ken yesterday.","この部屋は昨日ケンによってそうじされた。",["was","is","were","did"],"yesterday（過去）で主語が単数なので was です。"),C("The windows ___ broken by the boy.","窓はその少年に割られた。",["were","was","did","have"],"主語が複数の過去の受け身は were + 過去分詞です。"),C("Is this book ___ by many people?","この本は多くの人に読まれていますか。",["read","reads","reading","to read"],"受け身の疑問文は Is + 主語 + 過去分詞です。"),C("This table is made ___ wood.","このテーブルは木でできている。",["of","from","by","in"],"材料が見てわかるときは be made of です。"),C("Cheese is made ___ milk.","チーズは牛乳から作られる。",["from","of","by","at"],"原料が見てわからないときは be made from です。"),C("This song is loved ___ young people.","この歌は若者に愛されている。",["by","with","from","of"],"動作をする人は by で表します。"),C("What language is ___ in Brazil?","ブラジルでは何語が話されていますか。",["spoken","speaks","speaking","speak"],"受け身なので過去分詞 spoken です。"),O("この絵は有名な画家によってかかれました。","This picture was painted by a famous artist","was + 過去分詞 + by ～ の語順です。"),W("The letter ___ (write) by Tom. （過去の受け身）","その手紙はトムによって書かれた。",["was written"],"write - wrote - written。was written です。")]),
+T("conjunction","接続詞","Conjunctions",100,"when / if / because / while、that、時・条件の現在形",[
+P("1. いろいろな接続詞",["<b>when</b>〜のとき／<b>if</b>もし〜なら／<b>because</b>〜なので／<b>before</b>〜する前に／<b>after</b>〜したあとに／<b>while</b>〜している間に／<b>though</b>〜だけれども","接続詞の節を文の前に置くときは、<b>コンマ（,）</b>で区切ります。"],[ex("When I got home, my mother was cooking.","家に着いたとき、母は料理をしていた。"),ex("I stayed home because I was sick.","具合が悪かったので家にいた。")]),
+P("2. 時・条件の副詞節では現在形",["when / if / before / after / as soon as の節の中は、未来のことでも<b>現在形</b>。","主節（結果のほう）には will を使えます。"],[ex("I will call you when I get home.","家に着いたら電話します。"),ex("If it rains tomorrow, we won't play tennis.","明日雨なら、テニスはしません。")]),
+P("3. that「〜ということ」",["<b>think / know / hope / say / believe + (that) + 主語 + 動詞</b>：that は省略できます。","<b>be + glad / sure / sorry + that ～</b>：感情・確信の理由を表します。"],[ex("I think (that) he is kind.","彼は親切だと思う。"),ex("I'm sure that she will come.","彼女はきっと来ると思う。")])
+],[C("I stayed home ___ I was sick.","具合が悪かったので家にいた。",["because","if","when","before"],"理由は because で表します。"),C("___ it rains tomorrow, we will not play tennis.","明日雨なら、テニスはしません。",["If","Because","Though","That"],"条件「もし〜なら」は If です。"),C("I will call you when I ___ home.","家に着いたら電話します。",["get","will get","got","getting"],"when の節の中は未来でも現在形です。"),C("I think ___ he is kind.","彼は親切だと思う。",["that","what","which","who"],"think のあとに「〜ということ」を表す that が続きます。"),C("Please wash your hands ___ you eat lunch.","昼食を食べる前に手を洗って。",["before","after","if","because"],"「〜する前に」は before です。"),C("She was watching TV ___ I was cooking dinner.","私が夕食を作っている間、彼女はテレビを見ていた。",["while","because","if","so"],"「〜している間に」は while です。"),C("I'm glad ___ you like it.","気に入ってくれてうれしい。",["that","what","which","whom"],"be glad that ～ で「〜してうれしい」。"),C("___ he was tired, he kept working.","疲れていたけれど、彼は働き続けた。",["Though","Because","If","Before"],"逆接「〜だけれども」は Though / Although です。"),O("もし時間があれば、一緒に行きましょう。","If you have time, let's go together","if の節は現在形（have）です。"),W("I don't know ___ he will come. （〜かどうか）","彼が来るかどうかわかりません。",["if","whether"],"「〜かどうか」は if / whether です。")])
+);
+TOPICS.push(
+T("there","There is / There are","There is / are",195,"「〜がある（いる）」の文。単数・複数、否定・疑問、過去・未来",[
+P("1. There is / There are の基本",["<b>There is + 単数</b>、<b>There are + 複数</b>「〜がある（いる）」。be動詞はあとの名詞に合わせます。","場所を表す語句（on the table / in the box など）は文の終わりに置きます。"],[ex("There is a cat on the table.","テーブルの上にねこがいる。"),ex("There are three apples in the box.","箱の中にりんごが3つある。")]),
+P("2. 否定文・疑問文",["否定：<b>There is not (isn't) / There are not (aren't)</b>。「1つも〜ない」は <b>any</b> を使います。","疑問：<b>Is there ～? / Are there ～?</b>　答え：Yes, there is. / No, there isn't.","数をたずねる：<b>How many + 複数名詞 + are there ～?</b>"],[ex("Is there a bank near here?","この近くに銀行はありますか。"),ex("There aren't any students in the room.","部屋には生徒が1人もいない。"),ex("How many books are there on the desk?","机の上に本は何冊ありますか。")]),
+P("3. 過去・未来と、使えない場合",["過去：<b>There was / There were</b>　未来：<b>There will be</b>","<b>the / my / this</b> などで特定されたものには There is を使わず、<b>〜 is 場所</b> の形にします。"],[ex("There was a big tree here.","ここには大きな木があった。"),ex("There will be a party tomorrow.","明日パーティーがある。"),ex("My bag is on the chair.","私のかばんはいすの上にある。（× There is my bag）")])
+],[C("There ___ a cat on the table.","テーブルの上にねこがいる。",["is","are","be","do"],"a cat は単数なので There is です。"),C("There ___ three apples in the box.","箱の中にりんごが3つある。",["are","is","be","has"],"three apples は複数なので There are です。"),C("___ there a bank near here?","この近くに銀行はありますか。",["Is","Are","Do","Does"],"There is の疑問文は Is there ～? です。"),C("There ___ any students in the room.","部屋には生徒が1人もいない。",["aren't","isn't","don't","hasn't"],"複数の否定は There aren't any ～ です。"),C("How many books ___ there on the desk?","机の上に本は何冊ありますか。",["are","is","do","have"],"How many + 複数名詞 + are there ～? です。"),C("There ___ a big tree here ten years ago.","10年前、ここには大きな木があった。",["was","were","is","has"],"過去で単数なので There was です。"),C("There ___ be a party tomorrow.","明日パーティーがある。",["will","is","are","does"],"未来は There will be ～ です。"),C("Is there a park near your house?　— No, ___.","あなたの家の近くに公園はありますか。— いいえ。",["there isn't","there aren't","it isn't","I don't"],"Is there ～? には there を使って答えます。"),O("机の上に本が2冊あります。","There are two books on the desk","There are + 複数名詞 + 場所の語順です。"),W("___ is a pen on the desk.","机の上にペンがある。",["There"],"「〜がある」は There is ～。")]),
+T("wh","疑問詞を使った疑問文","Wh- Questions",320,"what / who / which / where / why / how と How ～ の表現",[
+P("1. 疑問詞の種類と語順",["<b>What</b>何／<b>Who</b>だれ／<b>Whose</b>だれの／<b>Which</b>どちら／<b>When</b>いつ／<b>Where</b>どこ／<b>Why</b>なぜ／<b>How</b>どう・どのように","語順：<b>疑問詞 + do / does / did / be + 主語 + 動詞 ～?</b>","Why には <b>Because ～</b> で答えます。"],[ex("What do you want for your birthday?","誕生日に何がほしいですか。"),ex("Where does he live?","彼はどこに住んでいますか。"),ex("Why were you late?","なぜ遅れたのですか。")]),
+P("2. How を使った表現",["<b>How many + 複数名詞</b>（数）／<b>How much</b>（量・値段）／<b>How long</b>（長さ・期間）／<b>How old</b>（年齢）／<b>How tall</b>（身長）／<b>How often</b>（頻度）／<b>How far</b>（距離）","<b>How about ～ing?</b>「〜はどうですか」"],[ex("How many pens do you have?","ペンを何本持っていますか。"),ex("How much is this bag?","このかばんはいくらですか。"),ex("How often do you play tennis?","どのくらいの頻度でテニスをしますか。")]),
+P("3. 疑問詞が主語になる文・Which / Whose",["<b>Who / What が主語</b>のときは、do / does を使わず<b>そのあとに動詞</b>を続けます。","<b>Which ～, A or B?</b>「AとBのどちら」／<b>Whose + 名詞</b>「だれの〜」"],[ex("Who broke the window?","だれが窓を割りましたか。"),ex("Which do you like better, tea or coffee?","紅茶とコーヒー、どちらが好きですか。"),ex("Whose bag is this?","これはだれのかばんですか。")])
+],[C("___ do you want for your birthday?","誕生日に何がほしいですか。",["What","Who","Where","Why"],"「何」は What です。"),C("___ does he live?　— In Osaka.","彼はどこに住んでいますか。",["Where","When","Who","Why"],"場所をたずねるので Where です。"),C("___ pens do you have?","ペンを何本持っていますか。",["How many","How much","How long","How old"],"数をたずねるのは How many です。"),C("___ is this bag?　— It's 3,000 yen.","このかばんはいくらですか。",["How much","How many","How long","How far"],"値段は How much です。"),C("How ___ do you play tennis?　— Twice a week.","どのくらいの頻度でテニスをしますか。",["often","long","far","old"],"頻度は How often です。"),C("___ lives in this house?　— Mr. Sato does.","この家にはだれが住んでいますか。",["Who","Who does","What","Where"],"Who が主語のときは do / does を使いません。"),C("___ bag is this?　— It's mine.","これはだれのかばんですか。",["Whose","Who","Which","What"],"「だれの〜」は Whose + 名詞 です。"),C("___ were you late?　— Because I missed the bus.","なぜ遅れたのですか。",["Why","How","Who","Which"],"理由をたずね、Because で答えるので Why です。"),O("駅までどのくらいの距離ですか。","How far is it to the station","How far + is it ～? の語順です。"),W("___ do you go to school?　— By bike.","あなたはどうやって学校へ行きますか。",["How"],"手段・方法は How です。")]),
+T("svoo","文型（SVC・SVOO・SVOC）","Sentence Patterns",80,"主語・動詞・目的語・補語の組み立て",[
+P("1. SVC「SはCだ／Cになる」",["<b>be / become / look / sound / feel / get / taste</b> + 形容詞（名詞）","補語（C）は主語の様子を説明し、<b>S = C</b> の関係です。副詞（happily など）は使えません。"],[ex("She looks happy.","彼女はうれしそうに見える。"),ex("That sounds interesting.","それはおもしろそうだ。"),ex("He became a doctor.","彼は医者になった。")]),
+P("2. SVOO「人に物を〜する」",["<b>give / show / tell / teach / send / lend / buy / make + 人 + 物</b>","書きかえ：<b>物 + to / for + 人</b>　<b>to</b>：give / show / tell / teach / send / lend　<b>for</b>：buy / make / cook"],[ex("I gave Mari a book.","私はマリに本をあげた。"),ex("I gave a book to Mari.","（書きかえ）マリに本をあげた。"),ex("He bought me a watch. = He bought a watch for me.","彼は私に腕時計を買ってくれた。")]),
+P("3. SVOC「OをCにする／OをCと呼ぶ」",["<b>call A B</b>「AをBと呼ぶ」／<b>make A B</b>「AをBにする」／<b>name A B</b>「AをBと名づける」／<b>keep A B</b>「AをBのままにする」","<b>O = C</b> の関係。SVOO は「人 ≠ 物」、SVOC は「O = C」で見分けます。"],[ex("We call the dog Pochi.","私たちはその犬をポチと呼ぶ。"),ex("The news made me happy.","その知らせで私はうれしくなった。"),ex("Keep the door open.","ドアを開けたままにしておいて。")])
+],[C("She looks ___.","彼女はうれしそうに見える。",["happy","happily","happiness","to happy"],"look + 形容詞（SVC）です。副詞は使いません。"),C("I gave Mari ___.","私はマリに本をあげた。",["a book","to a book","a book Mari","for a book"],"give + 人 + 物（SVOO）の語順です。"),C("I gave a book ___ Mari.","私はマリに本をあげた。",["to","for","at","of"],"give は to を使います。"),C("He bought a watch ___ me.","彼は私に腕時計を買ってくれた。",["for","to","at","on"],"buy は for を使います。"),C("We call the dog ___.","私たちはその犬をポチと呼ぶ。",["Pochi","to Pochi","for Pochi","at Pochi"],"call A B（SVOC）。前置詞はつけません。"),C("The news made me ___.","その知らせで私はうれしくなった。",["happy","happily","happiness","to happy"],"make O C の C は形容詞です。"),C("Please show ___ your passport.","パスポートを見せてください。",["me","I","my","mine"],"show + 人 + 物。人は目的格 me です。"),C("My mother made ___ lunch.","母は私に昼食を作ってくれた。",["me","I","mine","to"],"make + 人 + 物（SVOO）です。"),O("彼は私に新しい自転車を買ってくれた。","He bought me a new bike","buy + 人 + 物 の語順です。"),W("Please keep the door ___.","ドアを開けたままにしておいて。",["open"],"keep O C（O = C）で、C は形容詞 open です。")]),
+T("exclam","感嘆文","Exclamations",0,"What ～! と How ～! の使い分け",[
+P("1. What の感嘆文",["<b>What + (a / an) + 形容詞 + 名詞 + (主語 + 動詞)!</b>「なんて〜な…でしょう」","名詞があるときは <b>What</b>。複数名詞や数えられない名詞には a / an をつけません。"],[ex("What a beautiful flower this is!","これはなんて美しい花でしょう。"),ex("What interesting books they are!","それらはなんておもしろい本でしょう。")]),
+P("2. How の感嘆文",["<b>How + 形容詞 / 副詞 + (主語 + 動詞)!</b>","名詞が<b>ない</b>ときは <b>How</b>。"],[ex("How beautiful this flower is!","この花はなんて美しいのでしょう。"),ex("How fast he runs!","彼はなんて速く走るのでしょう。")]),
+P("3. 書きかえのコツ",["very を取り、形容詞（+名詞）を取り出して What か How を選びます。","<b>This is a very big dog. → What a big dog this is!</b>","<b>She sings very well. → How well she sings!</b>"],[ex("What a tall boy he is!","彼はなんて背の高い少年でしょう。"),ex("How kind you are!","あなたはなんて親切なのでしょう。")])
+],[C("___ a beautiful flower this is!","これはなんて美しい花でしょう。",["What","How","Which","Who"],"名詞（flower）があるので What です。"),C("___ beautiful this flower is!","この花はなんて美しいのでしょう。",["How","What","What a","Which"],"名詞がなく形容詞だけなので How です。"),C("___ fast he runs!","彼はなんて速く走るのでしょう。",["How","What","What a","So"],"副詞 fast だけなので How です。"),C("What ___ interesting book this is!","これはなんておもしろい本でしょう。",["an","a","the","some"],"interesting は母音で始まるので an です。"),C("What ___ books they are!","それらはなんておもしろい本でしょう。",["interesting","an interesting","how interesting","interestingly"],"複数名詞なので a / an はつけません。"),C("___ a tall boy he is!","彼はなんて背の高い少年でしょう。",["What","How","Which","That"],"a tall boy（名詞あり）なので What です。"),C("This is a very big dog. = ___ a big dog this is!","これはとても大きな犬です。",["What","How","Which","Whose"],"名詞 dog があるので What です。"),C("She sings very well. = ___ well she sings!","彼女はとても上手に歌う。",["How","What","What a","Which"],"副詞 well だけなので How です。"),O("なんて美しい花でしょう。","What a beautiful flower","What + a + 形容詞 + 名詞 の語順です。"),W("___ kind you are!","あなたはなんて親切なんでしょう。",["How"],"形容詞 kind だけなので How です。")]),
+T("misc","命令文・付加疑問・間接疑問","Other Patterns",265,"命令文、Let's、付加疑問文、疑問詞を含む文の語順",[
+P("1. 命令文",["動詞の<b>原形</b>で始めます：Open the door.／be動詞は <b>Be</b>：Be quiet.","禁止：<b>Don't + 原形</b>「〜してはいけない」／ていねい：<b>Please ～</b>","誘い：<b>Let's + 原形</b>「〜しましょう」"],[ex("Open the door.","ドアを開けなさい。"),ex("Don't be late.","遅れてはいけません。"),ex("Let's play soccer.","サッカーをしましょう。")]),
+P("2. 付加疑問文「〜ですよね？」",["文のあとに「ね？」とたしかめる疑問をつけます。<b>肯定文 → 否定の付加／否定文 → 肯定の付加</b>","be動詞・助動詞・do / does / did は前の文に合わせ、主語は<b>代名詞</b>にします。"],[ex("You are a student, aren't you?","あなたは学生ですよね。"),ex("He can swim, can't he?","彼は泳げますよね。"),ex("She doesn't like cats, does she?","彼女はねこが好きではないですよね。")]),
+P("3. 間接疑問文",["疑問文が文の一部になると、<b>疑問詞 + 主語 + 動詞</b>の語順になります。do / does / did は使いません。","I know / Tell me / Do you know などのあとによく使います。"],[ex("I don't know where he lives.","彼がどこに住んでいるか知らない。"),ex("Do you know what time it is?","今何時か知っていますか。"),ex("Tell me why she was angry.","彼女がなぜ怒っていたか教えて。")])
+],[C("___ quiet in the library.","図書館では静かにしなさい。",["Be","Are","Do","Being"],"be動詞の命令文は Be で始めます。"),C("___ late for school.","学校に遅れてはいけません。",["Don't be","Not be","Be not","Aren't"],"禁止は Don't + 原形（be）です。"),C("___ play soccer.","サッカーをしましょう。",["Let's","Let","Shall","Do"],"誘いは Let's + 原形です。"),C("You are a student, ___?","あなたは学生ですよね。",["aren't you","don't you","are you","isn't you"],"肯定文には否定の付加疑問 aren't you? です。"),C("He can swim, ___?","彼は泳げますよね。",["can't he","doesn't he","can he","isn't he"],"助動詞 can に合わせて can't he? です。"),C("She doesn't like cats, ___?","彼女はねこが好きではないですよね。",["does she","doesn't she","is she","do she"],"否定文には肯定の付加疑問 does she? です。"),C("I don't know where he ___.","彼がどこに住んでいるか知らない。",["lives","live","does live","did lives"],"間接疑問は 疑問詞 + 主語 + 動詞（lives）の語順です。"),C("Do you know what time ___?","今何時か知っていますか。",["it is","is it","does it","it does"],"間接疑問では what time + 主語 + 動詞（it is）の語順です。"),O("彼女がなぜ怒っているのか教えて。","Tell me why she is angry","Tell me + 疑問詞 + 主語 + 動詞 の語順です。"),W("___ be afraid.","怖がらないで。",["Don't"],"否定の命令は Don't + 原形です。")])
+);
+var ORDER=["past","future","modal","there","wh","infinitive","gerund","comparison","passive","conjunction","svoo","exclam","misc","present-perfect"];
+TOPICS.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
+var FIG={
+past:[TL([{a:.12,b:.12,t:"visited",h:18}],"昨日…した（過去の一点）"),null,TL([{a:.05,b:.4,t:"was watching TV",h:200},{a:.22,b:.22,t:"he called",h:340}],"電話が来たとき、ちょうど見ていた")],
+future:[TL([{a:.85,b:.85,t:"will rain",h:175}],"今より先の出来事"),null,null],
+modal:[null,D([["must not","禁止",5],["don't have to","不必要",3]],"似ているけれど意味は正反対"),null],
+there:[THERE,D([["There","",0],["is / are","",1],["名詞","",2],["場所","",3]],"語順：be動詞はあとの名詞に合わせる"),null],
+wh:[D([["疑問詞","What",0],["do / does","",1],["主語","you",2],["動詞","want?",3]],"疑問詞 + 疑問文の語順"),null,D([["Who","主語になる",0],["lives","動詞",3],["here?","",1]],"疑問詞が主語のときは do / does を使わない")],
+infinitive:[D([["I","S",0],["want","V",1],["to play soccer","O（名詞的）",2]],"to ～ が「目的語」になる"),D([["a lot of homework","名詞",2],["to do","うしろから説明",3]],"名詞のあとに to ～"),D([["He went to the library","",0],["to borrow books","目的",3]],"「〜するために」")],
+gerund:[D([["enjoy / finish / stop","",0],["-ing ○","",3],["to ～ ×","",5]],"動名詞だけを目的語にする動詞"),D([["want / hope / decide","",0],["to ～ ○","",3],["-ing ×","",5]],"不定詞だけを目的語にする動詞")],
+comparison:[BAR([["Bob",40,"tall"],["Ken",62,"taller"],["Dad",86,"tallest"]],"原級 → 比較級 → 最上級"),D([["Ken is","",0],["as tall as","同じ",1],["his father","",2]],"as + 原級 + as")],
+"present-perfect":[TL([{a:.2,b:.6,t:"過去から今へつながる",h:285}],"have / has + 過去分詞 ＝ 過去と今のつながり"),TL([{a:.1,b:.1,t:"1回目",h:285},{a:.35,b:.35,t:"2回目",h:18}],"今までに何度か（経験）"),TL([{a:.1,b:.6,t:"ずっと〜している",h:285}],"for / since ～（継続）"),TL([{a:.55,b:.55,t:"〜したところ",h:285}],"ちょうど今終わった（完了）")],
+passive:[SW("Ken","the room","cleaned","was cleaned by","上：能動態　下：受動態（目的語が主語になる）")],
+conjunction:[null,null,D([["I think","",0],["(that)","省略OK",1],["he is kind","S V",2]],"that 以下が「〜ということ」")],
+svoo:[D([["She","S",0],["looks","V",1],["happy","C",2]],"S = C（主語＝補語）"),D([["I","S",0],["gave","V",1],["Mari","O₁ 人",2],["a book","O₂ 物",3]],"動詞 + 人 + 物"),D([["We","S",0],["call","V",1],["the dog","O",2],["Pochi","C",4]],"O = C（犬 ＝ ポチ）")],
+exclam:[D([["What","",0],["a beautiful","形容詞",1],["flower","名詞",2],["this is!","S V",3]],"What + (a) + 形容詞 + 名詞"),D([["How","",0],["fast","形容詞/副詞",1],["he runs!","S V",3]],"How + 形容詞 / 副詞")],
+misc:[null,D([["You are a student,","肯定文",0],["aren't you?","否定の付加",5]],"肯定 → 否定／否定 → 肯定"),D([["I know","",0],["where","疑問詞",1],["he","S",2],["lives","V",3]],"疑問詞 + 主語 + 動詞")]
+};
+/* ===== 英検3級向け 新4単元＋既存単元への末尾追加 ===== */
+TOPICS.push(
+T("relative","関係代名詞","Relative Pronouns",15,"who / which / that、目的格と省略、先行詞による使い分け",[
+P("1. 主格の関係代名詞",["名詞（<b>先行詞</b>）をうしろから説明します。先行詞が<b>人 → who / that</b>、<b>物・動物 → which / that</b>","<b>主格</b>は、関係代名詞が説明する文の<b>主語</b>のはたらきをします（そのあとに動詞が続く）。主格は省略できません。"],[ex("I know the girl who lives next door.","私は隣に住んでいる女の子を知っている。"),ex("This is a book which is popular in Japan.","これは日本で人気のある本です。"),ex("The boy that is running is my brother.","走っている少年は私の弟です。")]),
+P("2. 目的格の関係代名詞と省略",["<b>目的格</b>は、説明する文の<b>目的語</b>のはたらき：人 → who(m) / that、物 → which / that","<b>目的格は省略できます</b>。関係代名詞のあとに「主語 + 動詞」が続いていたら目的格です。"],[ex("This is the book (which) I bought yesterday.","これは私が昨日買った本です。"),ex("The man (that) you met is my uncle.","あなたが会った男性は私のおじです。")]),
+P("3. 使い分けと that だけを使う場合",["先行詞が人 → who、物 → which、どちらにも that が使えます。","<b>all / everything / the only / the first / 最上級</b> がつく先行詞には <b>that</b> がよく使われます。","関係詞節の動詞は<b>先行詞に合わせます</b>（a friend who speaks ～）。"],[ex("Everything that he said was true.","彼が言ったことはすべて本当だった。"),ex("This is the best movie that I have ever seen.","これは私が今までに見た最高の映画です。")])
+],[C("I know the girl ___ lives next door.","私は隣に住んでいる女の子を知っている。",["who","which","whose","where"],"先行詞が人で主格なので who です。"),C("This is a book ___ is popular in Japan.","これは日本で人気のある本です。",["which","who","what","where"],"先行詞が物で主格なので which です。"),C("The boy ___ is running is my brother.","走っている少年は私の弟です。",["that","what","whose","where"],"人にも物にも使える that が入ります。"),C("This is the book ___ I bought yesterday.","これは私が昨日買った本です。",["which","who","what","where"],"先行詞が物で目的格なので which（省略も可）です。"),C("関係代名詞が省略された正しい文はどれ？","",["This is the book I bought.","I know the girl lives here.","He is a boy plays soccer.","She has a dog is cute."],"省略できるのは目的格だけ。主格は省略できません。"),C("Everything ___ he said was true.","彼が言ったことはすべて本当だった。",["that","which","who","whose"],"everything / all などの先行詞には that を使います。"),C("She has a friend who ___ English well.","彼女には英語を上手に話す友達がいる。",["speaks","speak","speaking","spoken"],"先行詞 a friend は単数なので speaks（3単現の s）。"),C("The man ___ you met is my uncle.","あなたが会った男性は私のおじです。",["that","whose","where","what"],"目的格で、人にも使える that が入ります。"),O("私は英語を話す少女を知っています。","I know a girl who speaks English","先行詞 a girl に合わせて who speaks とします。"),W("The book ___ I read yesterday was interesting.","私が昨日読んだ本はおもしろかった。",["which","that"],"物が先行詞の目的格は which / that です。")]),
+T("participle","分詞の形容詞的用法","Participles",300,"〜している…（-ing）と〜された…（過去分詞）の後置修飾",[
+P("1. 現在分詞「〜している…」",["<b>名詞 + -ing（+ 語句）</b>：うしろから名詞を説明し、「〜している…」の意味。","who is / which is を省いた形と考えるとわかりやすい。"],[ex("The boy playing soccer is my brother.","サッカーをしている少年は私の弟です。"),ex("Look at the girl singing on the stage.","ステージで歌っている少女を見て。")]),
+P("2. 過去分詞「〜された…／〜される…」",["<b>名詞 + 過去分詞（+ 語句）</b>：「〜された（される）…」と受け身の意味で説明します。"],[ex("This is a letter written by Ken.","これはケンによって書かれた手紙です。"),ex("The language spoken in Brazil is Portuguese.","ブラジルで話されている言語はポルトガル語です。")]),
+P("3. 1語の修飾との違い",["<b>1語</b>のときは名詞の<b>前</b>：a sleeping baby / a broken window / an excited boy","<b>2語以上のまとまり</b>は名詞の<b>後ろ</b>：the baby sleeping in the bed","する側 → -ing、される側 → 過去分詞"],[ex("a sleeping baby","眠っている赤ちゃん"),ex("the baby sleeping in the bed","ベッドで眠っている赤ちゃん"),ex("a broken window","割れた窓"),ex("the window broken by Tom","トムに割られた窓")])
+],[C("The boy ___ soccer is my brother.","サッカーをしている少年は私の弟です。",["playing","played","plays","to play"],"「〜している」なので現在分詞 -ing です。"),C("This is a letter ___ by Ken.","これはケンによって書かれた手紙です。",["written","writing","wrote","write"],"「〜された」なので過去分詞 written です。"),C("Look at the girl ___ on the stage.","ステージで歌っている少女を見て。",["singing","sung","sings","sang"],"「〜している」なので -ing です。"),C("The language ___ in Brazil is Portuguese.","ブラジルで話されている言語はポルトガル語です。",["spoken","speaking","speaks","spoke"],"「話されている」なので過去分詞 spoken です。"),C("a ___ baby","眠っている赤ちゃん",["sleeping","slept","sleep","sleeps"],"1語の修飾は名詞の前。「〜している」は -ing。"),C("a ___ window","割れた窓",["broken","breaking","broke","break"],"「割られた」は過去分詞 broken です。"),C("The baby ___ in the bed is my sister.","ベッドで眠っている赤ちゃんは私の妹です。",["sleeping","slept","sleeps","sleep"],"2語以上のまとまりは後ろから修飾。「〜している」は -ing。"),C("I have a friend ___ Tom.","私にはトムという名前の友達がいる。",["called","calling","calls","call"],"「トムと呼ばれる」なので過去分詞 called です。"),O("あそこで走っている男の子はケンです。","The boy running over there is Ken","名詞 + -ing + 語句 の語順です。"),W("The window ___ (break) by Tom was big.","トムに割られた窓は大きかった。",["broken"],"「割られた」は過去分詞 broken です。")]),
+T("perf-prog","現在完了進行形","Present Perfect Progressive",120,"have / has been + -ing、動作の継続、疑問文・否定文",[
+P("1. かたち「ずっと〜し続けている」",["<b>have / has + been + 動詞の -ing</b>：過去から今まで<b>動作が続いている</b>ことを表します。","for（期間）/ since（起点）/ How long ～? とよく使います。"],[ex("I have been studying English for two hours.","私は2時間ずっと英語を勉強している。"),ex("It has been raining since this morning.","今朝からずっと雨が降っている。")]),
+P("2. 現在完了（継続）との違い",["<b>動作</b>（study / play / run / wait / rain）→ have been -ing（動作が続いていることを強調）","<b>状態</b>（be / know / like / have「持つ」/ live）→ have + 過去分詞（進行形にしない）"],[ex("I have been waiting for you for an hour.","私は1時間あなたを待ち続けている。（動作）"),ex("I have known him for ten years.","私は彼を10年間知っている。（状態）")]),
+P("3. 疑問文・否定文",["疑問：<b>Have / Has + 主語 + been + -ing ～?</b>　How long have you been -ing ～?","否定：<b>have / has + not + been + -ing</b>"],[ex("How long have you been playing the guitar?","どのくらいギターをひいていますか。"),ex("He hasn't been working hard.","彼は熱心に働いていない。")])
+],[C("I have been ___ English for two hours.","私は2時間ずっと英語を勉強している。",["studying","study","studied","to study"],"have been + -ing です。"),C("It has been ___ since this morning.","今朝からずっと雨が降っている。",["raining","rain","rained","rains"],"has been + -ing です。"),C("She ___ been waiting for an hour.","彼女は1時間ずっと待っている。",["has","have","is","was"],"主語が She なので has been です。"),C("How long have you ___ playing the guitar?","どのくらいギターをひいていますか。",["been","be","being","was"],"have you been + -ing の形です。"),C("I have ___ him for ten years.","私は彼を10年間知っている。",["known","been knowing","knew","knowing"],"know は状態動詞なので have known とします。"),C("They have been ___ tennis since morning.","彼らは朝からずっとテニスをしている。",["playing","played","play","plays"],"have been + -ing です。"),C("He ___ not been working hard.","彼は熱心に働いていない。",["has","have","is","does"],"主語が He なので has not been です。"),C("動作の継続を強調する形はどれ？","",["have been running","have run","has known","am running"],"動作が続いていることを強調するのは have been + -ing です。"),O("あなたはどのくらい日本語を勉強していますか。","How long have you been studying Japanese","How long + have you been + -ing の語順です。"),W("It has been ___ (snow) since last night.","昨夜からずっと雪が降っている。",["snowing"],"have been + -ing です。")]),
+T("prep-pron","前置詞と数量・代名詞","Prepositions & Pronouns",45,"in / on / at、by と until、some / any、a few / a little、another / the other",[
+P("1. 時・場所の in / on / at",["<b>in</b>：月・年・季節・朝昼晩（in the morning）・広い場所（in Japan）","<b>on</b>：日付・曜日（on Sunday / on May 5）・面に接している（on the table）","<b>at</b>：時刻（at six）・一点（at the station / at school）"],[ex("I get up at six.","私は6時に起きる。"),ex("My birthday is on May 5.","私の誕生日は5月5日です。"),ex("He lives in Osaka.","彼は大阪に住んでいる。")]),
+P("2. by と until、during と for",["<b>by</b>「〜までに」（期限）／<b>until</b>「〜までずっと」（継続）","<b>during</b> + 特定の期間（during the vacation）／<b>for</b> + 期間の長さ（for two weeks）"],[ex("Please finish it by five.","5時までに終えてください。"),ex("Please wait here until five.","5時までここで待ってください。"),ex("I stayed there during the summer vacation.","夏休みの間そこにいた。"),ex("I stayed there for a week.","1週間そこにいた。")]),
+P("3. some / any、a few / a little",["<b>some</b>：肯定文／<b>any</b>：否定文・疑問文（Would you like some tea? のような勧誘・依頼は some）","<b>a few</b>（数えられる名詞）・<b>a little</b>（数えられない名詞）＝「少しある」。a がない <b>few / little</b> は「ほとんどない」。"],[ex("I don't have any money.","私はお金を全然持っていない。"),ex("I have a few books.","私は本を数冊持っている。"),ex("There is a little water in the bottle.","ボトルに水が少しある。")]),
+P("4. one / it、another / the other / others",["<b>one</b>：同じ種類の不特定のもの／<b>it</b>：特定のそのもの","<b>another</b>：別の1つ／<b>the other</b>：（2つのうち）残りの1つ／<b>others</b>：（いくつかのうち）ほかのもの／<b>the others</b>：残り全部"],[ex("I lost my pen. I'll buy one.","ペンをなくした。（新しいのを）買うつもりだ。"),ex("One is red, and the other is blue.","1つは赤で、もう1つは青だ。"),ex("Some like dogs, and others like cats.","犬が好きな人もいれば、ねこが好きな人もいる。")])
+],[C("I get up ___ six.","私は6時に起きる。",["at","in","on","by"],"時刻には at を使います。"),C("My birthday is ___ May 5.","私の誕生日は5月5日です。",["on","in","at","by"],"日付には on を使います。"),C("Please finish it ___ five.","5時までに終えてください。",["by","until","during","for"],"期限「〜までに」は by です。"),C("Please wait here ___ five.","5時までここで待ってください。",["until","by","during","for"],"「〜までずっと」は until です。"),C("I stayed there ___ the summer vacation.","夏休みの間そこにいた。",["during","for","by","at"],"特定の期間を表す名詞の前には during を使います。"),C("I don't have ___ money.","私はお金を全然持っていない。",["any","some","a few","many"],"否定文では any、money は数えられない名詞です。"),C("There is ___ milk in the bottle.","ボトルに牛乳が少しある。",["a little","a few","few","many"],"数えられない名詞に「少しある」は a little です。"),C("One is red, and ___ is blue.","1つは赤で、もう1つは青だ。（2つのうち）",["the other","another","others","other"],"2つのうち残りの1つは the other です。"),O("5時までここで待ってください。","Please wait here until five","「〜までずっと」の until を使います。"),W("I lost my pen. I'll buy ___.","ペンをなくした。（新しいのを）買うつもりだ。",["one"],"不特定の同じ種類のものは one です。")])
+);
+function addTo(id,secs,qs){var t=null;TOPICS.forEach(function(x){if(x.id===id)t=x;});if(!t)return;secs.forEach(function(s){t.explain.push(s);});qs.forEach(function(q){t.questions.push(q);});}
+["conjunction","passive","modal","svoo"].forEach(function(id){ addTo(id,X[id].s,X[id].q); });
+ORDER=["past","future","modal","there","wh","prep-pron","infinitive","gerund","participle","comparison","passive","conjunction","relative","svoo","exclam","misc","present-perfect","perf-prog"];
+TOPICS.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
+FIG.relative=[D([["the girl","先行詞",0],["who","関係代名詞",1],["lives next door","動詞…",3]],"who は she（主語）のかわり"),D([["the book","先行詞",0],["(which)","省略OK",5],["I bought","S V",3],["yesterday","",2]],"目的格はあとに「主語 + 動詞」が続く → 省略できる"),null];
+FIG.participle=[D([["The boy","名詞",0],["playing soccer","〜している",3],["is my brother","",2]],"= The boy who is playing soccer"),D([["a letter","名詞",0],["written by Ken","〜された",5]],"= a letter which was written by Ken"),D([["a sleeping baby","1語 → 前に",0],["the baby sleeping in the bed","2語以上 → 後ろに",3]],"修飾する語の数で位置が変わる")];
+FIG["perf-prog"]=[TL([{a:.1,b:.6,t:"勉強し続けている",h:120}],"過去から今まで動作が続いている"),D([["have + 過去分詞","状態の継続",0],["have been + -ing","動作の継続",3]],"状態 と 動作 で使い分ける"),null];
+FIG["prep-pron"]=[D([["in","月・年・広い場所",1],["on","日・曜日・接触",3],["at","時刻・一点",0]],"広い → せまい：in → on → at"),D([["by 5:00","までに（期限）",0],["until 5:00","までずっと（継続）",3]],"by と until"),D([["a few","数えられる",0],["a little","数えられない",3]],"a がない few / little は「ほとんどない」"),D([["One","2つのうち1つ",0],["the other","残りの1つ",3]],"another は「別の1つ」")];
+FIG.infinitive[4]=D([["something","",0],["cold","形容詞が先",1],["to drink","",3]],"something + 形容詞 + to ～");
+FIG.gerund[5]=D([["look forward","",0],["to","前置詞！",5],["seeing you","名詞のかたまり",3]],"to のあとは -ing");
+FIG.comparison[4]=D([["large","e で終わる → -r",0],["easy","y → i",3],["big","子音を重ねる",5]],"つづりの3パターン");
+FIG["present-perfect"][6]=D([["have been to","行って戻った（今ここ）",0],["have gone to","行ったまま（今いない）",5],["have been in","ずっといる（継続）",3]],"3つの違い");
+FIG.conjunction[4]=D([["命令文, and","そうすれば",3],["命令文, or","さもないと",5]],"and は良い結果、or は悪い結果");
+FIG.passive[3]=D([["will / can / must","助動詞",0],["be","原形",1],["過去分詞","done",3]],"助動詞 + be + 過去分詞");
+FIG.modal[3]=D([["will can","×",5],["will be able to","○",3]],"助動詞は2つ重ねられない");
+FIG.svoo[3]=D([["give / send / tell","相手が必要",0],["→ to","",3],["buy / make / cook","1人でもできる",5],["→ for","",2]],"to と for の見分け方");
+/* ===== 仕上げ：既存単元の末尾追加＋新2単元 ===== */
+var X2={
+"conjunction":{s:[P("6. so ～ that … ／ both・either・neither",["<b>so + 形容詞 + that + 主語 + 動詞</b>「とても〜なので…」（結果）。<b>too ～ to …</b>「〜すぎて…できない」とほぼ同じ意味に書きかえられます。","<b>both A and B</b>「AもBも両方」（複数扱い）／<b>either A or B</b>「AかBのどちらか」／<b>neither A nor B</b>「AもBも〜ない」。either / neither のときの動詞は<b>近いほう（B）</b>に合わせます。"],[ex("He was so tired that he couldn't walk.","彼はとても疲れていたので歩けなかった。"),ex("He was too tired to walk.","（書きかえ）彼は疲れすぎて歩けなかった。"),ex("Both Ken and Mei like music.","ケンもメイも音楽が好きだ。"),ex("Neither he nor she knows the answer.","彼も彼女も答えを知らない。")])],q:[C("He was so tired ___ he couldn't walk.","彼はとても疲れていたので歩けなかった。",["that","to","if","because"],"so ～ that … で「とても〜なので…」。"),C("___ Ken and Mei like music.","ケンもメイも音楽が好きだ。",["Both","Either","Neither","Each"],"both A and B は「AもBも両方」。"),C("Neither he ___ she knows the answer.","彼も彼女も答えを知らない。",["nor","or","and","but"],"neither A nor B は「AもBも〜ない」。")]},
+"infinitive":{s:[P("8. It takes (人) 時間 to ～",["<b>It takes + (人) + 時間 + to + 原形</b>「（人が）〜するのに…かかる」","かかる時間をたずねる：<b>How long does it take (人) to ～?</b>"],[ex("It takes me ten minutes to walk to school.","私が学校まで歩くのに10分かかる。"),ex("How long does it take to get to the station?","駅まで行くのにどのくらいかかりますか。")])],q:[C("It takes me ten minutes ___ to school.","私が学校まで歩くのに10分かかる。",["to walk","walking","walk","walked"],"It takes + 人 + 時間 + to + 原形 です。"),C("How long ___ it take to get to the station?","駅まで行くのにどのくらいかかりますか。",["does","do","is","has"],"主語が it なので does it take です。"),O("私が宿題をするのに2時間かかった。","It took me two hours to do my homework","過去なので took を使います。")]},
+"modal":{s:[P("6. used to + 原形",["<b>used to + 動詞の原形</b>「以前は〜していた／〜だった」（今はちがう）","<b>be used to -ing</b>「〜するのに慣れている」とは別の表現です。used to のあとは<b>原形</b>、be used to のあとは <b>-ing</b>（to は前置詞）。","否定：didn't use to ～　疑問：Did you use to ～?"],[ex("I used to play soccer.","以前はサッカーをしていた。（今はしていない）"),ex("There used to be a park here.","以前ここには公園があった。"),ex("I am used to getting up early.","私は早起きに慣れている。")])],q:[C("I used to ___ soccer.","以前はサッカーをしていた。",["play","playing","played","plays"],"used to のあとは動詞の原形です。"),C("I am used to ___ up early.","私は早起きに慣れている。",["getting","get","got","gets"],"be used to のあとは -ing（to は前置詞）です。"),C("There ___ to be a park here.","以前ここには公園があった。",["used","use","was used","is used"],"「以前は〜だった」は used to be ～ です。")]},
+"prep-pron":{s:[P("5. 再帰代名詞（〜self）",["myself / yourself / himself / herself / itself / ourselves / yourselves / themselves","<b>by oneself</b>「ひとりで・自分で」／<b>enjoy oneself</b>「楽しむ」／<b>help oneself to ～</b>「〜を自由にとって食べる」","主語と目的語が同じ人のときに使います。"],[ex("I made this cake by myself.","私はこのケーキを自分で作った。"),ex("We enjoyed ourselves at the party.","私たちはパーティーで楽しんだ。"),ex("He looked at himself in the mirror.","彼は鏡で自分を見た。")]),P("6. many / much / a lot of",["<b>many</b>＋数えられる複数名詞／<b>much</b>＋数えられない名詞。主に<b>否定文・疑問文</b>で使い、肯定文では <b>a lot of / lots of</b> が自然です。","How many ～?（数）／How much ～?（量・値段）"],[ex("I don't have many books.","私は本をあまり持っていない。"),ex("Do you have much time?","時間はたくさんありますか。"),ex("She has a lot of friends.","彼女は友達がたくさんいる。")])],q:[C("I made this cake by ___.","私はこのケーキを自分で作った。",["myself","me","my","mine"],"by oneself「ひとりで・自分で」。I なので myself。"),C("We enjoyed ___ at the party.","私たちはパーティーで楽しんだ。",["ourselves","us","our","ours"],"enjoy oneself「楽しむ」。主語が We なので ourselves。"),C("I don't have ___ books.","私は本をあまり持っていない。",["many","much","a little","a lot"],"books は数えられる複数名詞なので many です。")]},
+"misc":{s:[P("4. 否定疑問文と答え方",["<b>Don't you ～? / Isn't he ～?</b> などの否定疑問文への答えは、<b>事実が肯定なら Yes、否定なら No</b>。","日本語の「はい／いいえ」とは逆になりやすいので注意：Don't you like cats? — <b>Yes, I do.</b>（好きですよ）／<b>No, I don't.</b>（好きではありません）"],[ex("Don't you like cats? — Yes, I do.","ねこが好きじゃないの？ — いいえ、好きですよ。"),ex("Isn't he a teacher? — No, he isn't.","彼は先生ではないの？ — はい、ちがいます。")])],q:[C("Don't you like cats?　— ___. I love them.","ねこが好きじゃないの？ — いいえ、大好きです。",["Yes, I do","No, I don't","Yes, I don't","No, I do"],"好きなので Yes, I do。日本語の「いいえ」に引っぱられないように。"),C("Isn't he a teacher?　— ___. He is a doctor.","彼は先生ではないの？ — はい、ちがいます。医者です。",["No, he isn't","Yes, he is","Yes, he isn't","No, he is"],"先生ではないので No, he isn't。"),C("Didn't you go to the party?　— No, ___.","パーティーに行かなかったの？ — はい、行きませんでした。",["I didn't","I did","I wasn't","I don't"],"行かなかったので No, I didn't。")]}
+};
+TOPICS.push(
+T("adverb","頻度の副詞と重要表現","Adverbs",35,"always / often / never の位置、too と either、already / yet / still",[
+P("1. 頻度の副詞と位置",["<b>always</b>（いつも）／<b>usually</b>（ふつう）／<b>often</b>（よく）／<b>sometimes</b>（ときどき）／<b>never</b>（まったく〜ない）","位置：<b>be動詞・助動詞のあと</b>、<b>一般動詞のまえ</b>。sometimes は文頭・文末にも置けます。","never は否定の意味をふくむので、not といっしょに使いません。"],[ex("She is always kind.","彼女はいつも親切だ。"),ex("I usually get up at six.","私はふつう6時に起きる。"),ex("He can never swim.","彼はまったく泳げない。")]),
+P("2. too / either / also（〜もまた）",["<b>肯定文 → too</b>（文末、前にコンマ）／<b>否定文 → either</b>（文末、前にコンマ）","<b>also</b> は<b>一般動詞のまえ・be動詞（助動詞）のあと</b>に置きます。"],[ex("I like tennis, too.","私もテニスが好きだ。"),ex("I don't like tennis, either.","私もテニスが好きではない。"),ex("He also plays the piano.","彼はピアノもひく。")]),
+P("3. already / yet / still",["<b>already</b>「もう〜した」（肯定文）／<b>yet</b>「もう〜したか」（疑問文）・「まだ〜ない」（否定文）。どちらも文末に置くことが多い。","<b>still</b>「まだ〜している」（肯定文。一般動詞のまえ・be動詞のあと）"],[ex("I have already eaten lunch.","私はもう昼食を食べた。"),ex("Have you finished your homework yet?","もう宿題を終えましたか。"),ex("She is still sleeping.","彼女はまだ眠っている。")])
+],[O("私はふつう6時に起きます。","I usually get up at six","usually は一般動詞の前に置きます。"),O("彼女はいつも親切です。","She is always kind","always は be動詞のあとに置きます。"),O("彼はまったく泳げません。","He can never swim","never は助動詞のあと、動詞の前に置きます。"),C("正しい位置の文はどれ？","",["He is often late.","He often is late.","He is late often.","Often he late is."],"頻度の副詞は be動詞のあとに置きます。"),C("I like tennis, ___.","私もテニスが好きです。",["too","either","also","yet"],"肯定文の「〜も」は文末の too。"),C("I don't like tennis, ___.","私もテニスが好きではありません。",["either","too","also","still"],"否定文の「〜も」は文末の either。"),C("He ___ plays the piano.","彼はピアノもひく。",["also","too","either","yet"],"一般動詞の前には also を置きます。"),C("I have ___ eaten lunch.","私はもう昼食を食べた。",["already","yet","still","ever"],"肯定文の「もう」は already。"),C("Have you finished your homework ___?","もう宿題を終えましたか。",["yet","already","still","too"],"疑問文の「もう」は yet。"),C("She is ___ sleeping.","彼女はまだ眠っている。",["still","yet","already","either"],"「まだ〜している」は still。")]),
+T("subjunctive","仮定法（発展）","Subjunctive",275,"If I were / had ～, I would ...、I wish ～",[
+P("1. If + 過去形, would / could + 原形",["<b>今の事実と反対の仮定</b>「もし〜なら、…だろうに」","<b>If + 主語 + 過去形, 主語 + would / could / might + 原形</b>","be動詞は主語に関係なく<b>were</b>（口語では was も可）。過去形でも「今」のことを表します。"],[ex("If I were a bird, I would fly to you.","もし私が鳥なら、あなたのところへ飛んでいくのに。"),ex("If I had a car, I could drive to school.","もし車があれば、学校まで運転していけるのに。"),ex("If it were sunny, we would go out.","もし晴れていたら、出かけるのに。")]),
+P("2. I wish + 過去形 / could",["<b>I wish + 主語 + 過去形 / could + 原形</b>「〜ならいいのに」（今の実現しない願い）","be動詞は <b>were</b> を使います。"],[ex("I wish I could fly.","飛べたらいいのに。"),ex("I wish I were taller.","もっと背が高ければいいのに。"),ex("I wish I had more time.","もっと時間があればいいのに。")]),
+P("3. 実現しそうな条件との区別",["<b>ありうる条件</b>：If + 現在形, will ～（If it rains tomorrow, I will stay home.）","<b>現実と反対の仮定</b>：If + 過去形, would ～（If I were rich, I would travel.）"],[ex("If it rains tomorrow, I will stay home.","明日雨なら家にいる。（ありうる）"),ex("What would you do if you had a million yen?","100万円あったら何をしますか。（ありえない仮定）")])
+],[C("If I ___ a bird, I would fly to you.","もし私が鳥なら、あなたのところへ飛んでいくのに。",["were","am","will be","have been"],"現在の事実と反対の仮定は If + 過去形（be動詞は were）です。"),C("If I had a car, I ___ drive to school.","もし車があれば、学校まで運転していけるのに。",["could","can","will","am able"],"仮定法の結果は would / could + 原形です。"),C("I wish I ___ fly.","飛べたらいいのに。",["could","can","will","am"],"I wish + could ～ で「〜できたらいいのに」。"),C("I wish I ___ taller.","もっと背が高ければいいのに。",["were","am","will be","have"],"I wish のあとの be動詞は were です。"),C("If it ___ sunny today, we would go out.","もし今日晴れていたら、出かけるのに。",["were","is","will be","has"],"現実と反対の仮定なので were です。"),C("If I ___ more time, I would read more books.","もっと時間があれば、もっと本を読むのに。",["had","have","will have","having"],"If + 過去形（had）です。"),C("If it rains tomorrow, I ___ stay home.","明日雨なら家にいます。（ありうる条件）",["will","would","could","am"],"ありうる条件は If + 現在形, will ～ です。"),C("What would you do if you ___ a million yen?","100万円あったら何をしますか。",["had","have","will have","has"],"仮定法なので if + 過去形（had）です。"),O("もし私が鳥なら、空を飛ぶのに。","If I were a bird, I would fly in the sky","If + 過去形, would + 原形 の形です。"),W("I wish I ___ swim faster.","もっと速く泳げたらいいのに。",["could"],"I wish + could ～ です。")])
+);
+["conjunction","infinitive","modal","prep-pron","misc"].forEach(function(id){ addTo(id,X2[id].s,X2[id].q); });
+var LV={past:"b",future:"b",modal:"b",there:"b",wh:"b",infinitive:"b",gerund:"b",comparison:"b",passive:"b",conjunction:"b",svoo:"b",exclam:"b","present-perfect":"b",adverb:"b",relative:"a",participle:"a","perf-prog":"a","prep-pron":"a",misc:"a",subjunctive:"a"};
+var filt="all";
+ORDER=["past","future","modal","there","wh","adverb","prep-pron","infinitive","gerund","participle","comparison","passive","conjunction","relative","svoo","exclam","misc","present-perfect","perf-prog","subjunctive"];
+TOPICS.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
+TOPICS.forEach(function(t){ t.questions.forEach(function(q){ if(q.t==="o"&&q.a==="What a beautiful flower") q.e="!"; }); });
+FIG.adverb=[D([["I","S",0],["usually","一般動詞のまえ",1],["get up","V",3]],"一般動詞のまえ")+D([["She","S",0],["is","be動詞",3],["always","あと",1],["kind","",2]],"be動詞・助動詞のあと"),D([["肯定文 I like it,","",0],["too","〜も",3],["否定文 I don't,","",2],["either","〜も（ない）",5]],"肯定 → too ／ 否定 → either"),D([["already","肯定「もう」",0],["yet","疑問「もう」否定「まだ」",3],["still","肯定「まだ〜している」",5]],"文末の yet、動詞の前の already / still")];
+FIG.subjunctive=[D([["If + 過去形","事実と反対の仮定",5],["would / could + 原形","〜だろうに",3]],"過去形でも「今」のことを表す"),D([["I wish","〜ならいいのに",0],["I were / could ～","過去形を使う",5]],"かなわない願い → 過去形"),D([["If + 現在形, will","ありうる",3],["If + 過去形, would","現実と反対",5]],"可能性で使い分ける")];
+FIG.conjunction[5]=D([["so tired","原因",0],["that he couldn't walk","結果",5]],"so ～ that … ＝ too ～ to …");
+FIG.infinitive[7]=D([["It takes","",0],["me","人",1],["ten minutes","時間",3],["to walk","〜するのに",5]],"It takes + 人 + 時間 + to ～");
+FIG.modal[5]=D([["used to + 原形","以前は〜した",0],["be used to + -ing","〜に慣れている",5]],"似ているので注意");
+FIG["prep-pron"][5]=D([["many","数えられる",0],["much","数えられない",3],["a lot of","どちらにも",5]],"肯定文では a lot of が自然");
+FIG.misc[3]=D([["Don't you like cats?","ねこが好きじゃない？",0],["Yes, I do.","好き → Yes",3],["No, I don't.","好きでない → No",5]],"日本語の「はい／いいえ」と逆になる");
+TOPICS.forEach(function(t){ (FIG[t.id]||[]).forEach(function(f,i){ if(f&&t.explain[i]) t.explain[i].svg=f; }); });
+
 /* ===== 保存 ===== */
-var KEY="kosa-grammar-v1";
-function load(){ try{ var s=localStorage.getItem(KEY); var o=s?JSON.parse(s):{}; return (o&&typeof o==="object")?o:{}; }catch(e){ return {}; } }
-function save(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
-var prog=load();
+var KEY="kosa-grammar-v1", WK="kosa-grammar-wrong-v1", TK="kosa-grammar-theme";
+function ld(k,d){ try{ var s=localStorage.getItem(k); var o=s?JSON.parse(s):d; return (o&&typeof o==="object")?o:d; }catch(e){ return d; } }
+function sv(k,o){ try{ localStorage.setItem(k, JSON.stringify(o)); }catch(e){} }
+var prog=ld(KEY,{}), wrong=ld(WK,[]); if(!Array.isArray(wrong)) wrong=[];
+var theme=ld(TK,{}).m||"auto";
 function best(id){ var v=prog[id]; return (v&&typeof v.best==="number")?v.best:0; }
+function setWrong(k,w){ var i=wrong.indexOf(k); if(w&&i<0) wrong.push(k); if(!w&&i>=0) wrong.splice(i,1); sv(WK,wrong); }
+function applyTheme(){ var r=document.documentElement; if(theme==="auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme",theme); }
 
 /* ===== 補助 ===== */
 var app=document.getElementById("app");
-function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 function clear(){ app.innerHTML=""; try{ window.scrollTo(0,0); }catch(e){} }
 function topicBy(id){ for(var i=0;i<TOPICS.length;i++) if(TOPICS[i].id===id) return TOPICS[i]; return null; }
-function topBar(label, fn){
-  var t=el("div","top");
-  if(fn){ var b=el("button","btn sec","← もどる"); b.setAttribute("data-act","back"); b.onclick=fn; t.appendChild(b); }
-  if(label){ var s=el("div",null,"<b>"+label+"</b>"); s.style.color="var(--text)"; t.appendChild(s); }
-  return t;
+function I(n){ return "<span class=\"ms\">"+n+"</span>"; }
+function norm(s){ return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?。]/g,"").replace(/\s+/g," ").trim(); }
+function qOf(k){ var p=k.split(":"), t=topicBy(p[0]); return (t&&t.questions[+p[1]])?{t:t,q:t.questions[+p[1]]}:null; }
+function allKeys(t){ return t.questions.map(function(_,i){return t.id+":"+i;}); }
+function qText(q){ return q.t==="o"?q.jp:q.q; }
+function endMark(q){ if(q.e!=null) return q.e; return /^(what|who|whom|whose|which|when|where|why|how|is|are|am|was|were|do|does|did|can|could|will|would|shall|should|may|might|must|have|has|had)$/i.test(q.a.split(" ")[0])?"?":"."; }
+function sentence(q){ var s; if(q.t==="o") return q.a+endMark(q); if(!/_{3}/.test(q.q)) return ""; s=q.q.replace(/_{3,}/,q.t==="c"?q.ch[q.a]:q.a[0]).replace(/[（(][^）)]*[\u3000-\u9fff][^）)]*[）)]/g,"").replace(/\s*\([^)]*\)/g,"").replace(/[—–]/g,". ").replace(/\u3000/g," ").replace(/\s+/g," ").trim(); return /[\u3000-\u9fff]/.test(s)?"":s; }
+function ansOf(q){ return q.t==="c"?q.ch[q.a]:(q.t==="w"?q.a[0]:q.a+endMark(q)); }
+function speak(t){ try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang="en-US"; u.rate=.9; speechSynthesis.speak(u); }catch(e){} }
+
+function bar(label,fn){
+  var h=el("header","appbar");
+  if(fn){ var b=el("button","ib",I("arrow_back")); b.setAttribute("data-act","back"); b.setAttribute("aria-label","もどる"); b.onclick=fn; h.appendChild(b); }
+  h.appendChild(el("div","ttl",label));
+  var th=el("button","ib"); th.setAttribute("aria-label","テーマ切り替え");
+  function ic(){ th.innerHTML=I(theme==="dark"?"dark_mode":(theme==="light"?"light_mode":"brightness_auto")); } ic();
+  th.onclick=function(){ theme=theme==="auto"?"light":(theme==="light"?"dark":"auto"); sv(TK,{m:theme}); applyTheme(); ic(); };
+  h.appendChild(th); return h;
+}
+var nav=el("nav","nav");
+[["home",I("home"),"ホーム",function(){showList();}],["review",I("replay"),"復習",function(){showReview();}],["stats",I("bar_chart"),"成績",function(){showStats();}]].forEach(function(n){
+  var b=el("button",null,"<span class=\"ind\">"+n[1]+"</span>"+n[2]); b.setAttribute("data-tab",n[0]); b.onclick=n[3]; nav.appendChild(b);
+});
+document.body.appendChild(nav);
+function setNav(tab){ nav.style.display=tab?"flex":"none"; [].forEach.call(nav.children,function(b){ b.classList.toggle("on",b.getAttribute("data-tab")===tab); }); }
+
+/* ===== よく出る不規則動詞 ===== */
+var IV="be,was / were,been,〜である;become,became,become,〜になる;begin,began,begun,始める;break,broke,broken,こわす;bring,brought,brought,持ってくる;build,built,built,建てる;buy,bought,bought,買う;catch,caught,caught,つかまえる;choose,chose,chosen,選ぶ;come,came,come,来る;cut,cut,cut,切る;do,did,done,する;draw,drew,drawn,描く;drink,drank,drunk,飲む;drive,drove,driven,運転する;eat,ate,eaten,食べる;fall,fell,fallen,落ちる;feel,felt,felt,感じる;find,found,found,見つける;fly,flew,flown,飛ぶ;forget,forgot,forgotten,忘れる;get,got,got / gotten,手に入れる;give,gave,given,与える;go,went,gone,行く;grow,grew,grown,育つ;have,had,had,持っている;hear,heard,heard,聞こえる;hit,hit,hit,打つ;hold,held,held,持つ;keep,kept,kept,保つ;know,knew,known,知っている;leave,left,left,去る;lend,lent,lent,貸す;let,let,let,させてあげる;lose,lost,lost,失う;make,made,made,作る;meet,met,met,会う;pay,paid,paid,払う;put,put,put,置く;read,read,read,読む（発音：リード→レッド→レッド）;ride,rode,ridden,乗る;run,ran,run,走る;say,said,said,言う;see,saw,seen,見る;sell,sold,sold,売る;send,sent,sent,送る;sing,sang,sung,歌う;sit,sat,sat,すわる;sleep,slept,slept,眠る;speak,spoke,spoken,話す;spend,spent,spent,使う;stand,stood,stood,立つ;swim,swam,swum,泳ぐ;take,took,taken,取る;teach,taught,taught,教える;tell,told,told,伝える;think,thought,thought,思う;throw,threw,thrown,投げる;understand,understood,understood,理解する;wake,woke,woken,目覚める;wear,wore,worn,着る;win,won,won,勝つ;write,wrote,written,書く".split(";");
+function vbtn(cls){ var b=el("button","btn "+cls+" block",I("menu_book")+"不規則動詞の一覧"); b.setAttribute("data-act","verbs"); b.onclick=showVerbs; return b; }
+function showVerbs(){
+  var m=el("div","modal"), sh=el("div","sheet"), hd=el("div","mh","<div class=\"mt\">よく出る不規則動詞</div>"), mem=false;
+  var cl=el("button","ib",I("close")); cl.setAttribute("aria-label","とじる"); hd.appendChild(cl);
+  var q=el("input","inp"); q.type="search"; q.placeholder="さがす（例：go ／ 食べる）"; q.setAttribute("autocomplete","off");
+  var sw=el("button","vtog"); sw.setAttribute("aria-pressed","false");
+  function swd(){ sw.innerHTML=I(mem?"visibility_off":"visibility")+"暗記モード（過去形・過去分詞をかくす）"; sw.classList.toggle("on",mem); sw.setAttribute("aria-pressed",mem?"true":"false"); sh.classList.toggle("mem",mem); }
+  sw.onclick=function(){ mem=!mem; swd(); };
+  var tb=el("div","vt");
+  function draw(){ var k=q.value.trim().toLowerCase(); tb.innerHTML="<div class=\"vh\"><span>原形</span><span>過去形</span><span>過去分詞</span><span>意味</span></div>";
+    IV.forEach(function(r){ if(k&&r.toLowerCase().indexOf(k)<0) return; var p=r.split(",");
+      var d=el("button","vr","<b>"+p[0]+"</b><span class=\"m\">"+p[1]+"</span><span class=\"m\">"+p[2]+"</span><small>"+p[3]+"</small>"); d.setAttribute("aria-label",p[0]+" "+p[1]+" "+p[2]);
+      d.onclick=function(){ if(mem){ d.classList.add("show"); clearTimeout(d._t); d._t=setTimeout(function(){ d.classList.remove("show"); },3000); } speak(p[0]+", "+p[1].split(" / ")[0]+", "+p[2].split(" / ")[0]); }; tb.appendChild(d); }); }
+  function onKey(e){ if(e.key==="Escape") close(); }
+  function close(){ document.removeEventListener("keydown",onKey); m.classList.add("out"); setTimeout(function(){ if(m.parentNode) m.parentNode.removeChild(m); },180); }
+  cl.onclick=close; m.onclick=function(e){ if(e.target===m) close(); }; document.addEventListener("keydown",onKey); q.oninput=draw;
+  sh.appendChild(hd); sh.appendChild(q); sh.appendChild(sw); sh.appendChild(tb); sh.appendChild(el("div","figc","行をタップすると発音を聞けます")); m.appendChild(sh); document.body.appendChild(m); swd(); draw();
 }
 
-/* ===== 画面：トピック一覧 ===== */
+/* ===== ホーム ===== */
 function showList(){
-  clear();
-  app.appendChild(el("h1",null,"英文法ドリル"));
+  clear(); setNav("home");
+  app.appendChild(bar("英文法ドリル <small>中2〜英検3級</small>",null));
   app.appendChild(el("p","lead","学びたい単元をえらぼう。解説を読んでから練習問題にチャレンジ！"));
-  TOPICS.forEach(function(t){
-    var b=el("button","card topic");
-    b.style.setProperty("--h", t.hue);
-    b.setAttribute("data-topic", t.id);
-    var n=t.questions.length, c=best(t.id);
+  var tot=0,got=0; TOPICS.forEach(function(t){ tot+=t.questions.length; got+=Math.min(best(t.id),t.questions.length); });
+  var h=el("div","card hero","<div class=\"hs\">学習の進み具合（各単元のベストスコア合計）</div><div class=\"hn\">"+got+"<small> / "+tot+" 問</small></div><div class=\"bar\"><i style=\"width:"+(tot?got/tot*100:0)+"%\"></i></div>");
+  var row=el("div","row");
+  var mx=el("button","btn",I("shuffle")+"ミックステスト（20問）"); mx.setAttribute("data-act","mix"); mx.onclick=startMix;
+  var rv=el("button","btn sec",I("replay")+"復習（"+wrong.length+"問）"); rv.disabled=!wrong.length; rv.onclick=startReview;
+  row.appendChild(mx); row.appendChild(rv); h.appendChild(row); h.appendChild(vbtn("txt")); app.appendChild(h);
+  var chips=el("div","chips");
+  [["all","すべて"],["b","中2基本"],["a","英検3級・発展"]].forEach(function(f){ var c=el("button","fchip"+(filt===f[0]?" on":""),(filt===f[0]?I("check"):"")+f[1]); c.setAttribute("data-filter",f[0]); c.onclick=function(){ filt=f[0]; showList(); }; chips.appendChild(c); });
+  app.appendChild(chips);
+  TOPICS.filter(function(t){ return filt==="all"||LV[t.id]===filt; }).forEach(function(t){
+    var b=el("button","card topic"); b.style.setProperty("--h",t.hue); b.setAttribute("data-topic",t.id);
+    var n=t.questions.length,c=Math.min(best(t.id),n);
     b.innerHTML="<div class=\"t\">"+t.title+"<small>"+t.en+"</small></div><div class=\"d\">"+t.desc+"</div><span class=\"badge"+(c>=n?" done":"")+"\">"+c+" / "+n+"</span>";
-    b.onclick=function(){ showTopic(t.id); };
-    app.appendChild(b);
+    b.onclick=function(){ showTopic(t.id); }; app.appendChild(b);
   });
 }
 
-/* ===== 画面：解説 ===== */
+/* ===== 解説 ===== */
 function showTopic(id){
-  var t=topicBy(id); clear();
-  app.appendChild(topBar(t.title+" <small style=\"color:var(--sub)\">"+t.en+"</small>", showList));
+  var t=topicBy(id); clear(); setNav("home");
+  app.appendChild(bar(t.title+" <small>"+t.en+"</small>",showList));
   app.appendChild(el("h2",null,"解説"));
   t.explain.forEach(function(s){
-    var c=el("div","card");
-    c.appendChild(el("h3",null,s.h));
-    var ul=el("ul");
-    s.items.forEach(function(i){ ul.appendChild(el("li",null,i)); });
-    c.appendChild(ul);
-    (s.ex||[]).forEach(function(e){ c.appendChild(el("div","ex","<div class=\"en\">"+esc(e.en)+"</div><div class=\"jp\">"+esc(e.jp)+"</div>")); });
+    var c=el("div","card"); c.appendChild(el("h3",null,s.h));
+    var ul=el("ul"); s.items.forEach(function(i){ ul.appendChild(el("li",null,i)); }); c.appendChild(ul);
+    if(s.svg) c.appendChild(el("div",null,s.svg));
+    (s.ex||[]).forEach(function(e){
+      var d=el("div","ex","<div class=\"en\">"+esc(e.en)+"</div><div class=\"jp\">"+esc(e.jp)+"</div>");
+      var sp=el("button","spk",I("volume_up")); sp.setAttribute("aria-label","発音を聞く"); sp.onclick=function(){ speak(e.en); }; d.appendChild(sp); c.appendChild(d);
+    });
     app.appendChild(c);
   });
   app.appendChild(el("h2",null,"練習"));
-  var c2=el("div","card");
-  c2.appendChild(el("div",null,t.questions.length+"問の練習問題です。ベストスコア："+best(id)+" / "+t.questions.length));
-  var go=el("button","btn block","練習をはじめる");
-  go.setAttribute("data-act","start");
-  go.onclick=function(){ startPractice(id); };
-  c2.appendChild(go);
-  app.appendChild(c2);
+  var c2=el("div","card"), n=t.questions.length;
+  c2.appendChild(el("div",null,n+"問の練習問題です（選択・並べかえ・入力）。ベストスコア："+Math.min(best(id),n)+" / "+n));
+  var go=el("button","btn block",I("play_arrow")+"練習をはじめる（全"+n+"問）"); go.setAttribute("data-act","start"); go.onclick=function(){ startPractice(id); };
+  var go2=el("button","btn sec block",I("casino")+"ランダム10問だけ"); go2.onclick=function(){ startPractice(id,10); };
+  c2.appendChild(go); c2.appendChild(go2); app.appendChild(c2);
 }
 
 /* ===== 練習 ===== */
 var S=null;
-function startPractice(id){
-  var t=topicBy(id);
-  S={id:id, list:shuffle(t.questions.map(function(_,i){return i;})), i:0, score:0};
-  showQ();
-}
+function run(mode,id,keys,limit){ S={mode:mode,id:id,items:keys,i:0,score:0,wrong:[],limit:limit}; if(!keys.length){ showList(); return; } showQ(); }
+function startPractice(id,limit){ var k=shuffle(allKeys(topicBy(id))); run("topic",id,limit?k.slice(0,limit):k,limit); }
+function startMix(){ var k=[]; TOPICS.forEach(function(t){ k=k.concat(allKeys(t)); }); run("mix",null,shuffle(k).slice(0,20)); }
+function startReview(){ run("wrong",null,shuffle(wrong.filter(qOf))); }
+function backFn(){ if(S.mode==="topic") showTopic(S.id); else showList(); }
+
 function showQ(){
-  var t=topicBy(S.id), q=t.questions[S.list[S.i]], n=t.questions.length;
-  clear();
-  app.appendChild(topBar(t.title+"の練習", function(){ showTopic(S.id); }));
+  var it=qOf(S.items[S.i]), t=it.t, q=it.q, n=S.items.length, key=S.items[S.i];
+  clear(); setNav(null);
+  app.appendChild(bar(S.mode==="topic"?t.title+"の練習":(S.mode==="mix"?"ミックステスト":"復習"),backFn));
   var card=el("div","card");
-  card.appendChild(el("div","qno","第 "+(S.i+1)+" 問 / "+n+"　（せいかい "+S.score+"）"));
+  card.appendChild(el("div","qno","第 "+(S.i+1)+" 問 / "+n+"　（せいかい "+S.score+"）"+(S.mode!=="topic"?" ・ "+t.title:"")));
   card.appendChild(el("div","bar","<i style=\"width:"+(S.i/n*100)+"%\"></i>"));
-  var fb=el("div"); var done=false;
-  function finish(ok, ansText){
+  var fb=el("div"), done=false;
+  function finish(ok,ansText){
     if(done) return; done=true;
-    if(ok) S.score++;
-    fb.className="fb "+(ok?"ok":"ng");
-    fb.setAttribute("data-result", ok?"ok":"ng");
+    if(ok) S.score++; else S.wrong.push(key);
+    setWrong(key,!ok);
+    fb.className="fb "+(ok?"ok":"ng"); fb.setAttribute("data-result",ok?"ok":"ng");
     fb.innerHTML=(ok?"<b style=\"color:inherit\">正解！</b>":"<b style=\"color:inherit\">ちがいます。</b><div>正しい答え：<span class=\"ans\">"+esc(ansText)+"</span></div>")+"<div class=\"why\"><b>解説</b>　"+esc(q.why)+"</div>";
-    var nx=el("button","btn block", S.i+1>=n?"結果を見る":"次へ");
-    nx.setAttribute("data-act","next");
+    var sn=sentence(q); if(sn){ var sp=el("button","btn sec spb",I("volume_up")+"正解の文を聞く"); sp.setAttribute("data-act","speak"); sp.onclick=function(){ speak(sn); }; fb.appendChild(sp); }
+    var nx=el("button","btn block",S.i+1>=n?"結果を見る":"次へ"); nx.setAttribute("data-act","next");
     nx.onclick=function(){ S.i++; if(S.i>=n) showResult(); else showQ(); };
     card.appendChild(fb); card.appendChild(nx);
-    nx.focus && nx.focus({preventScroll:false});
+    if(nx.scrollIntoView) nx.scrollIntoView({block:"nearest",behavior:"smooth"});
   }
   if(q.t==="c"){
-    card.appendChild(el("div","q",esc(q.q)));
-    if(q.jp) card.appendChild(el("div","qjp",esc(q.jp)));
-    var order=shuffle(q.ch.map(function(_,i){return i;}));
+    card.appendChild(el("div","q",esc(q.q))); if(q.jp) card.appendChild(el("div","qjp",esc(q.jp)));
     var btns=[];
-    order.forEach(function(oi){
-      var b=el("button","choice",esc(q.ch[oi]));
-      b.setAttribute("data-correct", oi===q.a?"1":"0");
+    shuffle(q.ch.map(function(_,i){return i;})).forEach(function(oi){
+      var b=el("button","choice",esc(q.ch[oi])); b.setAttribute("data-correct",oi===q.a?"1":"0");
       b.onclick=function(){
-        if(done) return;
-        var ok=(oi===q.a);
+        if(done) return; var ok=(oi===q.a);
         btns.forEach(function(x){ x.disabled=true; if(x.getAttribute("data-correct")==="1") x.classList.add("ok"); });
-        if(!ok) b.classList.add("ng");
-        finish(ok, q.ch[q.a]);
+        if(!ok) b.classList.add("ng"); finish(ok,q.ch[q.a]);
       };
       btns.push(b); card.appendChild(b);
     });
+  } else if(q.t==="w"){
+    card.appendChild(el("div","q",esc(q.q))); card.appendChild(el("div","qjp",esc(q.jp)+"　（英語で入力）"));
+    var inp=el("input","inp"); inp.type="text"; inp.setAttribute("autocapitalize","off"); inp.setAttribute("autocomplete","off"); inp.setAttribute("spellcheck","false"); inp.setAttribute("data-input","1");
+    var ck=el("button","btn block","答え合わせ");
+    function go(){ if(done||!inp.value.trim()) return; var ok=q.a.some(function(a){return norm(a)===norm(inp.value);}); inp.disabled=true; ck.disabled=true; finish(ok,q.a[0]); }
+    ck.onclick=go; inp.onkeydown=function(e){ if(e.key==="Enter") go(); };
+    card.appendChild(inp); card.appendChild(ck);
   } else {
-    card.appendChild(el("div","q","単語をならべかえて、英文を完成させよう。"));
-    card.appendChild(el("div","qjp",esc(q.jp)));
-    var slot=el("div","slot"), pool=el("div","pool");
-    slot.setAttribute("data-slot","1");
-    var words=shuffle(q.words.map(function(w,i){return {w:w,i:i};}));
-    var picked=[];
+    card.appendChild(el("div","q","単語をならべかえて、英文を完成させよう。")); card.appendChild(el("div","qjp",esc(q.jp)));
+    var slot=el("div","slot"), pool=el("div","pool"); slot.setAttribute("data-slot","1");
+    var words=shuffle(q.words.map(function(w,i){return {w:w,i:i};})), picked=[];
     var chk=el("button","btn block","答え合わせ"); chk.disabled=true;
     var clr=el("button","btn sec block","やり直す");
     function draw(){
       slot.innerHTML="";
-      picked.forEach(function(p,k){
-        var c=el("button","chip",esc(p.w)); c.onclick=function(){ if(done) return; picked.splice(k,1); draw(); };
-        slot.appendChild(c);
-      });
-      words.forEach(function(w){ w.el.classList.toggle("used", picked.indexOf(w)>=0); w.el.disabled=done||picked.indexOf(w)>=0; });
+      picked.forEach(function(p,k){ var c=el("button","chip",esc(p.w)); c.onclick=function(){ if(done) return; picked.splice(k,1); draw(); }; slot.appendChild(c); });
+      words.forEach(function(w){ w.el.classList.toggle("used",picked.indexOf(w)>=0); w.el.disabled=done||picked.indexOf(w)>=0; });
       chk.disabled=done||picked.length!==words.length;
     }
-    words.forEach(function(w){
-      var c=el("button","chip",esc(w.w)); w.el=c; c.setAttribute("data-word","1");
-      c.onclick=function(){ if(done||picked.indexOf(w)>=0) return; picked.push(w); draw(); };
-      pool.appendChild(c);
-    });
+    words.forEach(function(w){ var c=el("button","chip",esc(w.w)); w.el=c; c.setAttribute("data-word","1"); c.onclick=function(){ if(done||picked.indexOf(w)>=0) return; picked.push(w); draw(); }; pool.appendChild(c); });
     clr.onclick=function(){ if(done) return; picked=[]; draw(); };
-    chk.onclick=function(){
-      if(done) return;
-      var ans=picked.map(function(p){return p.w;}).join(" ");
-      var ok=(ans===q.a);
-      finish(ok, q.a+".");
-      draw();
-    };
-    card.appendChild(slot); card.appendChild(pool);
-    card.appendChild(chk); card.appendChild(clr);
-    draw();
+    chk.onclick=function(){ if(done) return; var ok=(picked.map(function(p){return p.w;}).join(" ")===q.a); finish(ok,q.a+endMark(q)); draw(); };
+    card.appendChild(slot); card.appendChild(pool); card.appendChild(chk); card.appendChild(clr); draw();
   }
   app.appendChild(card);
 }
 
 function showResult(){
-  var t=topicBy(S.id), n=t.questions.length;
-  if(S.score>best(S.id)){ prog[S.id]={best:S.score,total:n}; save(prog); }
-  clear();
-  app.appendChild(topBar(t.title+"の結果", null));
+  var n=S.items.length, t=S.mode==="topic"?topicBy(S.id):null;
+  if(t && n===t.questions.length && S.score>best(t.id)){ prog[t.id]={best:S.score,total:n}; sv(KEY,prog); }
+  clear(); setNav(null);
+  app.appendChild(bar((t?t.title:(S.mode==="mix"?"ミックステスト":"復習"))+"の結果",null));
   var card=el("div","card");
   card.appendChild(el("div","score",S.score+" / "+n));
-  var m=S.score===n?"全問正解！ すばらしい！":(S.score>=n*0.7?"よくできました！":(S.score>=n*0.4?"もう少し！ 解説を読み直してみよう。":"まずは解説をもう一度読んでみよう。"));
-  card.appendChild(el("div","msg",m));
+  card.appendChild(el("div","msg",S.score===n?"全問正解！ すばらしい！":(S.score>=n*0.7?"よくできました！":(S.score>=n*0.4?"もう少し！ 解説を読み直してみよう。":"まずは解説をもう一度読んでみよう。"))));
   var row=el("div","row");
-  var again=el("button","btn","もう一度"); again.setAttribute("data-act","again"); again.onclick=function(){ startPractice(S.id); };
+  var again=el("button","btn","もう一度"); again.setAttribute("data-act","again");
+  again.onclick=function(){ if(S.mode==="topic") startPractice(S.id,S.limit); else if(S.mode==="mix") startMix(); else startReview(); };
   var back=el("button","btn sec","もどる"); back.setAttribute("data-act","back"); back.onclick=showList;
-  row.appendChild(again); row.appendChild(back);
-  card.appendChild(row);
+  row.appendChild(again); row.appendChild(back); card.appendChild(row);
+  if(t){ var rd=el("button","btn txt block","解説を読み直す"); rd.onclick=function(){ showTopic(t.id); }; card.appendChild(rd); }
   app.appendChild(card);
+  if(S.wrong.length){
+    var w=el("div","card"); w.appendChild(el("h3",null,"まちがえた問題（"+S.wrong.length+"）"));
+    S.wrong.forEach(function(k){ var o=qOf(k); if(o) w.appendChild(el("div","wi","<small>"+o.t.title+"</small><br>"+esc(qText(o.q))+"<br>→ <b>"+esc(ansOf(o.q))+"</b>")); });
+    app.appendChild(w);
+  }
 }
 
+/* ===== 復習・成績 ===== */
+function showReview(){
+  clear(); setNav("review"); app.appendChild(bar("復習",null));
+  var list=wrong.filter(qOf), c=el("div","card");
+  if(!list.length){ c.appendChild(el("div","msg","まちがえた問題はありません "+I("celebration")+"<br>練習やミックステストで間違えた問題が、ここにたまります。")); app.appendChild(c); return; }
+  c.appendChild(el("div",null,"まちがえた問題が <b>"+list.length+"問</b> あります。正解すると一覧から消えます。"));
+  var go=el("button","btn block","復習をはじめる"); go.setAttribute("data-act","start"); go.onclick=startReview; c.appendChild(go); app.appendChild(c);
+  var l=el("div","card");
+  list.forEach(function(k){ var o=qOf(k); l.appendChild(el("div","wi","<small>"+o.t.title+"</small><br>"+esc(qText(o.q)))); });
+  app.appendChild(l);
+}
+function showStats(){
+  clear(); setNav("stats"); app.appendChild(bar("成績",null));
+  var c=el("div","card"); c.appendChild(el("h3",null,"単元ごとのベストスコア"));
+  TOPICS.forEach(function(t){ var n=t.questions.length,b=Math.min(best(t.id),n); c.appendChild(el("div","stat","<div class=\"l\"><span>"+t.title+"</span><span>"+b+" / "+n+"</span></div><div class=\"bar\"><i style=\"width:"+(b/n*100)+"%\"></i></div>")); });
+  app.appendChild(c);
+  var vc=el("div","card"); vc.appendChild(el("div",null,"よく出る不規則動詞（原形・過去形・過去分詞）を確認できます。")); vc.appendChild(vbtn("sec")); app.appendChild(vc);
+  var r=el("div","card"); r.appendChild(el("div",null,"記録（ベストスコアと復習リスト）を消します。"));
+  var rb=el("button","btn sec block","記録をリセット");
+  rb.onclick=function(){ if(confirm("記録をすべて消しますか？")){ prog={}; wrong=[]; sv(KEY,prog); sv(WK,wrong); showStats(); } };
+  r.appendChild(rb); app.appendChild(r);
+}
+
+applyTheme();
 window.__GRAMMAR__=TOPICS;
-// URL の ?topic=infinitive などで、そのトピックを直接開く（アプリのツールから使う）
 var want=null; try{ want=new URLSearchParams(location.search).get("topic"); }catch(e){}
 if(want && topicBy(want)) showTopic(want); else showList();
 })();
