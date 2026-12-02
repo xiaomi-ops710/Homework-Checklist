@@ -4135,8 +4135,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.8.2'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.8.2';
+const RELEASE_VER = '18.8.3'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.8.3';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -4388,7 +4388,7 @@ function mergeSetKeys(lSet, lT, rSet, rT) {
   return { set: out, t };
 }
 /* ====== 同期：項目ごとに「いつ変えたか」「いつ消したか」を残し、2台の変更を足し合わせる（どちらの端末の変更も消えない） ====== */
-const ENT_SKIP = new Set(['mt', 'set', 'setT', 'gone', 'alive', 'log', 'sessions', 'badges', 'soc', 'cleared', 'ent', 'enx']);   // 別の方法で合わせるもの（設定・記録・友達・削除の印）
+const ENT_SKIP = new Set(['mt', 'set', 'setT', 'gone', 'alive', 'log', 'sessions', 'badges', 'cleared', 'ent', 'enx']);   // 別の方法で合わせるもの（設定・記録・友達・削除の印）
 const ENT_KEEP_MS = 120 * 864e5;   // 消した記録は120日残す（古い端末が戻しても、消した項目は戻らないように）
 const CLOUD_MAX = 950000;          // Firestoreの1つの文書の上限（約1MB）より少し小さく
 let _entBase = null;               // 最後に合わせた時点の、項目ごとの中身（変えた項目を見つけるため）
@@ -5566,6 +5566,11 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.8.3', d: '2026/12/02 17:00', t: '同期ができなくなる問題を直す', n: [
+    '18.8.2で同期（クラウドへの保存）ができなくなることがあった問題を直しました',
+    '端末どうしで同じ内容を送り合って、いつまでも書き込みが続かないようにしました',
+    '友達の情報（ニックネームなど）は、新しく変えた方が、どの端末でも同じように残るようにしました',
+  ] },
   { v: '18.8.2', d: '2026/12/02 16:00', t: '同期・XP・英語テトリスを直す', n: [
     '複数の端末で同じアカウントを使っても、片方の端末のデータが消えないように、両方の変更を足し合わせるようにしました',
     '一部の人で、課題の完了や魚の売却でXPが増えない問題を直しました。買い物の残高も、端末どうしで同じになります',
@@ -8482,7 +8487,13 @@ function syncSnap() {
   } catch (e) { }
 }
 async function cloudPushNow(force) {
-  if (!CLOUD.user || !CLOUD.fb || CLOUD.hold) return; CLOUD.dirty = false; const { fs, db } = CLOUD.fb;
+  if (!CLOUD.user || !CLOUD.fb || CLOUD.hold) return; const { fs, db } = CLOUD.fb;
+  const nowT = Date.now(); CLOUD.wlog = (CLOUD.wlog || []).filter(t => nowT - t < 60000);
+  if (CLOUD.wlog.length >= 30) {   // 書き込みが多すぎるときは、いったん止める（クラウドの上限を使い切らないため）
+    CLOUD.status = 'error'; CLOUD.err = '同期を一時的に止めています（書き込みが多すぎます。5分ほどで自動で再開します）'; CLOUD.dirty = true;
+    clearTimeout(CLOUD.retry); CLOUD.retry = setTimeout(() => { CLOUD.wlog = []; cloudPush(); }, 5 * 60000); cloudRefresh(); return;
+  }
+  CLOUD.wlog.push(nowT); CLOUD.dirty = false;
   CLOUD.status = 'sync'; cloudPaintSync();
   try {
     if (!S.mt) { _noSync = true; S.mt = Date.now(); save(); _noSync = false; }
@@ -14959,6 +14970,10 @@ function unionBadges(a, b) { const A = a || {}, B = b || {}, o = {}; for (const 
 function applyUnion(rem, preferRem) {
   const R = rem || {};
   entStamp(S);                                   // まだ送っていない変更にも、変えた時刻を付けておく
+  const socLocal = socOf(S), socRemote = R.soc;
+  const socMax = x => { const e = x && x.ent && x.ent.soc; return e ? Math.max(0, ...Object.values(e).map(v => +v || 0)) : 0; };
+  // 友達の情報は、新しく変えた方を優先する（どちらの端末でも同じ方を選ぶので、行ったり来たりしない）
+  const socPreferB = !!socRemote && (socMax(R) > socMax(S) || (socMax(R) === socMax(S) && canonJ(socRemote) > canonJ(socLocal || {})));
   setStamp(); { const mg = mergeSetKeys(S.set, S.setT, R.set, R.setT); S.set = Object.assign({}, DEF_SET, mg.set); S.setT = mg.t; setApplied(); }
   const eg = entMerge(S, R);
   for (const k of Object.keys(eg.out)) { if (eg.out[k] === undefined) delete S[k]; else S[k] = eg.out[k]; }
@@ -14966,8 +14981,7 @@ function applyUnion(rem, preferRem) {
   const m = unionDW(S, R, preferRem); S.gone = m.gone; S.alive = m.alive;
   if (!S.cleared && !R.cleared) { S.log = unionLog(S.log, R.log); S.sessions = unionSessions(S.sessions, R.sessions); S.badges = unionBadges(S.badges, R.badges); }
   const fb = JSON.stringify((S.soc && S.soc.friends) || []);
-  const bs = socOf(S), rs = R.soc;
-  if (bs || rs) S.soc = socUnion(bs, rs, preferRem);
+  if (socLocal || socRemote) S.soc = socUnion(socLocal, socRemote, socPreferB);
   ensureDecks(S);
   _entBase = entSnapshot(S);
   if (JSON.stringify((S.soc && S.soc.friends) || []) !== fb && CLOUD.user) setTimeout(() => { if (CLOUD.user) frChanged(); }, 0);
