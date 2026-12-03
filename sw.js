@@ -1,6 +1,6 @@
 // バージョン番号：index.html の STABLE_VER / BETA_VER と同じ値にする（ベータ版は /beta/ の中で、BETA_VER を使う）
-const STABLE_VER = '18.8.9';
-const BETA_VER = '18.8.9';
+const STABLE_VER = '18.9.0';
+const BETA_VER = '18.9.0';
 const APP_VERSION = self.location.pathname.includes('/beta/') ? BETA_VER : STABLE_VER;
 // ベータ版（beta/ の中）と正式版（いちばん上）は、別々のキャッシュを使う（互いに消し合わないように）
 const BETA = self.location.pathname.includes('/beta/');
@@ -9,8 +9,8 @@ const V = PFX + APP_VERSION;
 // フォント用のキャッシュは、バージョンが変わっても消さない（更新のあと最初に開くときも、すぐに表示できるように）
 const FC = 'kosa-fonts';
 const CORE = ['./', 'index.html', 'firebase-config.js'];
-const EXTRA = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'kanji-db.js', 'games/invader.html', 'games/merge.html', 'games/tetris.html', 'assets/volcano-bg.jpg', 'assets/lava-tile.jpg'];
-const FONT = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
+const EXTRA = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'kanji-db.js', 'games/invader.html', 'games/merge.html', 'games/tetris.html', 'games/rekida.html', 'games/grammar.html', 'assets/volcano-bg.jpg', 'assets/lava-tile.jpg'];
+const FONT = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com', 'cdnjs.cloudflare.com'];
 // 取り込むときは、ブラウザのキャッシュ（GitHub Pages は10分間キャッシュさせる）を使わず、必ずサーバーから取る。
 // そうしないと、新しいバージョンのキャッシュに「古い index.html」が入ってしまい、更新しても反映されない。
 const FRESH = { cache: 'no-cache' };
@@ -91,16 +91,22 @@ self.addEventListener('install', e => {
   e.waitUntil((async () => {
     try {
       const c = await caches.open(V);
-      // 欠けると動かないファイル（画面の本体・設定）は、取り直しをしながら、必ず取る
-      const core = (async () => {
-        const h = await fetchTry('index.html', 3, 30000); tick();
-        await putSafe(c, 'index.html', h); await putSafe(c, './', h);
+      // 欠けると動かないファイル（画面の本体・設定）は、帯域を奪われないよう先に取り始める
+      const h = await fetchTry('index.html', 3, 30000); tick();
+      await putSafe(c, 'index.html', h); await putSafe(c, './', h);
+      const coreCfg = (async () => {
         const f = await fetchTry('firebase-config.js', 3, 30000); tick();
         await putSafe(c, 'firebase-config.js', f);
       })();
-      // あとからでもよいファイルは、取れなくても更新は止めない（理由だけ記録する）
-      const extra = Promise.all(EXTRA.map(u => fetchTry(u, 2, 20000).then(f => putSafe(c, u, f)).catch(x => logAdd(`任意のファイル ${u} は取れませんでした（${errText(x)}）`)).then(tick)));
-      await Promise.all([core, extra]);
+      // あとからでもよいファイルは、同時接続を3本に絞って安定取得（取れなくても更新は止めない）
+      const q = EXTRA.slice();
+      const extra = Promise.all(Array.from({ length: 3 }, async () => {
+        while (q.length) {
+          const u = q.shift();
+          await fetchTry(u, 2, 20000).then(f => putSafe(c, u, f)).catch(x => logAdd(`任意のファイル ${u} は取れませんでした（${errText(x)}）`)).then(tick);
+        }
+      }));
+      await Promise.all([coreCfg, extra]);
       await keepFonts();
       logAdd(`取り込みが終わりました（${Math.round((Date.now() - t0) / 1000)}秒）`);
       report(true);
@@ -134,14 +140,14 @@ self.addEventListener('fetch', e => {
   if (FONT.includes(u.hostname)) {
     e.respondWith(caches.open(FC).then(c => c.match(r).then(h => h || fetch(r).then(res => { if (res && (res.ok || res.type === 'opaque')) c.put(r, res.clone()); return res; }))));
   } else if (u.origin === location.origin) {
-    // 保存してある版を、すぐに返す（通信を待たない）。新しい版の確認は、起動が落ちついたあと（数秒後）に、裏で行う
+    // 保存してある現在版（V）をすぐに返す（古い版のキャッシュを誤って返さないよう V を指定）
     const nav = r.mode === 'navigate', cfg = u.pathname.endsWith('firebase-config.js');
     const fresh = () => fetch(nav ? r.url : r, FRESH).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; });
-    e.respondWith(caches.match(r, { ignoreSearch: true }).then(h => {
-      // 保存してある版をそのまま返す。画面の本体（index.html）は、新しい版のサービスワーカーが入るときに取り直すので、開くたびに2.6MBを取り直さない
+    e.respondWith(caches.open(V).then(c => c.match(r, { ignoreSearch: true })).then(h => {
+      // 保存してある版をそのまま返す。画面の本体（index.html）は、新しい版のサービスワーカーが入るときに取り直すので、開くたびに2.5MBを取り直さない
       if (h) { if (cfg) e.waitUntil(new Promise(ok => setTimeout(ok, 6000)).then(() => fresh().catch(() => { }))); return nav ? clean(h) : h; }
       const net = fresh().then(res => nav ? clean(res) : res);
-      return (nav ? limit(net, 8000) : cfg ? limit(net, 4000) : net).catch(() => nav ? caches.match('index.html').then(x => x && clean(x)) : undefined);
+      return (nav ? limit(net, 8000) : cfg ? limit(net, 4000) : net).catch(() => nav ? caches.open(V).then(c => c.match('index.html')).then(x => x || caches.match('index.html')).then(x => x && clean(x)) : undefined);
     }));
   }
 });

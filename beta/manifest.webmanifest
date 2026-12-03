@@ -3,10 +3,13 @@
   "short_name": "課題管理β",
   "description": "考査の課題の進み具合を一覧で確認",
   "lang": "ja",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
+  "categories": ["education", "productivity"],
   "background_color": "#f6f8ff",
   "theme_color": "#f6f8ff",
   "icons": [

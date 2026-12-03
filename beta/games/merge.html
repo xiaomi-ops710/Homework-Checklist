@@ -2,14 +2,15 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>中2理科 元素マージ - Chemical Merge Puzzle</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Rounded Game Typography + Material Symbols Rounded -->
+  <!-- Google Fonts: Rounded Game Typography + Material Symbols Rounded (non-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@700;800&family=M+PLUS+Rounded+1c:wght@700;800;900&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600..700,1,0&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@700;800&family=M+PLUS+Rounded+1c:wght@700;800;900&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600..700,1,0&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@700;800&family=M+PLUS+Rounded+1c:wght@700;800;900&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,600..700,1,0&display=swap" rel="stylesheet"></noscript>
   <!-- Matter.js 0.19.0 CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 
@@ -233,10 +234,23 @@
       100% { transform: translate(-50%, -50%) scale(1.0); }
     }
 
-    /* 中央プレイキャンバスラッパー（上下左右の見切れを防止） */
+    /* メインステージ枠（100dvh対応＋下部バーと安全領域を確保） */
+    .stage-shell {
+      height: calc(100vh - var(--foot-h, 52px));
+      height: calc(100dvh - var(--foot-h, 52px));
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    @media (max-width: 1023px) {
+      .stage-shell {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 50px);
+      }
+    }
+
+    /* 中央プレイキャンバスラッパー（比率500:640を厳密保持し上下左右の見切れを防止） */
     .stage-center-wrap {
-      height: min(calc(100vh - 58px), 740px);
-      max-width: 100%;
+      width: min(100%, calc((100dvh - var(--foot-h, 52px) - env(safe-area-inset-top, 0px) - 10px) * 500 / 640), 578px);
+      height: auto;
+      max-height: 100%;
       aspect-ratio: 500 / 640;
       position: relative;
       display: flex;
@@ -246,8 +260,9 @@
 
     @media (max-width: 1023px) {
       .stage-center-wrap {
-        height: calc(100vh - 128px);
-        max-width: 96vw;
+        width: min(96vw, calc((100dvh - var(--foot-h, 88px) - var(--mob-top-h, 108px) - 8px) * 500 / 640));
+        height: auto;
+        max-height: 100%;
       }
     }
 
@@ -262,8 +277,8 @@
     #gameCanvas.gas-shake{animation:gasShakeKf .85s ease-out}
     @keyframes gasShakeKf{0%{transform:translate(0,0) rotate(0)}10%{transform:translate(-8px,3px) rotate(-.7deg)}20%{transform:translate(9px,-4px) rotate(.8deg)}30%{transform:translate(-10px,-2px) rotate(-.6deg)}40%{transform:translate(8px,4px) rotate(.6deg)}55%{transform:translate(-6px,2px)}70%{transform:translate(4px,-2px)}85%{transform:translate(-2px,1px)}100%{transform:translate(0,0)}}
     /* 元素マージの下部バー（小さめ・押しやすく） */
-    .mf-foot { padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); }
-    .mf-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; }
+    .mf-foot { padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
+    .mf-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; }
     .mf-group { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
     .mf-btn { min-height: 40px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; font-size: 15px; font-weight: 900; line-height: 1; white-space: nowrap; color: #2b1607; background: #ffffff; border: 2px solid rgba(92, 55, 17, 0.28); box-shadow: 0 3px 0 rgba(92, 55, 17, 0.22); cursor: pointer; }
     .mf-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(92, 55, 17, 0.22); }
@@ -282,34 +297,56 @@
     .mf-sub { display: none; }
     @media (min-width: 1280px) { .mf-sub { display: inline; } }
     @media (max-width: 767px) {
-      .mf-btn { min-height: 38px; padding: 0 8px; font-size: 13px; gap: 4px; }
-      .mf-btn .material-symbols-rounded { font-size: 19px; }
-      .mf-ep { min-height: 38px; padding: 0 8px; font-size: 13px; }
-      .mf-ep .material-symbols-rounded { font-size: 19px; }
-      .mf-skill .mf-cost { font-size: 11px; }
+      .mf-foot { padding: 4px 6px calc(5px + env(safe-area-inset-bottom, 0px)); }
+      .mf-row { gap: 4px 6px; }
+      .mf-group { gap: 4px; }
+      .mf-btn { min-height: 34px; padding: 0 7px; font-size: 12px; gap: 3px; box-shadow: 0 2px 0 rgba(92, 55, 17, 0.22); }
+      .mf-btn .material-symbols-rounded { font-size: 17px; }
+      .mf-ep { min-height: 34px; padding: 0 7px; font-size: 12px; gap: 3px; }
+      .mf-ep .material-symbols-rounded { font-size: 17px; }
+      .mf-ep #epValueText { font-size: 14px; }
+      .mf-skill .mf-cost { font-size: 10px; padding: 1px 4px; }
       .mf-lbl, .mf-viz { display: none; }
     }
+    @media (max-width: 430px) {
+      .mf-foot { padding: 4px 4px calc(5px + env(safe-area-inset-bottom, 0px)); }
+      .mf-row { gap: 4px; }
+      .mf-group { gap: 3px; }
+      .mf-btn { min-height: 33px; padding: 0 5px; font-size: 11px; gap: 2px; }
+      .mf-btn .material-symbols-rounded { font-size: 15px; }
+      .mf-ep { min-height: 33px; padding: 0 6px; font-size: 11px; gap: 2px; }
+      .mf-ep .material-symbols-rounded { font-size: 15px; }
+      .mf-ep #epValueText { font-size: 12px; }
+      .mf-skill .mf-cost { font-size: 9.5px; padding: 1px 3px; }
+    }
 
-    /* 左上：ホーム・設定 */
-    #gameTopLeft { position: fixed; top: 64px; left: 10px; z-index: 60; display: flex; gap: 8px; }
-    #gameTopRight { position: fixed; top: 64px; right: 10px; z-index: 60; display: flex; gap: 8px; }
-    .gt-btn.gt-title { width: auto; flex: none; white-space: nowrap; padding: 0 22px; gap: 8px; font-size: 16px; font-weight: 900; color: #fff; background: #0284c7; border-color: #075985; box-shadow: 0 3px 0 #075985; }
+    /* 左上：ホーム・設定（安全領域に合わせて配置し、スコア/ネクスト表示と重ならないようにする） */
+    #gameTopLeft { position: fixed; top: max(10px, calc(env(safe-area-inset-top, 0px) + 6px)); left: max(10px, env(safe-area-inset-left, 0px)); z-index: 60; display: flex; gap: 8px; }
+    #gameTopRight { position: fixed; top: max(10px, calc(env(safe-area-inset-top, 0px) + 6px)); right: max(10px, env(safe-area-inset-right, 0px)); z-index: 60; display: flex; gap: 8px; }
+    .gt-btn.gt-title { width: auto; flex: none; white-space: nowrap; padding: 0 18px; gap: 6px; font-size: 15px; font-weight: 900; color: #fff; background: #0284c7; border-color: #075985; box-shadow: 0 3px 0 #075985; }
     .gt-title .material-symbols-rounded { color: #fff; }
-    .gt-btn { width: 44px; height: 44px; border-radius: 999px; border: 2px solid rgba(92, 55, 17, 0.3); background: rgba(255, 255, 255, 0.94); color: #5c3d1e; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 rgba(92, 55, 17, 0.22); cursor: pointer; }
-    .gt-btn .material-symbols-rounded { font-size: 24px; }
-    #settingsPanel { position: fixed; top: 116px; right: 10px; z-index: 70; width: 270px; padding: 12px; border-radius: 18px; background: #fffaf0; border: 2px solid rgba(92, 55, 17, 0.25); box-shadow: 0 12px 28px rgba(92, 55, 17, 0.25); display: flex; flex-direction: column; gap: 8px; }
+    .gt-btn { width: 42px; height: 42px; border-radius: 999px; border: 2px solid rgba(92, 55, 17, 0.3); background: rgba(255, 255, 255, 0.94); color: #5c3d1e; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 rgba(92, 55, 17, 0.22); cursor: pointer; }
+    .gt-btn .material-symbols-rounded { font-size: 22px; }
+    @media (max-width: 639px) {
+      #gameTopLeft, #gameTopRight { gap: 6px; }
+      .gt-btn { width: 38px; height: 38px; }
+      .gt-btn .material-symbols-rounded { font-size: 20px; }
+      .gt-btn.gt-title { padding: 0 13px; font-size: 13px; gap: 5px; }
+    }
+    #settingsPanel { position: fixed; top: max(58px, calc(env(safe-area-inset-top, 0px) + 54px)); right: max(10px, env(safe-area-inset-right, 0px)); z-index: 70; width: 270px; padding: 12px; border-radius: 18px; background: #fffaf0; border: 2px solid rgba(92, 55, 17, 0.25); box-shadow: 0 12px 28px rgba(92, 55, 17, 0.25); display: flex; flex-direction: column; gap: 8px; }
     #settingsPanel[hidden] { display: none; }
     #settingsPanel .sp-title { font-weight: 900; color: #5c3d1e; font-size: 15px; padding: 0 2px; }
     #settingsPanel .sp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 4px; font-weight: 900; color: #3b2108; font-size: 15px; background: none; border: 0; cursor: pointer; }
     #settingsPanel .sp-val { min-width: 96px; height: 36px; padding: 0 12px; border-radius: 999px; border: 2px solid rgba(92, 55, 17, 0.28); background: #fff; font-weight: 900; font-size: 14px; color: #3b2108; display: inline-flex; align-items: center; justify-content: center; }
     #settingsPanel .sp-wide { margin-top: 4px; height: 44px; border-radius: 14px; border: 0; background: #0284c7; color: #fff; font-weight: 900; font-size: 15px; box-shadow: 0 3px 0 #075985; cursor: pointer; }
-    #gameToast { position: fixed; top: 64px; height: 44px; box-sizing: border-box; display: flex; align-items: center; left: 50%; transform: translateX(-50%); z-index: 55; pointer-events: none; padding: 0 18px; border-radius: 999px; background: rgba(59, 33, 8, 0.8); color: #fff7ed; font-weight: 900; font-size: 14px; white-space: nowrap; opacity: 0; transition: opacity 0.25s ease; }
+    #gameToast { position: fixed; top: max(10px, calc(env(safe-area-inset-top, 0px) + 6px)); height: 42px; box-sizing: border-box; display: flex; align-items: center; left: 50%; transform: translateX(-50%); z-index: 65; pointer-events: none; padding: 0 16px; border-radius: 999px; background: rgba(59, 33, 8, 0.85); color: #fff7ed; font-weight: 900; font-size: 13px; white-space: nowrap; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity 0.25s ease; }
     #gameToast.show { opacity: 1; }
     /* タイトル画面の左上の戻るボタン（ゲーム画面の左上と同じ位置） */
-    .tt-back { position: fixed; top: 64px; left: 10px; z-index: 5; }
+    .tt-back { position: fixed; top: max(10px, calc(env(safe-area-inset-top, 0px) + 6px)); left: max(10px, env(safe-area-inset-left, 0px)); z-index: 5; }
+    html.tab-hidden *, html.tab-hidden *::before, html.tab-hidden *::after { animation-play-state: paused !important; }
     /* 遊び方のヘルプ（イラストつき） */
     #helpOv { position: fixed; inset: 0; z-index: 9600; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(40, 20, 0, 0.55); }
-    .hp-card { width: 100%; max-width: 560px; max-height: 88vh; display: flex; flex-direction: column; border-radius: 22px; background: #fff7e6; color: #451a03; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3); font-family: sans-serif; overflow: hidden; }
+    .hp-card { width: 100%; max-width: 560px; max-height: 88vh; max-height: 88dvh; display: flex; flex-direction: column; border-radius: 22px; background: #fff7e6; color: #451a03; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3); font-family: sans-serif; overflow: hidden; }
     .hp-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 8px 20px; font-size: 19px; font-weight: 900; }
     .hp-body { overflow-y: auto; padding: 0 18px 22px; display: grid; gap: 16px; }
     .hp-sec h3 { margin: 0 0 6px; font-size: 16px; font-weight: 900; color: #92400e; }
@@ -347,39 +384,39 @@
 
   <!-- ================= 2. メインゲームステージ（左・中央・右 3カラム構成） ================= -->
   <!-- 下部バーの高さ分だけ、盤面を短くする（下の玉が隠れないように） -->
-  <div class="relative z-10 w-full max-w-[1360px] mx-auto px-2 sm:px-6 pt-1 pb-1 flex flex-col lg:flex-row items-center justify-between gap-1 lg:gap-4" style="height:calc(100vh - var(--foot-h, 44px))">
+  <div class="stage-shell relative z-10 w-full max-w-[1360px] mx-auto px-2 sm:px-6 pb-1 flex flex-col lg:flex-row items-center justify-between gap-1 lg:gap-4">
 
     <!-- ======== モバイル・iPad縦画面用 コンパクト上部バー (lg未満で表示) ======== -->
-    <div class="w-full flex lg:hidden items-center justify-between px-2 py-1 gap-2 shrink-0">
-      <div class="glass-orb px-4 py-1.5 rounded-full flex items-center gap-3">
+    <div id="mobileHudBar" class="w-full flex lg:hidden items-center justify-between px-1 py-0.5 gap-2 shrink-0">
+      <div class="glass-orb px-3.5 py-1 rounded-full flex items-center gap-2.5">
         <div>
           <div class="text-[10px] font-black text-amber-900">スコア</div>
           <div id="mobileScoreDisplay" class="game-score-num text-xl leading-none">0</div>
         </div>
-        <div class="border-l border-amber-900/20 pl-2.5">
+        <div class="border-l border-amber-900/20 pl-2">
           <div class="text-[9px] font-bold text-amber-900/80">BEST</div>
           <div id="mobileBestDisplay" class="font-bold text-xs text-amber-950">0</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-1 text-xs font-black text-amber-950 bg-white/80 px-3 py-1 rounded-full border border-amber-800/20 shadow-sm">
+      <div class="hidden sm:flex items-center gap-1 text-xs font-black text-amber-950 bg-white/80 px-3 py-1 rounded-full border border-amber-800/20 shadow-sm whitespace-nowrap">
         <span class="material-symbols-rounded text-amber-600 text-base">science</span>
         <span>中2理科 元素マージ</span>
       </div>
 
       <div class="flex items-center gap-1.5">
-        <div class="glass-orb px-3 py-1 rounded-full flex items-center gap-1.5">
+        <div class="glass-orb px-2.5 py-1 rounded-full flex items-center gap-1.5">
           <span class="text-[10px] font-black text-amber-900">NEXT</span>
           <canvas id="mobileNextCanvas" width="36" height="36" class="w-8 h-8"></canvas>
         </div>
-        <button id="mobileEncyclopediaBtn" type="button" class="jelly-btn w-9 h-9 rounded-full cream-card flex items-center justify-center text-amber-900 shadow">
+        <button id="mobileEncyclopediaBtn" type="button" class="jelly-btn w-9 h-9 rounded-full cream-card flex items-center justify-center text-amber-900 shadow" aria-label="理科図鑑を開く">
           <span class="material-symbols-rounded text-lg">menu_book</span>
         </button>
       </div>
     </div>
 
     <!-- ======== 左カラム（PC / iPad横画面）：「スコア」オーブ ＆ 「スコアランキング」 ======== -->
-    <aside class="hidden lg:flex flex-col items-center justify-between h-full max-h-[650px] w-[265px] xl:w-[290px] py-2 shrink-0">
+    <aside class="hidden lg:flex flex-col items-center justify-between h-full max-h-[700px] w-[256px] xl:w-[290px] pt-14 pb-2 shrink-0">
       
       <!-- 左上：スイカゲーム風「スコア」シャボン玉オーブ -->
       <div class="side-ui-panel side-ui-top flex flex-col items-center">
@@ -497,7 +534,7 @@
     </main>
 
     <!-- ======== 右カラム（PC / iPad横画面）：「ネクスト」オーブ ＆ 「シンカの輪」 ======== -->
-    <aside class="hidden lg:flex flex-col items-center justify-between h-full max-h-[650px] w-[265px] xl:w-[290px] py-2 shrink-0">
+    <aside class="hidden lg:flex flex-col items-center justify-between h-full max-h-[700px] w-[256px] xl:w-[290px] pt-14 pb-2 shrink-0">
       
       <!-- 右上：スイカゲーム風「ネクスト」シャボン玉オーブ -->
       <div class="side-ui-panel side-ui-top flex flex-col items-center">
@@ -637,8 +674,8 @@
   </footer>
 
   <!-- ================= 4. 中2理科ラボ図鑑・解説モーダル ================= -->
-  <div id="encyclopediaModal" class="fixed inset-0 z-50 bg-black/45 hidden items-center justify-center p-4">
-    <div class="cream-card max-w-lg w-full p-5 sm:p-6 border-4 border-white shadow-2xl relative">
+  <div id="encyclopediaModal" class="fixed inset-0 z-[80] bg-black/45 hidden items-center justify-center p-3 sm:p-4">
+    <div class="cream-card max-w-lg w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 border-4 border-white shadow-2xl relative">
       <div class="flex items-center justify-between border-b-2 border-amber-900/15 pb-3 mb-4">
         <div class="flex items-center gap-2">
           <span class="material-symbols-rounded text-amber-600 text-3xl">science</span>
@@ -647,32 +684,32 @@
             <h2 class="game-heading-sm text-xl sm:text-2xl">中2理科 元素・化学式図鑑</h2>
           </div>
         </div>
-        <button id="closeEncyclopediaBtn" type="button" class="jelly-btn w-9 h-9 rounded-full bg-amber-900/15 hover:bg-amber-900/25 text-amber-950 flex items-center justify-center">
+        <button id="closeEncyclopediaBtn" type="button" class="jelly-btn w-9 h-9 rounded-full bg-amber-900/15 hover:bg-amber-900/25 text-amber-950 flex items-center justify-center shrink-0">
           <span class="material-symbols-rounded text-xl">close</span>
         </button>
       </div>
 
       <!-- 選択中の元素詳細カード -->
-      <div class="bg-white/90 border-2 border-amber-900/15 rounded-2xl p-4 mb-4 flex items-center gap-4 shadow-inner">
-        <canvas id="modalElementCanvas" width="88" height="88" class="w-20 h-20 shrink-0"></canvas>
+      <div class="bg-white/90 border-2 border-amber-900/15 rounded-2xl p-3.5 sm:p-4 mb-4 flex items-center gap-3.5 sm:gap-4 shadow-inner">
+        <canvas id="modalElementCanvas" width="88" height="88" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0"></canvas>
         <div class="flex-1 min-w-0">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center flex-wrap gap-1.5">
             <span id="modalElementLevel" class="px-2 py-0.5 rounded-full bg-amber-500 text-white font-mono font-black text-xs">Lv.1</span>
             <span id="modalElementCategory" class="px-2 py-0.5 rounded-full bg-amber-900/10 text-amber-900 font-bold text-xs">気体・非金属元素</span>
           </div>
-          <h3 id="modalElementTitle" class="text-xl font-black text-amber-950 mt-1">H（水素）</h3>
+          <h3 id="modalElementTitle" class="text-lg sm:text-xl font-black text-amber-950 mt-1">H（水素）</h3>
           <p id="modalElementDesc" class="text-xs sm:text-sm font-bold text-amber-900/90 mt-1 leading-relaxed">
             宇宙で最も多く存在する、最も軽い気体。マッチの火を近づけると音を立てて燃え、酸素と結びついて水（H₂O）ができる。
           </p>
         </div>
       </div>
 
-      <!-- 全11段階ミニセレクター -->
+      <!-- 全19段階ミニセレクター -->
       <div class="text-xs font-black text-amber-900 mb-2 flex items-center gap-1">
         <span class="material-symbols-rounded text-sm">touch_app</span>
         <span>アイコンをタップして解説を切り替え</span>
       </div>
-      <div id="modalElementGrid" class="grid grid-cols-6 sm:grid-cols-11 gap-1.5 mb-4">
+      <div id="modalElementGrid" class="grid grid-cols-5 sm:grid-cols-7 gap-1.5 mb-4">
         <!-- JSで生成 -->
       </div>
 
@@ -680,15 +717,15 @@
       <div class="bg-amber-200/65 border border-amber-500/40 rounded-xl p-3 text-xs font-bold text-amber-950 flex items-start gap-2">
         <span class="material-symbols-rounded text-amber-700 text-lg shrink-0 mt-0.5">lightbulb</span>
         <div>
-          <strong>中2理科・熱分解ボーナス：</strong> 最大レベルの <strong>NaHCO₃（炭酸水素ナトリウム）同士を合体</strong>させると、化学反応式 <code class="bg-white/80 px-1.5 py-0.5 rounded font-mono">2NaHCO₃ → Na₂CO₃ + H₂O + CO₂</code> の熱分解ボーナス（+3,000点）が発生してスッキリ消滅します！
+          <strong>中2理科・熱分解ボーナス：</strong> 基本チェーン最大の <strong>NaHCO₃（炭酸水素ナトリウム）同士を合体</strong>させると、化学反応式 <code class="bg-white/80 px-1.5 py-0.5 rounded font-mono">2NaHCO₃ → Na₂CO₃ + H₂O + CO₂</code> の熱分解ボーナス（+3,000点）が発生してスッキリ消滅します！
         </div>
       </div>
     </div>
   </div>
 
   <!-- ================= 5. ゲームオーバーモーダル ================= -->
-  <div id="gameOverModal" class="fixed inset-0 z-50 bg-black/55 hidden items-center justify-center p-4">
-    <div class="cream-card max-w-md w-full p-6 sm:p-7 border-4 border-white text-center shadow-2xl">
+  <div id="gameOverModal" class="fixed inset-0 z-[80] bg-black/55 hidden items-center justify-center p-3 sm:p-4">
+    <div class="cream-card max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-7 border-4 border-white text-center shadow-2xl">
       <div class="inline-block px-4 py-1 rounded-full bg-rose-500 text-white text-xs font-black tracking-wider shadow">
         EXPERIMENT FINISHED
       </div>
@@ -1618,8 +1655,8 @@
           this.sfxBus = this.ctx.createGain();
           this.sfxBus.gain.value = this.sfxEnabled ? 0.82 : 0.0;
 
-          // 温かい木製ルームリバーブ（1.0秒）
-          const reverb = this.createLightReverb(1.0, 3.6);
+          // 温かい木製ルームリバーブ（0.55秒・省電力）
+          const reverb = this.createLightReverb(0.55, 3.2);
           const reverbSend = this.ctx.createGain();
           reverbSend.gain.value = 0.24;
 
@@ -2774,15 +2811,26 @@
         this.scheduleLayers(track, bar, beatStep, time, stepDur, chord, bassPair, dyn);
       }
 
+      stopBgmLoop() {
+        this.isPlayingBgm = false;
+        if (this.schedulerTimer) {
+          clearTimeout(this.schedulerTimer);
+          this.schedulerTimer = null;
+        }
+      }
+
       startBgmLoop() {
-        if (!this.ctx || this.isPlayingBgm) return;
+        if (!this.ctx || !this.bgmEnabled || this.isPlayingBgm || document.hidden) return;
         this.isPlayingBgm = true;
         this.nextStepTime = this.ctx.currentTime + 0.05;
 
         const lookahead = () => {
-          if (!this.isPlayingBgm) return;
+          if (!this.isPlayingBgm || !this.bgmEnabled || document.hidden) {
+            this.stopBgmLoop();
+            return;
+          }
           const track = BGM_TRACKS[this.trackIndex];
-          if (track.file) { this.nextStepTime = this.ctx.currentTime + 0.05; this.schedulerTimer = setTimeout(lookahead, 200); return; }
+          if (track.file) { this.nextStepTime = this.ctx.currentTime + 0.05; this.schedulerTimer = setTimeout(lookahead, 250); return; }
           const stepDur = 60 / track.tempo / 4;
           const totalSteps = track.chords.length * 16;
           while (this.nextStepTime < this.ctx.currentTime + 0.12) {
@@ -2795,12 +2843,27 @@
         lookahead();
       }
 
+      pauseForHidden() {
+        this.stopBgmLoop();
+        BGM_TRACKS.forEach((t) => { if (t.el && !t.el.paused) t.el.pause(); });
+        if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => { });
+      }
+
+      resumeFromHidden() {
+        if (!this.ctx) return;
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => { });
+        this.syncFileTrack();
+        if (this.bgmEnabled && !this.isPlayingBgm) this.startBgmLoop();
+      }
+
       toggleBgm() {
         this.init();
         this.bgmEnabled = !this.bgmEnabled;
         this.applyBgmLevel();
-        if (this.bgmEnabled && !this.isPlayingBgm) {
-          this.startBgmLoop();
+        if (this.bgmEnabled) {
+          if (!this.isPlayingBgm) this.startBgmLoop();
+        } else {
+          this.stopBgmLoop();
         }
         return this.bgmEnabled;
       }
@@ -2895,7 +2958,11 @@
         this.init();
         this.bgmEnabled = !!on;
         this.applyBgmLevel();
-        if (this.bgmEnabled && !this.isPlayingBgm) this.startBgmLoop();
+        if (this.bgmEnabled) {
+          if (!this.isPlayingBgm) this.startBgmLoop();
+        } else {
+          this.stopBgmLoop();
+        }
         return this.bgmEnabled;
       }
 
@@ -3007,7 +3074,7 @@
       const L = 56 + inset, R = 444 - inset;
       if (L === BOX_LEFT && R === BOX_RIGHT) return;
       BOX_LEFT = L; BOX_RIGHT = R;
-      buildAllSprites();
+      buildBoxSprites();
     }
     const BOX_TOP_FRONT = 136;
     const BOX_BOTTOM = 612;
@@ -3139,53 +3206,64 @@
     let bgMolecules = [];
 
     /**
-     * スプライトキャッシュ構築（初期化時＆顔切替時のみ実行されるためフレーム中は超高速）
+     * スプライトキャッシュ構築（必要な分だけ遅延生成＋分割キャッシュで起動＆切替を超高速化）
      */
-    function buildAllSprites() {
-      const spriteDpr = 2;
-      sphereSpriteCache.clear();
+    const SPRITE_DPR = 2;
+    function ensureSphereSprite(el, withFace) {
+      const key = `${el.level}_${withFace}`;
+      let cached = sphereSpriteCache.get(key);
+      if (cached) return cached;
+      const pad = 6;
+      const size = (el.radius + pad) * 2;
+      const off = document.createElement('canvas');
+      off.width = size * SPRITE_DPR;
+      off.height = size * SPRITE_DPR;
+      const octx = off.getContext('2d');
+      octx.scale(SPRITE_DPR, SPRITE_DPR);
+      renderSphereToCache(octx, size / 2, size / 2, el.radius, el, withFace);
+      cached = { canvas: off, size };
+      sphereSpriteCache.set(key, cached);
+      return cached;
+    }
 
-      ELEMENTS.forEach((el) => {
-        [true, false].forEach((withFace) => {
-          const pad = 6;
-          const size = (el.radius + pad) * 2;
-          const off = document.createElement('canvas');
-          off.width = size * spriteDpr;
-          off.height = size * spriteDpr;
-          const octx = off.getContext('2d');
-          octx.scale(spriteDpr, spriteDpr);
+    function buildElementSprites(withFace = showKawaiiFaces, forceClear = false) {
+      if (forceClear) sphereSpriteCache.clear();
+      ELEMENTS.forEach((el) => ensureSphereSprite(el, withFace));
+    }
 
-          renderSphereToCache(octx, size / 2, size / 2, el.radius, el, withFace);
-          sphereSpriteCache.set(`${el.level}_${withFace}`, { canvas: off, size });
-        });
-      });
-
-      // 3Dガラスボックス背面・前面キャッシュ
+    function buildBoxSprites() {
       boxBackSprite = document.createElement('canvas');
-      boxBackSprite.width = LOGICAL_WIDTH * spriteDpr;
-      boxBackSprite.height = LOGICAL_HEIGHT * spriteDpr;
+      boxBackSprite.width = LOGICAL_WIDTH * SPRITE_DPR;
+      boxBackSprite.height = LOGICAL_HEIGHT * SPRITE_DPR;
       const bctx = boxBackSprite.getContext('2d');
-      bctx.scale(spriteDpr, spriteDpr);
+      bctx.scale(SPRITE_DPR, SPRITE_DPR);
       render3DBoxBackToCache(bctx);
 
       boxFrontSprite = document.createElement('canvas');
-      boxFrontSprite.width = LOGICAL_WIDTH * spriteDpr;
-      boxFrontSprite.height = LOGICAL_HEIGHT * spriteDpr;
+      boxFrontSprite.width = LOGICAL_WIDTH * SPRITE_DPR;
+      boxFrontSprite.height = LOGICAL_HEIGHT * SPRITE_DPR;
       const fctx = boxFrontSprite.getContext('2d');
-      fctx.scale(spriteDpr, spriteDpr);
+      fctx.scale(SPRITE_DPR, SPRITE_DPR);
       render3DBoxFrontToCache(fctx);
+    }
 
-      // 雲マスコットキャッシュ
+    function buildMascotSprites() {
       mascotSpriteCache.clear();
       ['normal', 'happy', 'panic'].forEach((mood) => {
         const mCanvas = document.createElement('canvas');
-        mCanvas.width = 96 * spriteDpr;
-        mCanvas.height = 68 * spriteDpr;
+        mCanvas.width = 96 * SPRITE_DPR;
+        mCanvas.height = 68 * SPRITE_DPR;
         const mctx = mCanvas.getContext('2d');
-        mctx.scale(spriteDpr, spriteDpr);
+        mctx.scale(SPRITE_DPR, SPRITE_DPR);
         renderCloudMascotToCache(mctx, 48, 36, mood);
         mascotSpriteCache.set(mood, mCanvas);
       });
+    }
+
+    function buildAllSprites() {
+      buildElementSprites(showKawaiiFaces, true);
+      buildBoxSprites();
+      if (!mascotSpriteCache.size) buildMascotSprites();
     }
 
     function renderSphereToCache(context, cx, cy, r, el, withFace) {
@@ -3338,7 +3416,7 @@
 
     // キャッシュ済みスプライトを使って高速に球体を描画
     function drawCachedSphere(context, x, y, radius, el, angle = 0, scaleX = 1, scaleY = 1) {
-      const cached = sphereSpriteCache.get(`${el.level}_${showKawaiiFaces}`);
+      const cached = ensureSphereSprite(el, showKawaiiFaces);
       if (!cached) return;
       context.save();
       context.translate(x, y);
@@ -3491,6 +3569,15 @@
       context.restore();
     }
 
+    function resizeBgCanvas() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (bgCanvas.width === w && bgCanvas.height === h) return;
+      bgCanvas.width = w;
+      bgCanvas.height = h;
+      if (!bgMolecules.length) initBgMolecules();
+    }
+
     function setupCanvases() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       gameCanvas.width = LOGICAL_WIDTH * dpr;
@@ -3530,6 +3617,22 @@
       }
     }
 
+    // 頻繁に書き換えるDOM要素の参照キャッシュ
+    const elScoreDisplay = document.getElementById('scoreDisplay');
+    const elBestScoreDisplay = document.getElementById('bestScoreDisplay');
+    const elMobileScoreDisplay = document.getElementById('mobileScoreDisplay');
+    const elMobileBestDisplay = document.getElementById('mobileBestDisplay');
+    const elRankNowScore = document.getElementById('rankNowScore');
+    const elDangerVignette = document.getElementById('dangerVignette');
+    const elDangerBanner = document.getElementById('dangerBanner');
+    const elDangerCountdown = document.getElementById('dangerCountdownText');
+    const elMissionPanel = document.getElementById('missionTabPanel');
+    const elMissionCountBadge = document.getElementById('missionCountBadge');
+    const elMissionListCompact = document.getElementById('missionListCompact');
+    let lastDangerText = '';
+    let dangerBannerShown = false;
+    let missionsDomDirty = true;
+
     /**
      * ランキングUIの描画（ローカル / オンライン両対応）
      */
@@ -3568,14 +3671,16 @@
       }
     }
 
-    function updateScoreBoardUI() {
+    function updateScoreBoardUI(refreshRanking = false) {
       const best = Math.max(score, rankingService.getBestLocalScore());
-      document.getElementById('scoreDisplay').textContent = score;
-      document.getElementById('bestScoreDisplay').textContent = best;
-      document.getElementById('mobileScoreDisplay').textContent = score;
-      document.getElementById('mobileBestDisplay').textContent = best;
-      document.getElementById('rankNowScore').textContent = score;
-      renderRankingRowsUI();
+      const scStr = String(score);
+      const bsStr = String(best);
+      if (elScoreDisplay) elScoreDisplay.textContent = scStr;
+      if (elBestScoreDisplay) elBestScoreDisplay.textContent = bsStr;
+      if (elMobileScoreDisplay) elMobileScoreDisplay.textContent = scStr;
+      if (elMobileBestDisplay) elMobileBestDisplay.textContent = bsStr;
+      if (elRankNowScore) elRankNowScore.textContent = scStr;
+      if (refreshRanking) renderRankingRowsUI();
     }
 
     function updateEpUI() {
@@ -3606,11 +3711,13 @@
       container.innerHTML = '';
       document.getElementById('discoveredCountText').textContent = `${discoveredLevels.size} / ${ELEMENTS.length}`;
 
-      const total = ELEMENTS.length;
-      const radiusPercent = 33.2;
+      // 基本チェーン（Lv.1〜11）をC字リング上に重なりなく等間隔配置（Lv.12〜19は理科図鑑で全確認可能）
+      const ringEls = ELEMENTS.slice(0, RING_NODE_COUNT);
+      const total = ringEls.length;
+      const radiusPercent = 34.8;
 
-      ELEMENTS.forEach((el, idx) => {
-        const deg = -55 + idx * (305 / (total - 1));
+      ringEls.forEach((el, idx) => {
+        const deg = -52 + idx * (288 / (total - 1));
         const rad = (deg * Math.PI) / 180;
         const leftPct = 50 + Math.cos(rad) * radiusPercent;
         const topPct = 50 + Math.sin(rad) * radiusPercent;
@@ -3620,8 +3727,8 @@
         btn.type = 'button';
         btn.title = `Lv.${el.level} ${el.symbol}（${el.name}）の理科解説を見る`;
 
-        // NaHCO₃ などの長い化学式でも折り返さないようサイズと文字間隔を最適化
-        const sizePx = idx === 10 ? 38 : Math.round(25 + idx * 1.1);
+        // NaHCO₃ などの長い化学式でも折り返さず、隣と重ならないサイズに最適化
+        const sizePx = idx === total - 1 ? 37 : Math.round(25 + idx * 1.0);
         btn.style.width = `${sizePx}px`;
         btn.style.height = `${sizePx}px`;
         btn.style.left = `${leftPct}%`;
@@ -3635,7 +3742,7 @@
           isDiscovered ? 'opacity-100' : 'opacity-60 grayscale-[35%]'
         } ${newlyUnlockedLevel === el.level ? 'unlocked-pulse' : ''}`;
 
-        const fontSize = el.symbol.length >= 6 ? 7.2 : el.symbol.length >= 3 ? 8.5 : 10.5;
+        const fontSize = el.symbol.length >= 6 ? 7.0 : el.symbol.length >= 3 ? 8.5 : 10.5;
         btn.style.fontSize = `${fontSize}px`;
         btn.textContent = el.symbol;
 
@@ -3648,33 +3755,12 @@
       });
     }
 
-    function checkAndRenderMissions() {
-      const state = {
-        discovered: discoveredLevels, maxCombo, score, ep,
-        merges: gameMergeCount, drops: gameDropCount, pyrolysis: gamePyrolysisCount, playSec: gamePlaySec
-      };
-      MISSIONS.forEach((m) => {
-        if (!completedMissions.has(m.id) && m.check(state)) {
-          completedMissions.add(m.id);
-          ep = Math.min(3000, ep + m.rewardEp);
-          updateEpUI();
-          floatingTexts.push({
-            x: LOGICAL_WIDTH / 2,
-            y: 195,
-            text: `MISSION CLEAR! +${m.rewardEp}EP`,
-            color: '#FEF08A',
-            stroke: '#713F12',
-            alpha: 1.0,
-            vy: -1.1,
-            scale: 1.05
-          });
-        }
-      });
-
-      document.getElementById('missionCountBadge').textContent = `${completedMissions.size} / ${MISSIONS.length}`;
-      const listEl = document.getElementById('missionListCompact');
-      listEl.innerHTML = '';
-
+    function renderMissionsUI() {
+      missionsDomDirty = false;
+      if (elMissionCountBadge) elMissionCountBadge.textContent = `${completedMissions.size} / ${MISSIONS.length}`;
+      if (!elMissionListCompact) return;
+      elMissionListCompact.innerHTML = '';
+      const frag = document.createDocumentFragment();
       MISSIONS.forEach((m) => {
         const done = completedMissions.has(m.id);
         const row = document.createElement('div');
@@ -3690,8 +3776,45 @@
           </span>
           <span class="font-mono text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-900 shrink-0">+${m.rewardEp}EP</span>
         `;
-        listEl.appendChild(row);
+        frag.appendChild(row);
       });
+      elMissionListCompact.appendChild(frag);
+    }
+
+    function checkMissions(forceRender = false) {
+      const state = {
+        discovered: discoveredLevels, maxCombo, score, ep,
+        merges: gameMergeCount, drops: gameDropCount, pyrolysis: gamePyrolysisCount, playSec: gamePlaySec
+      };
+      let changed = false;
+      MISSIONS.forEach((m) => {
+        if (!completedMissions.has(m.id) && m.check(state)) {
+          completedMissions.add(m.id);
+          changed = true;
+          ep = Math.min(3000, ep + m.rewardEp);
+          updateEpUI();
+          floatingTexts.push({
+            x: LOGICAL_WIDTH / 2,
+            y: 195,
+            text: `MISSION CLEAR! +${m.rewardEp}EP`,
+            color: '#FEF08A',
+            stroke: '#713F12',
+            alpha: 1.0,
+            vy: -1.1,
+            scale: 1.05
+          });
+        }
+      });
+      if (changed) missionsDomDirty = true;
+      if (forceRender || (missionsDomDirty && elMissionPanel && !elMissionPanel.classList.contains('hidden'))) {
+        renderMissionsUI();
+      } else if (changed && elMissionCountBadge) {
+        elMissionCountBadge.textContent = `${completedMissions.size} / ${MISSIONS.length}`;
+      }
+    }
+
+    function checkAndRenderMissions() {
+      checkMissions(true);
     }
 
     function openEncyclopediaModal(level = maxReachedLevel) {
@@ -3706,10 +3829,12 @@
 
       const grid = document.getElementById('modalElementGrid');
       grid.innerHTML = '';
+      const frag = document.createDocumentFragment();
       ELEMENTS.forEach((item) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `jelly-btn h-9 rounded-xl font-black text-[11px] border-2 flex items-center justify-center shadow-sm ${
+        const txtCls = item.symbol.length >= 6 ? 'text-[9px] tracking-tighter' : item.symbol.length >= 4 ? 'text-[10px] tracking-tight' : 'text-[11px]';
+        btn.className = `jelly-btn h-9 px-0.5 rounded-xl font-black leading-none whitespace-nowrap ${txtCls} border-2 flex items-center justify-center shadow-sm ${
           item.level === el.level ? 'ring-2 ring-amber-500 scale-105' : 'opacity-85'
         }`;
         btn.style.backgroundColor = item.color;
@@ -3717,8 +3842,9 @@
         btn.style.borderColor = item.borderColor;
         btn.textContent = item.symbol;
         btn.addEventListener('click', () => openEncyclopediaModal(item.level));
-        grid.appendChild(btn);
+        frag.appendChild(btn);
       });
+      grid.appendChild(frag);
 
       const modal = document.getElementById('encyclopediaModal');
       modal.classList.remove('hidden');
@@ -3749,7 +3875,8 @@
 
     function spawnMergeEffects(x, y, level, earnedPoints, customLabel = null) {
       const el = ELEMENTS[Math.min(level - 1, ELEMENTS.length - 1)];
-      const count = 10 + level;
+      const room = Math.max(0, 90 - particles.length);
+      const count = Math.min(10 + level, room);
 
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
@@ -3844,24 +3971,30 @@
 
     // 溢れそう：赤い縁の点滅・画面の揺れ・心臓の音（残り時間が少ないほど強く、速く）
     let dangerFxOn = false;
+    let dangerHotState = false;
     let lastHeartAt = 0;
     function setDangerFx(on, prog) {
       const p = Math.max(0, Math.min(1, prog || 0));
-      const vig = document.getElementById('dangerVignette');
-      const bn = document.getElementById('dangerBanner');
       const t = performance.now();
       if (on) {
         const pulse = 0.8 + 0.2 * Math.sin(t / (280 - 180 * p));
-        if (vig) vig.style.opacity = String(Math.min(1, (0.5 + 0.5 * p) * pulse));
+        if (elDangerVignette) elDangerVignette.style.opacity = String(Math.min(1, (0.5 + 0.5 * p) * pulse));
         const amp = 1 + 5 * p;
-        gameCanvas.style.transform = `translate(${((Math.random() * 2 - 1) * amp).toFixed(2)}px, ${((Math.random() * 2 - 1) * amp * 0.6).toFixed(2)}px)`;
-        if (bn) bn.classList.toggle('dng-hot', p > 0.5);
+        gameCanvas.style.transform = `translate3d(${((Math.random() * 2 - 1) * amp).toFixed(2)}px, ${((Math.random() * 2 - 1) * amp * 0.6).toFixed(2)}px, 0)`;
+        const hot = p > 0.5;
+        if (hot !== dangerHotState) {
+          dangerHotState = hot;
+          if (elDangerBanner) elDangerBanner.classList.toggle('dng-hot', hot);
+        }
         if (p > 0.6 && t - lastHeartAt > 700 - 350 * p) { lastHeartAt = t; audio.playDangerHeart(); }
         dangerFxOn = true;
       } else if (dangerFxOn) {
-        if (vig) vig.style.opacity = '0';
+        if (elDangerVignette) elDangerVignette.style.opacity = '0';
         gameCanvas.style.transform = '';
-        if (bn) bn.classList.remove('dng-hot');
+        if (dangerHotState) {
+          dangerHotState = false;
+          if (elDangerBanner) elDangerBanner.classList.remove('dng-hot');
+        }
         dangerFxOn = false;
       }
     }
@@ -3931,8 +4064,8 @@
         const isFirst = !discoveredLevels.has(nextLevel);
         discoveredLevels.add(nextLevel);
 
-        renderEvolutionRingUI(isFirst ? nextLevel : null);
-        checkAndRenderMissions();
+        if (isFirst) renderEvolutionRingUI(nextLevel);
+        checkMissions();
 
         if (nextLevel === 11) {
           showCelebrationBanner('NaHCO₃（炭酸水素ナトリウム）合成成功！');
@@ -3944,7 +4077,7 @@
         gamePyrolysisCount++;
         updateScoreBoardUI();
         updateEpUI();
-        checkAndRenderMissions();
+        checkMissions();
         audio.playFanfare();
         spawnMergeEffects(midX, midY, 11, bonus, '熱分解!');
         showCelebrationBanner('2NaHCO₃ → Na₂CO₃ + H₂O + CO₂ 熱分解ボーナス +3000pt!');
@@ -3994,7 +4127,7 @@
       createElementBody(dropX + jitter, DROP_SPAWN_Y, currentDropLevel, false);
       audio.playDrop(normPan);
       gameDropCount++;
-      checkAndRenderMissions();
+      checkMissions();
 
       canDrop = false;
       currentDropLevel = nextDropLevel;
@@ -4069,10 +4202,11 @@
         const nextLv = Math.min(ELEMENTS.length, target.elementLevel + 1);
         World.remove(world, target);
         createElementBody(tx, ty, nextLv, true);
+        const isFirstCat = !discoveredLevels.has(nextLv);
         discoveredLevels.add(nextLv);
         if (nextLv > maxReachedLevel) maxReachedLevel = nextLv;
-        checkAndRenderMissions();
-        renderEvolutionRingUI(nextLv);
+        checkMissions();
+        if (isFirstCat) renderEvolutionRingUI(nextLv);
         spawnMergeEffects(tx, ty, nextLv, 0, '触媒進化');
         audio.playMerge(nextLv, 0, 2);
         setSkillTargetMode(null);
@@ -4111,7 +4245,7 @@
       audio.playMerge(4, normPan, 1);
       spawnMergeEffects(midX, midY, 4, reaction.pt, '化合スパーク');
       showCelebrationBanner(`${reaction.text} +${reaction.pt}pt`);
-      checkAndRenderMissions();
+      checkMissions();
     }
     // ===== 吸引の値段：使うたびに高くなる（ゲームごとに数える） =====
     let pipetteUses = 0;            // 吸引を使った回数（使うたびに高くなる）
@@ -4188,11 +4322,16 @@
 
       setSkillTargetMode(null);
       pipetteUses = 0;
-      document.getElementById('dangerBanner').classList.add('opacity-0', 'scale-90');
+      lastDangerText = '';
+      dangerBannerShown = false;
+      if (elDangerBanner) {
+        elDangerBanner.classList.remove('opacity-100', 'scale-100');
+        elDangerBanner.classList.add('opacity-0', 'scale-90');
+      }
       document.getElementById('gameOverModal').classList.add('hidden');
       document.getElementById('gameOverModal').classList.remove('flex');
 
-      updateScoreBoardUI();
+      updateScoreBoardUI(true);
       updateEpUI();
       updateNextPreviewUI();
       renderEvolutionRingUI();
@@ -4209,7 +4348,7 @@
 
       const prevBest = rankingService.getBestLocalScore();
       if (!scoreReported) { scoreReported = true; reportMerge(score, maxReachedLevel, gameDifficulty); try { await rankingService.recordGameScore(score, maxReachedLevel, gameDifficulty); } catch (err) { console.warn('score save failed', err); } }
-      updateScoreBoardUI();
+      updateScoreBoardUI(true);
 
       document.getElementById('modalFinalScore').textContent = score;
       document.getElementById('modalBestScore').textContent = Math.max(score, rankingService.getBestLocalScore());
@@ -4247,7 +4386,7 @@
     }
     // 保存した状態から再開する（新しいゲームを作ってから、玉と点数などを入れなおす）
     function resumeGame(sv) {
-      if (sv && sv.diff) { gameDifficulty = normalizeDifficulty(sv.diff); try { localStorage.setItem('kosa-merge-diff', gameDifficulty); } catch (e) { } setDiffUI(); }
+      if (sv && sv.diff) { gameDifficulty = normalizeDifficulty(sv.diff); rankingService.viewDifficulty = gameDifficulty; try { localStorage.setItem('kosa-merge-diff', gameDifficulty); } catch (e) { } setDiffUI(); }
       initPhysicsGame();
       pipetteUses = Math.max(0, Math.floor(Number(sv.pu)) || 0);
       score = Number(sv.score) || 0;
@@ -4277,11 +4416,13 @@
         Body.setVelocity(body, { x: Number(b.vx) || 0, y: Number(b.vy) || 0 });
         Body.setAngularVelocity(body, Number(b.av) || 0);
       });
-      updateScoreBoardUI(); updateEpUI(); updateNextPreviewUI(); renderEvolutionRingUI(); checkAndRenderMissions();
+      updateScoreBoardUI(true); updateEpUI(); updateNextPreviewUI(); renderEvolutionRingUI(); checkAndRenderMissions();
       if (dangerActive) {
-        const bn = document.getElementById('dangerBanner');
-        document.getElementById('dangerCountdownText').textContent = `${Math.max(0, dangerLimitSec() - dangerTimer).toFixed(1)}s`;
-        bn.classList.remove('opacity-0', 'scale-90'); bn.classList.add('opacity-100', 'scale-100');
+        const remStr = `${Math.max(0, dangerLimitSec() - dangerTimer).toFixed(1)}s`;
+        lastDangerText = remStr;
+        dangerBannerShown = true;
+        if (elDangerCountdown) elDangerCountdown.textContent = remStr;
+        if (elDangerBanner) { elDangerBanner.classList.remove('opacity-0', 'scale-90'); elDangerBanner.classList.add('opacity-100', 'scale-100'); }
       }
       showCelebrationBanner('続きから遊びます');
     }
@@ -4321,12 +4462,12 @@
 #titleOv.tt2::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff 1px,transparent 1.5px),radial-gradient(circle,#fff 1px,transparent 1.5px);background-size:120px 140px,90px 110px;background-position:0 0,40px 60px;opacity:.55;animation:tt2-twinkle 4s ease-in-out infinite alternate}
 @keyframes tt2-twinkle{from{opacity:.25}to{opacity:.7}}
 .tt2-deco{position:absolute;bottom:-90px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;border:2px solid rgba(255,255,255,.75);box-shadow:inset -4px -6px 0 rgba(0,0,0,.14),0 4px 12px rgba(0,0,0,.22);opacity:.8;animation-name:tt2-rise;animation-timing-function:linear;animation-iteration-count:infinite;pointer-events:none;z-index:0}
-@keyframes tt2-rise{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-125vh) rotate(360deg)}}
+@keyframes tt2-rise{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(0,-125vh,0) rotate(360deg)}}
 .tt2-wrap{position:relative;z-index:1}
-.tt2-t{display:block;font-size:clamp(52px,13vw,70px);font-weight:900;letter-spacing:.04em;line-height:1.05;background:linear-gradient(180deg,#fffbe0 0%,#ffe04a 42%,#ff9f1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #7a1d5a) drop-shadow(0 0 16px rgba(255,230,120,.7));animation:tt2-glow 2.6s ease-in-out infinite alternate}
-@keyframes tt2-glow{from{filter:drop-shadow(0 4px 0 #7a1d5a) drop-shadow(0 0 4px rgba(255,230,120,.4))}to{filter:drop-shadow(0 4px 0 #7a1d5a) drop-shadow(0 0 22px rgba(255,230,120,1))}}
+.tt2-t{display:block;font-size:clamp(52px,13vw,70px);font-weight:900;letter-spacing:.04em;line-height:1.05;background:linear-gradient(180deg,#fffbe0 0%,#ffe04a 42%,#ff9f1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #7a1d5a) drop-shadow(0 0 14px rgba(255,230,120,.75));animation:tt2-glow 2.6s ease-in-out infinite alternate}
+@keyframes tt2-glow{from{transform:scale(1)}to{transform:scale(1.02)}}
 .tt2-ball{animation:tt2-bob 3s ease-in-out infinite;box-shadow:inset -6px -8px 0 rgba(0,0,0,.14),0 0 18px rgba(255,240,160,.9)!important}
-@keyframes tt2-bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(6deg)}}
+@keyframes tt2-bob{0%,100%{transform:translate3d(0,0,0) rotate(-6deg)}50%{transform:translate3d(0,-8px,0) rotate(6deg)}}
 .tt2-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
 .tt2-mode{display:grid;justify-items:center;gap:4px;padding:14px 8px 12px;border-radius:22px;border:3px solid rgba(255,255,255,.7);background:rgba(255,255,255,.16);color:#fff;font:inherit;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);text-shadow:0 2px 4px rgba(60,0,60,.5);transition:transform .15s,background .2s,box-shadow .2s}
 .tt2-mode .material-symbols-rounded{font-size:34px}
@@ -4334,8 +4475,8 @@
 .tt2-mode small{font-size:11px;line-height:1.4;opacity:.95}
 .tt2-mode.on{background:linear-gradient(#fff7c2,#ffd33d);color:#5a2a00;border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.4),0 10px 22px rgba(0,0,0,.25);text-shadow:none;transform:translateY(-2px)}
 .tt2-start{position:relative;overflow:hidden;width:100%;height:72px;border-radius:999px;border:4px solid #fff;font:inherit;font-size:28px;font-weight:900;letter-spacing:.2em;color:#fff;background:linear-gradient(#ff7ab6,#e0245e);box-shadow:0 8px 0 #9d0f3f,0 14px 26px rgba(0,0,0,.3);text-shadow:0 3px 0 #9d0f3f}
-.tt2-start::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:tt2-shine 2.8s ease-in-out infinite}
-@keyframes tt2-shine{0%{left:-40%}60%,100%{left:120%}}
+.tt2-start::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:translate3d(-140%,0,0);animation:tt2-shine 2.8s ease-in-out infinite}
+@keyframes tt2-shine{0%{transform:translate3d(-140%,0,0)}60%,100%{transform:translate3d(460%,0,0)}}
 .tt2-start:active{transform:translateY(5px);box-shadow:0 3px 0 #9d0f3f}
 .tt2-card{background:rgba(255,255,255,.94);color:#4a2c5a;border:3px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.22);border-radius:24px}
 .tt2-card .tt-cap{color:#4a2c5a}
@@ -4646,11 +4787,20 @@
       mascotBeatScale = 1 + mascotBeatPulse * 0.04;
     }
 
+    const FIXED_STEP_MS = 1000 / 60;
+    let physicsAccum = 0;
+    let bgWasClearedForFocus = false;
+    let vizWasDrawn = false;
+
     function gameLoopFrame(now) {
-      const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+      const rawMs = Math.max(0, Math.min(now - lastFrameTime, 50));
+      const dt = rawMs / 1000;
       lastFrameTime = now;
-      // タイトル画面・続きから確認の間は、ゲームを止める（時間・溢れそう・ミッションが、裏で進まないように）
-      if (document.getElementById('titleOv') || document.getElementById('resumeOv') || document.getElementById('titleConfirmOv') || document.getElementById('playQuizOv')) return;
+      // タブ非表示・タイトル画面・続きから確認の間は、ゲームを止める（時間・溢れそう・ミッションが裏で進まないように）
+      if (document.hidden || document.getElementById('titleOv') || document.getElementById('resumeOv') || document.getElementById('titleConfirmOv') || document.getElementById('playQuizOv')) {
+        physicsAccum = 0;
+        return;
+      }
 
       // 1. キーボード左右キー押しっぱなしによる滑らかな慣性移動
       const moveDir = (keysHeld.right ? 1 : 0) - (keysHeld.left ? 1 : 0);
@@ -4659,7 +4809,7 @@
         keyVelocityX = Math.max(-7.5, Math.min(7.5, keyVelocityX));
         pointerX = getClampedDropX(pointerX + keyVelocityX * 60 * dt);
       } else {
-        keyVelocityX *= 0.72;
+        keyVelocityX *= Math.pow(0.72, dt * 60);
         if (Math.abs(keyVelocityX) > 0.08) {
           pointerX = getClampedDropX(pointerX + keyVelocityX * 60 * dt);
         } else {
@@ -4667,9 +4817,10 @@
         }
       }
 
-      // 雲マスコットのX座標を滑らかに補間
+      // 雲マスコットのX座標を滑らかに補間（60Hz/120Hz両対応）
       const targetX = getClampedDropX(pointerX);
-      mascotX += (targetX - mascotX) * 0.36;
+      const lerpFactor = 1 - Math.pow(1 - 0.36, dt * 60);
+      mascotX += (targetX - mascotX) * lerpFactor;
       updateMascotBeat(now);
 
       if (mascotMoodTimer > 0) {
@@ -4678,12 +4829,20 @@
       }
 
       if (!isGameOver && engine) {
-        Engine.update(engine, 1000 / 60);
+        // 固定タイムステップで物理更新（60Hz iPad・120Hz iPhone どちらでも同一速度）
+        physicsAccum += rawMs;
+        let steps = 0;
+        while (physicsAccum >= FIXED_STEP_MS && steps < 2) {
+          Engine.update(engine, FIXED_STEP_MS);
+          physicsAccum -= FIXED_STEP_MS;
+          steps++;
+        }
+        if (physicsAccum > FIXED_STEP_MS * 2) physicsAccum = 0;
 
-        // 遊んでいる時間を数え、1秒ごとにミッションを確認する（時間系のミッション用）
+        // 遊んでいる時間を数え、1秒ごとにミッションを確認する（DOM再構築はタブ表示中・達成時のみ）
         const prevPlaySec = Math.floor(gamePlaySec);
         gamePlaySec += dt;
-        if (Math.floor(gamePlaySec) !== prevPlaySec) checkAndRenderMissions();
+        if (Math.floor(gamePlaySec) !== prevPlaySec) checkMissions();
 
         const bodies = Composite.allBodies(world);
         let isDangerNow = false;   // 溢れそうに数える玉がある（出てから1秒以上たち、ラインの中にいる）
@@ -4711,16 +4870,22 @@
           }
         }
 
-        const dangerBanner = document.getElementById('dangerBanner');
         if (isDangerNow) {
           if (!dangerActive) audio.playDangerAlarm();
           dangerActive = true;
           dangerTimer += dt;
           mascotMood = 'panic';
           const rem = Math.max(0, dangerLimitSec() - dangerTimer);
-          document.getElementById('dangerCountdownText').textContent = `${rem.toFixed(1)}s`;
-          dangerBanner.classList.remove('opacity-0', 'scale-90');
-          dangerBanner.classList.add('opacity-100', 'scale-100');
+          const remStr = `${rem.toFixed(1)}s`;
+          if (remStr !== lastDangerText) {
+            lastDangerText = remStr;
+            if (elDangerCountdown) elDangerCountdown.textContent = remStr;
+          }
+          if (!dangerBannerShown && elDangerBanner) {
+            dangerBannerShown = true;
+            elDangerBanner.classList.remove('opacity-0', 'scale-90');
+            elDangerBanner.classList.add('opacity-100', 'scale-100');
+          }
 
           const secInt = Math.ceil(rem);
           if (secInt !== lastBeepSecond && rem > 0) {
@@ -4738,8 +4903,11 @@
             dangerActive = false;
             dangerExtended = false;
             lastBeepSecond = -1;
-            dangerBanner.classList.remove('opacity-100', 'scale-100');
-            dangerBanner.classList.add('opacity-0', 'scale-90');
+            if (dangerBannerShown && elDangerBanner) {
+              dangerBannerShown = false;
+              elDangerBanner.classList.remove('opacity-100', 'scale-100');
+              elDangerBanner.classList.add('opacity-0', 'scale-90');
+            }
           }
         }
       }
@@ -4747,10 +4915,12 @@
       setDangerFx(dangerActive && dangerTimer > 0, dangerTimer / dangerLimitSec());
       renderMainCanvas(now);
 
-      // 背景分子とオーディオビジュアライザーは2フレームに1回更新してCPU負荷を半減
+      // 背景分子は15fps（4フレームに1回）、オーディオビジュアライザーは30fpsで更新して軽量化
       bgFrameCount++;
-      if (bgFrameCount % 2 === 0) {
+      if (bgFrameCount % 4 === 0) {
         renderBgParticles();
+      }
+      if (bgFrameCount % 2 === 0) {
         renderAudioVisualizer();
       }
     }
@@ -4771,18 +4941,21 @@
         ctx.drawImage(boxBackSprite, 0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
       }
 
-      // デンジャーライン点滅
+      // デンジャーライン点滅（shadowBlurを使わず2パス発光ストロークでiPad Safariの描画負荷を大幅削減）
       if (dangerTimer !== 0) {
         ctx.save();
         const dgP = Math.max(0, Math.min(1, dangerTimer / dangerLimitSec()));
-        ctx.strokeStyle = `rgba(239, 68, 68, ${0.45 + Math.sin(now * (0.02 + 0.04 * dgP)) * 0.35})`;
-        ctx.lineWidth = 4 + 5 * dgP;
-        ctx.shadowColor = 'rgba(239, 68, 68, 0.9)';
-        ctx.shadowBlur = 12 + 22 * dgP;
+        const alpha = 0.45 + Math.sin(now * (0.02 + 0.04 * dgP)) * 0.35;
         ctx.setLineDash([8, 6]);
+        ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(BOX_LEFT + 6, DANGER_LINE_Y);
         ctx.lineTo(BOX_RIGHT - 6, DANGER_LINE_Y);
+        ctx.strokeStyle = `rgba(239, 68, 68, ${(alpha * 0.28).toFixed(3)})`;
+        ctx.lineWidth = 10 + 10 * dgP;
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(239, 68, 68, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 4 + 4 * dgP;
         ctx.stroke();
         ctx.restore();
       }
@@ -4841,78 +5014,91 @@
 
       ctx.restore();
 
-      // 5. 衝撃波リング
-      for (let i = shockwaves.length - 1; i >= 0; i--) {
-        const sw = shockwaves[i];
-        sw.radius += (sw.maxRadius - sw.radius) * 0.24;
-        sw.alpha -= 0.05;
-        if (sw.alpha <= 0) {
-          shockwaves.splice(i, 1);
-          continue;
-        }
+      // 5. 衝撃波リング（save/restoreをループ外で1回に集約）
+      if (shockwaves.length) {
         ctx.save();
-        ctx.beginPath();
-        ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = sw.color;
-        ctx.globalAlpha = Math.max(0, sw.alpha);
         ctx.lineWidth = 3;
-        ctx.stroke();
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.radius += (sw.maxRadius - sw.radius) * 0.24;
+          sw.alpha -= 0.05;
+          if (sw.alpha <= 0) {
+            shockwaves.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+          ctx.strokeStyle = sw.color;
+          ctx.globalAlpha = Math.max(0, sw.alpha);
+          ctx.stroke();
+        }
         ctx.restore();
       }
 
-      // 6. パーティクル
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.14;
-        p.alpha -= p.decay;
-        if (p.alpha <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
+      // 6. パーティクル（save/restoreをループ外で1回に集約）
+      if (particles.length) {
         ctx.save();
-        ctx.globalAlpha = Math.max(0, p.alpha);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fill();
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.14;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.restore();
       }
 
-      // 7. フローティングスコア
-      for (let i = floatingTexts.length - 1; i >= 0; i--) {
-        const ft = floatingTexts[i];
-        ft.y += ft.vy;
-        ft.alpha -= 0.025;
-        if (ft.alpha <= 0) {
-          floatingTexts.splice(i, 1);
-          continue;
-        }
+      // 7. フローティングスコア（save/restoreをループ外で1回に集約）
+      if (floatingTexts.length) {
         ctx.save();
-        ctx.globalAlpha = Math.max(0, ft.alpha);
-        ctx.font = `900 ${Math.round(17 * ft.scale)}px "Fredoka", "M PLUS Rounded 1c", sans-serif`;
         ctx.textAlign = 'center';
         ctx.lineWidth = 4;
-        ctx.strokeStyle = ft.stroke || '#5C3711';
-        ctx.strokeText(ft.text, ft.x, ft.y);
-        ctx.fillStyle = ft.color;
-        ctx.fillText(ft.text, ft.x, ft.y);
+        for (let i = floatingTexts.length - 1; i >= 0; i--) {
+          const ft = floatingTexts[i];
+          ft.y += ft.vy;
+          ft.alpha -= 0.025;
+          if (ft.alpha <= 0) {
+            floatingTexts.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = Math.max(0, ft.alpha);
+          ctx.font = `900 ${Math.round(17 * ft.scale)}px "Fredoka", "M PLUS Rounded 1c", sans-serif`;
+          ctx.strokeStyle = ft.stroke || '#5C3711';
+          ctx.strokeText(ft.text, ft.x, ft.y);
+          ctx.fillStyle = ft.color;
+          ctx.fillText(ft.text, ft.x, ft.y);
+        }
         ctx.restore();
       }
     }
 
     function renderBgParticles() {
+      if (uiFocusMode === 2) {
+        if (!bgWasClearedForFocus) {
+          bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+          bgWasClearedForFocus = true;
+        }
+        return;
+      }
+      bgWasClearedForFocus = false;
       bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-      bgCtx.fillStyle = 'rgba(255, 252, 242, 0.35)';
       bgCtx.font = '800 11px "M PLUS Rounded 1c", sans-serif';
       bgCtx.textAlign = 'center';
       bgCtx.textBaseline = 'middle';
 
       for (let i = 0; i < bgMolecules.length; i++) {
         const m = bgMolecules[i];
-        m.x += m.vx * 2;
-        m.y += m.vy * 2;
+        m.x += m.vx * 4;
+        m.y += m.vy * 4;
         if (m.y < -40) m.y = bgCanvas.height + 40;
         if (m.x < -40) m.x = bgCanvas.width + 40;
         if (m.x > bgCanvas.width + 40) m.x = -40;
@@ -4929,13 +5115,20 @@
 
     const freqData = new Uint8Array(16);
     function renderAudioVisualizer() {
+      if (!audio.analyser || !audio.bgmEnabled) {
+        if (vizWasDrawn) {
+          vizCtx.clearRect(0, 0, 24, 12);
+          vizWasDrawn = false;
+        }
+        return;
+      }
+      vizWasDrawn = true;
       vizCtx.clearRect(0, 0, 24, 12);
-      if (!audio.analyser || !audio.bgmEnabled) return;
       audio.analyser.getByteFrequencyData(freqData);
+      vizCtx.fillStyle = '#34D399';
       for (let i = 0; i < 4; i++) {
         const val = freqData[i * 2] || 20;
         const h = Math.max(2, (val / 255) * 11);
-        vizCtx.fillStyle = '#34D399';
         vizCtx.fillRect(i * 5.5 + 1, 12 - h, 3.5, h);
       }
     }
@@ -5155,6 +5348,7 @@
         mainTitle.textContent = 'ラボミッション';
         scopeIcon.textContent = 'science';
         scopeText.textContent = '実験課題';
+        if (missionsDomDirty) renderMissionsUI();
       }
       ensureGameFocus();
     }
@@ -5261,8 +5455,8 @@
     document.addEventListener('pointerdown', e => { if (!spPanel.hidden && !e.target.closest('#settingsPanel, #gtSettings')) spPanel.hidden = true; });
 
 
-    // BGM 6曲切替
-    // BGM：押すたびに曲が1→6と変わり、6曲目のあとに押すとオフ（もう一度押すと1曲目から）
+    // BGM 7曲切替
+    // BGM：押すたびに曲が変わり、最後の曲のあとに押すとオフ（もう一度押すと1曲目から）
     // 0 から曲の数まで（最後の一つ先がオフ）。曲を増やしたら、ここは自動で合わせる
     let bgmStep = 0; // 0〜(曲の数-1) が各曲、曲の数 がオフ
     document.getElementById('bgmTrackBtn').addEventListener('click', () => {
@@ -5296,9 +5490,21 @@
 
     // 途中保存のボタン
     document.getElementById('saveBtn').addEventListener('click', () => { ensureGameFocus(); if (!saveGame(false)) showCelebrationBanner('今は保存できません'); });
-    // 画面を離れたとき（タブを切り替えた・アプリを閉じた）は、自動で途中保存
-    document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(true); });
-    window.addEventListener('pagehide', () => saveGame(true));
+    // 画面を離れたとき（タブ切替・バックグラウンド移行）は自動保存＋音声・アニメ停止で省電力化
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        saveGame(true);
+        document.documentElement.classList.add('tab-hidden');
+        audio.pauseForHidden();
+      } else {
+        document.documentElement.classList.remove('tab-hidden');
+        lastFrameTime = performance.now();
+        physicsAccum = 0;
+        audio.resumeFromHidden();
+        syncFooterHeight();
+      }
+    });
+    window.addEventListener('pagehide', () => { saveGame(true); audio.pauseForHidden(); });
 
     // リセット＆リトライ
     // 「やり直す」は、本当に最初からにするかを確かめてから行う
@@ -5312,6 +5518,7 @@
       const go = async () => {
         if (!scoreReported && score > 0) { scoreReported = true; reportMerge(score, maxReachedLevel, gameDifficulty); try { await rankingService.recordGameScore(score, maxReachedLevel, gameDifficulty); } catch (err) { console.warn('score save failed', err); } }
         gameDifficulty = d;
+        rankingService.viewDifficulty = d;
         try { localStorage.setItem('kosa-merge-diff', d); } catch (e) { }
         setDiffUI();
         clearSave();
@@ -5374,21 +5581,31 @@
       beginNewGame(() => { clearSave(); initPhysicsGame(); });
     });
 
-    // 下部バーの高さを測り、盤面の高さに反映する（下部バーの下に玉が隠れないように）
+    // 下部バーとモバイル上部HUDの高さを測り、盤面の高さに反映する（下の玉が隠れないように）
     function syncFooterHeight() {
       const f = document.getElementById('mergeFooter');
       if (f) document.documentElement.style.setProperty('--foot-h', Math.ceil(f.getBoundingClientRect().height) + 'px');
+      const mh = document.getElementById('mobileHudBar');
+      if (mh) {
+        const mr = mh.getBoundingClientRect();
+        if (mr.height > 0) document.documentElement.style.setProperty('--mob-top-h', Math.ceil(mr.bottom) + 'px');
+      }
     }
     syncFooterHeight();
-    if (window.ResizeObserver) { const fe = document.getElementById('mergeFooter'); if (fe) new ResizeObserver(syncFooterHeight).observe(fe); }
+    if (window.ResizeObserver) {
+      const fe = document.getElementById('mergeFooter');
+      if (fe) new ResizeObserver(syncFooterHeight).observe(fe);
+    }
+    let resizeBgTimer = null;
     window.addEventListener('resize', () => {
       syncFooterHeight();
-      setupCanvases();
-      updateNextPreviewUI();
+      if (resizeBgTimer) clearTimeout(resizeBgTimer);
+      resizeBgTimer = setTimeout(resizeBgCanvas, 120);
     });
-
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { setupCanvases(); updateNextPreviewUI(); } });
-    window.addEventListener('pageshow', () => { setupCanvases(); updateNextPreviewUI(); });
+    window.addEventListener('pageshow', (e) => {
+      syncFooterHeight();
+      if (e.persisted) updateNextPreviewUI();
+    });
     // 画像・フォントの読み込み完了（onload）を待たず、DOMができたらすぐ起動する
     async function bootMerge() {
       try { window.parent.postMessage({ type: 'kosa-merge-ready' }, '*'); } catch (e) { }
@@ -5402,14 +5619,21 @@
         return;
       }
       setupCanvases();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          buildElementSprites(showKawaiiFaces, true);
+          updateNextPreviewUI();
+        }).catch(() => { });
+      }
       try { await rankingService.initialize(); } catch (err) { console.warn('ranking init failed', err); }
       try {
-        updateScoreBoardUI(); initPhysicsGame();
+        updateScoreBoardUI(true); initPhysicsGame();
         // 途中のゲームがあるときは、続きから遊ぶかを聞く。なければタイトル（始める）
         const sv = loadSave();
         if (sv && (sv.bodies.length || sv.score > 0)) askResume(sv); else showTitle();
       } catch (err) { console.error('init failed', err); }
       dropCover();
+      syncFooterHeight();
       ensureGameFocus();
       requestAnimationFrame(gameLoop);
     }
