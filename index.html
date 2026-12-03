@@ -4595,14 +4595,14 @@ html.bg-idle:not(.tab-hidden) #view .fsh-fw,html.bg-idle:not(.tab-hidden) #view 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.9.2'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.9.2';
+const RELEASE_VER = '18.9.3'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.9.3';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
 const APP_VERSION = IS_BETA ? BETA_VER : STABLE_VER;
 // この版より古いアプリを開いた端末は、設定でアップデートをオフにしていても、新しい版が見つかり次第かならず更新する
-const FORCE_UPD_VER = '18.9.2';
+const FORCE_UPD_VER = '18.9.3';
 const verLess = (a, b) => { const x = String(a).split(/[^0-9]+/).filter(Boolean).map(Number), y = String(b).split(/[^0-9]+/).filter(Boolean).map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const p = x[i] || 0, q = y[i] || 0; if (p !== q) return p < q; } return false; };
 const MUST_UPD = verLess(APP_VERSION, FORCE_UPD_VER);
 if (IS_BETA) document.documentElement.classList.add('is-beta');
@@ -4874,7 +4874,7 @@ function mergeSetKeys(lSet, lT, rSet, rT) {
   return { set: out, t };
 }
 /* ====== 同期：項目ごとに「いつ変えたか」「いつ消したか」を残し、2台の変更を足し合わせる（どちらの端末の変更も消えない） ====== */
-const ENT_SKIP = new Set(['mt', 'set', 'setT', 'gone', 'alive', 'log', 'sessions', 'badges', 'badgeXp', 'xpq', 'tetAch', 'xl', 'adj', 'pen', 'cheat', 'buys', 'fsold', 'fsh', 'stuFixDone', 'rkFixDone', 'asgDone', 'cleared', 'ent', 'enx']);   // 別の方法で合わせるもの（設定・記録・XP台帳・水族館・削除の印）
+const ENT_SKIP = new Set(['mt', 'set', 'setT', 'gone', 'alive', 'log', 'sessions', 'badges', 'badgeXp', 'xpq', 'tetAch', 'xl', 'sxl', 'adj', 'pen', 'cheat', 'buys', 'fsold', 'fsh', 'stuFixDone', 'rkFixDone', 'asgDone', 'cleared', 'ent', 'enx']);   // 別の方法で合わせるもの（設定・記録・XP台帳・水族館・削除の印）
 const ENT_KEEP_MS = 120 * 864e5;   // 消した記録は120日残す（古い端末が戻しても、消した項目は戻らないように）
 const CLOUD_MAX = 950000;          // Firestoreの1つの文書の上限（約1MB）より少し小さく
 let _entBase = null;               // 最後に合わせた時点の、項目ごとの中身（変えた項目を見つけるため）
@@ -4947,7 +4947,7 @@ function entMerge(L, R) {
 }
 const isBlankState = j => !(j.tasks || []).length && !(j.cards || []).length && !Object.keys(j.log || {}).length && !(j.sessions || []).length
   && !(j.buys || []).length && !Object.keys(j.fsold || {}).length && !(j.fsfish || []).length && !(j.fsh && ((j.fsh.fish || []).length || j.fsh.earn || Object.keys(j.fsh.seen || {}).length))
-  && !Object.keys(j.xpq || {}).length && !Object.keys(j.badges || {}).length && !Object.keys(j.badgeXp || {}).length && !Object.keys(j.tetAch || {}).length && !Object.keys(j.xl || {}).length && !j.adj;
+  && !Object.keys(j.xpq || {}).length && !Object.keys(j.badges || {}).length && !Object.keys(j.badgeXp || {}).length && !Object.keys(j.tetAch || {}).length && !Object.keys(j.xl || {}).length && !Object.keys(j.sxl || {}).length && !j.adj;
 let S = load();
 let ui = { tab: 'home', tsub: 'all', filter: 'all', sid: '', q: '', sort: 'due', period: 7, metric: 'pages', collapsed: {}, anim: false, fab: false, flash: null, cal: { y: new Date().getFullYear(), m: new Date().getMonth() }, sel: today() };
 let lastUndo = null;
@@ -5021,6 +5021,7 @@ addEventListener('pagehide', () => { try { minLogFlush(); } catch (e) { } });
 function addMinutes(min, sid) {
   if (!min) return;
   if (!(min <= 300)) { CHEAT.flag('min'); min = Math.min(Math.max(0, +min || 0), 300); if (!min) return; }
+  if (min > 0) spendFloorHeal();
   const l = dayLog(today(), true); l.m += min;
   if (sid) l.sm[sid] = (l.sm[sid] || 0) + min;
   try {
@@ -5038,7 +5039,7 @@ function syncItems(t) {
 }
 function setItem(t, i, on) {
   const it = t.items && t.items[i]; if (!it) return; it.done = !!on;
-  const v = t.items.filter(x => x.done).length, d = v - t.done; t.done = v; addLog(d, t);
+  const v = t.items.filter(x => x.done).length, d = v - t.done; if (d > 0) spendFloorHeal(); t.done = v; addLog(d, t);
   t.doneAt = v >= t.total ? (t.doneAt || Date.now()) : null; if (d > 0 && v >= t.total) actLog('task', taskDesc(t)); ui.flash = { id: t.id }; commit();
 }
 const clRow = x => `<div class="rgrow clrow"><input type="checkbox" class="cld" ${x.done ? 'checked' : ''} aria-label="完了"><input class="clt" type="text" maxlength="60" value="${esc(x.text)}" placeholder="項目（例：問題1〜5）" style="text-align:left"><button type="button" class="ibtn" data-act="delcl" aria-label="この項目を削除">${ms('close')}</button></div>`;
@@ -5079,6 +5080,7 @@ function setDone(t, v) {
   let d = v - t.done;
   if (!CHEAT.pgJump(d)) { CHEAT.flag('pg'); d = Math.sign(d) * PG_TASK_MAX; v = t.done + d; }
   if (!d) return false;
+  if (d > 0) spendFloorHeal();
   t.done = v; syncItems(t); addLog(d, t); t.doneAt = v >= t.total ? Date.now() : null;
   if (d > 0 && v >= t.total) actLog('task', taskDesc(t)); else if (d > 0) actLogPg(t, d);
   return true;
@@ -5119,7 +5121,7 @@ function adminOn() {
   try { const a = JSON.parse(localStorage.getItem('kosa-fb-adm') || 'null'); return !!(a && a.v === 1 && CLOUD.user && a.uid === CLOUD.user.uid); } catch (e) { return false; }
 }
 // 生徒の一覧に出す要約（レベルは本当の値。ver を上げて古い要約を自動更新する）
-const SUM_VER = 2;
+const SUM_VER = 3;
 function streakOf(st) {
   let n = 0; const now = new Date(), log = (st && st.log) || {}, gd = (st && st.guard && st.guard.days) || null;
   for (let i = 0; i < 800; i++) {
@@ -5129,14 +5131,19 @@ function streakOf(st) {
   }
   return n;
 }
-function sumNow(st) {
+function sumNow(st, opts) {
   try {
-    const o = st || S, c = calcXpState(o, { asAdmin: adminOn() });
-    const nick = (o.soc && o.soc.nick) || (o === S ? growGet().nick : '') || (CLOUD.user && CLOUD.user.displayName) || '名前なし';
+    const o = st || S;
+    const isSelf = !opts || opts.isSelf !== false;
+    const asAdm = opts && typeof opts.asAdmin === 'boolean' ? opts.asAdmin : (isSelf ? adminOn() : false);
+    const prevSum = (opts && opts.prevSum) || null;
+    const c = calcXpState(o, { asAdmin: asAdm });
+    const nick = (o.soc && o.soc.nick) || (prevSum && prevSum.name) || (isSelf && o === S ? growGet().nick : '') || (isSelf && CLOUD.user && CLOUD.user.displayName) || '名前なし';
+    const gn = prevSum && prevSum.gn != null ? String(prevSum.gn).slice(0, 40) : (isSelf ? String((CLOUD.user && CLOUD.user.displayName) || '').slice(0, 40) : '');
     return {
       ver: SUM_VER,
       name: nick,
-      gn: String((CLOUD.user && CLOUD.user.displayName) || '').slice(0, 40),
+      gn,
       lv: c.lv,
       xp: c.xp,
       spend: c.spendXp,
@@ -5146,7 +5153,7 @@ function sumNow(st) {
       streak: streakOf(o),
       pen: Object.keys((o && o.pen) || {}).length,
       penXp: c.penXp,
-      at: Date.now()
+      at: (opts && opts.at) || Date.now()
     };
   } catch (e) { return null; }
 }
@@ -5230,8 +5237,8 @@ function admPageHtml() {
     <div class="adm-body" id="admBody">${body}</div>`;
 }
 function admStuTab() {
-  if (ui.admStu) return `<div class="adm-back"><button type="button" class="btn text sm" data-act="admback">${ms('arrow_back')}生徒の一覧にもどる</button></div><div id="admDet">${ui.admDetUid === ui.admStu && ui.admDetHtml ? ui.admDetHtml : '<p class="muted">読み込み中…</p>'}</div>`;
-  return `<div class="card adm-card"><div class="adm-sec-h">${ms('groups')}<b>生徒の記録</b></div><p class="muted adm-p">生徒を押すと、記録や、使えるツールの設定が見られます。</p><button type="button" class="btn tonal sm" data-act="admlist">${ms('refresh')}一覧を読む</button><div id="admList" class="adm-list">${ui.admListHtml || ''}</div></div>`;
+  if (ui.admStu) return `<div class="adm-back" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="btn text sm" data-act="admback">${ms('arrow_back')}生徒の一覧にもどる</button><span class="sp"></span><button type="button" class="btn tonal xs" data-act="admrefresh">${ms('refresh')}最新に更新</button></div><div id="admDet">${ui.admDetUid === ui.admStu && ui.admDetHtml ? ui.admDetHtml : '<p class="muted">読み込み中…</p>'}</div>`;
+  return `<div class="card adm-card"><div class="adm-sec-h">${ms('groups')}<b>生徒の記録</b></div><p class="muted adm-p">生徒を押すと、記録や、使えるツールの設定が見られます。</p><button type="button" class="btn tonal sm" data-act="admlist">${ms('refresh')}一覧を最新にする</button><div id="admList" class="adm-list">${ui.admListHtml || ''}</div></div>`;
 }
 function admSendTab() {
   return `<div id="admForm">
@@ -5305,7 +5312,10 @@ function admOnShow() {
   const tab = ADM_TABS.some(x => x[0] === ui.adm) ? ui.adm : 'stu';
   if (tab === 'send') { admDraftRestore(); admFormBind(); }
   if (tab === 'tool') admToolAllLoad();
-  if (tab === 'stu' && ui.admStu && !(ui.admDetUid === ui.admStu && ui.admDetHtml)) admDetLoad(ui.admStu);
+  if (tab === 'stu') {
+    if (ui.admStu) { if (!(ui.admDetUid === ui.admStu && ui.admDetHtml)) admDetLoad(ui.admStu); }
+    else if (!ui.admListHtml || ui.admListDirty || Date.now() - (ui.admListAt || 0) > 15000) { ui.admListDirty = false; admList(); }
+  }
 }
 // 届ける画面の入力を覚えておく（画面が描き直されても、書きかけの内容を失わないように）
 function admDraftSave(e) {
@@ -5405,6 +5415,55 @@ function admLvSet() {
   S.adminLv = v; save(); toast(`レベルを Lv.${v} にしました`); render();
 }
 function admLvReset() { delete S.adminLv; save(); toast('レベルを自動に戻しました'); render(); }
+// サーバー優先で最新データを取得する（キャッシュによる古い表示を防ぐ）
+async function fsGetDocFresh(fs, ref) {
+  if (fs && fs.getDocFromServer) { try { return await fs.getDocFromServer(ref); } catch (e) { } }
+  return await fs.getDoc(ref);
+}
+async function fsGetDocsFresh(fs, q) {
+  if (fs && fs.getDocsFromServer) { try { return await fs.getDocsFromServer(q); } catch (e) { } }
+  return await fs.getDocs(q);
+}
+// 管理者が送信した未反映の修正履歴を端末に記憶し、生徒データに反映済みになったものは自動消去する
+const ADM_FIX_KEY = 'kosa-adm-fix-sent';
+function admFixLogLoad() { try { const j = JSON.parse(localStorage.getItem(ADM_FIX_KEY) || '{}'); return j && typeof j === 'object' ? j : {}; } catch (e) { return {}; } }
+function admFixLogSave(m) { try { localStorage.setItem(ADM_FIX_KEY, JSON.stringify(m)); } catch (e) { } }
+function admFixIsApplied(data, id) {
+  if (!data || !id) return false;
+  if (Array.isArray(data.stuFixDone) && data.stuFixDone.includes(id)) return true;
+  if (data.xl && Object.prototype.hasOwnProperty.call(data.xl, id)) return true;
+  if (data.sxl && Object.prototype.hasOwnProperty.call(data.sxl, id)) return true;
+  return false;
+}
+function admFixLogAdd(uid, rec) {
+  const m = admFixLogLoad(), list = Array.isArray(m[uid]) ? m[uid].filter(x => x && x.id !== rec.id) : [];
+  list.unshift(rec); m[uid] = list.slice(0, 20); admFixLogSave(m);
+}
+function admFixLogRemove(uid, id) {
+  const m = admFixLogLoad(); if (!Array.isArray(m[uid])) return;
+  m[uid] = m[uid].filter(x => x && x.id !== id);
+  if (!m[uid].length) delete m[uid];
+  admFixLogSave(m);
+}
+function admFixDescribe(x) {
+  if (!x) return '';
+  if (x.txt) return x.txt;
+  if (x.mode === 'lvset' && typeof x.lv === 'number') return `レベルを Lv.${Math.floor(x.lv)} に直す`;
+  if ((x.mode === 'set' || x.mode === 'spendset') && typeof x.xp === 'number') return `もっているXPを ${Math.floor(x.xp).toLocaleString('ja-JP')} に直す`;
+  if (x.mode === 'add' && typeof x.xp === 'number') return `XP ${x.xp >= 0 ? '+' : ''}${Math.round(x.xp).toLocaleString('ja-JP')}`;
+  return x.msg || '修正';
+}
+function admFixPendingFor(uid, data, serverItems) {
+  const m = admFixLogLoad(), cutoff = Date.now() - 30 * 864e5;
+  const localRaw = Array.isArray(m[uid]) ? m[uid] : [];
+  const localLive = localRaw.filter(x => x && x.id && (x.t || 0) >= cutoff && !admFixIsApplied(data, x.id));
+  if (localLive.length !== localRaw.length) { if (localLive.length) m[uid] = localLive; else delete m[uid]; admFixLogSave(m); }
+  if (Array.isArray(serverItems)) {
+    const srvPend = serverItems.filter(x => x && x.id && !admFixIsApplied(data, x.id)).map(x => ({ id: x.id, t: +x.t || 0, txt: admFixDescribe(x) }));
+    return { source: 'server', items: srvPend };
+  }
+  return { source: 'local', items: localLive };
+}
 // 読み込み中の表示：くるくる（回転）と、光る仮の行（18.8.4）
 function admLoadHtml(msg) { return `<div class="adm-load" role="status" aria-live="polite">${gspin(34)}<p class="muted" style="margin:0">${esc(msg)}</p><div class="adm-skel" aria-hidden="true"><span class="adm-sk"></span><span class="adm-sk"></span><span class="adm-sk"></span></div></div>`; }
 async function admList() {
@@ -5413,27 +5472,35 @@ async function admList() {
   el.innerHTML = admLoadHtml('生徒を読み込んでいます…');
   try {
     const { fs, db } = CLOUD.fb;
-    const snap = await fs.getDocs(fs.query(fs.collection(db, 'users'), fs.limit(300)));
+    const snap = await fsGetDocsFresh(fs, fs.query(fs.collection(db, 'users'), fs.limit(300)));
     const rows = [];
     snap.forEach(d => {
       const x = d.data() || {}, sm = x.sum || null;
       let data = null; if (x.json) { try { data = JSON.parse(x.json); } catch (e) { } }
       const isMeAdm = !!(CLOUD.user && d.id === CLOUD.user.uid && adminOn());
       const calc = data ? calcXpState(data, { asAdmin: isMeAdm }) : null;
+      const pendN = admFixPendingFor(d.id, data, null).items.length;
       const nm = (sm && (sm.gn || sm.name)) || (data && data.soc && data.soc.nick) || '（まだ同期していません）';
       const at = (sm && sm.at) || x.mt || 0;
-      rows.push({ id: d.id, s: sm, calc, nm, at, mt: x.mt || 0 });
+      const testLv = isMeAdm && data && data.adminLv ? data.adminLv : 0;
+      rows.push({ id: d.id, s: sm, calc, nm, at, mt: x.mt || 0, pendN, testLv });
     });
     rows.sort((a, b) => (b.at || b.mt || 0) - (a.at || a.mt || 0));
     el.innerHTML = rows.length ? rows.map(r => {
       const lv = r.calc ? r.calc.lv : (r.s ? r.s.lv : null);
+      const spend = r.calc ? r.calc.spendXp : (r.s && r.s.spend != null ? r.s.spend : null);
       const xp = r.calc ? r.calc.xp : (r.s ? r.s.xp : null);
       const pg = r.calc ? r.calc.pages : (r.s ? r.s.pg : null);
       const dn = r.calc ? r.calc.done : (r.s ? r.s.done : null);
-      const info = lv != null ? `<span>Lv.${lv}・XP ${xp.toLocaleString('ja-JP')}・${pg}ページ・完了 ${dn}件</span>` : '';
+      const lvNote = r.testLv ? `（テスト Lv.${r.testLv}）` : '';
+      const spendTxt = spend != null ? `・もっているXP ${spend.toLocaleString('ja-JP')}` : '';
+      const xpTxt = xp != null ? `・経験値 ${xp.toLocaleString('ja-JP')}` : '';
+      const pendTxt = r.pendN ? `・反映待ち ${r.pendN}件` : '';
+      const info = lv != null ? `<span>Lv.${lv}${lvNote}${spendTxt}${xpTxt}・${pg}ページ・完了 ${dn}件${pendTxt}</span>` : '';
       return `<button type="button" class="adm-row" data-act="admview" data-id="${esc(r.id)}"><b>${esc(r.nm)}</b>${info}${r.at ? `<small>最終同期 ${new Date(r.at).toLocaleString('ja-JP')}</small>` : ''}</button>`;
     }).join('') : '<p class="muted">まだ生徒がいません</p>';
     ui.admListHtml = el.innerHTML;
+    ui.admListAt = Date.now();
   } catch (e) { el.innerHTML = `<p class="muted">読み込めませんでした（${esc(String((e && (e.code || e.message)) || e).slice(0, 120))}）</p>`; }
 }
 async function admBeta(v) {
@@ -5528,16 +5595,19 @@ function admProgHtml(data) {
   return `<div class="adm-prog"><div class="lbl">課題の進み具合（${esc(ex.name || '今の考査')}）</div><p class="muted" style="font-weight:500;margin:4px 0 6px">全体 ${fin} / ${all} 件 完了（${all ? Math.round(fin / all * 100) : 0}%）</p>${blocks}</div>`;
 }
 async function admDetLoad(uid) {
-  if (ui.admDetBusy === uid) return; ui.admDetBusy = uid;
+  if (ui.admDetBusy === uid && ui.admDetP) return ui.admDetP;
+  ui.admDetBusy = uid;
+  const run = (async () => {
   const el = document.getElementById('admDet');
   try {
     const { fs, db } = CLOUD.fb;
-    const [u, ev, bt, mb, tb] = await Promise.all([
-      fs.getDoc(fs.doc(db, 'users', uid)),
-      fs.getDocs(fs.query(fs.collection(db, 'activity', uid, 'ev'), fs.where('t', '>=', Date.now() - ACT_KEEP), fs.orderBy('t', 'desc'), fs.limit(100))),
-      fs.getDoc(fs.doc(db, 'betaTesters', uid)).catch(() => null),
-      fs.getDoc(fs.doc(db, 'mgBan', uid)).catch(() => null),
-      fs.getDoc(fs.doc(db, 'toolBan', uid)).catch(() => null)
+    const [u, ev, bt, mb, tb, sfSn] = await Promise.all([
+      fsGetDocFresh(fs, fs.doc(db, 'users', uid)),
+      fsGetDocsFresh(fs, fs.query(fs.collection(db, 'activity', uid, 'ev'), fs.where('t', '>=', Date.now() - ACT_KEEP), fs.orderBy('t', 'desc'), fs.limit(100))),
+      fsGetDocFresh(fs, fs.doc(db, 'betaTesters', uid)).catch(() => null),
+      fsGetDocFresh(fs, fs.doc(db, 'mgBan', uid)).catch(() => null),
+      fsGetDocFresh(fs, fs.doc(db, 'toolBan', uid)).catch(() => null),
+      fsGetDocsFresh(fs, fs.query(fs.collection(db, 'stuFix', uid, 'items'), fs.orderBy('t', 'desc'), fs.limit(30))).catch(() => null)
     ]);
     const mgOff = !!(mb && mb.exists());
     const mgHtml = `<div class="adm-mg" style="margin-bottom:12px"><div class="lbl">元素マージ</div><p class="muted" style="font-weight:500;margin:6px 0 10px">${mb ? (mgOff ? 'この生徒は、元素マージを使えません' : 'この生徒は、元素マージを使えます') : '元素マージの設定を読めませんでした'}</p>${mb ? `<button type="button" class="btn ${mgOff ? '' : 'tonal'} sm" data-act="admmg" data-id="${esc(uid)}|${mgOff ? '1' : '0'}">${ms(mgOff ? 'check_circle' : 'block')}${mgOff ? '使えるようにする' : '使えないようにする'}</button>` : ''}</div>`;
@@ -5549,24 +5619,30 @@ async function admDetLoad(uid) {
     let data = null; try { data = JSON.parse(x.json || 'null'); } catch (e) { }
     const isMeAdm = !!(CLOUD.user && uid === CLOUD.user.uid && adminOn());
     const calc = data ? calcXpState(data, { asAdmin: isMeAdm }) : null;
+    const serverFixItems = sfSn ? (() => { const arr = []; sfSn.forEach(d => { const v = d.data() || {}; if (v && v.id) arr.push(v); }); return arr; })() : null;
+    const pendInfo = admFixPendingFor(uid, data, serverFixItems);
     const viewSm = calc ? {
       name: sm.gn || sm.name || (data && data.soc && data.soc.nick) || '（名前なし）',
       lv: calc.lv, xp: calc.xp, spend: calc.spendXp, pg: calc.pages, min: calc.min, done: calc.done,
       streak: streakOf(data), at: sm.at || x.mt || 0
     } : sm;
-    const sumDiff = !!(calc && sm && sm.xp != null && (sm.xp !== calc.xp || sm.lv !== calc.lv));
+    const sumDiff = !!(calc && sm && (sm.xp != null || sm.spend != null) && (sm.xp !== calc.xp || sm.lv !== calc.lv || (sm.spend != null && sm.spend !== calc.spendXp)));
+    const testLvNote = isMeAdm && data && data.adminLv ? `（自分のテスト表示 Lv.${data.adminLv}）` : '';
     const KL = { open: 'アプリを開いた', tab: '開いた画面', add: '課題を作った', del: '課題を消した', pg: 'ページを進めた', task: '課題を完了', min: '勉強した時間', sync: '同期（レベル・XP）', cheat: '不正の疑い（XPを減らした）', adm: '先生が直した', xp: 'XPをもらった', lv: 'レベルアップ', mg: '元素マージの結果' };
     const acts = []; ev.forEach(d => acts.push(d.data()));
     const fmt = t => new Date(t).toLocaleString('ja-JP');
-    const detHtml = `${betaHtml}${toolBoxHtml}${rkFixHtml(uid)}${stuFixHtml(uid, viewSm, data, calc)}${admProgHtml(data)}<div class="adm-sum"><p><b>${esc(viewSm.name || '（名前なし）')}</b></p>
-      <p>Lv.${viewSm.lv ?? '-'}・経験値 ${viewSm.xp != null ? viewSm.xp.toLocaleString('ja-JP') : '-'}${viewSm.spend != null ? `・もっているXP ${viewSm.spend.toLocaleString('ja-JP')}` : ''}・ページ ${viewSm.pg ?? '-'}・勉強 ${viewSm.min ?? '-'}分・完了 ${viewSm.done ?? '-'}件・連続 ${viewSm.streak ?? '-'}日</p>
-      ${sumDiff ? `<p class="muted" style="font-weight:500;font-size:.82rem">※ 端末の最新データから正確に再計算して表示しています（保存済み要約：Lv.${sm.lv ?? '-'} / XP ${sm.xp ?? '-'}）</p>` : ''}
+    const detHtml = `${betaHtml}${toolBoxHtml}${rkFixHtml(uid)}${stuFixHtml(uid, viewSm, data, calc, pendInfo)}${admProgHtml(data)}<div class="adm-sum"><p><b>${esc(viewSm.name || '（名前なし）')}</b></p>
+      <p>Lv.${viewSm.lv ?? '-'}${testLvNote}・もっているXP ${viewSm.spend != null ? viewSm.spend.toLocaleString('ja-JP') : '-'}・経験値 ${viewSm.xp != null ? viewSm.xp.toLocaleString('ja-JP') : '-'}・ページ ${viewSm.pg ?? '-'}・勉強 ${viewSm.min ?? '-'}分・完了 ${viewSm.done ?? '-'}件・連続 ${viewSm.streak ?? '-'}日</p>
+      ${sumDiff ? `<p class="muted" style="font-weight:500;font-size:.82rem">※ 端末の最新データから正確に再計算して表示しています（保存済み要約：Lv.${sm.lv ?? '-'} / 持 ${sm.spend ?? '-'} / 経 ${sm.xp ?? '-'}）</p>` : ''}
       <p class="muted" style="font-weight:500">最終同期：${viewSm.at ? fmt(viewSm.at) : 'なし'}</p></div>
       <div class="lbl" style="margin-top:12px">いつ・何をしたか（直近1日）</div>
       ${acts.length ? `<ul class="adm-acts">${acts.map(a => `<li><small>${fmt(a.t)}</small>　${esc(KL[a.k] || a.k)}${a.d ? `：${esc(a.d)}` : ''}</li>`).join('')}</ul>` : '<p class="muted">記録はありません</p>'}
       <details class="adm-raw" style="margin-top:12px"><summary>すべてのデータ（くわしく）</summary><pre>${esc(data ? JSON.stringify(data, null, 2) : '（データがありません）')}</pre></details>`;
-    ui.admDetHtml = detHtml; ui.admDetUid = uid; ui.admDetBusy = ''; if (el) el.innerHTML = detHtml;
-  } catch (e) { ui.admDetBusy = ''; if (el) el.innerHTML = `<p class="muted">読み込めませんでした（${esc(String((e && (e.code || e.message)) || e).slice(0, 120))}）</p>`; }
+    ui.admDetHtml = detHtml; ui.admDetUid = uid; ui.admDetBusy = ''; ui.admDetP = null; if (el) el.innerHTML = detHtml;
+  } catch (e) { ui.admDetBusy = ''; ui.admDetP = null; if (el) el.innerHTML = `<p class="muted">読み込めませんでした（${esc(String((e && (e.code || e.message)) || e).slice(0, 120))}）</p>`; }
+  })();
+  ui.admDetP = run;
+  return run;
 }
 // 不正の検知（画面には出さない）：勉強時間に対してページ数が極端な日、ページ数が極端に多い課題は、その分のXPを数えない
 // 不正の検知（18.3.20）：ふさわしくない名前の課題、作ってすぐ完了した課題は、XPを数えず、ペナルティ（XPを減らす）も入る。一度入った記録は消えない
@@ -5614,6 +5690,7 @@ function cheatScan(silent) {
     actLog('cheat', `${why}「${S.pen[t.id].n}」 -${CHEAT_PEN}XP`);
     added = true;
   }
+  if (added) spendFloorHeal();
   return added;
 }
 function flagTaskIdsFor(st, asAdmin) {
@@ -5684,65 +5761,171 @@ function calcXpState(st, opts) {
   const lv = lvOf(xp);
   const earnedFish = fshEarnFor(o);
   const spent = buysSumFor(o);
-  const spendXp = Math.max(0, xp + earnedFish - spent);
+  const spendAdjXp = sxlSumOf(o);
+  const spendSigned = xp + earnedFish - spent + spendAdjXp;
+  const spendXp = Math.max(0, Math.floor(spendSigned));
   const done = (Array.isArray(o.tasks) ? o.tasks : []).filter(t => t && isDone(t)).length;
-  return { pages, min, best, done, taskXp, questXp, achXp, xpRaw, penXp, adjXp, xpSigned, xp, lv, earnedFish, spent, spendXp, flag };
+  return { pages, min, best, done, taskXp, questXp, achXp, xpRaw, penXp, adjXp, xpSigned, xp, lv, earnedFish, spent, spendAdjXp, spendSigned, spendXp, flag };
 }
 let PG_LOG_AT = 0;
 const taskDesc = t => { const sj = (S.subjects || []).find(x => x.id === t.sid); return `「${String(t.title || '').slice(0, 30)}」${sj ? `（${sj.name}）` : ''}${t.kind === 'pg' ? `・${t.total}ページ` : ''}`.slice(0, 120); };
 function actLogPg(t, d) { if (Date.now() - PG_LOG_AT < 60e3) return; PG_LOG_AT = Date.now(); actLog('pg', `${d > 0 ? '+' : ''}${d}ページ「${String(t.title).slice(0, 30)}」（${t.done}/${t.total}）`); }
 // ===== 先生：生徒のXP・レベルを直す／ペナルティ（届けたものは、生徒のアプリが一度だけ入れます） =====
-function stuFixHtml(uid, sm, data, calc) {
+function stuFixHtml(uid, sm, data, calc, pendInfo) {
   const pen = data && data.pen && typeof data.pen === 'object' ? Object.values(data.pen) : [];
   const penTotal = pen.reduce((q, x) => q + (+((x && x.xp) || 0)), 0);
   const penHtml = pen.length ? `<p class="muted" style="font-weight:600;margin:4px 0 6px">ペナルティ合計：-${penTotal.toLocaleString('ja-JP')} XP（${pen.length}件）</p><ul class="adm-acts">${pen.map(p => `<li>${esc(p.why || '')}：「${esc(p.n || '')}」 -${+p.xp || 0} XP</li>`).join('')}</ul>` : '<p class="muted">不正の記録はありません</p>';
   const adj = calc ? calc.adjXp : (data ? xlSumOf(data) : 0);
-  const curXp = calc ? calc.xp : (sm.xp != null ? sm.xp : '');
+  const sAdj = calc ? calc.spendAdjXp : (data ? sxlSumOf(data) : 0);
+  const curSpend = calc ? calc.spendXp : (sm.spend != null ? sm.spend : '');
   const curLv = calc ? calc.lv : (sm.lv != null ? sm.lv : '');
-  const sent = ui.admFixSent && ui.admFixSent[uid];
-  const sentHtml = sent ? `<p class="muted" style="font-weight:600;color:var(--primary);margin:6px 0 8px">送信済み：${esc(sent.txt)}（${new Date(sent.t).toLocaleTimeString('ja-JP')}・生徒がアプリを開くか「今すぐ同期」を押すと反映されます）</p>` : '';
-  const detailLine = calc ? `<p class="muted" style="font-weight:500;margin:8px 0 0;font-size:.84rem;line-height:1.6">内訳：基本XP ${calc.xpRaw.toLocaleString('ja-JP')} ／ 先生の補正 ${adj >= 0 ? '+' : ''}${adj.toLocaleString('ja-JP')}${calc.xpSigned < 0 ? `（クランプ前 ${calc.xpSigned.toLocaleString('ja-JP')}）` : ''}<br>もっているXP：${calc.spendXp.toLocaleString('ja-JP')}（魚売却 +${calc.earnedFish.toLocaleString('ja-JP')} ／ 使用 -${calc.spent.toLocaleString('ja-JP')}）</p>` : `<p class="muted" style="font-weight:500;margin:8px 0 0">先生の直し（XPの補正）：${adj >= 0 ? '+' : ''}${adj}</p>`;
-  return `<div class="fld" style="margin-bottom:12px"><div class="lbl">XP・レベルを直す（先生）</div><p class="muted" style="font-weight:500;margin:6px 0 10px">生徒のアプリを開いたとき、または「今すぐ同期」を押したときに自動で反映されます。</p>${sentHtml}
-  <div class="admrow"><input id="stuXp" data-base="${curXp}" type="number" inputmode="numeric" min="0" max="2000000000" placeholder="XP（合計）" value="${curXp}" style="width:150px"><button type="button" class="btn tonal sm" data-act="stuxp" data-id="${esc(uid)}">XPを直す</button></div>
-  <div class="admrow" style="margin-top:8px"><input id="stuLv" type="number" inputmode="numeric" min="1" max="400" placeholder="レベル" value="${curLv}" style="width:150px"><button type="button" class="btn tonal sm" data-act="stulv" data-id="${esc(uid)}">レベルを直す</button></div>
-  <div class="admrow" style="margin-top:8px"><input id="stuPen" type="number" inputmode="numeric" min="1" max="100000" placeholder="減らすXP" style="width:120px"><input id="stuPenMsg" type="text" maxlength="80" placeholder="理由（生徒に出ます）" style="flex:1;min-width:140px"><button type="button" class="btn sm" data-act="stupen" data-id="${esc(uid)}">減らす</button></div>
+  const pendList = (pendInfo && Array.isArray(pendInfo.items)) ? pendInfo.items : [];
+  const pendHtml = pendList.length ? `<div style="margin:6px 0 10px;padding:8px 10px;border-radius:10px;background:var(--s2);border:1px solid var(--out-v)"><p class="muted" style="font-weight:700;color:var(--primary);margin:0 0 4px;font-size:.84rem">反映待ちの修正（${pendList.length}件・生徒の端末が同期すると反映されます）</p><ul class="adm-acts" style="margin:0">${pendList.map(it => `<li style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span><small>${it.t ? new Date(it.t).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}</small>　${esc(it.txt)}</span><button type="button" class="btn text xs" style="margin-left:auto" data-act="stufixdel" data-id="${esc(uid)}|${esc(it.id)}">取り消す</button></li>`).join('')}</ul></div>` : '';
+  const detailLine = calc ? `<p class="muted" style="font-weight:500;margin:8px 0 0;font-size:.84rem;line-height:1.65">もっているXP：<b>${calc.spendXp.toLocaleString('ja-JP')}</b>（経験値 ${calc.xp.toLocaleString('ja-JP')} ＋ 魚売却 +${calc.earnedFish.toLocaleString('ja-JP')} − 使用 ${calc.spent.toLocaleString('ja-JP')}${sAdj ? ` ／ 所持XP補正 ${sAdj >= 0 ? '+' : ''}${sAdj.toLocaleString('ja-JP')}` : ''}${calc.spendSigned < 0 ? ` ／ 内部残高 ${calc.spendSigned.toLocaleString('ja-JP')}` : ''}）<br>経験値（レベルの元）：<b>${calc.xp.toLocaleString('ja-JP')}</b>（基本 ${calc.xpRaw.toLocaleString('ja-JP')} ／ 先生のレベル補正 ${adj >= 0 ? '+' : ''}${adj.toLocaleString('ja-JP')}${calc.xpSigned < 0 ? `／クランプ前 ${calc.xpSigned.toLocaleString('ja-JP')}` : ''}）</p>` : `<p class="muted" style="font-weight:500;margin:8px 0 0">先生の直し（経験値補正）：${adj >= 0 ? '+' : ''}${adj}</p>`;
+  return `<div class="fld" style="margin-bottom:12px"><div class="lbl">XP・レベルを直す（先生）</div><p class="muted" style="font-weight:500;margin:6px 0 10px">「もっているXP」と「レベル」は別々に直せます。生徒のアプリを開いたとき、または「今すぐ同期」で反映されます。</p>${pendHtml}
+  <div class="admrow"><input id="stuXp" data-base="${curSpend}" type="number" inputmode="numeric" min="0" max="2000000000" placeholder="もっているXP" value="${curSpend}" style="width:150px"><button type="button" class="btn tonal sm" data-act="stuxp" data-id="${esc(uid)}">もっているXPを直す</button></div>
+  <p class="muted" style="font-weight:500;margin:3px 0 8px;font-size:.8rem">※ ショップ・水族館で使うXPだけを変えます（レベルは変わりません）</p>
+  <div class="admrow"><input id="stuLv" type="number" inputmode="numeric" min="1" max="400" placeholder="レベル" value="${curLv}" style="width:150px"><button type="button" class="btn tonal sm" data-act="stulv" data-id="${esc(uid)}">レベルを直す</button></div>
+  <p class="muted" style="font-weight:500;margin:3px 0 8px;font-size:.8rem">※ レベルだけを変えます（もっているXPは変わりません）</p>
+  <div class="admrow" style="margin-top:6px"><input id="stuPen" type="number" inputmode="numeric" min="1" max="100000" placeholder="減らすXP" style="width:120px"><input id="stuPenMsg" type="text" maxlength="80" placeholder="理由（生徒に出ます）" style="flex:1;min-width:140px"><button type="button" class="btn sm" data-act="stupen" data-id="${esc(uid)}">減らす</button></div>
   ${detailLine}
   <div class="lbl" style="margin-top:12px">不正の記録（ペナルティ）</div>${penHtml}</div>`;
 }
+let _lastStuFixT = 0;
 async function stuFixSend(uid, body, okMsg, summaryTxt) {
   if (!CLOUD.fb || !CLOUD.user || !adminOn()) return;
-  const { fs, db } = CLOUD.fb, id = 'sf' + Date.now() + Math.random().toString(36).slice(2, 5);
+  const nowT = Math.max(Date.now(), _lastStuFixT + 1); _lastStuFixT = nowT;
+  const { fs, db } = CLOUD.fb, id = 'sf' + nowT + Math.random().toString(36).slice(2, 5);
+  const item = { id, t: nowT, by: CLOUD.user.uid, ...body };
   try {
-    await fs.setDoc(fs.doc(db, 'stuFix', uid, 'items', id), { id, t: Date.now(), by: CLOUD.user.uid, ...body });
-    ui.admFixSent = ui.admFixSent || {};
-    ui.admFixSent[uid] = { txt: summaryTxt || body.msg || okMsg, t: Date.now() };
-    toast(okMsg); admView(uid);
+    await fs.setDoc(fs.doc(db, 'stuFix', uid, 'items', id), item);
+    let directOk = false;
+    try {
+      const isMeAdm = !!(CLOUD.user && uid === CLOUD.user.uid && adminOn());
+      const uRef = fs.doc(db, 'users', uid);
+      await fs.runTransaction(db, async tx => {
+        const ds = await tx.get(uRef);
+        const d = ds.exists() ? ds.data() : null;
+        if (!d || !d.json) return;
+        const work = JSON.parse(d.json);
+        const applied = applyStuFixItemToState(work, item, isMeAdm, false);
+        if (!applied) return;
+        work.mt = Math.max((work.mt || 0) + 1, Date.now());
+        const newSum = sumNow(work, { isSelf: false, asAdmin: isMeAdm, prevSum: d.sum, at: (d.sum && d.sum.at) || d.mt || Date.now() });
+        tx.set(uRef, { json: JSON.stringify(work), mt: work.mt, updatedAt: fs.serverTimestamp(), sum: newSum });
+        directOk = true;
+      });
+    } catch (e) { directOk = false; }
+    if (!directOk) {
+      admFixLogAdd(uid, { id, mode: body.mode, xp: body.xp, lv: body.lv, txt: summaryTxt || body.msg || okMsg, t: item.t });
+    }
+    ui.admListDirty = true;
+    toast(directOk ? `${okMsg}（クラウドへ即時反映しました）` : `${okMsg}（生徒がアプリを開くか同期すると反映されます）`);
+    admView(uid);
   } catch (e) { toast('届けられませんでした（' + String((e && (e.code || e.message)) || e).slice(0, 80) + '）'); }
+}
+async function admStuFixCancel(v) {
+  const [uid, id] = String(v || '').split('|');
+  if (!uid || !id || !CLOUD.fb || !CLOUD.user || !adminOn()) return;
+  if (!confirm('この未反映の修正を取り消しますか？')) return;
+  const { fs, db } = CLOUD.fb;
+  try {
+    await fs.deleteDoc(fs.doc(db, 'stuFix', uid, 'items', id));
+    admFixLogRemove(uid, id);
+    ui.admListDirty = true;
+    toast('未反映の修正を取り消しました');
+    admView(uid);
+  } catch (e) { toast('取り消せませんでした（' + String((e && (e.code || e.message)) || e).slice(0, 80) + '）'); }
 }
 function admXpBase() { const el = document.getElementById('stuXp'), v = el ? el.dataset.base : ''; return v === '' || v == null || isNaN(+v) ? null : +v; }
 function admStuXp(uid) {
   const v = (document.getElementById('stuXp') || {}).value, n = Math.floor(Number(v));
-  if (v === '' || v == null || !(n >= 0 && n <= 2000000000)) return toast('XPは 0〜2000000000 の数字で入れてください');
+  if (v === '' || v == null || !(n >= 0 && n <= 2000000000)) return toast('もっているXPは 0〜2000000000 の数字で入れてください');
   const base = admXpBase();
-  const baseMsg = base != null ? `${base.toLocaleString('ja-JP')} から ${n.toLocaleString('ja-JP')}（Lv.${lvOf(n)}）` : `${n.toLocaleString('ja-JP')}（Lv.${lvOf(n)}）`;
-  if (!confirm(`この生徒のXPを ${baseMsg} に直しますか？`)) return;
-  stuFixSend(uid, { mode: 'set', xp: n, msg: `先生が、XPを ${n} に直しました` }, 'XPを届けました（生徒のアプリを開くか同期すると直ります）', `XPを ${n.toLocaleString('ja-JP')}（Lv.${lvOf(n)}）に直す`);
+  const baseMsg = base != null ? `${base.toLocaleString('ja-JP')} から ${n.toLocaleString('ja-JP')}` : `${n.toLocaleString('ja-JP')}`;
+  if (!confirm(`この生徒の「もっているXP」を ${baseMsg} に直しますか？\n（レベルは変わりません）`)) return;
+  return stuFixSend(uid, { mode: 'set', xp: n, msg: `先生が、もっているXPを ${n} に直しました` }, 'もっているXPを届けました', `もっているXPを ${n.toLocaleString('ja-JP')} に直す（レベル維持）`);
 }
 function admStuLv(uid) {
   const v = (document.getElementById('stuLv') || {}).value, n = Math.floor(Number(v));
   if (v === '' || v == null || !(n >= 1 && n <= 400)) return toast('レベルは 1〜400 の数字で入れてください');
   const need = lvNeed(n);
-  if (!confirm(`この生徒のレベルを Lv.${n}（${need.toLocaleString('ja-JP')} XP）に直しますか？`)) return;
-  stuFixSend(uid, { mode: 'lvset', lv: n, msg: `先生が、レベルを ${n} に直しました` }, 'レベルを届けました（生徒のアプリを開くか同期すると直ります）', `レベルを Lv.${n}（${need.toLocaleString('ja-JP')} XP）に直す`);
+  if (!confirm(`この生徒のレベルを Lv.${n}（経験値 ${need.toLocaleString('ja-JP')}）に直しますか？\n（もっているXPは変わりません）`)) return;
+  return stuFixSend(uid, { mode: 'lvset', lv: n, msg: `先生が、レベルを ${n} に直しました` }, 'レベルを届けました', `レベルを Lv.${n} に直す（もっているXP維持）`);
 }
 function admStuPen(uid) {
   const v = (document.getElementById('stuPen') || {}).value, n = Math.floor(Number(v)), msg = ((document.getElementById('stuPenMsg') || {}).value || '').trim().slice(0, 80);
   if (v === '' || v == null || !(n >= 1 && n <= 100000)) return toast('減らすXPは 1〜100000 の数字で入れてください');
   if (!confirm(`この生徒のXPを ${n.toLocaleString('ja-JP')} 減らしますか？`)) return;
-  stuFixSend(uid, { mode: 'add', xp: -n, msg: msg || `先生から、${n} XP を減らしました` }, 'ペナルティを届けました', `XPを -${n.toLocaleString('ja-JP')}`);
+  return stuFixSend(uid, { mode: 'add', xp: -n, msg: msg || `先生から、${n} XP を減らしました` }, 'ペナルティを届けました', `XPを -${n.toLocaleString('ja-JP')}`);
 }
-// 生徒の側：届いた直し・ペナルティを、時系列（古い順）に一度だけ正確に入れる
-// クランプ前の生XPとの差分で計算し、レベル上昇で自動解除される実績のXPも吸収して目標値にピッタリ合わせる
+// 生徒の側・管理者直書き共通：先生の修正項目（x）を状態 st に一度だけ適用する
+// ・mode === 'set' / 'spendset'：もっているXP（S.sxl）だけを目標値に合わせる（レベル・経験値は一切変えない）
+// ・mode === 'lvset'：レベル経験値（S.xl）を目標レベルにピッタリ合わせ、連動解除される実績XPも吸収しつつ、もっているXPは維持する（S.sxl にバランス補正）
+// ・mode === 'add'：ペナルティ等の増減。0未満の負債トラップを作らないよう下限を0にそろえる
+function preGrantLevelRewardsOn(st, asAdm) {
+  const c0 = calcXpState(st, { asAdmin: asAdm });
+  let added = 0;
+  st.badges = (st.badges && typeof st.badges === 'object') ? st.badges : {};
+  st.badgeXp = (st.badgeXp && typeof st.badgeXp === 'object') ? st.badgeXp : {};
+  for (const [id, , , , test] of BADGES) {
+    if (!/^(lv\d+|xp\d+)$/.test(id) || st.badges[id]) continue;
+    try { if (test(c0)) { st.badges[id] = Date.now(); st.badgeXp[id] = ACH_XP; added++; } } catch (e) { }
+  }
+  if (c0.lv >= 10) {
+    st.xpq = (st.xpq && typeof st.xpq === 'object') ? st.xpq : {};
+    if (!st.xpq.q_lv10) { st.xpq.q_lv10 = Date.now(); added++; }
+  }
+  return added;
+}
+function applyStuFixItemToState(st, x, asAdm, isLocalS) {
+  if (!st || !x || !x.id) return '';
+  if (st.resetAt && (Number(x.t) || 0) > 0 && (Number(x.t) || 0) < st.resetAt) return '';
+  const seen = new Set(Array.isArray(st.stuFixDone) ? st.stuFixDone : []);
+  if (seen.has(x.id) || (st.xl && st.xl[x.id]) || (st.sxl && st.sxl[x.id])) return '';
+  seen.add(x.id);
+  let m = '';
+  if (x.mode === 'add' && typeof x.xp === 'number') {
+    const rawDelta = Math.round(x.xp);
+    const before = calcXpState(st, { asAdmin: asAdm });
+    const actualDelta = rawDelta < 0 && before.xpSigned + rawDelta < 0 ? Math.min(0, Math.round(-before.xpSigned)) : rawDelta;
+    m = String(x.msg || '先生から、XPが直されました').slice(0, 80);
+    xlPutOn(st, x.id, actualDelta, m, x.t, { m: 'add', v: rawDelta, b: Math.round(before.xpSigned) });
+    const mid = calcXpState(st, { asAdmin: asAdm });
+    if (rawDelta < 0 && mid.spendSigned < 0) {
+      sxlPutOn(st, x.id, Math.round(-mid.spendSigned), '', x.t, { m: 'floor', v: 0, b: Math.round(mid.spendSigned) });
+    }
+  } else if ((x.mode === 'set' || x.mode === 'spendset') && typeof x.xp === 'number') {
+    const target = Math.max(0, Math.min(2e9, Math.floor(x.xp)));
+    m = String(x.msg || `先生が、もっているXPを ${target.toLocaleString('ja-JP')} に直しました`).slice(0, 80);
+    const before = calcXpState(st, { asAdmin: asAdm });
+    const d = Math.round(target - before.spendSigned);
+    sxlPutOn(st, x.id, d, m, x.t, { m: 'spendset', v: target, b: Math.round(before.spendSigned) });
+  } else if (x.mode === 'lvset' && typeof x.lv === 'number') {
+    const L = Math.max(1, Math.min(400, Math.floor(x.lv)));
+    const target = lvNeed(L);
+    m = `先生が、レベルを ${L} に直しました`;
+    const before = calcXpState(st, { asAdmin: asAdm });
+    const prevSpend = Math.max(0, before.spendXp);
+    xlPutOn(st, x.id, target - before.xpSigned, m, x.t, { m: 'lvset', v: target, b: Math.round(before.xpSigned) });
+    for (let pass = 0; pass < 3; pass++) {
+      if (isLocalS) { try { checkBadges(true); } catch (e) { } }
+      else { preGrantLevelRewardsOn(st, asAdm); }
+      const after = calcXpState(st, { asAdmin: asAdm });
+      const diff = target - after.xpSigned;
+      if (Math.abs(diff) < 1) break;
+      st.xl[x.id].d = Math.round((st.xl[x.id].d || 0) + diff);
+      st.xl[x.id].b = Math.round(after.xpSigned - st.xl[x.id].d);
+    }
+    const mid = calcXpState(st, { asAdmin: asAdm });
+    const bal = Math.round(prevSpend - mid.spendSigned);
+    if (bal !== 0) {
+      sxlPutOn(st, x.id, bal, '', x.t, { m: 'lvbal', v: prevSpend, b: Math.round(mid.spendSigned) });
+    }
+  }
+  if (m) st.stuFixDone = [...seen].slice(-500);
+  return m;
+}
 let STU_FIX_SN = null, _stuFixBusy = false, _stuFixLastFetch = 0;
 function stuFixApply(sn) {
   if (sn) STU_FIX_SN = sn;
@@ -5752,7 +5935,6 @@ function stuFixApply(sn) {
   let n = 0;
   const msgs = [];
   try {
-    const seen = new Set(Array.isArray(S.stuFixDone) ? S.stuFixDone : []);
     const items = [];
     src.forEach(d => { const x = d.data() || {}; if (x && x.id) items.push(x); });
     items.sort((a, b) => (Number(a.t) || 0) - (Number(b.t) || 0) || String(a.id).localeCompare(String(b.id)));
@@ -5761,33 +5943,10 @@ function stuFixApply(sn) {
     _noSync = true;
     try {
       for (const x of items) {
-        if (!x.id || seen.has(x.id) || (S.xl && S.xl[x.id])) continue;
-        seen.add(x.id);
-        let m = '';
-        if (x.mode === 'add' && typeof x.xp === 'number') {
-          m = String(x.msg || '先生から、XPが直されました').slice(0, 80);
-          xlPut(x.id, x.xp, m, x.t, { m: 'add', v: Math.round(x.xp) });
-        } else if ((x.mode === 'set' && typeof x.xp === 'number') || (x.mode === 'lvset' && typeof x.lv === 'number')) {
-          const isLv = x.mode === 'lvset';
-          const L = isLv ? Math.max(1, Math.min(400, Math.floor(x.lv))) : 0;
-          const target = isLv ? lvNeed(L) : Math.max(0, Math.min(2e9, Math.floor(x.xp)));
-          m = isLv ? `先生が、レベルを ${L} に直しました` : `先生が、XPを ${target} に直しました`;
-          const before = calcXpState(S, { asAdmin: asAdm });
-          xlPut(x.id, target - before.xpSigned, m, x.t, { m: x.mode, v: target, b: Math.round(before.xpSigned) });
-          // レベル・XP到達による実績・ミッション解除を先に確定し、その追加XPを吸収して目標値にピッタリ収める
-          for (let pass = 0; pass < 3; pass++) {
-            try { checkBadges(true); } catch (e) { }
-            const after = calcXpState(S, { asAdmin: asAdm });
-            const diff = target - after.xpSigned;
-            if (Math.abs(diff) < 1) break;
-            S.xl[x.id].d = Math.round((S.xl[x.id].d || 0) + diff);
-            S.xl[x.id].b = Math.round(after.xpSigned - S.xl[x.id].d);
-          }
-        }
+        const m = applyStuFixItemToState(S, x, asAdm, true);
         if (m) { msgs.push(m); n++; actLog('adm', m); }
       }
       if (n) {
-        S.stuFixDone = [...seen].slice(-500);
         const nowLv = calcXpState(S, { asAdmin: asAdm }).lv;
         try { localStorage.setItem(LV_KEY, String(nowLv)); localStorage.setItem('kosa-lv-last', String(nowLv)); } catch (e) { }
         try { const g = lsj(GROW_KEY, null); if (g && typeof g === 'object') { g.lvSeen = nowLv; lss(GROW_KEY, g); } } catch (e) { }
@@ -5847,16 +6006,44 @@ function lvNeed(L) { const t = lvTbl(); return t[Math.max(1, Math.min(400, Math.
 function lvOf(xp) { const t = lvTbl(); let L = 1; while (L < 400 && t[L + 1] <= xp) L++; return L; }
 // 先生の直し・補正は、直しごとに1件ずつ残す（同じ直しは、何台で届いても一度だけ数える。消えたり、上書きされない）
 function xlSumOf(o) { let n = +((o && o.adj) || 0) || 0; const x = o && o.xl && typeof o.xl === 'object' ? o.xl : {}; for (const k in x) n += +((x[k] && x[k].d) || 0); return Math.round(n); }
-function xlPut(id, d, w, t, meta) {
-  if (!id) return;
-  if (!S.xl || typeof S.xl !== 'object') S.xl = {};
+function xlPutOn(st, id, d, w, t, meta) {
+  if (!st || !id) return;
+  if (!st.xl || typeof st.xl !== 'object') st.xl = {};
   const rec = { d: Math.round(+d || 0), w: String(w || '').slice(0, 80), t: +t || Date.now() };
   if (meta && typeof meta === 'object') {
     if (meta.m) rec.m = String(meta.m);
     if (typeof meta.v === 'number' && isFinite(meta.v)) rec.v = Math.round(meta.v);
     if (typeof meta.b === 'number' && isFinite(meta.b)) rec.b = Math.round(meta.b);
   }
-  S.xl[id] = rec;
+  st.xl[id] = rec;
+}
+function xlPut(id, d, w, t, meta) { xlPutOn(S, id, d, w, t, meta); }
+// もっているXP（ショップ・ガチャ・魚売却用）の専用台帳。レベル経験値（S.xl）とは完全分離する
+function sxlSumOf(o) { let n = 0; const x = o && o.sxl && typeof o.sxl === 'object' ? o.sxl : {}; for (const k in x) n += +((x[k] && x[k].d) || 0); return Math.round(n); }
+function sxlPutOn(st, id, d, w, t, meta) {
+  if (!st || !id) return;
+  if (!st.sxl || typeof st.sxl !== 'object') st.sxl = {};
+  const rec = { d: Math.round(+d || 0), w: String(w || '').slice(0, 80), t: +t || Date.now() };
+  if (meta && typeof meta === 'object') {
+    if (meta.m) rec.m = String(meta.m);
+    if (typeof meta.v === 'number' && isFinite(meta.v)) rec.v = Math.round(meta.v);
+    if (typeof meta.b === 'number' && isFinite(meta.b)) rec.b = Math.round(meta.b);
+  }
+  st.sxl[id] = rec;
+}
+function sxlPut(id, d, w, t, meta) { sxlPutOn(S, id, d, w, t, meta); }
+// もっているXPの内部残高がマイナス（見えない負債）になっているとき、0に揃えてから加算する（魚売却や勉強で増えない不具合を防ぐ）
+// 単一キー '__floor' を使い、2端末同時マージでも最大値のみ採用するため二重加算されない
+function spendFloorHeal(st, asAdmOpt) {
+  const o = st || S; if (!o || typeof o !== 'object') return false;
+  const asAdm = typeof asAdmOpt === 'boolean' ? asAdmOpt : (o === S ? adminOn() : false);
+  const c = calcXpState(o, { asAdmin: asAdm });
+  if (!(c.spendSigned < 0)) return false;
+  if (!o.sxl || typeof o.sxl !== 'object') o.sxl = {};
+  const prev = Math.max(0, Math.round(+((o.sxl.__floor && o.sxl.__floor.d) || 0)));
+  const need = Math.ceil(-c.spendSigned);
+  o.sxl.__floor = { d: prev + need, w: '', t: Date.now(), m: 'floor', v: 0, b: Math.round(c.spendSigned) };
+  return true;
 }
 function totals() {
   const c = calcXpState(S, { asAdmin: adminOn() });
@@ -6333,6 +6520,10 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.9.3', d: '2026/12/04 00:05', t: '水族館の魚売却ともっているXPの計算・同期を改善', n: [
+    '水族館で魚を売ったときに、もっているXPが正しく増えないことがある問題を直しました',
+    'もっているXPとレベル用の経験値の計算・同期を安定させ、端末どうしでズレが起きにくくしました'
+  ] },
   { v: '18.9.2', d: '2026/12/03 23:10', t: 'XP・同期の安定化、iPad画面の最適化、テトリス・ツール表示の改善', n: [
     '経験値やもっているXPの表示がタブごとに食い違ったり、同期の前後で増減してしまう問題を直しました',
     '集中タイマーを最後まで完了したときに、学習時間が正しく記録されるように直しました',
@@ -7194,6 +7385,7 @@ function xpHistRows() {
   for (const k of Object.keys(S0.xpq || {})) { const q = XP_Q.find(x => x.id === k.split('@')[0]); if (q) rows.push({ t: +S0.xpq[k] || 0, d: q.xp, kind: 'lv', lab: `ミッション「${q.n}」${k.includes('@') ? '（毎日）' : ''}` }); }
   for (const k of Object.keys(S0.xl || {})) { const x = S0.xl[k] || {}, d = Math.round(+x.d || 0); if (!d) continue; rows.push({ t: +x.t || 0, d, kind: 'lv', lab: x.w || '先生の直し' }); }
   if (S0.adj) rows.push({ t: 0, d: Math.round(+S0.adj || 0), kind: 'lv', lab: '先生の直し（以前の分）' });
+  for (const k of Object.keys(S0.sxl || {})) { const x = S0.sxl[k] || {}, d = Math.round(+x.d || 0); if (!d || !x.w || x.m === 'floor' || x.m === 'lvbal') continue; rows.push({ t: +x.t || 0, d, kind: d >= 0 ? 'sale' : 'sp', lab: x.w }); }
   const buyMap = new Map();
   for (const x of (S0.buys || [])) { if (!x || typeof x !== 'object') continue; const c = Math.max(0, Math.floor(+x.c || 0)); if (!c) continue; const id = x.id != null && String(x.id) !== '' ? String(x.id) : '__anon_' + buyMap.size; const prev = buyMap.get(id); if (!prev || c > prev.c) buyMap.set(id, { c, u: +x.u || 0, w: x.w, id }); }
   for (const x of buyMap.values()) rows.push({ t: x.u, d: -x.c, kind: 'sp', lab: x.w || (x.id === 'legacy' ? '以前に使ったXP' : 'ショップなど') });
@@ -8241,8 +8433,8 @@ const ACT = {
   fshlook() { fshLookDlg(); },
   fshsell(id) { fshSell(id); },
   fshselm() { FSH_SELM = !FSH_SELM; FSH_SEL.clear(); fshOpen(); },
-  fshpick(id) { if (FSH_SEL.has(id)) FSH_SEL.delete(id); else FSH_SEL.add(id); fshOpen(); },
-  fshselall() { const ok = fshGet().fish.filter(f => !f.ex); if (ok.length && ok.every(f => FSH_SEL.has(f.id))) FSH_SEL.clear(); else ok.forEach(f => FSH_SEL.add(f.id)); fshOpen(); },
+  fshpick(id) { const k = String(id); if (FSH_SEL.has(k)) FSH_SEL.delete(k); else FSH_SEL.add(k); fshOpen(); },
+  fshselall() { const ok = fshGet().fish.filter(f => !f.ex); if (ok.length && ok.every(f => FSH_SEL.has(String(f.id)))) FSH_SEL.clear(); else ok.forEach(f => FSH_SEL.add(String(f.id))); fshOpen(); },
   fshsellgo() { fshSellMany(); },
   fshex(id) { fshEx(id); },
   fshfeed(id) { fshFeed(id); },
@@ -8386,10 +8578,10 @@ const ACT = {
   undo() { if (lastUndo) { S = migrate(JSON.parse(lastUndo)); lastUndo = null; applyTheme(); save(); render(); $('#toast').classList.remove('show'); } },
   export() { exportData(); }, csv() { exportCsv(); }, share() { shareProgress(); },
   import() { $('#imp').click(); },
-  acct() { acctDlg(); }, cloudin() { closeDlg(); cloudLogin(); }, cloudout() { confirmDlg('ログアウトしますか？', 'ログアウトしても、この端末のデータは消えません。同期は止まります。', 'ログアウト', () => { closeDlg(); cloudLogout(); }); }, async cloudnow() { await cloudPushNow(); await stuFixFetchNow(true); toast(CLOUD.status === 'ok' ? '同期しました' : '同期できませんでした'); },
+  acct() { acctDlg(); }, cloudin() { closeDlg(); cloudLogin(); }, cloudout() { confirmDlg('ログアウトしますか？', 'ログアウトしても、この端末のデータは消えません。同期は止まります。', 'ログアウト', () => { closeDlg(); cloudLogout(); }); }, async cloudnow() { await cloudPushNow(); if (CLOUD.status === 'ok') CLOUD.first = false; await stuFixFetchNow(true); toast(CLOUD.status === 'ok' ? '同期しました' : '同期できませんでした'); },
   expsub() { exportSubjects(); }, impsub() { $('#impsub').click(); },
   expcards() { closeDlg(); exportCards(false); }, expcardsall() { closeDlg(); exportCards(true); }, impcards() { closeDlg(); $('#impcards').click(); },
-  reset() { confirmDlg('すべてのデータを削除しますか？', '考査・教科・課題・記録がすべて消えます。事前にバックアップを保存してください。', 'すべて削除', () => undoable('すべて削除しました', () => { S = fresh(); S.cleared = Date.now(); ui.sid = ''; ui.tab = 'home'; })); },
+  reset() { confirmDlg('すべてのデータを削除しますか？', '考査・教科・課題・記録がすべて消えます。事前にバックアップを保存してください。', 'すべて削除', () => undoable('すべて削除しました', () => { const now = Date.now(); S = fresh(); S.cleared = now; S.resetAt = now; ui.sid = ''; ui.tab = 'home'; })); },
   reload() { startUpdate(); },
   updcopy() { const t = updErrText(), fail = () => toast('コピーできませんでした。文字を選んでコピーしてください'); try { navigator.clipboard.writeText(t).then(() => toast('詳しい内容をコピーしました'), fail); } catch (e) { fail(); } },
   hardrefresh() { okDlg('最新版を読み込み直しますか？', 'アプリの保存済みファイルを消して、最新版を読み込み直します。課題や成績などのデータは消えません。ネットにつながっている状態で行ってください。', '読み込み直す', hardRefresh); }, ai() { ACT.tab('ai'); },
@@ -9431,6 +9623,7 @@ async function cloudPushNow(force) {
     clearTimeout(CLOUD.retry); CLOUD.retry = setTimeout(() => { CLOUD.wlog = []; cloudPush(); }, 5 * 60000); cloudRefresh(); return;
   }
   CLOUD.pushing = true; CLOUD.pushAgain = false; CLOUD.pushForce = false;
+  clearTimeout(CLOUD.timer);
   CLOUD.wlog.push(nowT); CLOUD.dirty = false;
   CLOUD.status = 'sync'; cloudPaintSync();
   let runResolve = null;
@@ -9469,6 +9662,7 @@ async function cloudPushNow(force) {
     } finally { _noSync = false; }   // 取り込んだ分も、この端末に保存する
     if (!sameData(preObj, S)) requestRedraw(true);
     CLOUD.status = 'ok'; CLOUD.err = ''; setLast(); syncSnap();
+    if (CLOUD.first) { CLOUD.first = false; try { stuFixApply(); rkFixApply(); stuFixFetchNow(false); } catch (e) { } }
     if (S.cleared) { _noSync = true; try { delete S.cleared; localStorage.setItem(KEY, JSON.stringify(S)); } finally { _noSync = false; } }
     if (txWritten && !sameData(S, txWritten)) { CLOUD.dirty = true; CLOUD.pushAgain = true; }
   }
@@ -15046,7 +15240,7 @@ document.addEventListener('keydown', e => {
   else if (e.target && e.target.id === 'cfb') { e.preventDefault(); ACT.wcadd(); }
 });
 Object.assign(ACT, { rerender() { render(); } });
-Object.assign(ACT, { stuxp(id) { admStuXp(id); }, stulv(id) { admStuLv(id); }, stupen(id) { admStuPen(id); } });
+Object.assign(ACT, { stuxp(id) { admStuXp(id); }, stulv(id) { admStuLv(id); }, stupen(id) { admStuPen(id); }, stufixdel(v) { admStuFixCancel(v); } });
 Object.assign(ACT, { fshmixdlg() { fshMixDlg(); }, fshmix(id) { fshCombine(id); }, fshback() { fshOpen(); }, deckget(id) { deckGetNow(id); },
   xphopen() { if (ui.sub !== 'xph') subGo('xph'); },
   xphtab(k) { if (['all', 'lv', 'xp'].includes(k)) { XPH_TAB = k; render(); } } });
@@ -16092,6 +16286,28 @@ function unionXl(a, b) {
   }
   return Object.keys(out).length ? out : undefined;
 }
+function unionSxl(a, b) {
+  const A = a && typeof a === 'object' ? a : null, B = b && typeof b === 'object' ? b : null;
+  if (!A && !B) return undefined;
+  // 全順序の比較（交換・結合・冪等律を満たす）：絶対値/バランス補正(2) > 負債解消(1) > その他(0)
+  const rank = o => !o ? -1 : (o.m === 'spendset' || o.m === 'set' || o.m === 'lvbal') ? 2 : (o.m === 'floor' ? 1 : 0);
+  const pick = (x, y) => {
+    const rx = rank(x), ry = rank(y);
+    if (rx !== ry) return rx > ry ? x : y;
+    const dx = +x.d || 0, dy = +y.d || 0;
+    if (rx === 2 && dx !== dy) return dx < dy ? x : y;   // 絶対値/バランス同時適用は小さい差分（過剰加算防止）
+    if (rx === 1 && dx !== dy) return dx > dy ? x : y;   // 負債解消は大きい方（単一キー __floor で二重加算なし）
+    const tx = +x.t || 0, ty = +y.t || 0;
+    if (tx !== ty) return tx > ty ? x : y;
+    return canonJ(x) >= canonJ(y) ? x : y;
+  };
+  const out = {};
+  for (const k of new Set([...Object.keys(A || {}), ...Object.keys(B || {})])) {
+    const x = A && A[k], y = B && B[k];
+    if (!x) out[k] = y; else if (!y) out[k] = x; else out[k] = pick(x, y);
+  }
+  return Object.keys(out).length ? out : undefined;
+}
 function unionPen(a, b) {
   const A = a && typeof a === 'object' ? a : null, B = b && typeof b === 'object' ? b : null;
   if (!A && !B) return undefined;
@@ -16158,6 +16374,7 @@ function mergeIntoState(dst, rem, preferRem, localFallback) {
     const xpq = unionXpq(dst.xpq, R.xpq); if (xpq) dst.xpq = xpq; else delete dst.xpq;
     const ta = unionTetAch(dst.tetAch, R.tetAch); if (ta) dst.tetAch = ta; else delete dst.tetAch;
     const xl = unionXl(dst.xl, R.xl); if (xl) dst.xl = xl; else delete dst.xl;
+    const sxl = unionSxl(dst.sxl, R.sxl); if (sxl) dst.sxl = sxl; else delete dst.sxl;
     const adj = unionAdj(dst.adj, R.adj); if (adj !== undefined) dst.adj = adj; else delete dst.adj;
     const pen = unionPen(dst.pen, R.pen); if (pen) dst.pen = pen; else delete dst.pen;
     const ch = unionCheat(dst.cheat, R.cheat); if (ch) dst.cheat = ch; else delete dst.cheat;
@@ -17148,8 +17365,10 @@ function fshSold(n, key, noSave) {
   if (!S.fsold || typeof S.fsold !== 'object') S.fsold = {};
   const k = key || ('s' + uid());
   const cur = Math.max(0, Math.floor(+((S.fsold[k] && S.fsold[k].n) || 0)));
+  if (cur && key && v <= cur) return;
+  spendFloorHeal();
   if (cur && key) {
-    if (v > cur) S.fsold[k] = { n: v, t: Math.max(+((S.fsold[k] && S.fsold[k].t) || 0), Date.now()) };
+    S.fsold[k] = { n: v, t: Math.max(+((S.fsold[k] && S.fsold[k].t) || 0), Date.now()) };
   } else {
     S.fsold[k] = { n: v, t: Date.now() };
   }
@@ -17396,7 +17615,7 @@ function fshCard() {
 }
 let FSH_SELM = false; const FSH_SEL = new Set();   // まとめて売るモード（選んだ魚のID）
 function fshRowHtml(f) {
-  const s = fshSpec(f.s), st = fshStage(f), T = FSH_TIERS[s.t], pr = fshPrice(f), sel = FSH_SEL.has(f.id);
+  const s = fshSpec(f.s), st = fshStage(f), T = FSH_TIERS[s.t], pr = fshPrice(f), sel = FSH_SEL.has(String(f.id));
   const pick = FSH_SELM ? `<button type="button" class="fsh-pick${sel ? ' on' : ''}" data-act="fshpick" data-id="${f.id}" ${f.ex ? 'disabled' : ''} aria-pressed="${sel}" aria-label="${esc(s.n)}を選ぶ">${ms(sel ? 'check_circle' : 'radio_button_unchecked')}</button>` : '';
   const when = st === 'f' ? `稚魚・あと${fshLeftTxt(fshLeft(f))}で大人` : '大人';
   const feed = st === 'f' ? `<button type="button" class="btn tonal xs" data-act="fshfeed" data-id="${f.id}">エサ ${FSH_FOOD_XP}XP</button>` : '';
@@ -17638,41 +17857,42 @@ function fshFeedAll() {
 // まとめて売る：選んだ魚（展示中は選べない）をまとめて売る
 function fshSelBar(a) {
   if (!FSH_SELM) return '';
-  const ok = a.fish.filter(f => !f.ex), okIds = new Set(ok.map(f => f.id));
-  for (const id of [...FSH_SEL]) if (!okIds.has(id)) FSH_SEL.delete(id);
-  const picked = ok.filter(f => FSH_SEL.has(f.id)), sum = picked.reduce((q, f) => q + fshPrice(f), 0), n = picked.length;
-  return `<div class="fsh-selbar"><span>${n ? `${n}匹を選択・合計 <b>${sum} XP</b>` : '売る魚を選んでください（展示中の魚は選べません）'}</span><span class="sp" style="flex:1"></span><button type="button" class="btn text sm" data-act="fshselall">${ok.length && ok.every(f => FSH_SEL.has(f.id)) ? 'すべて外す' : 'すべて選ぶ'}</button><button type="button" class="btn sm" data-act="fshsellgo" ${n ? '' : 'disabled'}>${ms('sell')}売る</button></div>`;
+  const ok = a.fish.filter(f => !f.ex), okIds = new Set(ok.map(f => String(f.id)));
+  for (const id of [...FSH_SEL]) if (!okIds.has(String(id))) FSH_SEL.delete(id);
+  const picked = ok.filter(f => FSH_SEL.has(String(f.id))), sum = picked.reduce((q, f) => q + fshPrice(f), 0), n = picked.length;
+  return `<div class="fsh-selbar"><span>${n ? `${n}匹を選択・合計 <b>${sum} XP</b>` : '売る魚を選んでください（展示中の魚は選べません）'}</span><span class="sp" style="flex:1"></span><button type="button" class="btn text sm" data-act="fshselall">${ok.length && ok.every(f => FSH_SEL.has(String(f.id))) ? 'すべて外す' : 'すべて選ぶ'}</button><button type="button" class="btn sm" data-act="fshsellgo" ${n ? '' : 'disabled'}>${ms('sell')}売る</button></div>`;
 }
 function fshSellMany() {
-  const a = fshGet(), ids = new Set(a.fish.filter(f => !f.ex && FSH_SEL.has(f.id)).map(f => f.id));
+  const a = fshGet(), ids = new Set(a.fish.filter(f => !f.ex && (FSH_SEL.has(f.id) || FSH_SEL.has(String(f.id)))).map(f => String(f.id)));
   if (!ids.size) return toast('売る魚を選んでください');
-  const sum = a.fish.filter(f => ids.has(f.id)).reduce((q, f) => q + fshPrice(f), 0);
-  confirmDlg(`${ids.size}匹を売りますか？`, `合計 ${sum} XP で売ります。売ったXPはショップで使えます（レベルは上がりません）`, '売る', () => {
-    const b = fshGet(), soldList = b.fish.filter(x => ids.has(x.id) && !x.ex);
+  const sum = a.fish.filter(f => ids.has(String(f.id))).reduce((q, f) => q + fshPrice(f), 0);
+  confirmDlg(`${ids.size}匹を売りますか？`, `合計 ${sum.toLocaleString('ja-JP')} XP で売ります。売ったXPはショップやガチャで使えます（レベルは上がりません）`, '売る', () => {
+    const b = fshGet(), soldList = b.fish.filter(x => ids.has(String(x.id)) && !x.ex);
     if (!soldList.length) { FSH_SEL.clear(); FSH_SELM = false; toast('売れる魚がありません'); return fshOpen(); }
-    const soldIds = new Set(soldList.map(x => x.id));
+    const soldIds = new Set(soldList.map(x => String(x.id)));
     let soldSum = 0;
-    soldList.forEach(x => { const p = fshPrice(x); soldSum += p; fshSold(p, 'f_' + x.id, true); });
-    b.fish = b.fish.filter(x => !soldIds.has(x.id));
+    soldList.forEach(x => { const p = fshPrice(x); soldSum += p; fshSold(p, 'f_' + String(x.id), true); });
+    b.fish = b.fish.filter(x => !soldIds.has(String(x.id)));
     fshPut(b);
     FSH_SEL.clear(); FSH_SELM = false;
-    toast(`${soldList.length}匹を、合計 ${soldSum} XP で売りました`);
+    toast(`${soldList.length}匹を、合計 ${soldSum.toLocaleString('ja-JP')} XP で売りました（もっているXP ${spendXp().toLocaleString('ja-JP')}）`);
     fshOpen();
   });
 }
 function fshSell(id) {
-  const a = fshGet(), f = a.fish.find(x => x.id === id); if (!f) return;
+  const sid = String(id);
+  const a = fshGet(), f = a.fish.find(x => String(x.id) === sid); if (!f) return;
   if (f.ex) return toast('展示をやめてから売ってください');
   const pr = fshPrice(f), s = fshSpec(f.s);
-  confirmDlg(`${s.n}を売りますか？`, `${fshStage(f) === 'a' ? '大人' : '稚魚'}として ${pr} XP で売ります。売ったXPはショップで使えます（レベルは上がりません）`, '売る', () => {
-    const b = fshGet(), f2 = b.fish.find(x => x.id === id);
+  confirmDlg(`${s.n}を売りますか？`, `${fshStage(f) === 'a' ? '大人' : '稚魚'}として ${pr.toLocaleString('ja-JP')} XP で売ります。売ったXPはショップやガチャで使えます（レベルは上がりません）`, '売る', () => {
+    const b = fshGet(), f2 = b.fish.find(x => String(x.id) === sid);
     if (!f2 || f2.ex) return toast('この魚は売れません');
     const pr2 = fshPrice(f2);
-    b.fish = b.fish.filter(x => x.id !== id);
-    FSH_SEL.delete(id);
-    fshSold(pr2, 'f_' + id, true);
+    b.fish = b.fish.filter(x => String(x.id) !== sid);
+    FSH_SEL.delete(id); FSH_SEL.delete(sid);
+    fshSold(pr2, 'f_' + sid, true);
     fshPut(b);
-    toast(`${pr2} XP で売りました`);
+    toast(`${pr2.toLocaleString('ja-JP')} XP で売りました（もっているXP ${spendXp().toLocaleString('ja-JP')}）`);
     fshOpen();
   });
 }
@@ -17832,14 +18052,17 @@ function xpQuestXp() { const c = S.xpq || {}; let n = 0; for (const k in c) { co
 function xpCheck(silent) {
   if (!S || typeof S !== 'object') return;
   S.xpq = S.xpq || {};
-  const got = [];
+  const ready = [];
   for (const q of XP_Q) {
     const key = q.daily ? q.id + '@' + today() : q.id;
     if (S.xpq[key]) continue;
     let v = 0; try { v = +q.v() || 0; } catch (e) { v = 0; }
-    if (v >= q.t) { S.xpq[key] = Date.now(); got.push(q); }
+    if (v >= q.t) ready.push([key, q]);
   }
-  if (!got.length) return;
+  if (!ready.length) return;
+  if (!_stuFixBusy) spendFloorHeal();
+  const got = [];
+  for (const [key, q] of ready) { S.xpq[key] = Date.now(); got.push(q); }
   if (got.some(q => q.id === 'q_login')) LB_NOTE = { xp: XP_Q[0].xp, streak: streak() };
   actLog('xp', got.map(q => q.n).join('、'));
   save();
@@ -19722,6 +19945,7 @@ async function dgRun() {
       const issues = [];
       for (const [k, v] of Object.entries(S.log || {})) if (!v || !Number.isFinite(+v.a || 0) || !Number.isFinite(+v.m || 0)) issues.push('log異常:' + k);
       for (const [k, v] of Object.entries(S.xl || {})) if (!v || !Number.isFinite(+v.d)) issues.push('xl異常:' + k);
+      for (const [k, v] of Object.entries(S.sxl || {})) if (!v || !Number.isFinite(+v.d)) issues.push('sxl異常:' + k);
       for (const x of (S.buys || [])) if (!x || !Number.isFinite(+x.c || 0)) issues.push('buys異常');
       for (const [k, v] of Object.entries(S.fsold || {})) if (!v || !Number.isFinite(+v.n || 0)) issues.push('fsold異常:' + k);
       if (S.cleared) issues.push('全消去フラグが残っています');
@@ -19735,10 +19959,12 @@ async function dgRun() {
     let cloudDocData = null;
     await dgT(G3, 'この端末のXP・レベル計算', () => {
       const parts = [`ページ ${localCalc.pages}`, `集中 ${localCalc.min}分`, `完了課題 ${localCalc.taskXp}`, `ふやし方 ${localCalc.questXp}`, `実績 ${localCalc.achXp}`];
-      if (localCalc.adjXp) parts.push(`調整 ${localCalc.adjXp >= 0 ? '+' : ''}${localCalc.adjXp}`);
+      if (localCalc.adjXp) parts.push(`経験値調整 ${localCalc.adjXp >= 0 ? '+' : ''}${localCalc.adjXp}`);
       if (isAdm && penSum()) parts.push(`不正の記録 -${penSum()}（XPには引いていません）`);
       parts.push(`魚売却 +${localCalc.earnedFish}`, `使用 -${localCalc.spent}`);
-      return ['ok', `Lv.${localCalc.lv} ／ 経験値 ${localCalc.xp.toLocaleString('ja-JP')} ／ もっているXP ${localCalc.spendXp.toLocaleString('ja-JP')}\n内訳：${parts.join('・')}`];
+      if (localCalc.spendAdjXp) parts.push(`所持XP調整 ${localCalc.spendAdjXp >= 0 ? '+' : ''}${localCalc.spendAdjXp}`);
+      const debtNote = localCalc.spendSigned < 0 ? `\n注意：所持XPの内部残高が ${localCalc.spendSigned.toLocaleString('ja-JP')} です（次回の売却・獲得時に自動補正されます）` : '';
+      return ['ok', `Lv.${localCalc.lv} ／ 経験値 ${localCalc.xp.toLocaleString('ja-JP')} ／ もっているXP ${localCalc.spendXp.toLocaleString('ja-JP')}\n内訳：${parts.join('・')}${debtNote}`];
     });
     const login = !!(CLOUD.fb && CLOUD.user);
     if (!login) {
@@ -20122,7 +20348,8 @@ Object.assign(ACT, { admedit(id) { admEditOpen(id); }, admeditgo(id) { admEditSa
 Object.assign(ACT, { minireset() { miniPosSet(null); MINI.mv = false; renderMini(); toast('チップを、最初の位置にもどしました'); }, admopen() { admOpen(); }, admlist() { admList(); }, admview(id) { admView(id); }, admlv() { admLvSet(); }, admlvreset() { admLvReset(); }, guarduse() { guardUse(); }, wcpat() { wcPatOpen(); }, wcpatset(id) { wcPatSet(id); } });
 Object.assign(ACT, {
   admtab(id) { ui.adm = ADM_TABS.some(x => x[0] === id) ? id : 'stu'; if (ui.adm !== 'stu') ui.admStu = ''; render(); },
-  admback() { ui.admStu = ''; ui.admDetHtml = ''; ui.admDetUid = ''; render(); },
+  admback() { ui.admStu = ''; ui.admDetHtml = ''; ui.admDetUid = ''; if (ui.admListDirty) { ui.admListAt = 0; } render(); },
+  admrefresh() { if (!ui.admStu) return; ui.admDetHtml = ''; ui.admDetUid = ''; ui.admDetBusy = ''; render(); },
   admtoolset(v) { admToolSet(v); },
 });
 // 押し間違いを防ぐため、お守りを使う前に確認する（お守りは1か月に1回だけ）
