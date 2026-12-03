@@ -4203,8 +4203,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.8.7'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.8.7';
+const RELEASE_VER = '18.8.8'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.8.8';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -4674,11 +4674,11 @@ async function actPrune() {   // 1日より前の自分の記録を消す
     await Promise.all(old.docs.map(x => fs.deleteDoc(x.ref)));
   } catch (e) { }
 }
-function openLogOnce() {   // 1時間に1回だけ「開いた」を記録し、古いログを消す
+function openLogOnce() {   // 1日に1回だけ「開いた」を記録し、1日より前の記録を消す（書き込みを減らすため）
   try {
-    const p = +localStorage.getItem('kosa-act-open') || 0;
-    if (Date.now() - p < 3600e3) return;
-    localStorage.setItem('kosa-act-open', String(Date.now()));
+    const d = today(), k = 'kosa-act-day';
+    if (localStorage.getItem(k) === d) return;
+    localStorage.setItem(k, d);
     setTimeout(() => { actLog('open', ''); actPrune(); }, 3000);
   } catch (e) { }
 }
@@ -5020,7 +5020,7 @@ async function admDetLoad(uid) {
     const { fs, db } = CLOUD.fb;
     const [u, ev, bt, mb, tb] = await Promise.all([
       fs.getDoc(fs.doc(db, 'users', uid)),
-      fs.getDocs(fs.query(fs.collection(db, 'activity', uid, 'ev'), fs.where('t', '>=', Date.now() - ACT_KEEP), fs.orderBy('t', 'desc'), fs.limit(300))),
+      fs.getDocs(fs.query(fs.collection(db, 'activity', uid, 'ev'), fs.where('t', '>=', Date.now() - ACT_KEEP), fs.orderBy('t', 'desc'), fs.limit(100))),
       fs.getDoc(fs.doc(db, 'betaTesters', uid)).catch(() => null),
       fs.getDoc(fs.doc(db, 'mgBan', uid)).catch(() => null),
       fs.getDoc(fs.doc(db, 'toolBan', uid)).catch(() => null)
@@ -5093,19 +5093,6 @@ function flagTaskIds() {
   for (const t of S.tasks || []) if (t && t.kind !== 'list' && (+t.total || 0) > PG_TASK_MAX) s.add(t.id);
   for (const t of S.tasks || []) if (t && taskCheat(t)) s.add(t.id);
   return s;
-}
-// 活動の記録：タブを開いたとき（切り替えのたびに1件）
-let TAB_LOG_KEY = '';
-function tabLogWatch() {
-  try {
-    const key = [ui.tab, ui.tool || '', ui.sid || ''].join('|');
-    if (key === TAB_LOG_KEY) return;
-    TAB_LOG_KEY = key;
-    const nm = (NAV_META[ui.tab] || [ui.tab])[0];
-    const tl = ui.tool ? (TOOLS.find(x => x[0] === ui.tool) || [ui.tool, ui.tool])[1] : '';
-    const sj = ui.sid ? ((S.subjects || []).find(x => x.id === ui.sid) || {}).name : '';
-    actLog('tab', [nm, sj ? `教科「${sj}」` : '', tl ? `道具「${tl}」` : ''].filter(Boolean).join(' '));
-  } catch (e) { }
 }
 let PG_LOG_AT = 0;
 const taskDesc = t => { const sj = (S.subjects || []).find(x => x.id === t.sid); return `「${String(t.title || '').slice(0, 30)}」${sj ? `（${sj.name}）` : ''}${t.kind === 'pg' ? `・${t.total}ページ` : ''}`.slice(0, 120); };
@@ -5328,7 +5315,7 @@ render = function () { renderCore(); totopSync(); };
 let setKeyLast = '', pswPrevState = {};
 function render() {
   gameFullSync();   // 全画面の枠が消えていたら、先に片づける（「戻す」ボタンが残らないように）
-  tabLogWatch(); lbNoticeShow(); syncChoiceShow();
+  lbNoticeShow(); syncChoiceShow();
   // 古いサブページの状態を、先に消す（消す前に判定すると、AIの画面が全画面にならないことがあった）
   if (ui.sub && ui.subTab !== ui.tab) { ui.sub = ''; ui.stack = []; }
   // 全画面の切り替えは、ゲームの画面が開いていても必ず行う（ゲームの後にAIタブへ来ても余白が出ないように）
@@ -5648,6 +5635,7 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.8.8', d: '2026/12/03 16:50', t: '同期の通信を減らす', n: ['同期の通信を減らし、同期が止まりにくくしました。データの内容は変わりません'] },
   { v: '18.8.7', d: '2026/12/03 14:30', t: '歴打を新しくし、レベルで使えるものを直す', n: ['歴打の画面と音楽を新しくしました。ランキングと石高の記録は、そのまま引き継がれます', 'レベルで使えるようになる背景・テーマ・文字・AIのモデルは、レベルに達したら、XPを使わずに使えるようにしました', '課題の「現在のページ」の欄に、最初のページより前の数字が出ていた問題を直しました（「まだ」と出るようにしました）', '同期で、変わっていないデータは送らないようにして、同期が止まりにくくしました'] },
   { v: '18.8.6', d: '2026/12/03 00:00', t: '水族館・経験値履歴・英文法ドリルを使いやすくする', n: ['経験値履歴を「実績・レベル」のタブにしました（ショップ・全実績の隣から開けます）', '水族館をポップアップからタブにしました（ホームのカードや「実績・レベル」から開けます）。iPadの大きな画面に合わせて、見やすく広げました', '水族館の魚の一覧で、ボタンと文字が重なる問題を直しました', '伝説レアの魚が、友だちの水槽で白く出てしまう問題を直しました', 'ガチャの演出を、画面いっぱいで豪華にしました', '英文法ドリルを、AIのタブのように画面いっぱいに出すようにしました（左上の「もどる」ボタンつき）。下までスクロールしたとき、画面全体が上にずれる問題も直しました'] },
   { v: '18.8.5', d: '2026/12/02 22:30', t: '英文法ドリル・単語帳・更新の画面を直す', n: ['英文法の「不定詞」「動名詞」「比較級・最上級」「現在完了」を、ひとつの「英文法ドリル」にまとめました（問題も増えています）', '単語帳で、番号の範囲のせいで学習に0枚と出てしまう問題を直しました（合わなくなった範囲は、自動で解除されます）', '更新のとき、「更新しています…」が2回出てしまう問題を直しました', 'English Tetrisを少し変えました'] },
@@ -8682,7 +8670,7 @@ function syncSnap() {
     if (adminOn()) return;
     const c = totals(), L = c.lv, xp = Math.floor(c.xp), now = Date.now();
     const p = JSON.parse(localStorage.getItem('kosa-sync-snap') || 'null');
-    if (p && p.lv === L && p.xp === xp && now - p.t < 3600e3) return;
+    if (p && now - p.t < 3 * 3600e3) return;   // 書き込みを減らすため、3時間に1回まで
     const diff = p ? xp - p.xp : 0;
     actLog('sync', `Lv.${L}・XP ${xp}${p && diff ? `（${diff > 0 ? '+' : ''}${diff}）` : ''}・${c.pages}ページ・勉強${c.min}分・完了${c.done}件`);
     localStorage.setItem('kosa-sync-snap', JSON.stringify({ lv: L, xp, t: now }));
