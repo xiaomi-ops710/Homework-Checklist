@@ -4520,20 +4520,89 @@ html.bg-idle:not(.tab-hidden) #view .fsh-fw,html.bg-idle:not(.tab-hidden) #view 
 .fsh-fig.t2{box-shadow:inset 0 0 0 2px rgba(155,95,245,.55)}
 .fsh-fig.t3,.fsh-fig.gold{box-shadow:inset 0 0 0 2px #e0a52c,0 6px 18px -6px rgba(225,165,40,.55);background:radial-gradient(closest-side,rgba(255,215,115,.28),transparent)}
 </style>
+<style id="v1892">
+/* ===== 18.9.2：iPad 10世代レイアウト最適化・ホーム上部安定化・水族館友達展示・電卓/ツール全幅化 ===== */
+/* 1. ホーム上部：文字数で高さがガクッと変わらない固定高＋右上のアカウント/連続記録(#acct)との重なりを解消 */
+.greet > div:first-child{min-width:0}
+.greet h1{display:flex;flex-direction:column;justify-content:flex-end}
+.greet h1 .rot{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:699px){
+  .greet h1{min-height:66px}
+  .greet h1 .rot{max-height:2.9em}
+}
+@media (min-width:700px){
+  .greet{padding-top:46px;align-items:flex-end;gap:10px 12px}
+  .greet > div:first-child{flex:1 1 320px;min-width:260px}
+  .greet h1{min-height:86px;font-size:clamp(1.6rem,3vw,2.05rem);line-height:1.2}
+  .greet h1.tip{font-size:clamp(1.02rem,1.85vw,1.22rem);line-height:1.38;max-width:680px}
+  .greet h1 .rot{max-height:2.85em}
+  .tbar{padding-right:calc(var(--acct-w, 160px) + 56px)}
+}
+
+/* 2. 水族館：友達の展示を全幅カードグリッドにし、iPadでつぶれないレイアウトに */
+.fsh-odds-bar{margin:2px 0 0;padding:12px 16px;border-radius:20px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--out-v)}
+.fsh-odds-bar summary{cursor:pointer;font-weight:800;font-size:.94rem}
+.fsh-odds-bar ul{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+.fsh-friends-sec{margin-top:6px;min-width:0}
+.fsh-fr-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.fsh-fr{padding:14px 16px;border-top:0;border-radius:22px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--out-v)}
+.fsh-fr.fsh-mine{margin-bottom:14px}
+.fsh-fr > b{display:block;font-size:1rem;font-weight:800;margin-bottom:2px}
+.fsh-fr-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.fsh-fr-l figure{margin:0;width:100%;min-width:0;display:grid;justify-items:center;align-content:start;gap:4px;padding:10px 8px}
+.fsh-fr-l .fsh-svg{width:100%;max-width:116px;height:auto}
+.fsh-fr-l figcaption{font-size:.78rem;font-weight:700;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;text-align:center}
+@media (min-width:860px){
+  .fsh-fr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+@media (min-width:1080px){
+  .fsh-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+}
+
+/* 3. iPad 10世代（1180×820 / 820×1180）向け：電卓・グラフ・単語帳・時間割・各種ツールの大画面最適化 */
+@media (min-width:700px){
+  #main{max-width:1320px;padding:20px 26px calc(72px + env(safe-area-inset-bottom))}
+  #view{max-width:1260px;margin-left:auto;margin-right:auto}
+  .tbody{max-width:none;width:100%}
+  /* 電卓：横幅・縦幅ともにiPad画面いっぱいにフィット */
+  .tb-calc .kc{min-height:calc(100dvh - 124px);grid-template-columns:clamp(240px,26%,320px) minmax(0,1fr);gap:18px;align-items:stretch}
+  .tb-calc .kc-h{position:static;display:flex;flex-direction:column;min-height:0}
+  .tb-calc .kc-hp{flex:1;height:100%;max-height:calc(100dvh - 124px);min-height:0}
+  .tb-calc .kc-m{display:flex;flex-direction:column;gap:14px;min-height:0}
+  .tb-calc .kc-d{flex:0 0 clamp(150px,24dvh,230px);min-height:0}
+  .tb-calc .kc-b{flex:1 1 auto;min-height:0;align-items:stretch}
+  .tb-calc .kc-sp{align-items:stretch}
+  .tb-calc .kc-sg{flex:1;height:100%;grid-template-rows:repeat(4,minmax(58px,1fr));gap:10px;align-content:stretch}
+  .tb-calc .kc-pd{height:100%;grid-template-rows:repeat(4,minmax(58px,1fr));gap:10px;align-content:stretch}
+  .tb-calc .kc-k{height:100%;min-height:58px}
+  /* 関数グラフ・単語帳・時間割・赤シート・単位換算・メモ・ストップウォッチ */
+  #plot{height:clamp(360px,56dvh,580px)}
+  .tb-graph.gkb #plot{height:clamp(260px,40dvh,420px)}
+  #wxbody{max-width:1040px;margin-left:auto;margin-right:auto}
+  .tt-card{max-width:1120px;margin-left:auto;margin-right:auto}
+  .tool-sheet textarea{min-height:clamp(240px,44dvh,460px)}
+  .tool-unit #untab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
+}
+@media (min-width:820px){
+  .tool-sw:has(> .card:nth-child(2)){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+  .tool-sw .sw-t{font-size:clamp(3.6rem,7vw,5.4rem)}
+  .memo-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
 
 <script src="firebase-config.js"></script>
 <script>
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.9.1'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.9.1';
+const RELEASE_VER = '18.9.2'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.9.2';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
 const APP_VERSION = IS_BETA ? BETA_VER : STABLE_VER;
 // この版より古いアプリを開いた端末は、設定でアップデートをオフにしていても、新しい版が見つかり次第かならず更新する
-const FORCE_UPD_VER = '18.9.1';
+const FORCE_UPD_VER = '18.9.2';
 const verLess = (a, b) => { const x = String(a).split(/[^0-9]+/).filter(Boolean).map(Number), y = String(b).split(/[^0-9]+/).filter(Boolean).map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const p = x[i] || 0, q = y[i] || 0; if (p !== q) return p < q; } return false; };
 const MUST_UPD = verLess(APP_VERSION, FORCE_UPD_VER);
 if (IS_BETA) document.documentElement.classList.add('is-beta');
@@ -4766,9 +4835,10 @@ function migrate(j) {
     }
     if (!Array.isArray(j.fsfish) && Array.isArray(j.fsh.fish)) { j.fsfish = j.fsh.fish; delete j.fsh.fish; }
   }
-  const flatIds = a => { const s = new Set(); const walk = x => { if (Array.isArray(x)) x.forEach(walk); else if (typeof x === 'string' && x) s.add(x); }; walk(a); return [...s].slice(-100); };
-  if (Array.isArray(j.stuFixDone)) j.stuFixDone = flatIds(j.stuFixDone);
-  if (Array.isArray(j.rkFixDone)) j.rkFixDone = flatIds(j.rkFixDone);
+  const flatIds = (a, lim = 100) => { const s = new Set(); const walk = x => { if (Array.isArray(x)) x.forEach(walk); else if (typeof x === 'string' && x) s.add(x); }; walk(a); return [...s].slice(-lim); };
+  if (Array.isArray(j.stuFixDone)) j.stuFixDone = flatIds(j.stuFixDone, 500);
+  if (Array.isArray(j.rkFixDone)) j.rkFixDone = flatIds(j.rkFixDone, 200);
+  if (Array.isArray(j.asgDone)) j.asgDone = flatIds(j.asgDone, 500);
   if (!j.exams.length) j.exams.push({ id: uid(), name: '定期考査', date: '' });
   if (!j.exams.some(e => !e.arc)) j.exams.push({ id: uid(), name: '新しい考査', date: '' });
   if (!j.exams.some(e => e.id === j.cur)) j.cur = j.exams.find(e => !e.arc).id;
@@ -4804,7 +4874,7 @@ function mergeSetKeys(lSet, lT, rSet, rT) {
   return { set: out, t };
 }
 /* ====== 同期：項目ごとに「いつ変えたか」「いつ消したか」を残し、2台の変更を足し合わせる（どちらの端末の変更も消えない） ====== */
-const ENT_SKIP = new Set(['mt', 'set', 'setT', 'gone', 'alive', 'log', 'sessions', 'badges', 'badgeXp', 'xpq', 'tetAch', 'xl', 'adj', 'buys', 'fsold', 'fsh', 'stuFixDone', 'rkFixDone', 'cleared', 'ent', 'enx']);   // 別の方法で合わせるもの（設定・記録・XP台帳・水族館・削除の印）
+const ENT_SKIP = new Set(['mt', 'set', 'setT', 'gone', 'alive', 'log', 'sessions', 'badges', 'badgeXp', 'xpq', 'tetAch', 'xl', 'adj', 'pen', 'cheat', 'buys', 'fsold', 'fsh', 'stuFixDone', 'rkFixDone', 'asgDone', 'cleared', 'ent', 'enx']);   // 別の方法で合わせるもの（設定・記録・XP台帳・水族館・削除の印）
 const ENT_KEEP_MS = 120 * 864e5;   // 消した記録は120日残す（古い端末が戻しても、消した項目は戻らないように）
 const CLOUD_MAX = 950000;          // Firestoreの1つの文書の上限（約1MB）より少し小さく
 let _entBase = null;               // 最後に合わせた時点の、項目ごとの中身（変えた項目を見つけるため）
@@ -4882,6 +4952,27 @@ let S = load();
 let ui = { tab: 'home', tsub: 'all', filter: 'all', sid: '', q: '', sort: 'due', period: 7, metric: 'pages', collapsed: {}, anim: false, fab: false, flash: null, cal: { y: new Date().getFullYear(), m: new Date().getMonth() }, sel: today() };
 let lastUndo = null;
 let _noSync = false;
+let _needRender = false;
+function requestRedraw(forceAcct) {
+  if (forceAcct) { try { renderAcct(); } catch (e) { } }
+  const dOpen = typeof dlg !== 'undefined' && !!dlg.open;
+  if (dOpen) {
+    try {
+      if (dlg.dataset.k === 'shop') dlg.innerHTML = `<div class="dlg">${shopHtml()}</div>`;
+      else if (dlg.dataset.k === 'xp') dlg.innerHTML = `<div class="dlg">${xpHtml()}</div>`;
+      else if (dlg.dataset.k === 'acct') dlg.innerHTML = `<div class="dlg">${acctHtml()}</div>`;
+    } catch (e) { }
+  }
+  const tOpen = typeof TM === 'object' && !!TM.open;
+  const gOpen = typeof gameOv === 'function' && !!gameOv();
+  if (!dOpen && !tOpen && !gOpen) { _needRender = false; try { render(); } catch (e) { } }
+  else { _needRender = true; }
+}
+function syncResetBases() {
+  setApplied();
+  _entBase = entSnapshot(S);
+  _ids = { d: new Set((S.decks || []).map(x => x.id)), c: new Set((S.cards || []).map(x => x.id)) };
+}
 function save() { try { pushSyncSoon(); } catch (e) { } try { shAutoSoon(); } catch (e) { } try { tlPush(); } catch (e) { } try { setStamp(); if (!_noSync) S.mt = Date.now(); trackDeletes(S); entStamp(S); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('保存に失敗しました。容量を確認してください'); } if (!_noSync) cloudPush(); }
 setApplied();
 _entBase = entSnapshot(S);
@@ -4993,7 +5084,7 @@ function setDone(t, v) {
   return true;
 }
 function commit() { checkBadges(); save(); render(); }
-function undoable(msg, fn) { const before = snap(); fn(); save(); render(); toast(msg, before); }
+function undoable(msg, fn) { const before = snap(); fn(); checkBadges(true); save(); render(); toast(msg, before); }
 const daysLeft = ex => ex.date ? daysBetween(today(), ex.date) : null;
 const active = l => l && (l.a > 0 || (l.m || 0) > 0);
 function streak() {
@@ -5027,9 +5118,37 @@ const ACT_KEEP = 864e5;   // 活動ログは1日分だけ残す
 function adminOn() {
   try { const a = JSON.parse(localStorage.getItem('kosa-fb-adm') || 'null'); return !!(a && a.v === 1 && CLOUD.user && a.uid === CLOUD.user.uid); } catch (e) { return false; }
 }
-// 生徒の一覧に出す要約（レベルは本当の値）
-function sumNow() {
-  try { const c = totals(); return { name: growGet().nick || (CLOUD.user && CLOUD.user.displayName) || '名前なし', gn: String((CLOUD.user && CLOUD.user.displayName) || '').slice(0, 40), lv: c.lv, xp: Math.floor(c.xp), pg: c.pages, min: c.min, done: c.done, streak: c.streak, pen: Object.keys(S.pen || {}).length, at: Date.now() }; } catch (e) { return null; }
+// 生徒の一覧に出す要約（レベルは本当の値。ver を上げて古い要約を自動更新する）
+const SUM_VER = 2;
+function streakOf(st) {
+  let n = 0; const now = new Date(), log = (st && st.log) || {}, gd = (st && st.guard && st.guard.days) || null;
+  for (let i = 0; i < 800; i++) {
+    const k = ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() - i));
+    const l = log[k];
+    if (active(l)) n++; else if (i === 0) continue; else if (gd && gd[k]) continue; else break;
+  }
+  return n;
+}
+function sumNow(st) {
+  try {
+    const o = st || S, c = calcXpState(o, { asAdmin: adminOn() });
+    const nick = (o.soc && o.soc.nick) || (o === S ? growGet().nick : '') || (CLOUD.user && CLOUD.user.displayName) || '名前なし';
+    return {
+      ver: SUM_VER,
+      name: nick,
+      gn: String((CLOUD.user && CLOUD.user.displayName) || '').slice(0, 40),
+      lv: c.lv,
+      xp: c.xp,
+      spend: c.spendXp,
+      pg: c.pages,
+      min: c.min,
+      done: c.done,
+      streak: streakOf(o),
+      pen: Object.keys((o && o.pen) || {}).length,
+      penXp: c.penXp,
+      at: Date.now()
+    };
+  } catch (e) { return null; }
 }
 // 活動ログ（先生だけが見られます。生徒の画面には出しません）
 function actLog(k, d) {
@@ -5295,9 +5414,25 @@ async function admList() {
   try {
     const { fs, db } = CLOUD.fb;
     const snap = await fs.getDocs(fs.query(fs.collection(db, 'users'), fs.limit(300)));
-    const rows = []; snap.forEach(d => { const x = d.data() || {}; rows.push({ id: d.id, s: x.sum || null, mt: x.mt || 0 }); });
-    rows.sort((a, b) => ((b.s && b.s.at) || b.mt || 0) - ((a.s && a.s.at) || a.mt || 0));
-    el.innerHTML = rows.length ? rows.map(r => `<button type="button" class="adm-row" data-act="admview" data-id="${esc(r.id)}"><b>${esc(r.s ? (r.s.gn || r.s.name) : '（まだ同期していません）')}</b>${r.s ? `<span>Lv.${r.s.lv}・XP ${r.s.xp}・${r.s.pg}ページ・完了 ${r.s.done}件</span>` : ''}${r.s && r.s.at ? `<small>最終同期 ${new Date(r.s.at).toLocaleString('ja-JP')}</small>` : ''}</button>`).join('') : '<p class="muted">まだ生徒がいません</p>';
+    const rows = [];
+    snap.forEach(d => {
+      const x = d.data() || {}, sm = x.sum || null;
+      let data = null; if (x.json) { try { data = JSON.parse(x.json); } catch (e) { } }
+      const isMeAdm = !!(CLOUD.user && d.id === CLOUD.user.uid && adminOn());
+      const calc = data ? calcXpState(data, { asAdmin: isMeAdm }) : null;
+      const nm = (sm && (sm.gn || sm.name)) || (data && data.soc && data.soc.nick) || '（まだ同期していません）';
+      const at = (sm && sm.at) || x.mt || 0;
+      rows.push({ id: d.id, s: sm, calc, nm, at, mt: x.mt || 0 });
+    });
+    rows.sort((a, b) => (b.at || b.mt || 0) - (a.at || a.mt || 0));
+    el.innerHTML = rows.length ? rows.map(r => {
+      const lv = r.calc ? r.calc.lv : (r.s ? r.s.lv : null);
+      const xp = r.calc ? r.calc.xp : (r.s ? r.s.xp : null);
+      const pg = r.calc ? r.calc.pages : (r.s ? r.s.pg : null);
+      const dn = r.calc ? r.calc.done : (r.s ? r.s.done : null);
+      const info = lv != null ? `<span>Lv.${lv}・XP ${xp.toLocaleString('ja-JP')}・${pg}ページ・完了 ${dn}件</span>` : '';
+      return `<button type="button" class="adm-row" data-act="admview" data-id="${esc(r.id)}"><b>${esc(r.nm)}</b>${info}${r.at ? `<small>最終同期 ${new Date(r.at).toLocaleString('ja-JP')}</small>` : ''}</button>`;
+    }).join('') : '<p class="muted">まだ生徒がいません</p>';
     ui.admListHtml = el.innerHTML;
   } catch (e) { el.innerHTML = `<p class="muted">読み込めませんでした（${esc(String((e && (e.code || e.message)) || e).slice(0, 120))}）</p>`; }
 }
@@ -5341,22 +5476,28 @@ async function admRkSet(target) {
   catch (e) { toast('届けられませんでした。ルールの公開を確かめてください'); }
 }
 // 生徒の側：届いた石高の直しを、一度だけ入れる（入れたものは覚えて、二回入れない）
+let RK_FIX_SN = null;
 function rkFixApply(sn) {
-  if (!CLOUD.user || !S || CLOUD.first || CLOUD.hold) return;
+  if (sn) RK_FIX_SN = sn;
+  const src = sn || RK_FIX_SN;
+  if (!src || !CLOUD.user || !S || CLOUD.first || CLOUD.hold) return;
   const seen = new Set(Array.isArray(S.rkFixDone) ? S.rkFixDone : []);
+  const items = [];
+  src.forEach(d => { const x = d.data() || {}; if (x && x.id) items.push(x); });
+  items.sort((a, b) => (Number(a.t) || 0) - (Number(b.t) || 0) || String(a.id).localeCompare(String(b.id)));
   let n = 0;
-  sn.forEach(d => {
-    const x = d.data() || {}; if (!x.id || seen.has(x.id)) return;
+  for (const x of items) {
+    if (seen.has(x.id)) continue;
     try {
       const v = rkStat();
       if (typeof x.best === 'number') v.best = Math.max(0, Math.min(CHEAT.RK_BEST, Math.floor(x.best)));
       if (typeof x.total === 'number') v.total = Math.max(0, Math.floor(x.total));
       localStorage.setItem('kosa-rekida', JSON.stringify(v)); seen.add(x.id); n++;
     } catch (e) { }
-  });
+  }
   if (!n) return;
-  S.rkFixDone = [...seen].slice(-100); save(); growPubSoon();
-  toast('先生が、歴打の石高を直しました'); if (!dlg.open && ui.tab !== 'settings') render();
+  S.rkFixDone = [...seen].slice(-200); save(); cloudPushNow(); growPubSoon();
+  toast('先生が、歴打の石高を直しました'); requestRedraw(true);
 }
 // 生徒を開く：設定の「管理者」→「生徒」の中に、その生徒の記録を出す（別の画面は開かない）
 async function admView(uid) {
@@ -5406,12 +5547,21 @@ async function admDetLoad(uid) {
     const toolBoxHtml = `<div class="adm-box"><div class="adm-sec-h">${ms('sports_esports')}<b>この生徒が使えるツール</b></div>${admToolRow(uid, 'rk', '歴打', 'trending_up', !!tbd.rk)}${admToolRow(uid, 'tt', 'English Tetris', 'crossword', !!tbd.tt)}${mgHtml}</div>`;
     const x = u.exists() ? (u.data() || {}) : {}, sm = x.sum || {};
     let data = null; try { data = JSON.parse(x.json || 'null'); } catch (e) { }
+    const isMeAdm = !!(CLOUD.user && uid === CLOUD.user.uid && adminOn());
+    const calc = data ? calcXpState(data, { asAdmin: isMeAdm }) : null;
+    const viewSm = calc ? {
+      name: sm.gn || sm.name || (data && data.soc && data.soc.nick) || '（名前なし）',
+      lv: calc.lv, xp: calc.xp, spend: calc.spendXp, pg: calc.pages, min: calc.min, done: calc.done,
+      streak: streakOf(data), at: sm.at || x.mt || 0
+    } : sm;
+    const sumDiff = !!(calc && sm && sm.xp != null && (sm.xp !== calc.xp || sm.lv !== calc.lv));
     const KL = { open: 'アプリを開いた', tab: '開いた画面', add: '課題を作った', del: '課題を消した', pg: 'ページを進めた', task: '課題を完了', min: '勉強した時間', sync: '同期（レベル・XP）', cheat: '不正の疑い（XPを減らした）', adm: '先生が直した', xp: 'XPをもらった', lv: 'レベルアップ', mg: '元素マージの結果' };
     const acts = []; ev.forEach(d => acts.push(d.data()));
     const fmt = t => new Date(t).toLocaleString('ja-JP');
-    const detHtml = `${betaHtml}${toolBoxHtml}${rkFixHtml(uid)}${stuFixHtml(uid, sm, data)}${admProgHtml(data)}<div class="adm-sum"><p><b>${esc(sm.name || '（名前なし）')}</b></p>
-      <p>Lv.${sm.lv ?? '-'}・XP ${sm.xp ?? '-'}・ページ ${sm.pg ?? '-'}・勉強 ${sm.min ?? '-'}分・完了 ${sm.done ?? '-'}件・連続 ${sm.streak ?? '-'}日</p>
-      <p class="muted" style="font-weight:500">最終同期：${sm.at ? fmt(sm.at) : 'なし'}</p></div>
+    const detHtml = `${betaHtml}${toolBoxHtml}${rkFixHtml(uid)}${stuFixHtml(uid, viewSm, data, calc)}${admProgHtml(data)}<div class="adm-sum"><p><b>${esc(viewSm.name || '（名前なし）')}</b></p>
+      <p>Lv.${viewSm.lv ?? '-'}・経験値 ${viewSm.xp != null ? viewSm.xp.toLocaleString('ja-JP') : '-'}${viewSm.spend != null ? `・もっているXP ${viewSm.spend.toLocaleString('ja-JP')}` : ''}・ページ ${viewSm.pg ?? '-'}・勉強 ${viewSm.min ?? '-'}分・完了 ${viewSm.done ?? '-'}件・連続 ${viewSm.streak ?? '-'}日</p>
+      ${sumDiff ? `<p class="muted" style="font-weight:500;font-size:.82rem">※ 端末の最新データから正確に再計算して表示しています（保存済み要約：Lv.${sm.lv ?? '-'} / XP ${sm.xp ?? '-'}）</p>` : ''}
+      <p class="muted" style="font-weight:500">最終同期：${viewSm.at ? fmt(viewSm.at) : 'なし'}</p></div>
       <div class="lbl" style="margin-top:12px">いつ・何をしたか（直近1日）</div>
       ${acts.length ? `<ul class="adm-acts">${acts.map(a => `<li><small>${fmt(a.t)}</small>　${esc(KL[a.k] || a.k)}${a.d ? `：${esc(a.d)}` : ''}</li>`).join('')}</ul>` : '<p class="muted">記録はありません</p>'}
       <details class="adm-raw" style="margin-top:12px"><summary>すべてのデータ（くわしく）</summary><pre>${esc(data ? JSON.stringify(data, null, 2) : '（データがありません）')}</pre></details>`;
@@ -5441,98 +5591,250 @@ function taskCheat(t) {
   if (typeof t.d0 === 'number' && t.doneAt && t.at && t.doneAt - t.at < CHEAT_FAST_MIN * 60e3 && (t.done - t.d0) >= CHEAT_FAST_PG) return 'すぐに完了した課題';
   return '';
 }
-function penSum() { return Object.values(S.pen || {}).reduce((q, x) => q + (+x.xp || 0), 0); }
+function penSumFor(st) { return Object.values((st && st.pen && typeof st.pen === 'object') ? st.pen : {}).reduce((q, x) => q + Math.max(0, Math.floor(+((x && x.xp) || 0))), 0); }
+function penSum() { return penSumFor(S); }
 // 完了した課題のうち、XPを数えるもの（1日に数えるのは TASK_XP_DAY_MAX 件まで）
-function taskXpCount(flag) {
-  const list = S.tasks.filter(t => t && isDone(t) && !flag.has(t.id)).sort((a, b) => (a.doneAt || a.at || 0) - (b.doneAt || b.at || 0));
+function taskXpCountFor(st, flag) {
+  const tasks = Array.isArray(st && st.tasks) ? st.tasks : [];
+  const list = tasks.filter(t => t && isDone(t) && !flag.has(t.id)).sort((a, b) => (a.doneAt || a.at || 0) - (b.doneAt || b.at || 0));
   const per = {}; let n = 0;
   for (const t of list) { const k = new Date(t.doneAt || t.at || 0).toDateString(); per[k] = (per[k] || 0) + 1; if (per[k] <= TASK_XP_DAY_MAX) n++; }
   return n;
 }
+function taskXpCount(flag) { return taskXpCountFor(S, flag); }
 // 不正の記録：見つけたらペナルティを一度だけ入れる（先生の画面にも出ます）
 function cheatScan(silent) {
-  if (adminOn() || !S || !Array.isArray(S.tasks)) return;
+  if (adminOn() || !S || !Array.isArray(S.tasks)) return false;
   S.pen = S.pen && typeof S.pen === 'object' ? S.pen : {};
+  let added = false;
   for (const t of S.tasks) {
     if (!t || !t.id || S.pen[t.id]) continue;
     const why = taskCheat(t); if (!why) continue;
     S.pen[t.id] = { xp: CHEAT_PEN, why, n: String(t.title).slice(0, 30), t: Date.now() };
     actLog('cheat', `${why}「${S.pen[t.id].n}」 -${CHEAT_PEN}XP`);
+    added = true;
   }
+  return added;
 }
-function flagTaskIds() {
-  if (adminOn()) return new Set();
-  const s = new Set();
-  for (const t of S.tasks || []) if (t && t.kind !== 'list' && (+t.total || 0) > PG_TASK_MAX) s.add(t.id);
-  for (const t of S.tasks || []) if (t && taskCheat(t)) s.add(t.id);
+function flagTaskIdsFor(st, asAdmin) {
+  if (asAdmin) return new Set();
+  const s = new Set(), tasks = Array.isArray(st && st.tasks) ? st.tasks : [];
+  for (const t of tasks) if (t && t.kind !== 'list' && (+t.total || 0) > PG_TASK_MAX) s.add(t.id);
+  for (const t of tasks) if (t && taskCheat(t)) s.add(t.id);
   return s;
+}
+function flagTaskIds() { return flagTaskIdsFor(S, adminOn()); }
+function achXpSumFor(st) {
+  const bxp = (st && st.badgeXp && typeof st.badgeXp === 'object') ? st.badgeXp : {};
+  const bdg = (st && st.badges && typeof st.badges === 'object') ? st.badges : {};
+  let sum = 0;
+  for (const id of new Set([...Object.keys(bxp), ...Object.keys(bdg)])) {
+    sum += Math.max(0, Math.floor(+bxp[id] || (bdg[id] ? ACH_XP : 0)));
+  }
+  const ta = (st && st.tetAch && typeof st.tetAch === 'object') ? st.tetAch : {};
+  for (const id in ta) sum += Math.max(0, Math.floor(+((ta[id] && ta[id].xp) || 0)));
+  return sum;
+}
+function xpQuestXpFor(st) {
+  const c = (st && st.xpq && typeof st.xpq === 'object') ? st.xpq : {};
+  let n = 0;
+  try { for (const k in c) { const q = XP_Q.find(x => x.id === k.split('@')[0]); if (q) n += q.xp; } } catch (e) { return 0; }
+  return n;
+}
+function buysSumFor(st) {
+  const arr = st && Array.isArray(st.buys) ? st.buys : [];
+  const seen = new Map();
+  for (const x of arr) {
+    if (!x || typeof x !== 'object') continue;
+    const id = x.id != null ? String(x.id) : '', c = Math.max(0, Math.floor(+x.c || 0)); if (!c) continue;
+    if (id) seen.set(id, Math.max(seen.get(id) || 0, c));
+    else seen.set('__anon_' + seen.size, c);
+  }
+  let sum = 0; seen.forEach(v => { sum += v; }); return sum;
+}
+function fshEarnFor(st) {
+  const sold = (st && st.fsold && typeof st.fsold === 'object') ? st.fsold : {};
+  let n = 0;
+  for (const k in sold) n += Math.max(0, Math.floor(+((sold[k] && sold[k].n) || 0)));
+  const a = (st && st.fsh && typeof st.fsh === 'object') ? st.fsh : null;
+  return n + (sold.legacy ? 0 : Math.max(0, Math.floor(+(a && a.earn) || 0)));
+}
+// XP・レベル・残高の唯一の純粋計算関数（生徒端末・管理者一覧・管理者詳細・同期要約・stuFix適用すべてがこれを使う）
+function calcXpState(st, opts) {
+  const o = (st && typeof st === 'object') ? st : {};
+  const adm = !!(opts && opts.asAdmin);
+  const flag = flagTaskIdsFor(o, adm);
+  let pages = 0, min = 0, best = 0;
+  const log = (o.log && typeof o.log === 'object') ? o.log : {};
+  for (const k in log) {
+    const l = log[k] || {}, m = adm ? (+l.m || 0) : Math.min(+l.m || 0, MIN_DAY_MAX);
+    let a = +l.a || 0;
+    for (const id in (l.t || {})) if (flag.has(id)) a -= (+l.t[id] || 0);
+    a = adm ? Math.max(0, a) : Math.max(0, Math.min(a, PG_DAY_BASE + PG_PER_MIN * m));
+    pages += a; min += m; best = Math.max(best, a);
+  }
+  const taskXp = taskXpCountFor(o, flag) * 20;
+  const questXp = xpQuestXpFor(o);
+  const achXp = achXpSumFor(o);
+  const xpRaw = pages + min + taskXp + questXp + achXp;
+  const penXp = 0;   // 不正の記録（ペナルティ）はXPから引かない（先生の画面に記録だけ残す）
+  const adjXp = xlSumOf(o);
+  const xpSigned = xpRaw - penXp + adjXp;
+  const xp = Math.max(0, Math.floor(xpSigned));
+  const lv = lvOf(xp);
+  const earnedFish = fshEarnFor(o);
+  const spent = buysSumFor(o);
+  const spendXp = Math.max(0, xp + earnedFish - spent);
+  const done = (Array.isArray(o.tasks) ? o.tasks : []).filter(t => t && isDone(t)).length;
+  return { pages, min, best, done, taskXp, questXp, achXp, xpRaw, penXp, adjXp, xpSigned, xp, lv, earnedFish, spent, spendXp, flag };
 }
 let PG_LOG_AT = 0;
 const taskDesc = t => { const sj = (S.subjects || []).find(x => x.id === t.sid); return `「${String(t.title || '').slice(0, 30)}」${sj ? `（${sj.name}）` : ''}${t.kind === 'pg' ? `・${t.total}ページ` : ''}`.slice(0, 120); };
 function actLogPg(t, d) { if (Date.now() - PG_LOG_AT < 60e3) return; PG_LOG_AT = Date.now(); actLog('pg', `${d > 0 ? '+' : ''}${d}ページ「${String(t.title).slice(0, 30)}」（${t.done}/${t.total}）`); }
 // ===== 先生：生徒のXP・レベルを直す／ペナルティ（届けたものは、生徒のアプリが一度だけ入れます） =====
-function stuFixHtml(uid, sm, data) {
+function stuFixHtml(uid, sm, data, calc) {
   const pen = data && data.pen && typeof data.pen === 'object' ? Object.values(data.pen) : [];
-  const penHtml = pen.length ? `<ul class="adm-acts">${pen.map(p => `<li>${esc(p.why || '')}：「${esc(p.n || '')}」 -${+p.xp || 0} XP</li>`).join('')}</ul>` : '<p class="muted">不正の記録はありません</p>';
-  const adj = data ? xlSumOf(data) : 0;
-  return `<div class="fld" style="margin-bottom:12px"><div class="lbl">XP・レベルを直す（先生）</div><p class="muted" style="font-weight:500;margin:6px 0 10px">生徒のアプリを次に開いたときに、直ります。</p>
-  <div class="admrow"><input id="stuXp" data-base="${sm.xp != null ? sm.xp : ''}" type="number" inputmode="numeric" min="0" placeholder="XP（合計）" value="${sm.xp != null ? sm.xp : ''}" style="width:150px"><button type="button" class="btn tonal sm" data-act="stuxp" data-id="${esc(uid)}">XPを直す</button></div>
-  <div class="admrow" style="margin-top:8px"><input id="stuLv" type="number" inputmode="numeric" min="1" max="400" placeholder="レベル" value="${sm.lv != null ? sm.lv : ''}" style="width:150px"><button type="button" class="btn tonal sm" data-act="stulv" data-id="${esc(uid)}">レベルを直す</button></div>
+  const penTotal = pen.reduce((q, x) => q + (+((x && x.xp) || 0)), 0);
+  const penHtml = pen.length ? `<p class="muted" style="font-weight:600;margin:4px 0 6px">ペナルティ合計：-${penTotal.toLocaleString('ja-JP')} XP（${pen.length}件）</p><ul class="adm-acts">${pen.map(p => `<li>${esc(p.why || '')}：「${esc(p.n || '')}」 -${+p.xp || 0} XP</li>`).join('')}</ul>` : '<p class="muted">不正の記録はありません</p>';
+  const adj = calc ? calc.adjXp : (data ? xlSumOf(data) : 0);
+  const curXp = calc ? calc.xp : (sm.xp != null ? sm.xp : '');
+  const curLv = calc ? calc.lv : (sm.lv != null ? sm.lv : '');
+  const sent = ui.admFixSent && ui.admFixSent[uid];
+  const sentHtml = sent ? `<p class="muted" style="font-weight:600;color:var(--primary);margin:6px 0 8px">送信済み：${esc(sent.txt)}（${new Date(sent.t).toLocaleTimeString('ja-JP')}・生徒がアプリを開くか「今すぐ同期」を押すと反映されます）</p>` : '';
+  const detailLine = calc ? `<p class="muted" style="font-weight:500;margin:8px 0 0;font-size:.84rem;line-height:1.6">内訳：基本XP ${calc.xpRaw.toLocaleString('ja-JP')} ／ 先生の補正 ${adj >= 0 ? '+' : ''}${adj.toLocaleString('ja-JP')}${calc.xpSigned < 0 ? `（クランプ前 ${calc.xpSigned.toLocaleString('ja-JP')}）` : ''}<br>もっているXP：${calc.spendXp.toLocaleString('ja-JP')}（魚売却 +${calc.earnedFish.toLocaleString('ja-JP')} ／ 使用 -${calc.spent.toLocaleString('ja-JP')}）</p>` : `<p class="muted" style="font-weight:500;margin:8px 0 0">先生の直し（XPの補正）：${adj >= 0 ? '+' : ''}${adj}</p>`;
+  return `<div class="fld" style="margin-bottom:12px"><div class="lbl">XP・レベルを直す（先生）</div><p class="muted" style="font-weight:500;margin:6px 0 10px">生徒のアプリを開いたとき、または「今すぐ同期」を押したときに自動で反映されます。</p>${sentHtml}
+  <div class="admrow"><input id="stuXp" data-base="${curXp}" type="number" inputmode="numeric" min="0" max="2000000000" placeholder="XP（合計）" value="${curXp}" style="width:150px"><button type="button" class="btn tonal sm" data-act="stuxp" data-id="${esc(uid)}">XPを直す</button></div>
+  <div class="admrow" style="margin-top:8px"><input id="stuLv" type="number" inputmode="numeric" min="1" max="400" placeholder="レベル" value="${curLv}" style="width:150px"><button type="button" class="btn tonal sm" data-act="stulv" data-id="${esc(uid)}">レベルを直す</button></div>
   <div class="admrow" style="margin-top:8px"><input id="stuPen" type="number" inputmode="numeric" min="1" max="100000" placeholder="減らすXP" style="width:120px"><input id="stuPenMsg" type="text" maxlength="80" placeholder="理由（生徒に出ます）" style="flex:1;min-width:140px"><button type="button" class="btn sm" data-act="stupen" data-id="${esc(uid)}">減らす</button></div>
-  <p class="muted" style="font-weight:500;margin:8px 0 0">先生の直し（XPの補正）：${adj >= 0 ? '+' : ''}${adj}</p>
+  ${detailLine}
   <div class="lbl" style="margin-top:12px">不正の記録（ペナルティ）</div>${penHtml}</div>`;
 }
-async function stuFixSend(uid, body, okMsg) {
+async function stuFixSend(uid, body, okMsg, summaryTxt) {
   if (!CLOUD.fb || !CLOUD.user || !adminOn()) return;
-  const { fs, db } = CLOUD.fb, id = 'sf' + Date.now();
-  try { await fs.setDoc(fs.doc(db, 'stuFix', uid, 'items', id), { id, t: Date.now(), by: CLOUD.user.uid, ...body }); toast(okMsg); admView(uid); }
-  catch (e) { toast('届けられませんでした。ルールの公開を確かめてください'); }
+  const { fs, db } = CLOUD.fb, id = 'sf' + Date.now() + Math.random().toString(36).slice(2, 5);
+  try {
+    await fs.setDoc(fs.doc(db, 'stuFix', uid, 'items', id), { id, t: Date.now(), by: CLOUD.user.uid, ...body });
+    ui.admFixSent = ui.admFixSent || {};
+    ui.admFixSent[uid] = { txt: summaryTxt || body.msg || okMsg, t: Date.now() };
+    toast(okMsg); admView(uid);
+  } catch (e) { toast('届けられませんでした（' + String((e && (e.code || e.message)) || e).slice(0, 80) + '）'); }
 }
 function admXpBase() { const el = document.getElementById('stuXp'), v = el ? el.dataset.base : ''; return v === '' || v == null || isNaN(+v) ? null : +v; }
 function admStuXp(uid) {
   const v = (document.getElementById('stuXp') || {}).value, n = Math.floor(Number(v));
   if (v === '' || v == null || !(n >= 0 && n <= 2000000000)) return toast('XPは 0〜2000000000 の数字で入れてください');
-  const base = admXpBase(); if (base == null) return toast('生徒のXPがまだ届いていないので、直せません。生徒のアプリを開いてから、もう一度');
-  if (Math.abs(n - base) > 100000) return toast('一度に直せるのは、±100000 XPまでです');
-  if (!confirm(`この生徒のXPを ${base} から ${n} に直しますか？`)) return;
-  stuFixSend(uid, { mode: 'set', xp: n, msg: `先生が、XPを ${n} に直しました` }, 'XPを届けました（生徒のアプリを開くと直ります）');
+  const base = admXpBase();
+  const baseMsg = base != null ? `${base.toLocaleString('ja-JP')} から ${n.toLocaleString('ja-JP')}（Lv.${lvOf(n)}）` : `${n.toLocaleString('ja-JP')}（Lv.${lvOf(n)}）`;
+  if (!confirm(`この生徒のXPを ${baseMsg} に直しますか？`)) return;
+  stuFixSend(uid, { mode: 'set', xp: n, msg: `先生が、XPを ${n} に直しました` }, 'XPを届けました（生徒のアプリを開くか同期すると直ります）', `XPを ${n.toLocaleString('ja-JP')}（Lv.${lvOf(n)}）に直す`);
 }
 function admStuLv(uid) {
   const v = (document.getElementById('stuLv') || {}).value, n = Math.floor(Number(v));
   if (v === '' || v == null || !(n >= 1 && n <= 400)) return toast('レベルは 1〜400 の数字で入れてください');
-  const base = admXpBase(); if (base == null) return toast('生徒のXPがまだ届いていないので、直せません。生徒のアプリを開いてから、もう一度');
-  if (Math.abs(lvNeed(n) - base) > 100000) return toast('一度に直せるのは、±100000 XPまでです');
-  if (!confirm(`この生徒のレベルを ${n} に直しますか？`)) return;
-  stuFixSend(uid, { mode: 'lvset', lv: n, msg: `先生が、レベルを ${n} に直しました` }, 'レベルを届けました（生徒のアプリを開くと直ります）');
+  const need = lvNeed(n);
+  if (!confirm(`この生徒のレベルを Lv.${n}（${need.toLocaleString('ja-JP')} XP）に直しますか？`)) return;
+  stuFixSend(uid, { mode: 'lvset', lv: n, msg: `先生が、レベルを ${n} に直しました` }, 'レベルを届けました（生徒のアプリを開くか同期すると直ります）', `レベルを Lv.${n}（${need.toLocaleString('ja-JP')} XP）に直す`);
 }
 function admStuPen(uid) {
   const v = (document.getElementById('stuPen') || {}).value, n = Math.floor(Number(v)), msg = ((document.getElementById('stuPenMsg') || {}).value || '').trim().slice(0, 80);
   if (v === '' || v == null || !(n >= 1 && n <= 100000)) return toast('減らすXPは 1〜100000 の数字で入れてください');
-  if (!confirm(`この生徒のXPを ${n} 減らしますか？`)) return;
-  stuFixSend(uid, { mode: 'add', xp: -n, msg: msg || `先生から、${n} XP を減らしました` }, 'ペナルティを届けました');
+  if (!confirm(`この生徒のXPを ${n.toLocaleString('ja-JP')} 減らしますか？`)) return;
+  stuFixSend(uid, { mode: 'add', xp: -n, msg: msg || `先生から、${n} XP を減らしました` }, 'ペナルティを届けました', `XPを -${n.toLocaleString('ja-JP')}`);
 }
-// 生徒の側：届いた直し・ペナルティを、一度だけ入れる
-let STU_FIX_SN = null;
+// 生徒の側：届いた直し・ペナルティを、時系列（古い順）に一度だけ正確に入れる
+// クランプ前の生XPとの差分で計算し、レベル上昇で自動解除される実績のXPも吸収して目標値にピッタリ合わせる
+let STU_FIX_SN = null, _stuFixBusy = false, _stuFixLastFetch = 0;
 function stuFixApply(sn) {
   if (sn) STU_FIX_SN = sn;
   const src = sn || STU_FIX_SN;
-  if (!src || !CLOUD.user || !S || CLOUD.first || CLOUD.hold) return;
-  const seen = new Set(Array.isArray(S.stuFixDone) ? S.stuFixDone : []);
-  const msgs = []; let n = 0;
-  src.forEach(d => {
-    const x = d.data() || {}; if (!x.id || seen.has(x.id) || (S.xl && S.xl[x.id])) return;
-    seen.add(x.id);
+  if (!src || !CLOUD.user || !S || CLOUD.first || CLOUD.hold || _stuFixBusy) return 0;
+  _stuFixBusy = true;
+  let n = 0;
+  const msgs = [];
+  try {
+    const seen = new Set(Array.isArray(S.stuFixDone) ? S.stuFixDone : []);
+    const items = [];
+    src.forEach(d => { const x = d.data() || {}; if (x && x.id) items.push(x); });
+    items.sort((a, b) => (Number(a.t) || 0) - (Number(b.t) || 0) || String(a.id).localeCompare(String(b.id)));
+    const asAdm = adminOn();
+    const prevNoSync = _noSync;
+    _noSync = true;
     try {
-      let m = '';
-      if (x.mode === 'add' && typeof x.xp === 'number') { m = String(x.msg || '先生から、XPが直されました').slice(0, 80); xlPut(x.id, x.xp, m, x.t); }
-      else if (x.mode === 'set' && typeof x.xp === 'number') { const target = Math.max(0, Math.min(2e9, Math.floor(x.xp))); m = `先生が、XPを ${target} に直しました`; xlPut(x.id, target - totals().xp, m, x.t); }
-      else if (x.mode === 'lvset' && typeof x.lv === 'number') { const L = Math.max(1, Math.min(400, Math.floor(x.lv))); m = `先生が、レベルを ${L} に直しました`; xlPut(x.id, lvNeed(L) - totals().xp, m, x.t); }
-      if (m) { msgs.push(m); n++; actLog('adm', m); }
-    } catch (e) { }
-  });
-  if (!n) return;
-  S.stuFixDone = [...seen].slice(-100); save(); growPubSoon();
-  toast(msgs.join('・')); if (!dlg.open && ui.tab !== 'settings') render();
+      for (const x of items) {
+        if (!x.id || seen.has(x.id) || (S.xl && S.xl[x.id])) continue;
+        seen.add(x.id);
+        let m = '';
+        if (x.mode === 'add' && typeof x.xp === 'number') {
+          m = String(x.msg || '先生から、XPが直されました').slice(0, 80);
+          xlPut(x.id, x.xp, m, x.t, { m: 'add', v: Math.round(x.xp) });
+        } else if ((x.mode === 'set' && typeof x.xp === 'number') || (x.mode === 'lvset' && typeof x.lv === 'number')) {
+          const isLv = x.mode === 'lvset';
+          const L = isLv ? Math.max(1, Math.min(400, Math.floor(x.lv))) : 0;
+          const target = isLv ? lvNeed(L) : Math.max(0, Math.min(2e9, Math.floor(x.xp)));
+          m = isLv ? `先生が、レベルを ${L} に直しました` : `先生が、XPを ${target} に直しました`;
+          const before = calcXpState(S, { asAdmin: asAdm });
+          xlPut(x.id, target - before.xpSigned, m, x.t, { m: x.mode, v: target, b: Math.round(before.xpSigned) });
+          // レベル・XP到達による実績・ミッション解除を先に確定し、その追加XPを吸収して目標値にピッタリ収める
+          for (let pass = 0; pass < 3; pass++) {
+            try { checkBadges(true); } catch (e) { }
+            const after = calcXpState(S, { asAdmin: asAdm });
+            const diff = target - after.xpSigned;
+            if (Math.abs(diff) < 1) break;
+            S.xl[x.id].d = Math.round((S.xl[x.id].d || 0) + diff);
+            S.xl[x.id].b = Math.round(after.xpSigned - S.xl[x.id].d);
+          }
+        }
+        if (m) { msgs.push(m); n++; actLog('adm', m); }
+      }
+      if (n) {
+        S.stuFixDone = [...seen].slice(-500);
+        const nowLv = calcXpState(S, { asAdmin: asAdm }).lv;
+        try { localStorage.setItem(LV_KEY, String(nowLv)); localStorage.setItem('kosa-lv-last', String(nowLv)); } catch (e) { }
+        try { const g = lsj(GROW_KEY, null); if (g && typeof g === 'object') { g.lvSeen = nowLv; lss(GROW_KEY, g); } } catch (e) { }
+      }
+    } finally { _noSync = prevNoSync; }
+    if (n) {
+      save();
+      cloudPushNow();
+      growPubSoon();
+      toast(msgs.join('・'));
+      requestRedraw(true);
+    }
+  } catch (e) {
+    CLOUD.fixErr = String((e && (e.code || e.message)) || e).slice(0, 200);
+    try { errLog('stuFix適用：' + CLOUD.fixErr); } catch (x) { }
+  } finally {
+    _stuFixBusy = false;
+  }
+  return n;
+}
+// サーバーから最新の修正指示（stuFix / rekidaFix）を明示的に取得して適用する（起動後・今すぐ同期・復帰時）
+async function stuFixFetchNow(force) {
+  if (!CLOUD.user || !CLOUD.fb || CLOUD.first || CLOUD.hold) return 0;
+  const now = Date.now();
+  if (!force && now - _stuFixLastFetch < 5000) return 0;
+  _stuFixLastFetch = now;
+  const { fs, db } = CLOUD.fb, me = CLOUD.user.uid;
+  const getQ = async q => {
+    try { return await fs.getDocsFromServer(q); }
+    catch (e) { return await fs.getDocs(q); }
+  };
+  let applied = 0;
+  try {
+    const q1 = fs.query(fs.collection(db, 'stuFix', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(100));
+    const sn1 = await getQ(q1);
+    CLOUD.fixErr = ''; CLOUD.fixCount = sn1.size;
+    applied += stuFixApply(sn1);
+  } catch (e) {
+    CLOUD.fixErr = String((e && ((e.code ? e.code + ' ' : '') + (e.message || ''))) || e).slice(0, 200);
+    try { errLog('stuFix取得：' + CLOUD.fixErr); } catch (x) { }
+  }
+  try {
+    const q2 = fs.query(fs.collection(db, 'rekidaFix', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(50));
+    const sn2 = await getQ(q2);
+    rkFixApply(sn2);
+  } catch (e) { }
+  return applied;
 }
 // ===== レベルに必要なXP（18.3.12）：低いレベルほど、少ないXPで上がる =====
 // Lv.k から Lv.k+1 へ上がるのに必要なXP。Lv.1 は今の半分ほど、Lv.13 からは今までと同じ伸び方
@@ -5545,33 +5847,38 @@ function lvNeed(L) { const t = lvTbl(); return t[Math.max(1, Math.min(400, Math.
 function lvOf(xp) { const t = lvTbl(); let L = 1; while (L < 400 && t[L + 1] <= xp) L++; return L; }
 // 先生の直し・補正は、直しごとに1件ずつ残す（同じ直しは、何台で届いても一度だけ数える。消えたり、上書きされない）
 function xlSumOf(o) { let n = +((o && o.adj) || 0) || 0; const x = o && o.xl && typeof o.xl === 'object' ? o.xl : {}; for (const k in x) n += +((x[k] && x[k].d) || 0); return Math.round(n); }
-function xlPut(id, d, w, t) { if (!id) return; if (!S.xl || typeof S.xl !== 'object') S.xl = {}; S.xl[id] = { d: Math.round(+d || 0), w: String(w || '').slice(0, 80), t: +t || Date.now() }; }
-function totals() {
-  let pages = 0, min = 0, best = 0;
-  const flag = flagTaskIds(), adm = adminOn();
-  for (const k in S.log) {
-    const l = S.log[k], m = adm ? (l.m || 0) : Math.min(l.m || 0, MIN_DAY_MAX); let a = l.a || 0;
-    for (const id in (l.t || {})) if (flag.has(id)) a -= l.t[id] || 0;
-    a = adm ? Math.max(0, a) : Math.max(0, Math.min(a, PG_DAY_BASE + PG_PER_MIN * m));
-    pages += a; min += m; best = Math.max(best, a);
+function xlPut(id, d, w, t, meta) {
+  if (!id) return;
+  if (!S.xl || typeof S.xl !== 'object') S.xl = {};
+  const rec = { d: Math.round(+d || 0), w: String(w || '').slice(0, 80), t: +t || Date.now() };
+  if (meta && typeof meta === 'object') {
+    if (meta.m) rec.m = String(meta.m);
+    if (typeof meta.v === 'number' && isFinite(meta.v)) rec.v = Math.round(meta.v);
+    if (typeof meta.b === 'number' && isFinite(meta.b)) rec.b = Math.round(meta.b);
   }
-  const ex = examTasks(), rq = ex.filter(t => t.req), xpAll = pages + min * 1 + taskXpCount(flag) * 20 + xpQuestXp() + achXpSum(), adjX = xlSumOf(S), xp = Math.max(0, xpAll + adjX);
+  S.xl[id] = rec;
+}
+function totals() {
+  const c = calcXpState(S, { asAdmin: adminOn() });
+  const ex = examTasks(), rq = ex.filter(t => t.req);
   const subDone = S.subjects.filter(s => { const ts = tasksOfSub(s.id); return ts.length && ts.every(isDone); }).length;
-  return { pages, min, best, done: S.tasks.filter(isDone).length, streak: streak(), bestStreak: bestStreak(),
-    subClear: subDone > 0, subDone, reqClear: rq.length > 0 && rq.every(isDone), xp, xpRaw: xpAll, lv: lvOf(xp),
+  return { pages: c.pages, min: c.min, best: c.best, done: c.done, streak: streak(), bestStreak: bestStreak(),
+    subClear: subDone > 0, subDone, reqClear: rq.length > 0 && rq.every(isDone), xp: c.xp, xpRaw: c.xpRaw, xpSigned: c.xpSigned, penXp: c.penXp, lv: c.lv,
     known: (S.cards || []).filter(c => c.k).length, tools: tuList().length, lab: safeN(() => labSubs().size), labR: safeN(() => labReactCount()), ps: safeN(() => PS.best), invPlays: invStat().plays || 0, invHits: invStat().hits || 0, rk: rkStat().best || 0, rkt: rkStat().total || 0, rkp: rkStat().plays || 0, rkh: rkStat().hard || 0, mgp: mgStat().plays || 0, mgb: mgStat().best || 0, mgl: mgStat().maxLv || 0, ivb: invStat().best || 0, rkk: rkStat().keys || 0, rkc: rkStat().cleared || 0, rknh: rkStat().nohint || 0, rkcb: rkStat().combo || 0, rkq: rkStat().uniq || 0, rkera: rkStat().eras || 0, rkeasy: rkStat().easy || 0, rknorm: rkStat().normal || 0 };
 }
 function level() {
   const c = totals(), xp = c.xp; let L = c.lv;
   if (adminOn() && S.adminLv) L = S.adminLv;   // 先生だけ、自分で決めたレベルを使える
-  const lo = lvNeed(L), hi = lvNeed(L + 1);
-  return { L, xp: Math.floor(xp), p: Math.max(0, Math.min(1, (xp - lo) / (hi - lo))), need: Math.ceil(hi - xp) };
+  const lo = lvNeed(L), hi = lvNeed(L + 1), span = Math.max(1, hi - lo);
+  const p = L >= 400 ? 1 : Math.max(0, Math.min(1, (xp - lo) / span));
+  const need = L >= 400 ? 0 : Math.max(0, Math.ceil(hi - xp));
+  return { L, xp: Math.floor(xp), p, need };
 }
 function checkBadges(silent) {
   let admHint = false;
   try { const a = JSON.parse(localStorage.getItem('kosa-fb-adm') || 'null'); admHint = !!(a && a.v === 1 && localStorage.getItem('kosa-sync-uid') === a.uid); } catch (e) { }
-  if (CLOUD.authed || !admHint) cheatScan(silent);
   let fresh_ = [], changed = false;
+  if (CLOUD.authed || !admHint) { if (cheatScan(silent)) changed = true; }
   if (S.badges && typeof S.badges === 'object') { S.badgeXp = S.badgeXp || {}; for (const id of Object.keys(S.badges)) if (!S.badgeXp[id]) { S.badgeXp[id] = ACH_XP; changed = true; } }
   for (let pass = 0; pass < 3; pass++) {
     const qBefore = Object.keys(S.xpq || {}).length;
@@ -5580,14 +5887,16 @@ function checkBadges(silent) {
     for (const [id, icon, name, desc, test] of BADGES) if (!S.badges[id] && test(c)) { S.badges[id] = Date.now(); S.badgeXp = S.badgeXp || {}; S.badgeXp[id] = ACH_XP; fresh_.push(name); added++; changed = true; if (!silent) achQueue({ id, icon, name, desc, xp: ACH_XP }); }
     if (!added && Object.keys(S.xpq || {}).length === qBefore) break;
   }
-  if (changed) save();
-  lvWatch(); growPubSoon();
-  lvCheck(silent);
-  if (fresh_.length && !silent) { setTimeout(() => { confetti(innerWidth / 2, innerHeight / 3, 60); }, 350); }
-  // レベルアップ：上がったときに、お祝いと称号を知らせる
-  const L = totals().lv; let pl = 0; try { pl = +(localStorage.getItem(LV_KEY) || 0) || 0; } catch (e) { }
-  if (pl !== L) { try { localStorage.setItem(LV_KEY, String(L)); } catch (e) { } }
-  if (pl && L > pl && !silent) setTimeout(() => { toast(`レベルアップ！ Lv.${L}「${titleOf(L)}」`); confetti(innerWidth / 2, innerHeight / 3, 90); }, 900);
+  if (changed && !_stuFixBusy) save();
+  if (!_stuFixBusy) {
+    lvWatch(); growPubSoon();
+    lvCheck(silent);
+    if (fresh_.length && !silent) { setTimeout(() => { confetti(innerWidth / 2, innerHeight / 3, 60); }, 350); }
+    // レベルアップ：上がったときに、お祝いと称号を知らせる
+    const L = totals().lv; let pl = 0; try { pl = +(localStorage.getItem(LV_KEY) || 0) || 0; } catch (e) { }
+    if (pl !== L) { try { localStorage.setItem(LV_KEY, String(L)); } catch (e) { } }
+    if (pl && L > pl && !silent) setTimeout(() => { toast(`レベルアップ！ Lv.${L}「${titleOf(L)}」`); confetti(innerWidth / 2, innerHeight / 3, 90); }, 900);
+  }
 }
 
 /* ====================== 図形（Expressiveのシェイプ） ====================== */
@@ -6024,6 +6333,16 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.9.2', d: '2026/12/03 23:10', t: 'XP・同期の安定化、iPad画面の最適化、テトリス・ツール表示の改善', n: [
+    '経験値やもっているXPの表示がタブごとに食い違ったり、同期の前後で増減してしまう問題を直しました',
+    '集中タイマーを最後まで完了したときに、学習時間が正しく記録されるように直しました',
+    'iPadでホームの上の文字が変わっても高さがガクッと動かず、右上のボタンとバージョン・編集ボタンが重ならないように直しました',
+    '水族館の「友達の展示」を広く見やすい表示にし、iPadでもつぶれないようにしました',
+    '電卓・関数グラフ・単語帳・時間割・ストップウォッチなどのツールを、iPadの大きな画面に合わせて使いやすく広げました',
+    'English Tetris の16段階ランク表示の色や大きなスコアの見やすさを改善しました',
+    '設定の「動作の診断」のチェック項目を増やし、問題の原因をより詳しく確認できるようにしました',
+    '地理の「時差」ツールで、日本が正午のときの現地時刻が正しく計算されるように直しました'
+  ] },
   { v: '18.9.1', d: '2026/12/03 21:00', t: '進み具合のバーを元の見た目に戻し、火山テーマの集中タイマーを少し透けるようにしました', n: [
     '課題や目標の進み具合を表すバーが波打って見えていたのを、元の棒の見た目に戻しました',
     '火山テーマの集中タイマーの背景を、以前のように少し透けるデザインに戻しました'
@@ -6869,12 +7188,15 @@ function xpHistRows() {
     const day = new Date(t.doneAt || t.at || 0).toDateString(); per[day] = (per[day] || 0) + 1;
     if (per[day] <= TASK_XP_DAY_MAX) rows.push({ t: t.doneAt || t.at || 0, d: 20, kind: 'lv', lab: `課題を完了：${String(t.title || '').slice(0, 30)}` });
   }
-  for (const id of Object.keys(S0.badgeXp || {})) { const bd = BADGES.find(b => b[0] === id); rows.push({ t: +((S0.badges || {})[id]) || 0, d: +S0.badgeXp[id] || 0, kind: 'lv', lab: `実績「${bd ? bd[2] : id}」を達成` }); }
+  const bxp = S0.badgeXp || {}, bdg = S0.badges || {};
+  for (const id of new Set([...Object.keys(bxp), ...Object.keys(bdg)])) { const d = Math.max(0, Math.floor(+bxp[id] || (bdg[id] ? ACH_XP : 0))); if (!d) continue; const bd = BADGES.find(b => b[0] === id); rows.push({ t: +(bdg[id]) || 0, d, kind: 'lv', lab: `実績「${bd ? bd[2] : id}」を達成` }); }
   for (const id of Object.keys(S0.tetAch || {})) { const r = S0.tetAch[id] || {}; rows.push({ t: +r.t || 0, d: +r.xp || 0, kind: 'lv', lab: `テトリスの実績「${String(r.name || id).slice(0, 30)}」` }); }
   for (const k of Object.keys(S0.xpq || {})) { const q = XP_Q.find(x => x.id === k.split('@')[0]); if (q) rows.push({ t: +S0.xpq[k] || 0, d: q.xp, kind: 'lv', lab: `ミッション「${q.n}」${k.includes('@') ? '（毎日）' : ''}` }); }
-  for (const k of Object.keys(S0.xl || {})) { const x = S0.xl[k] || {}; rows.push({ t: +x.t || 0, d: +x.d || 0, kind: 'lv', lab: x.w || '先生の直し' }); }
+  for (const k of Object.keys(S0.xl || {})) { const x = S0.xl[k] || {}, d = Math.round(+x.d || 0); if (!d) continue; rows.push({ t: +x.t || 0, d, kind: 'lv', lab: x.w || '先生の直し' }); }
   if (S0.adj) rows.push({ t: 0, d: Math.round(+S0.adj || 0), kind: 'lv', lab: '先生の直し（以前の分）' });
-  for (const x of (S0.buys || [])) if (x && x.c) rows.push({ t: +x.u || 0, d: -(+x.c || 0), kind: 'sp', lab: x.w || (x.id === 'legacy' ? '以前に使ったXP' : 'ショップなど') });
+  const buyMap = new Map();
+  for (const x of (S0.buys || [])) { if (!x || typeof x !== 'object') continue; const c = Math.max(0, Math.floor(+x.c || 0)); if (!c) continue; const id = x.id != null && String(x.id) !== '' ? String(x.id) : '__anon_' + buyMap.size; const prev = buyMap.get(id); if (!prev || c > prev.c) buyMap.set(id, { c, u: +x.u || 0, w: x.w, id }); }
+  for (const x of buyMap.values()) rows.push({ t: x.u, d: -x.c, kind: 'sp', lab: x.w || (x.id === 'legacy' ? '以前に使ったXP' : 'ショップなど') });
   for (const k of Object.keys(S0.fsold || {})) { const x = S0.fsold[k] || {}; rows.push({ t: +x.t || 0, d: +x.n || 0, kind: 'sale', lab: k === 'dex' ? '魚の図鑑コンプリート（ボーナス）' : (k === 'legacy' ? '以前に売った魚' : '魚を売った') }); }
   return rows.sort((x, y) => (y.t || 0) - (x.t || 0));
 }
@@ -6932,7 +7254,7 @@ function achAllPage() {
 }
 function shopPage() {
   const body = shopHtml().replace(/<h2 class="noti-h">[\s\S]*?<\/h2>/, '').replace(/<div class="noti-a">[\s\S]*$/, '');
-  return `<p class="muted" style="font-weight:700;margin:0 0 8px">使えるXP ${spendXp()}</p>` + body;
+  return `<p class="muted" style="font-weight:700;margin:0 0 8px">使えるXP ${spendXp().toLocaleString('ja-JP')}</p>` + body;
 }
 // 友達と比較：全画面。友達は横に並べて、すべて見られる
 function frBigHtml() {
@@ -7518,7 +7840,7 @@ document.addEventListener('pointerdown', e => {
 }, { passive: true });
 
 /* ====================== 集中タイマー ====================== */
-const TM = { mode: 'focus', total: 0, remain: 0, running: false, endAt: 0, last: 0, sid: '', tid: '', fsec: 0, cycle: 1, open: false, min: false };
+const TM = { mode: 'focus', total: 0, remain: 0, running: false, endAt: 0, last: 0, sid: '', tid: '', fsec: 0, flushedMin: 0, cycle: 1, open: false, min: false };
 let wl = null, AC = null;
 async function lockOn() { try { wl = await navigator.wakeLock?.request('screen'); } catch (e) { } }
 function lockOff() { try { wl && wl.release(); } catch (e) { } wl = null; }
@@ -7527,7 +7849,7 @@ function beep() {
   if (!S.set.sound) return; sfxSeq([784, 988, 1319], .28, .6, .26);
 }
 const durOf = m => (m === 'focus' ? S.set.focus : m === 'break' ? S.set.brk : S.set.lbrk) * 60;
-function tmReset(mode) { const prev = TM.mode; flushFocus(true); lockOff(); TM.mode = mode; TM.total = durOf(mode); TM.remain = TM.total; TM.running = false; if (prev !== mode) phaseFx(mode); }
+function tmReset(mode) { const prev = TM.mode; flushFocus(true); lockOff(); TM.mode = mode; TM.total = durOf(mode); TM.remain = TM.total; TM.running = false; TM.flushedMin = 0; if (prev !== mode) phaseFx(mode); }
 function tmResync() { if (!TM.running && TM.total - TM.remain <= .5) { TM.total = durOf(TM.mode); TM.remain = TM.total; } }
 function setDur(min) {
   const key = TM.mode === 'focus' ? 'focus' : TM.mode === 'break' ? 'brk' : 'lbrk', d = min * 60, el = TM.total - TM.remain;
@@ -7539,19 +7861,23 @@ function setDur(min) {
 function tmNext() { if (TM.mode === 'focus') tmReset(TM.cycle >= S.set.cycles ? 'long' : 'break'); else { TM.cycle = TM.mode === 'long' ? 1 : TM.cycle + 1; tmReset('focus'); } }
 function flushFocus(force) {
   const min = force ? Math.round(TM.fsec / 60) : Math.floor(TM.fsec / 60);
-  if (min >= 1) { addMinutes(min, TM.sid); TM.fsec = force ? 0 : TM.fsec - min * 60; checkBadges(); save(); if (!TM.open && !dlg.open) render(); }
+  if (min >= 1) { addMinutes(min, TM.sid); TM.flushedMin = (TM.flushedMin || 0) + min; TM.fsec = force ? 0 : TM.fsec - min * 60; checkBadges(); save(); requestRedraw(); }
   else if (force) TM.fsec = 0;
 }
-function tmStart() { audio(); if (TM.remain <= 0) TM.remain = TM.total; TM.running = true; TM.last = Date.now(); TM.endAt = Date.now() + TM.remain * 1000; lockOn(); renderMini(); updateFocus(); }
+function tmStart() { audio(); if (TM.remain <= 0) { TM.remain = TM.total; TM.flushedMin = 0; } TM.running = true; TM.last = Date.now(); TM.endAt = Date.now() + TM.remain * 1000; lockOn(); renderMini(); updateFocus(); }
 function tmPause() { tick(); TM.running = false; lockOff(); flushFocus(); minLogFlush(); renderMini(); updateFocus(); }
 function tmDone() {
   TM.running = false; lockOff(); const wasFocus = TM.mode === 'focus', t = T(TM.tid), mins = Math.max(1, Math.round(TM.total / 60));
-  if (wasFocus) { TM.fsec = Math.max(TM.fsec, TM.total - 1); flushFocus(true); minLogFlush(); S.sessions.push({ ts: Date.now(), min: mins, sid: TM.sid, tid: TM.tid }); S.sessions = S.sessions.slice(-300); save(); }
+  if (wasFocus) {
+    const remMin = Math.max(0, mins - (TM.flushedMin || 0));
+    TM.fsec = remMin > 0 ? Math.max(TM.fsec, remMin * 60) : 0;
+    flushFocus(true); minLogFlush(); S.sessions.push({ ts: Date.now(), min: mins, sid: TM.sid, tid: TM.tid }); S.sessions = S.sessions.slice(-300); save();
+  }
   beep(); if (S.set.natStop !== false) natStop(); confetti(innerWidth / 2, innerHeight / 2.4, wasFocus ? 50 : 0);
   const was = TM.mode; tmNext(); renderFocus(); renderMini();
   toast(wasFocus ? '集中時間が終了しました。休憩に入ります' : '休憩が終了しました。次の集中を開始します');
   if (wasFocus && t && !isDone(t)) setTimeout(() => pagesDlg(t, mins), 500);
-  if (!TM.open) render();
+  if (!TM.open) requestRedraw();
 }
 function tick() {
   if (!TM.running) return;
@@ -7752,6 +8078,7 @@ function openFocus(tid) {
 }
 function closeFocus() {
   const el = $('#focus'); TM.open = false; TM.sheet = ''; document.body.classList.remove('tmo');
+  if (_needRender) setTimeout(() => { if (_needRender) requestRedraw(true); }, 0);
   if (timerReduced() || el.hidden || !el.animate) { el.hidden = true; renderMini(); return; }
   el.style.transformOrigin = `${innerWidth / 2}px ${innerHeight - 136}px`; el.style.overflow = 'hidden';
   const a = el.animate([{ transform: 'scale(1)', opacity: 1, borderRadius: '0px' }, { transform: 'scale(.55)', opacity: .9, borderRadius: '48px', offset: .45 }, { transform: 'scale(.04)', opacity: 0, borderRadius: '300px' }], { duration: 520, easing: 'cubic-bezier(.5,0,.75,.4)' });
@@ -7765,6 +8092,7 @@ function tmStop() { TM.running = false; lockOff(); tmReset(TM.mode); TM.min = fa
 function minimizeFocus() {
   if (!TM.open) return;
   const el = $('#focus'); TM.open = false; TM.min = true; TM.sheet = ''; document.body.classList.remove('tmo');
+  if (_needRender) setTimeout(() => { if (_needRender) requestRedraw(true); }, 0);
   if (timerReduced() || el.hidden || !el.animate) { el.hidden = true; renderMini(); return; }
   const chip = $('#mini'), f = el.getBoundingClientRect(), c = chip.getBoundingClientRect();
   const dx = (c.left + c.width / 2) - (f.left + f.width / 2), dy = (c.top + c.height / 2) - (f.top + f.height / 2), sc = Math.max(.06, c.width / f.width);
@@ -7882,7 +8210,7 @@ const ACT = {
   abknow() { autoBackup('手動で保存'); render(); toast('いまのデータを、自動バックアップに保存しました'); },
   abkrestore(id) {
     const e = abkList().find(x => x.id === id); if (!e) return;
-    confirmDlg('このバックアップに戻しますか？', `${new Date(e.t).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}（${e.why}）の、教科 ${e.n[0]}・課題 ${e.n[1]}・カード ${e.n[2]} に戻します。いまのデータは、いったん自動バックアップに残ります。`, '戻す', () => { autoBackup('復元する前'); undoable('バックアップから戻しました', () => { S = migrate(JSON.parse(e.json)); delete S.cleared; applyTheme(); ui.sid = ''; }); });
+    confirmDlg('このバックアップに戻しますか？', `${new Date(e.t).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}（${e.why}）の、教科 ${e.n[0]}・課題 ${e.n[1]}・カード ${e.n[2]} に戻します。いまのデータは、いったん自動バックアップに残ります。`, '戻す', () => { autoBackup('復元する前'); undoable('バックアップから戻しました', () => { S = migrate(JSON.parse(e.json)); delete S.cleared; _ids = null; applyTheme(); ui.sid = ''; }); });
   },
   bkopen() { ui.setCat = 'data'; ui.setSub = 'bk'; ui.setGo = 1; render(); setTopIfNarrow(); },
   bkclose() { ui.setCat = ''; ui.setSub = ''; ui.setGo = -1; render(); setTopIfNarrow(); },
@@ -8058,7 +8386,7 @@ const ACT = {
   undo() { if (lastUndo) { S = migrate(JSON.parse(lastUndo)); lastUndo = null; applyTheme(); save(); render(); $('#toast').classList.remove('show'); } },
   export() { exportData(); }, csv() { exportCsv(); }, share() { shareProgress(); },
   import() { $('#imp').click(); },
-  acct() { acctDlg(); }, cloudin() { closeDlg(); cloudLogin(); }, cloudout() { confirmDlg('ログアウトしますか？', 'ログアウトしても、この端末のデータは消えません。同期は止まります。', 'ログアウト', () => { closeDlg(); cloudLogout(); }); }, cloudnow() { cloudPushNow().then(() => toast(CLOUD.status === 'ok' ? '同期しました' : '同期できませんでした')); },
+  acct() { acctDlg(); }, cloudin() { closeDlg(); cloudLogin(); }, cloudout() { confirmDlg('ログアウトしますか？', 'ログアウトしても、この端末のデータは消えません。同期は止まります。', 'ログアウト', () => { closeDlg(); cloudLogout(); }); }, async cloudnow() { await cloudPushNow(); await stuFixFetchNow(true); toast(CLOUD.status === 'ok' ? '同期しました' : '同期できませんでした'); },
   expsub() { exportSubjects(); }, impsub() { $('#impsub').click(); },
   expcards() { closeDlg(); exportCards(false); }, expcardsall() { closeDlg(); exportCards(true); }, impcards() { closeDlg(); $('#impcards').click(); },
   reset() { confirmDlg('すべてのデータを削除しますか？', '考査・教科・課題・記録がすべて消えます。事前にバックアップを保存してください。', 'すべて削除', () => undoable('すべて削除しました', () => { S = fresh(); S.cleared = Date.now(); ui.sid = ''; ui.tab = 'home'; })); },
@@ -8695,7 +9023,7 @@ function importData(input) {
       const j = JSON.parse(r.result);
       if (!j || !Array.isArray(j.exams) || !Array.isArray(j.subjects) || !Array.isArray(j.tasks)) throw 0;
       confirmDlg('バックアップから復元しますか？', `考査 ${j.exams.length} 件・教科 ${j.subjects.length} 件・課題 ${j.tasks.length} 件を読み込みます。今のデータは置き換わります。`, '復元する', () =>
-        undoable('復元しました', () => { S = migrate(j); applyTheme(); ui.sid = ''; ui.tab = 'home'; ui.anim = true; }));
+        undoable('復元しました', () => { S = migrate(j); _ids = null; applyTheme(); ui.sid = ''; ui.tab = 'home'; ui.anim = true; }));
     } catch (e) { toast('ファイルを読み込めませんでした'); }
     input.value = '';
   };
@@ -8744,9 +9072,10 @@ function acctHtml() {
   <div class="dact"><span class="sp"></span><button class="btn tonal" data-act="close">閉じる</button></div>`;
 }
 function acctDlg() { openDlg(acctHtml()); dlg.dataset.k = 'acct'; }
-dlg.addEventListener('close', () => { if (dlg.open) return; delete dlg.dataset.k; dlg.classList.remove('ty-full', 'fg-host'); document.documentElement.classList.toggle('bg-idle', document.hidden); });
-const syncVisClass = () => { const h = document.hidden, r = document.documentElement.classList; r.toggle('tab-hidden', h); r.toggle('bg-idle', h || dlg.open); };
+dlg.addEventListener('close', () => { if (dlg.open) return; delete dlg.dataset.k; dlg.classList.remove('ty-full', 'fg-host'); document.documentElement.classList.toggle('bg-idle', document.hidden); if (_needRender) setTimeout(() => { if (_needRender) requestRedraw(true); }, 0); });
+const syncVisClass = () => { const h = document.hidden, r = document.documentElement.classList; r.toggle('tab-hidden', h); r.toggle('bg-idle', h || dlg.open); if (!h && CLOUD.user && CLOUD.fb && !CLOUD.first && !CLOUD.hold) stuFixFetchNow(false); };
 document.addEventListener('visibilitychange', syncVisClass);
+window.addEventListener('online', () => { if (CLOUD.user && CLOUD.fb && !CLOUD.first && !CLOUD.hold) { stuFixFetchNow(false); if (CLOUD.dirty) cloudPush(); } });
 syncVisClass();
 function cloudRefresh() {
   fbFlush();
@@ -8799,18 +9128,18 @@ function cloudPull(remote, rm) {
   const local = S, mgSet = mergeSetKeys(local.set, local.setT, remote.set, remote.setT);
   S = migrate(remote);
   S.ent = remote.ent || {}; S.enx = remote.enx || {};
-  S.set = Object.assign({}, DEF_SET, mgSet.set); S.setT = mgSet.t; setApplied();
-  S.mt = rm; ensureDecks(S); _entBase = entSnapshot(S);
-  try { save(); } finally { _noSync = false; }
-  applyTheme(); ui.sid = ''; if (!dlg.open && !TM.open) render();
+  S.set = Object.assign({}, DEF_SET, mgSet.set); S.setT = mgSet.t;
+  S.mt = rm; ensureDecks(S); syncResetBases();
+  try { checkBadges(true); save(); } finally { _noSync = false; }
+  applyTheme(); ui.sid = ''; requestRedraw(true);
 }
 // クラウドの内容を取り込み、この端末の変更と足し合わせる。足したあとで、この端末にしか無いものがあれば、クラウドへ送る
 function cloudMergeRemote(remote, rm) {
   const pre = JSON.parse(JSON.stringify(S)); let lost = 0;
   _noSync = true;
-  try { lost = applyUnion(remote); S.mt = Math.max(S.mt || 0, rm || 0); save(); } finally { _noSync = false; }
+  try { lost = applyUnion(remote); S.mt = Math.max(S.mt || 0, rm || 0); checkBadges(true); save(); } finally { _noSync = false; }
   if (lost > 0) autoBackup('クラウドと同期する前', pre);   // 項目が変わるときは、変わる前の内容を残す
-  if (!sameData(pre, S) && !dlg.open && !TM.open) render();
+  if (!sameData(pre, S)) requestRedraw(true);
   if (!sameData(S, remote)) cloudPush();
 }
 function syncChoiceDlg() {
@@ -9044,17 +9373,17 @@ function cloudStart() {
   cloudStop(); const { fs, db } = CLOUD.fb; CLOUD.first = true; CLOUD.status = 'sync'; CLOUD.hold = false; CLOUD.pend = null;
   CLOUD.unsub = fs.onSnapshot(fs.doc(db, 'users', CLOUD.user.uid), ds => {
     if (ds.metadata.hasPendingWrites || ds.metadata.fromCache) return;
-    CLOUD.status = 'ok'; setLast();
+    CLOUD.status = 'ok'; CLOUD.err = ''; setLast();
     if (CLOUD.hold) { cloudRefresh(); return; }
     const d = ds.exists() ? ds.data() : null, myUid = CLOUD.user.uid, last = localStorage.getItem(SYNC_UID);
-    let remote = null; if (d && d.json) { try { remote = JSON.parse(d.json); } catch (e) { return; } }
+    let remote = null; if (d && d.json) { try { remote = JSON.parse(d.json); } catch (e) { CLOUD.err = 'クラウドデータの解析に失敗: ' + String((e && e.message) || e).slice(0, 120); errLog('同期JSON解析：' + CLOUD.err); return; } }
     const rm = d ? d.mt || 0 : 0, done = () => { try { localStorage.setItem(SYNC_UID, myUid); } catch (e) { } };
     if (!remote) { cloudPushNow(); done(); }
     else if (isBlankState(S) && hasData(remote)) { if (hasData(S)) autoBackup('クラウドと同期する前'); cloudPull(remote, rm); done(); }   // 新しい端末（まだ記録が無い）は、クラウドの内容を取り込む
     else if (last && last !== myUid && hasData(S) && hasData(remote) && !sameData(S, remote)) { CLOUD.hold = true; CLOUD.pend = { remote, rm }; CLOUD.pendAsked = false; setTimeout(syncChoiceShow, 300); }   // 別のアカウントで使っていた端末だけ、どちらを使うか選んでもらう
     else { cloudMergeRemote(remote, rm); done(); }   // 同じアカウントの端末どうしは、必ず足し合わせる
-    CLOUD.first = false; cloudRefresh(); asgApply(); stuFixApply();
-  }, () => { CLOUD.status = 'error'; cloudRefresh(); });
+    CLOUD.first = false; cloudRefresh(); asgApply(); stuFixApply(); rkFixApply(); stuFixFetchNow(true);
+  }, e => { CLOUD.status = 'error'; CLOUD.err = '監視エラー: ' + String((e && ((e.code ? e.code + ' ' : '') + (e.message || ''))) || e).slice(0, 200); errLog('同期監視：' + CLOUD.err); cloudRefresh(); });
 }
 function cloudPush() { if (!CLOUD.user || !CLOUD.fb || CLOUD.hold) return; CLOUD.dirty = true; clearTimeout(CLOUD.timer); CLOUD.timer = setTimeout(cloudPushNow, 1500); }
 function cloudPaintSync() { try { renderAcct(); if (dlg.open && dlg.dataset.k === 'acct') dlg.innerHTML = `<div class="dlg">${acctHtml()}</div>`; } catch (e) { } }
@@ -9086,10 +9415,7 @@ function syncSnap() {
     localStorage.setItem('kosa-sync-snap', JSON.stringify({ uid: uid0, lv: L, xp, t: now }));
   } catch (e) { }
 }
-function sumFor(st) {
-  const prev = S; S = st;
-  try { return sumNow(); } finally { S = prev; }
-}
+function sumFor(st) { return sumNow(st); }
 async function cloudPushNow(force) {
   if (!CLOUD.user || !CLOUD.fb || CLOUD.hold) return;
   if (CLOUD.pushing) {
@@ -9129,8 +9455,10 @@ async function cloudPushNow(force) {
       const js = JSON.stringify(work);
       if (js.length > CLOUD_MAX) throw new Error('too-large');
       txWritten = work;
-      if (!force && txRem && sameData(work, txRem)) return;   // 変わっていなければ書き込まない（書き込みの1日の上限を使い切らないため）
-      tx.set(ref, { json: js, mt: work.mt, updatedAt: fs.serverTimestamp(), sum: sumFor(work) });
+      const newSum = sumFor(work), oldSum = d && d.sum;
+      const sumSame = !!(oldSum && newSum && oldSum.ver === SUM_VER && oldSum.xp === newSum.xp && oldSum.lv === newSum.lv && oldSum.spend === newSum.spend);
+      if (!force && txRem && sameData(work, txRem) && sumSame) return;   // 中身も要約も変わっていなければ書き込まない（要約が古いときは、必ず書き直す）
+      tx.set(ref, { json: js, mt: work.mt, updatedAt: fs.serverTimestamp(), sum: newSum });
     });
     const preObj = JSON.parse(JSON.stringify(S));
     _noSync = true;
@@ -9139,8 +9467,8 @@ async function cloudPushNow(force) {
       S.mt = Math.max(S.mt || 0, txMt || 0);
       save();
     } finally { _noSync = false; }   // 取り込んだ分も、この端末に保存する
-    if (!sameData(preObj, S) && !dlg.open && !TM.open) render();
-    CLOUD.status = 'ok'; setLast(); syncSnap();
+    if (!sameData(preObj, S)) requestRedraw(true);
+    CLOUD.status = 'ok'; CLOUD.err = ''; setLast(); syncSnap();
     if (S.cleared) { _noSync = true; try { delete S.cleared; localStorage.setItem(KEY, JSON.stringify(S)); } finally { _noSync = false; } }
     if (txWritten && !sameData(S, txWritten)) { CLOUD.dirty = true; CLOUD.pushAgain = true; }
   }
@@ -14996,9 +15324,9 @@ function jisaHtml() {
 }
 function jisaCalc(st) {
   const lon = t3num(st.v.lon); if (lon === null || !isFinite(lon) || Math.abs(lon) > 180) return '−180〜180の経度を入れてください';
-  const h = (lon - 135) / 15, sign = h >= 0 ? '+' : '−', ah = Math.abs(h), hh = Math.floor(ah), mm = Math.round((ah - hh) * 60);
-  let local = 12 - h; local = ((local % 24) + 24) % 24; const lh = Math.floor(local), lm = Math.round((local - lh) * 60);
-  return `日本との時差：${sign}${hh}時間${mm ? mm + '分' : ''}　・　日本が正午のとき、この場所は ${String(lh).padStart(2, '0')}:${String(lm === 60 ? 0 : lm).padStart(2, '0')}`;
+  const diffMin = Math.round((lon - 135) * 4), sign = diffMin >= 0 ? '+' : '−', absM = Math.abs(diffMin), hh = Math.floor(absM / 60), mm = absM % 60;
+  const locM = ((12 * 60 + diffMin) % 1440 + 1440) % 1440, lh = Math.floor(locM / 60), lm = locM % 60;
+  return `日本との時差：${sign}${hh}時間${mm ? mm + '分' : ''}　・　日本が正午のとき、この場所は ${String(lh).padStart(2, '0')}:${String(lm).padStart(2, '0')}`;
 }
 /* 最大公約数・最小公倍数（数学） */
 const t3gcdN = (a, b) => b ? t3gcdN(b, a % b) : a;
@@ -15638,9 +15966,10 @@ function unionLog(a, b) {
     for (const sid of new Set([...Object.keys(xs), ...Object.keys(ys)])) sm[sid] = Math.max(xs[sid] || 0, ys[sid] || 0);
     for (const f of new Set([...Object.keys(x), ...Object.keys(y)])) { if (f === 't' || f === 'sm' || f === 'm' || f === 'a' || f === 'r') continue; o[f] = pickDet(x[f], y[f]); }
     const tSum = Object.values(t).reduce((q, v) => q + (v || 0), 0);
+    const smSum = Object.values(sm).reduce((q, v) => q + (v || 0), 0);
     const av = Math.max(x.a || 0, y.a || 0, tSum);
     const rv = Math.min(Math.max(x.r || 0, y.r || 0), av);
-    out[k] = { ...o, m: Math.max(x.m || 0, y.m || 0), a: av, r: rv, t, sm };
+    out[k] = { ...o, m: Math.max(x.m || 0, y.m || 0, smSum), a: av, r: rv, t, sm };
   }
   return out;
 }
@@ -15654,9 +15983,12 @@ function unionBuys(a, b) {
   if (!Array.isArray(a) && !Array.isArray(b)) return undefined;
   const m = new Map();
   for (const x of [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])]) {
-    if (!x || typeof x !== 'object' || x.id == null) continue;
-    const id = String(x.id), c = Math.max(0, Math.floor(+x.c || 0)); if (!c) continue;
-    const u = id === 'legacy' ? 0 : (+x.u || 0), w = x.w ? String(x.w).slice(0, 40) : '';
+    if (!x || typeof x !== 'object') continue;
+    const c = Math.max(0, Math.floor(+x.c || 0)); if (!c) continue;
+    const w = x.w ? String(x.w).slice(0, 40) : '';
+    const rawU = +x.u || 0;
+    const id = x.id != null && String(x.id) !== '' ? String(x.id) : `anon_${c}_${rawU}_${w}`;
+    const u = id === 'legacy' ? 0 : rawU;
     const prev = m.get(id);
     if (!prev) m.set(id, { id, c, u, ...(w ? { w } : {}) });
     else {
@@ -15741,11 +16073,47 @@ function unionTetAch(a, b) {
 function unionXl(a, b) {
   const A = a && typeof a === 'object' ? a : null, B = b && typeof b === 'object' ? b : null;
   if (!A && !B) return undefined;
+  const isAbs = o => !!(o && (o.m === 'set' || o.m === 'lvset'));
   const out = {};
   for (const k of new Set([...Object.keys(A || {}), ...Object.keys(B || {})])) {
     const x = A && A[k], y = B && B[k];
     if (!x) out[k] = y; else if (!y) out[k] = x;
-    else out[k] = (+(x.t) || 0) !== (+(y.t) || 0) ? ((+(x.t) || 0) > (+(y.t) || 0) ? x : y) : (canonJ(x) >= canonJ(y) ? x : y);
+    else {
+      const ax = isAbs(x), ay = isAbs(y);
+      if (ax !== ay) out[k] = ax ? x : y;
+      else if (ax && ay) {
+        const dx = +x.d || 0, dy = +y.d || 0;
+        if (dx !== dy) out[k] = dx < dy ? x : y;   // 絶対値設定が2端末で同時適用されたときは、大きい土台から引いた小さい差分を採る（過剰加算を防ぐ）
+        else out[k] = (+(x.t) || 0) !== (+(y.t) || 0) ? ((+(x.t) || 0) > (+(y.t) || 0) ? x : y) : (canonJ(x) >= canonJ(y) ? x : y);
+      } else {
+        out[k] = (+(x.t) || 0) !== (+(y.t) || 0) ? ((+(x.t) || 0) > (+(y.t) || 0) ? x : y) : (canonJ(x) >= canonJ(y) ? x : y);
+      }
+    }
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+function unionPen(a, b) {
+  const A = a && typeof a === 'object' ? a : null, B = b && typeof b === 'object' ? b : null;
+  if (!A && !B) return undefined;
+  const out = {};
+  for (const k of new Set([...Object.keys(A || {}), ...Object.keys(B || {})])) {
+    const x = A && A[k], y = B && B[k];
+    if (!x) out[k] = y; else if (!y) out[k] = x;
+    else {
+      const xx = Math.max(0, Math.floor(+(x.xp) || 0)), yx = Math.max(0, Math.floor(+(y.xp) || 0));
+      if (xx !== yx) out[k] = xx > yx ? x : y;
+      else out[k] = (+(x.t) || 0) !== (+(y.t) || 0) ? ((+(x.t) || 0) < (+(y.t) || 0) ? x : y) : (canonJ(x) >= canonJ(y) ? x : y);
+    }
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+function unionCheat(a, b) {
+  const A = a && typeof a === 'object' ? a : null, B = b && typeof b === 'object' ? b : null;
+  if (!A && !B) return undefined;
+  const out = {};
+  for (const k of new Set([...Object.keys(A || {}), ...Object.keys(B || {})])) {
+    const v = Math.max(Math.floor(+(A && A[k]) || 0), Math.floor(+(B && B[k]) || 0));
+    if (v > 0) out[k] = v;
   }
   return Object.keys(out).length ? out : undefined;
 }
@@ -15759,12 +16127,12 @@ function unionAdj(a, b) {
   if (b === 0) return a;
   return Math.max(a, b);
 }
-function unionIdList(a, b) {
+function unionIdList(a, b, lim = 100) {
   const s = new Set();
   const walk = x => { if (Array.isArray(x)) x.forEach(walk); else if (typeof x === 'string' && x) s.add(x); };
   walk(a); walk(b);
   if (!s.size) return undefined;
-  return [...s].sort().slice(-100);
+  return [...s].sort().slice(-lim);
 }
 // 2つの状態を dst に足し合わせる純粋な合成（cloudPushNow のトランザクション内ではクローンに適用する）
 function mergeIntoState(dst, rem, preferRem, localFallback) {
@@ -15791,13 +16159,16 @@ function mergeIntoState(dst, rem, preferRem, localFallback) {
     const ta = unionTetAch(dst.tetAch, R.tetAch); if (ta) dst.tetAch = ta; else delete dst.tetAch;
     const xl = unionXl(dst.xl, R.xl); if (xl) dst.xl = xl; else delete dst.xl;
     const adj = unionAdj(dst.adj, R.adj); if (adj !== undefined) dst.adj = adj; else delete dst.adj;
+    const pen = unionPen(dst.pen, R.pen); if (pen) dst.pen = pen; else delete dst.pen;
+    const ch = unionCheat(dst.cheat, R.cheat); if (ch) dst.cheat = ch; else delete dst.cheat;
     const buys = unionBuys(dst.buys, R.buys); if (buys) dst.buys = buys; else delete dst.buys;
     const fsold = unionFsold(dst.fsold, R.fsold, dst.fsh, R.fsh); if (fsold) dst.fsold = fsold; else delete dst.fsold;
     const fsh = unionFsh(dst.fsh, R.fsh); if (fsh) dst.fsh = fsh; else delete dst.fsh;
     // すでに売った魚（fsold['f_' + id]）は、別端末のエサやり等で復活させない
     if (Array.isArray(dst.fsfish) && dst.fsold) dst.fsfish = dst.fsfish.filter(f => f && f.id && !dst.fsold['f_' + f.id]);
-    const sf = unionIdList(dst.stuFixDone, R.stuFixDone); if (sf) dst.stuFixDone = sf; else delete dst.stuFixDone;
-    const rf = unionIdList(dst.rkFixDone, R.rkFixDone); if (rf) dst.rkFixDone = rf; else delete dst.rkFixDone;
+    const ad = unionIdList(dst.asgDone, R.asgDone, 500); if (ad) dst.asgDone = ad; else delete dst.asgDone;
+    const sf = unionIdList(dst.stuFixDone, R.stuFixDone, 500); if (sf) dst.stuFixDone = sf; else delete dst.stuFixDone;
+    const rf = unionIdList(dst.rkFixDone, R.rkFixDone, 200); if (rf) dst.rkFixDone = rf; else delete dst.rkFixDone;
   }
   if (socLocal || socRemote) dst.soc = socUnion(socLocal, socRemote, socPreferB);
   ensureDecks(dst);
@@ -15810,8 +16181,7 @@ function applyUnion(rem, preferRem) {
   setStamp();
   const fb = JSON.stringify((S.soc && S.soc.friends) || []);
   const lost = mergeIntoState(S, rem, preferRem, true);
-  setApplied();
-  _entBase = entSnapshot(S);
+  syncResetBases();
   if (JSON.stringify((S.soc && S.soc.friends) || []) !== fb && CLOUD.user) setTimeout(() => { if (CLOUD.user) frChanged(); }, 0);
   return lost;
 }
@@ -16526,17 +16896,7 @@ const TIMER_EXTRA = { focus: [[50, 4], [90, 8], [120, 23]], brk: [[30, 12], [45,
 function durList() { const base = (TM.mode === 'focus') ? [15, 25, 45, 60] : [3, 5, 10, 15, 20]; const ex = (TM.mode === 'focus' ? TIMER_EXTRA.focus : TIMER_EXTRA.brk).filter(([, lv]) => level().L >= lv).map(([m]) => m); return [...base, ...ex].sort((a, b) => a - b); }
 const LV_REWARD = { 2: 'XPショップが使えるようになりました', 4: '友達ランキングの1〜3位に、金・銀・銅のメダルが出るようになりました', 5: '歴打が使えるようになりました', 6: '連続記録のお守りが使えるようになりました', 12: '単語帳のカードに模様を選べるようになりました', 15: '元素マージを始めるとき、EPが100もらえるようになりました' };
 // 買ったXPの記録。端末どうしで足し合わせる（以前の端末ごとの残高は、一度だけ「以前の記録」として安全に移す）
-function buysSum() {
-  if (!Array.isArray(S.buys)) return 0;
-  const seen = new Map();
-  for (const x of S.buys) {
-    if (!x || typeof x !== 'object') continue;
-    const id = x.id != null ? String(x.id) : '', c = Math.max(0, Math.floor(+x.c || 0)); if (!c) continue;
-    if (id) seen.set(id, Math.max(seen.get(id) || 0, c));
-    else seen.set('__anon_' + seen.size, c);
-  }
-  let sum = 0; seen.forEach(v => { sum += v; }); return sum;
-}
+function buysSum() { return buysSumFor(S); }
 function buyAdd(c, w, id, noSave) {
   const n = Math.max(0, Math.floor(+c || 0)); if (!n) return;
   if (!Array.isArray(S.buys)) S.buys = [];
@@ -16587,7 +16947,8 @@ function growPut(g) {
   const before = JSON.stringify(S.soc || null); S.soc = soc;
   if (JSON.stringify(soc) !== before) save();
 }
-const spendXp = () => Math.max(0, Math.floor(totals().xp) + fshEarn() - growGet().spent);   // 売ったXPも、同じ残高から引く（先に0で切ると、買い物の分が消えていた）
+// もっているXP：どの画面も、calcXpState（唯一の計算）から出す（画面ごとに数字がずれないように）
+const spendXp = () => { try { growGet(); } catch (e) { } return calcXpState(S, { asAdmin: adminOn() }).spendXp; };
 // ===== 水槽（魚を育てる） =====
 const FSH_MAX = 20, FSH_TANK_MAX = 10, FSH_TANK_PRICE = [0, 300, 800, 1500, 2300, 3200, 4300, 5600, 7000, 8500], FSH_EX_MAX = 3, FSH_PRICE = 100, FSH_GROW = 2 * 3600 * 1000, FSH_FRY = 10, FSH_GOLD_X = 15, FSH_GOLD_P = 1 / 4096;
 const FSH_FOOD_XP = 5, FSH_FOOD_MS = 15 * 60 * 1000, FSH_DEX_REWARD = 1000;
@@ -17031,7 +17392,7 @@ function fshCabinet(list, big, th, name) {
 }
 function fshCard() {
   const a = fshGet(), sp = spendXp(), n = a.fish.length, cur = fshCurTank(a), can = fshCanPull() && !!fshRoom(a);
-  return `<section class="card fsh-card"><div class="fsh-hd"><h2>${ms('set_meal')}水族館</h2><span class="sp" style="flex:1"></span><span class="pillchip fsh-xp-pill">${ms('stars')}${sp} XP</span></div>${fshCabinet(fshInTank(a, cur), false, cur.th, fshTankName(a, cur))}<div class="fsh-ft"><small class="muted">水槽 ${a.tanks.length} つ ・ 全部で ${n} 匹</small><span class="sp" style="flex:1"></span><button type="button" class="btn tonal sm" data-act="fshopen">${ms('visibility')}水族館を見る</button><button type="button" class="btn sm" data-act="fshpull" ${can ? '' : 'disabled'}>${ms('casino')}${fshFreeOk() ? '魚ガチャ（今日は無料）' : '魚ガチャ 100 XP'}</button></div></section>`;
+  return `<section class="card fsh-card"><div class="fsh-hd"><h2>${ms('set_meal')}水族館</h2><span class="sp" style="flex:1"></span><span class="pillchip fsh-xp-pill">${ms('stars')}${sp.toLocaleString('ja-JP')} XP</span></div>${fshCabinet(fshInTank(a, cur), false, cur.th, fshTankName(a, cur))}<div class="fsh-ft"><small class="muted">水槽 ${a.tanks.length} つ ・ 全部で ${n} 匹</small><span class="sp" style="flex:1"></span><button type="button" class="btn tonal sm" data-act="fshopen">${ms('visibility')}水族館を見る</button><button type="button" class="btn sm" data-act="fshpull" ${can ? '' : 'disabled'}>${ms('casino')}${fshFreeOk() ? '魚ガチャ（今日は無料）' : '魚ガチャ 100 XP'}</button></div></section>`;
 }
 let FSH_SELM = false; const FSH_SEL = new Set();   // まとめて売るモード（選んだ魚のID）
 function fshRowHtml(f) {
@@ -17053,7 +17414,7 @@ function fshFriendsHtml() {
   if (!FR_HOME.rows) return mineHtml + '<p class="muted">友達の水槽を読み込んでいます。少し待ってから、開き直してください</p>';
   const rows = FR_HOME.rows.filter(r => r.data && r.data.mg && Array.isArray(r.data.mg.fi) && r.data.mg.fi.length);
   if (!rows.length) return mineHtml + '<h3 class="fsh-h">友達の展示</h3><p class="muted">友達の展示は、まだありません。魚を展示すると、友達に見せられます（「進み具合を友達に見せる」をオンにしているとき）</p>';
-  return mineHtml + '<h3 class="fsh-h">友達の展示</h3>' + rows.map(r => `<div class="fsh-fr"><b>${esc(r.data.name || (r.f && r.f.name) || '名前なし')}</b><div class="fsh-fr-l">${r.data.mg.fi.slice(0, FSH_EX_MAX).map(fshFigHtml).join('')}</div></div>`).join('');
+  return mineHtml + '<h3 class="fsh-h">友達の展示</h3><div class="fsh-fr-grid">' + rows.map(r => `<div class="fsh-fr"><b>${esc(r.data.name || (r.f && r.f.name) || '名前なし')}</b><div class="fsh-fr-l">${r.data.mg.fi.slice(0, FSH_EX_MAX).map(fshFigHtml).join('')}</div></div>`).join('') + '</div>';
 }
 // 水族館は、タブ（全画面の画面）として開く。ここでは、その中身のHTMLを作る
 // 水族館の画面（iPadの大画面向け）：水槽を大きく → 大きなガチャのボタン → 道具のボタン → 魚の一覧と、友達の展示
@@ -17067,7 +17428,7 @@ function fshPageHtml() {
   const odds = FSH_TIERS.map(t => `<li><span class="fsh-tier ${t.c}">${t.n}</span><b>${t.p}%</b><small>大人の売値 ${t.lo}〜${t.hi} XP</small></li>`).join('');
   const seenN = Object.keys(a.seen).length;
   return `<div class="fsh-page fsh-big">` +
-    `<div class="fsh-big-top"><div class="fsh-gal">${gal}</div><span class="pillchip fsh-xp-pill">${ms('stars')}${sp} XP</span></div>` +
+    `<div class="fsh-big-top"><div class="fsh-gal">${gal}</div><span class="pillchip fsh-xp-pill">${ms('stars')}${sp.toLocaleString('ja-JP')} XP</span></div>` +
     `<div class="fsh-tank-wrap">${fshCabinet(inT, true, cur.th, fshTankName(a, cur))}</div>` +
     `<p class="muted fsh-stat">${esc(fshTankName(a, cur))}：${inT.length} / ${FSH_MAX} 匹・展示 ${ex} / ${FSH_EX_MAX}（水族館の全部で ${n} 匹）</p>` +
     `<div class="fsh-dock">` +
@@ -17085,11 +17446,9 @@ function fshPageHtml() {
     `<p class="muted fsh-note">${note}</p>` +
     `</div>` +
     `${fshSelBar(a)}` +
-    `<div class="fsh-cols">` +
-    `<div class="fsh-main"><h3 class="fsh-h">もっている魚（全部 ${n} 匹）</h3><div class="fsh-list fsh-grid">${a.fish.map(fshRowHtml).join('') || '<p class="muted">まだ魚がいません。魚ガチャで、最初の魚を手に入れましょう</p>'}</div></div>` +
-    `<div class="fsh-side"><details class="fsh-odds" open><summary>魚の出る確率</summary><ul>${odds}<li><span class="fsh-gold">色違い</span><b>4096分の1</b><small>全身が金色。売値は${FSH_GOLD_X}倍</small></li></ul></details>` +
-    `<h3 class="fsh-h">友達の水槽（展示）</h3>${fshFriendsHtml()}</div>` +
-    `</div></div>`;
+    `<details class="fsh-odds fsh-odds-bar"><summary>魚の出る確率</summary><ul>${odds}<li><span class="fsh-gold">色違い</span><b>4096分の1</b><small>全身が金色。売値は${FSH_GOLD_X}倍</small></li></ul></details>` +
+    `<section class="fsh-main"><h3 class="fsh-h">もっている魚（全部 ${n} 匹）</h3><div class="fsh-list fsh-grid">${a.fish.map(fshRowHtml).join('') || '<p class="muted">まだ魚がいません。魚ガチャで、最初の魚を手に入れましょう</p>'}</div></section>` +
+    `<section class="fsh-friends-sec"><h3 class="fsh-h">友達の水槽（展示）</h3>${fshFriendsHtml()}</section></div>`;
 }
 // 水族館のタブを開く（すでに開いているときは、いまの中身を描き直す）
 function fshOpen() {
@@ -17413,7 +17772,7 @@ function lvCheck(silent) {
   if (L <= g.lvSeen) return;
   const from = g.lvSeen; g.lvSeen = L; growPut(g);
   if (silent) return;
-  for (let l = from + 1; l <= L; l++) notiAdd({ k: 'lv:' + l, icon: 'military_tech', text: `レベル${l}になりました`, sub: `称号「${titleOf(l)}」`, act: 'tab', aid: 'stats' });
+  for (let l = Math.max(from + 1, L - 4); l <= L; l++) notiAdd({ k: 'lv:' + l, icon: 'military_tech', text: `レベル${l}になりました`, sub: `称号「${titleOf(l)}」`, act: 'tab', aid: 'stats' });
   lvQ.push({ lo: from + 1, hi: L }); if (!lvBusy) lvNext();
 }
 function lvNext() {
@@ -17503,7 +17862,7 @@ function xpRow(q) {
   return `<div class="xp-r ${got ? 'done' : ''}"><span class="xp-i">${ms(q.i)}</span><div class="xp-t"><b>${esc(q.n)}${q.daily ? '<em>毎日</em>' : ''}</b><small>${esc(q.d)}</small><div class="xp-bar"><i style="width:${pct}%"></i></div></div><div class="xp-a"><b class="xp-v">+${q.xp} XP</b>${st}</div></div>`;
 }
 function xpHtml() {
-  let h = `<h2 class="noti-h">${ms('bolt')}<span>XPのふやし方</span><em class="noti-cnt">使えるXP ${spendXp()}</em></h2><p class="muted" style="font-weight:500;margin:0 0 6px">できたときに、XPがもらえます。もらったXPは減りません（「毎日」のものは、毎日もらえます）。</p>`;
+  let h = `<h2 class="noti-h">${ms('bolt')}<span>XPのふやし方</span><em class="noti-cnt">使えるXP ${spendXp().toLocaleString('ja-JP')}</em></h2><p class="muted" style="font-weight:500;margin:0 0 6px">できたときに、XPがもらえます。もらったXPは減りません（「毎日」のものは、毎日もらえます）。</p>`;
   for (const lv of ['easy', 'mid', 'hard']) h += `<h3 class="shop-h">${XP_GRP[lv]}</h3><div class="xp-l">${XP_Q.filter(q => q.lv === lv).map(xpRow).join('')}</div>`;
   return h + `<div class="noti-a"><span class="sp"></span><button class="btn" data-act="close">閉じる</button></div>`;
 }
@@ -17511,7 +17870,7 @@ Object.assign(ACT, { xpopen() { openDlg(xpHtml()); dlg.dataset.k = 'xp'; } });
 
 // XPの使い道の入口（統計の画面）
 function growEntryHtml(L) {
-  return `<div class="card grow"><div class="grow-h">${ms('storefront')}<div><b>XPの使い道</b><small>使えるXP ${spendXp()}　・　レベルは下がりません</small></div></div><div class="grow-b"><button class="btn tonal" data-act="xpopen">${ms('bolt')}XPのふやし方</button><button class="btn tonal" data-act="shopopen" ${L >= SHOP_LV ? '' : 'disabled'}>${ms('shopping_bag')}XPショップ${L >= SHOP_LV ? '' : `（Lv.${SHOP_LV}で解放）`}</button></div></div>`;
+  return `<div class="card grow"><div class="grow-h">${ms('storefront')}<div><b>XPの使い道</b><small>使えるXP ${spendXp().toLocaleString('ja-JP')}　・　レベルは下がりません</small></div></div><div class="grow-b"><button class="btn tonal" data-act="xpopen">${ms('bolt')}XPのふやし方</button><button class="btn tonal" data-act="shopopen" ${L >= SHOP_LV ? '' : 'disabled'}>${ms('shopping_bag')}XPショップ${L >= SHOP_LV ? '' : `（Lv.${SHOP_LV}で解放）`}</button></div></div>`;
 }
 // XPショップ
 function shopHtml() {
@@ -17528,7 +17887,7 @@ function shopHtml() {
     const state = eq ? '使用中' : locked ? `Lv.${it.lv}で解放` : has ? (kind === 'ai' && it.c === 0 && !it.lv ? '最初から使えます' : (g.owned[kind] || []).includes(id) ? '購入済み' : 'レベルで解放ずみ') : `${it.c} XP`;
     return `<div class="shop-i ${eq ? 'eq' : ''}${kind === 'ai' ? ' ai-i' : ''}"><div class="shop-sw" style="${sw}">${ic}</div><div class="shop-t"><b>${esc(it.n)}</b><small>${state}</small>${it.d ? `<small>${esc(it.d)}</small>` : ''}</div><div class="shop-a">${prev}${act}</div></div>`;
   };
-  return `<h2 class="noti-h">${ms('storefront')}<span>XPショップ</span><em class="noti-cnt">使えるXP ${sp}</em></h2><p class="muted" style="font-weight:500;margin:0 0 6px">XPを使っても、レベルは下がりません。レベルで使えるようになるものもあります（レベルの特典で確認できます）。</p>` +
+  return `<h2 class="noti-h">${ms('storefront')}<span>XPショップ</span><em class="noti-cnt">使えるXP ${sp.toLocaleString('ja-JP')}</em></h2><p class="muted" style="font-weight:500;margin:0 0 6px">XPを使っても、レベルは下がりません。レベルで使えるようになるものもあります（レベルの特典で確認できます）。</p>` +
     `<h3 class="shop-h">テーマ</h3><div class="shop-l">${Object.entries(THEME_SHOP).map(([id, it]) => card('theme', id, it)).join('')}</div>` +
     `<h3 class="shop-h">ホームの背景</h3><div class="shop-l">${Object.entries(HOME_BG).map(([id, it]) => card('bg', id, it)).join('')}</div>` +
     `<h3 class="shop-h">効果音</h3><div class="shop-l">${Object.entries(SFX_T).map(([id, it]) => card('sfx', id, it)).join('')}</div>` + `<h3 class="shop-h">フォント（アプリ全体）</h3><div class="shop-l">${Object.entries(FONT_SHOP).map(([id, it]) => card('font', id, it)).join('')}</div>` +
@@ -18221,9 +18580,9 @@ function asgWatchStart() {
   try {
     ASG.unsub.push(fs.onSnapshot(fs.query(fs.collection(db, 'assignAll'), fs.orderBy('t', 'desc'), fs.limit(50)), sn => { ASG.all = []; sn.forEach(d => ASG.all.push({ ...d.data(), id: d.id })); asgApply(); }, () => { }));
     ASG.unsub.push(fs.onSnapshot(fs.query(fs.collection(db, 'assignUser', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(50)), sn => { ASG.mine = []; sn.forEach(d => ASG.mine.push({ ...d.data(), id: d.id })); asgApply(); }, () => { }));
-    ASG.unsub.push(fs.onSnapshot(fs.query(fs.collection(db, 'rekidaFix', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(20)), sn => rkFixApply(sn), () => { }));
-    ASG.unsub.push(fs.onSnapshot(fs.query(fs.collection(db, 'stuFix', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(20)), sn => stuFixApply(sn), () => { }));
-  } catch (e) { }
+    ASG.unsub.push(fs.onSnapshot(fs.query(fs.collection(db, 'rekidaFix', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(50)), sn => rkFixApply(sn), e => { errLog('rekidaFix監視：' + String((e && ((e.code ? e.code + ' ' : '') + (e.message || ''))) || e).slice(0, 160)); }));
+    ASG.unsub.push(fs.onSnapshot(fs.query(fs.collection(db, 'stuFix', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(100)), sn => { CLOUD.fixErr = ''; stuFixApply(sn); }, e => { CLOUD.fixErr = String((e && ((e.code ? e.code + ' ' : '') + (e.message || ''))) || e).slice(0, 200); errLog('stuFix監視：' + CLOUD.fixErr); }));
+  } catch (e) { errLog('配信監視の開始に失敗：' + String((e && e.message) || e).slice(0, 160)); }
 }
 function asgSubject(name) {
   const nm = String(name || '').trim().slice(0, 20) || '教科';
@@ -18316,7 +18675,7 @@ function asgApply() {
     try { notiAdd({ k: 'asgr:' + a.id + ':' + a.rt, icon: 'chat', text: '先生から返信が届きました', sub: String(a.reply).slice(0, 80) }); } catch (e) { }
   }
   if (!(n || c || r || e)) return;
-  S.asgDone = [...seen].slice(-300);
+  S.asgDone = [...seen].slice(-500);
   const ks = Object.keys(S.asgRec); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach(k => delete S.asgRec[k]);
   const kr = Object.keys(S.asgRep); if (kr.length > 300) kr.slice(0, kr.length - 300).forEach(k => delete S.asgRep[k]);
   save();
@@ -18849,8 +19208,8 @@ async function fbWatchStart() {
 }
 function fbAdminOn() {
   if (FBL.unsubA || !CLOUD.fb || !CLOUD.user || FBL.uid !== CLOUD.user.uid) return; const { fs, db } = CLOUD.fb; FBL.isAdmin = true;
-  try { FBL.unsubA = fs.onSnapshot(fs.query(fs.collection(db, 'feedback'), fs.orderBy('t', 'desc'), fs.limit(100)), fbOnAdm, e => { if (fbIsPerm(e)) { lss(FB_ADM, { uid: FBL.uid, v: 0, t: Date.now() }); FBL.isAdmin = false; FBL.unsubA = null; fbBadge(); } }); } catch (e) { }
-  fbBadge();
+  try { FBL.unsubA = fs.onSnapshot(fs.query(fs.collection(db, 'feedback'), fs.orderBy('t', 'desc'), fs.limit(100)), fbOnAdm, e => { if (fbIsPerm(e)) { lss(FB_ADM, { uid: FBL.uid, v: 0, t: Date.now() }); FBL.isAdmin = false; FBL.unsubA = null; fbBadge(); requestRedraw(true); } }); } catch (e) { }
+  fbBadge(); requestRedraw(true);
 }
 function fbOnMine(sn) {
   FBL.mine = sn.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.t || 0) - (a.t || 0)); setTimeout(notiScan, 0);
@@ -19021,7 +19380,7 @@ const ERRK = 'kosa-errlog'; let errLast = 0;
 function errLog(msg) { try { const a = JSON.parse(localStorage.getItem(ERRK) || '[]'); a.unshift({ t: new Date().toISOString().slice(0, 16), v: APP_VERSION, tab: ui && ui.tab, m: String(msg).slice(0, 300) }); localStorage.setItem(ERRK, JSON.stringify(a.slice(0, 20))); } catch (x) { } }
 window.addEventListener('error', e => { const m = e.message || ''; if (/ResizeObserver|Script error/i.test(m)) return; errLog(m + (e.lineno ? ' @' + e.lineno : '')); const n = Date.now(); if (n - errLast > 10000) { errLast = n; try { toast('うまく動かない部分がありました。もう一度お試しください'); } catch (x) { } } });
 window.addEventListener('unhandledrejection', e => { errLog('promise: ' + ((e.reason && (e.reason.message || e.reason)) || '')); });
-function flushCloud() { if (CLOUD.user && CLOUD.fb && !CLOUD.hold && CLOUD.dirty) { clearTimeout(CLOUD.timer); cloudPushNow(); } }
+function flushCloud() { try { if (typeof TM === 'object' && TM.running) tick(); } catch (e) { } if (CLOUD.user && CLOUD.fb && !CLOUD.hold && CLOUD.dirty) { clearTimeout(CLOUD.timer); cloudPushNow(); } }
 document.addEventListener('visibilitychange', () => { if (document.hidden) flushCloud(); });
 window.addEventListener('pagehide', flushCloud);
 setTimeout(() => { try { const d = abkList().find(x => x.why === '毎日の自動保存'); if (hasData(S) && (!d || Date.now() - d.t > 20 * 3600 * 1000)) autoBackup('毎日の自動保存'); } catch (e) { } if (window.__restoredBk) toast('データを読み込めなかったため、自動バックアップから復元しました'); }, 4000);
@@ -19267,10 +19626,22 @@ const DG = { rows: [], busy: false, img: null };
 const DG_IC = { ok: ['check_circle', 'var(--primary)', '正常'], ng: ['cancel', 'var(--err)', '失敗'], warn: ['error', '#b26a00', '注意'], run: ['hourglass_top', 'var(--out)', '確認中'] };
 (() => {
   const s = document.createElement('style');
-  s.textContent = '#dglist{max-height:min(50dvh,460px);overflow:auto;-webkit-overflow-scrolling:touch}.dg-g{margin:14px 0 2px;font-weight:700;font-size:.85rem;color:var(--on-v)}.dg-r{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--out-v)}.dg-t{min-width:0;flex:1}.dg-t b{display:block;font-weight:600;font-size:.95rem}.dg-t small{display:block;color:var(--on-v);font-size:.8rem;line-height:1.5;word-break:break-all;white-space:pre-wrap}';
+  s.textContent = '#dglist{max-height:min(56dvh,520px);overflow:auto;-webkit-overflow-scrolling:touch}.dg-g{margin:14px 0 2px;font-weight:700;font-size:.85rem;color:var(--on-v)}.dg-r{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--out-v)}.dg-t{min-width:0;flex:1}.dg-t b{display:block;font-weight:600;font-size:.95rem}.dg-t small{display:block;color:var(--on-v);font-size:.8rem;line-height:1.5;word-break:break-all;white-space:pre-wrap}';
   document.head.appendChild(s);
 })();
-const dgErr = e => String((e && ((e.code ? e.code + ' ' : '') + (e.message || ''))) || e).replace(/\s+/g, ' ').trim().slice(0, 240);
+const dgErr = e => {
+  if (!e) return '不明なエラー';
+  if (typeof e === 'string') return e.replace(/\s+/g, ' ').trim().slice(0, 420);
+  const parts = [];
+  if (e.name && e.name !== 'Error') parts.push(e.name);
+  if (e.code) parts.push(`[${e.code}]`);
+  if (e.status) parts.push(`HTTP ${e.status}`);
+  if (e.message) parts.push(String(e.message));
+  if (e.customData && e.customData.serverResponse) parts.push('server: ' + String(e.customData.serverResponse).slice(0, 120));
+  const st = e.stack ? String(e.stack).split('\n').slice(1, 2).join('').trim() : '';
+  if (st) parts.push('at ' + st.slice(0, 120));
+  return (parts.join(' ') || String(e)).replace(/\s+/g, ' ').trim().slice(0, 420);
+};
 const dgWait = (p, lim, what) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error(what + 'が' + Math.round(lim / 1000) + '秒たっても終わりませんでした')), lim); })]).then(v => { clearTimeout(t); return v; }, e => { clearTimeout(t); throw e; }); };
 function dgPaint() {
   const el = $('#dglist'); if (!el) return;
@@ -19300,32 +19671,45 @@ async function dgProbe(prompt, o = {}) {   // AIを1回呼ぶ（1日の回数に
     const model = m.getGenerativeModel(ai, cfg, AI_RO), t = performance.now();
     const res = await model.generateContent(o.img ? [prompt, { inlineData: { mimeType: o.img.mime, data: o.img.data } }] : prompt);
     return { text: String(res.response.text() || '').trim(), ms: Math.round(performance.now() - t) };
-  } catch (e) { throw new Error(aiErr(e).replace(/\s+/g, ' ')); }
+  } catch (e) { throw new Error(aiErr(e).replace(/\s+/g, ' ') + '（詳細: ' + dgErr(e) + '）'); }
 }
 async function dgRun() {
   if (DG.busy) return; DG.busy = true; DG.rows = []; DG.img = null; dgPaint();
   try {
     const ua = navigator.userAgent, sf = /Version\/(\d+)\.(\d+)/.exec(ua), standalone = !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
-    const G1 = 'アプリと端末', G2 = 'データの保存', G3 = '写真（写真からカード・AIに質問）', G4 = '通信', G5 = 'ログインと同期', G6 = 'AI', G7 = 'そのほかの機能', G8 = '最近のエラーの記録';
+    const isAdm = adminOn();
+    const G1 = 'アプリと端末', G2 = 'データの保存と整合性', G3 = 'XP・レベルと同期の一致', G4 = '写真（写真からカード・AIに質問）', G5 = '通信', G6 = 'ログインと同期', G7 = 'AI', G8 = 'そのほかの機能', G9 = '最近のエラーの記録', G10 = '管理者診断';
     await dgT(G1, 'アプリの版・端末', () => {
       const old = sf && +sf[1] < 16;
-      return [!navigator.onLine ? 'ng' : old ? 'warn' : 'ok', `v${verTxt(APP_VERSION)} ／ ${standalone ? 'ホーム画面から起動' : 'ブラウザで起動'} ／ ${navigator.onLine ? 'オンライン' : 'オフライン'}\nSafari ${sf ? sf[1] + '.' + sf[2] : '不明'}${old ? '（古いため、iPadOSの更新をおすすめします）' : ''} ／ 画面 ${innerWidth}×${innerHeight}（×${devicePixelRatio}）\n${ua}`];
+      const hw = [navigator.hardwareConcurrency ? `CPU ${navigator.hardwareConcurrency}` : '', navigator.deviceMemory ? `RAM ${navigator.deviceMemory}GB` : ''].filter(Boolean).join(' / ');
+      const bt = Array.isArray(window.__bt) && window.__bt.length ? `\n起動計測：${window.__bt.slice(-4).map(x => Array.isArray(x) ? x.join(':') : String(x)).join(', ')}` : '';
+      return [!navigator.onLine ? 'ng' : old ? 'warn' : 'ok', `v${verTxt(APP_VERSION)}${IS_BETA ? '（ベータ）' : ''} ／ ${standalone ? 'ホーム画面から起動' : 'ブラウザで起動'} ／ ${navigator.onLine ? 'オンライン' : 'オフライン'}\nSafari ${sf ? sf[1] + '.' + sf[2] : '不明'}${old ? '（古いため、iPadOSの更新をおすすめします）' : ''} ／ 画面 ${innerWidth}×${innerHeight}（×${devicePixelRatio}）${hw ? ' ／ ' + hw : ''}${bt}\n${ua}`];
     });
-    await dgT(G1, 'アプリの更新（Service Worker）', async () => {
+    await dgT(G1, 'アプリの更新（Service Worker・キャッシュ）', async () => {
       if (!('serviceWorker' in navigator)) return ['warn', 'この端末では使えません（オフライン機能なし）'];
       const reg = await navigator.serviceWorker.getRegistration();
-      if (!reg) return ['warn', '登録されていません（初回の起動直後か、プライベートブラウズの可能性があります）'];
-      if (!reg.active) return ['warn', '準備中です。しばらくしてからもう一度お試しください'];
+      let cacheTxt = '';
+      try {
+        if (window.caches && caches.keys) {
+          const ks = await caches.keys();
+          let cnt = 0;
+          for (const k of ks) { const c = await caches.open(k); cnt += (await c.keys()).length; }
+          cacheTxt = `\nキャッシュ：${ks.length}個（計${cnt}件${ks.length ? ': ' + ks.join(', ') : ''}）`;
+        }
+      } catch (e) { cacheTxt = '\nキャッシュ確認エラー：' + dgErr(e); }
+      if (!reg) return ['warn', '登録されていません（初回の起動直後か、プライベートブラウズの可能性があります）' + cacheTxt];
+      const states = [reg.active ? 'active' : '', reg.waiting ? 'waiting' : '', reg.installing ? 'installing' : ''].filter(Boolean).join(', ') || 'なし';
+      if (!reg.active) return ['warn', `準備中です（状態: ${states}）` + cacheTxt];
       const v = await new Promise(ok => { const ch = new MessageChannel(); ch.port1.onmessage = e => ok(e.data); setTimeout(() => ok(''), 3000); try { reg.active.postMessage('ver', [ch.port2]); } catch (e) { ok(''); } });
-      if (!v) return ['warn', '保存されている版を確認できませんでした'];
-      return v === APP_VERSION ? ['ok', `v${verTxt(v)}`] : ['warn', `保存されている版（v${verTxt(v)}）と画面（v${verTxt(APP_VERSION)}）がちがいます。設定の「アプリのアップデート」を実行してください`];
+      if (!v) return ['warn', `保存されている版を確認できませんでした（状態: ${states}）` + cacheTxt];
+      return v === APP_VERSION ? ['ok', `v${verTxt(v)}（状態: ${states}${reg.waiting ? '・更新待機あり' : ''}）` + cacheTxt] : ['warn', `保存されている版（v${verTxt(v)}）と画面（v${verTxt(APP_VERSION)}）がちがいます。設定の「アプリのアップデート」を実行してください` + cacheTxt];
     });
     await dgT(G2, 'この端末への保存（LocalStorage）', () => {
       const k = 'kosa-diag-test', v = String(Date.now()); localStorage.setItem(k, v); const ok = localStorage.getItem(k) === v; localStorage.removeItem(k);
       if (!ok) return ['ng', '書いた内容を読み戻せません'];
       let b = 0; for (let i = 0; i < localStorage.length; i++) { const kk = localStorage.key(i); if (/^kosa-/.test(kk)) b += kk.length + (localStorage.getItem(kk) || '').length; }
-      const bad = localStorage.getItem('kosa-corrupt');
-      return [bad ? 'warn' : 'ok', `アプリのデータ 約${Math.round(b * 2 / 1024)}KB${bad ? '\n読み込めなかった保存データが残っています（以前に問題があった記録です）' : ''}`];
+      const bad = localStorage.getItem('kosa-corrupt'), bkN = abkList().length;
+      return [bad ? 'warn' : 'ok', `アプリのデータ 約${Math.round(b * 2 / 1024)}KB ／ 自動バックアップ ${bkN}件${bad ? '\n読み込めなかった保存データが残っています（以前に問題があった記録です）' : ''}`];
     });
     await dgT(G2, 'IndexedDB・保存できる容量', async () => {
       if (!window.indexedDB) return ['warn', 'IndexedDBが使えません'];
@@ -19333,16 +19717,91 @@ async function dgRun() {
       let est = ''; try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); est = `使用 ${Math.round((e.usage || 0) / 1048576)}MB ／ 上限 ${Math.round((e.quota || 0) / 1048576)}MB`; } } catch (e) { }
       return ['ok', est || '開けました'];
     });
+    await dgT(G2, 'データの整合性・サイズ', () => {
+      const js = JSON.stringify(S), bytes = js.length, pct = Math.round(bytes / CLOUD_MAX * 100);
+      const issues = [];
+      for (const [k, v] of Object.entries(S.log || {})) if (!v || !Number.isFinite(+v.a || 0) || !Number.isFinite(+v.m || 0)) issues.push('log異常:' + k);
+      for (const [k, v] of Object.entries(S.xl || {})) if (!v || !Number.isFinite(+v.d)) issues.push('xl異常:' + k);
+      for (const x of (S.buys || [])) if (!x || !Number.isFinite(+x.c || 0)) issues.push('buys異常');
+      for (const [k, v] of Object.entries(S.fsold || {})) if (!v || !Number.isFinite(+v.n || 0)) issues.push('fsold異常:' + k);
+      if (S.cleared) issues.push('全消去フラグが残っています');
+      if (bytes > CLOUD_MAX) issues.push(`クラウド上限(${Math.round(CLOUD_MAX / 1024)}KB)を超えています`);
+      const counts = `考査${(S.exams || []).length}・教科${(S.subjects || []).length}・課題${(S.tasks || []).length}・記録${Object.keys(S.log || {}).length}日・カード${(S.cards || []).length}・購入${(S.buys || []).length}・魚${(S.fsfish || []).length}`;
+      const st = bytes > CLOUD_MAX ? 'ng' : (issues.length || pct >= 80) ? 'warn' : 'ok';
+      return [st, `${Math.round(bytes / 1024)}KB / 上限${Math.round(CLOUD_MAX / 1024)}KB（${pct}%）\n${counts}${issues.length ? '\n検出：' + issues.slice(0, 6).join(' / ') : ''}`];
+    });
+    /* XP・レベルと同期の一致 */
+    const localCalc = calcXpState(S, { asAdmin: isAdm });
+    let cloudDocData = null;
+    await dgT(G3, 'この端末のXP・レベル計算', () => {
+      const parts = [`ページ ${localCalc.pages}`, `集中 ${localCalc.min}分`, `完了課題 ${localCalc.taskXp}`, `ふやし方 ${localCalc.questXp}`, `実績 ${localCalc.achXp}`];
+      if (localCalc.adjXp) parts.push(`調整 ${localCalc.adjXp >= 0 ? '+' : ''}${localCalc.adjXp}`);
+      if (isAdm && penSum()) parts.push(`不正の記録 -${penSum()}（XPには引いていません）`);
+      parts.push(`魚売却 +${localCalc.earnedFish}`, `使用 -${localCalc.spent}`);
+      return ['ok', `Lv.${localCalc.lv} ／ 経験値 ${localCalc.xp.toLocaleString('ja-JP')} ／ もっているXP ${localCalc.spendXp.toLocaleString('ja-JP')}\n内訳：${parts.join('・')}`];
+    });
+    const login = !!(CLOUD.fb && CLOUD.user);
+    if (!login) {
+      DG.rows.push({ g: G3, n: 'クラウドとのXP・レベル一致・反映キュー', s: 'warn', d: 'ログイン後に確認できます' }); dgPaint();
+    } else {
+      await dgT(G3, 'クラウドとのXP・レベル一致', async () => {
+        const { fs, db } = CLOUD.fb, t = performance.now();
+        const sn = await fs.getDocFromServer(fs.doc(db, 'users', CLOUD.user.uid));
+        cloudDocData = sn.exists() ? sn.data() : null;
+        if (!cloudDocData || !cloudDocData.json) return ['warn', 'クラウドにまだデータがありません'];
+        const rem = JSON.parse(cloudDocData.json);
+        const rc = calcXpState(rem, { asAdmin: isAdm });
+        const sm = cloudDocData.sum || null;
+        const diffs = [];
+        if (rc.lv !== localCalc.lv || rc.xp !== localCalc.xp || rc.spendXp !== localCalc.spendXp) {
+          diffs.push(`端末(Lv.${localCalc.lv}/XP ${localCalc.xp}/持 ${localCalc.spendXp}) ≠ クラウド本体(Lv.${rc.lv}/XP ${rc.xp}/持 ${rc.spendXp})`);
+        }
+        if (!sm) diffs.push('クラウド要約(sum)が未作成');
+        else if (sm.ver !== SUM_VER || sm.lv !== rc.lv || sm.xp !== rc.xp || sm.spend !== rc.spendXp) {
+          diffs.push(`クラウド要約(v${sm.ver || 1}: Lv.${sm.lv}/XP ${sm.xp}/持 ${sm.spend ?? '?'}) ≠ クラウド本体(Lv.${rc.lv}/XP ${rc.xp}/持 ${rc.spendXp})`);
+        }
+        const msTxt = `${Math.round(performance.now() - t)}ms`;
+        if (diffs.length) return ['warn', `${diffs.join('\n')}\n（「今すぐ同期する」でそろいます・${msTxt}）`];
+        return ['ok', `端末・クラウド本体・要約の3つが一致（Lv.${rc.lv} ／ XP ${rc.xp.toLocaleString('ja-JP')} ／ 持 ${rc.spendXp.toLocaleString('ja-JP')}・${msTxt}）`];
+      });
+      await dgT(G3, '先生からの反映データ（課題・調整）', async () => {
+        const { fs, db } = CLOUD.fb, me = CLOUD.user.uid, notes = [];
+        let warn = false;
+        try {
+          const sn = await fs.getDocsFromServer(fs.query(fs.collection(db, 'stuFix', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(100)));
+          const doneSet = new Set(Array.isArray(S.stuFixDone) ? S.stuFixDone : []);
+          const all = sn.docs.length, pend = sn.docs.filter(d => !doneSet.has(d.id)).length;
+          notes.push(`XP・レベル調整：全${all}件（未反映 ${pend}件）`);
+          if (pend > 0) warn = true;
+        } catch (e) { warn = true; notes.push('XP・レベル調整の読み取り失敗：' + dgErr(e)); }
+        try {
+          const sn2 = await fs.getDocsFromServer(fs.query(fs.collection(db, 'rekidaFix', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(50)));
+          const done2 = new Set(Array.isArray(S.rkFixDone) ? S.rkFixDone : []);
+          const pend2 = sn2.docs.filter(d => !done2.has(d.id)).length;
+          notes.push(`歴打調整：全${sn2.docs.length}件（未反映 ${pend2}件）`);
+          if (pend2 > 0) warn = true;
+        } catch (e) { warn = true; notes.push('歴打調整の読み取り失敗：' + dgErr(e)); }
+        try {
+          const [a1, a2] = await Promise.all([
+            fs.getDocsFromServer(fs.query(fs.collection(db, 'assignAll'), fs.orderBy('t', 'desc'), fs.limit(5))),
+            fs.getDocsFromServer(fs.query(fs.collection(db, 'assignUser', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(5)))
+          ]);
+          notes.push(`配信の読み取り：OK（全体${a1.size}・個別${a2.size}）`);
+        } catch (e) { warn = true; notes.push('配信の読み取り失敗：' + dgErr(e)); }
+        if (CLOUD.fixErr) { warn = true; notes.push('監視エラー：' + CLOUD.fixErr); }
+        return [warn ? 'warn' : 'ok', notes.join('\n')];
+      });
+    }
     /* 写真：アプリと同じ処理（aiResize）で、テスト用の画像を縮小する */
     const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); if (!g) throw new Error('canvasが使えません'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#000'; g.font = `bold ${Math.round(h / 3)}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('42', w / 2, h / 2); return c; };
     const blobOf = c => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('画像に変換できません（メモリ不足の可能性）')), 'image/jpeg', 0.9));
-    await dgT(G3, '写真の読み込みと縮小', async () => {
+    await dgT(G4, '写真の読み込みと縮小', async () => {
       const c = mk(2400, 1800); let b; try { b = await blobOf(c); } finally { c.width = c.height = 0; }
       const t = performance.now(), a = await aiResize(new File([b], 'diag.jpg', { type: 'image/jpeg' }), 1600); DG.img = a;
       if (!a || !a.data || a.data.length < 1000) return ['ng', '変換後の画像が空です'];
       return ['ok', `約${Math.round(a.data.length * .75 / 1024)}KBに変換（${Math.round(performance.now() - t)}ms）`];
     });
-    await dgT(G3, 'カメラの大きな写真（約1200万画素）', async () => {
+    await dgT(G4, 'カメラの大きな写真（約1200万画素）', async () => {
       const c = mk(4032, 3024); let b; try { b = await blobOf(c); } finally { c.width = c.height = 0; }
       const t = performance.now(), a = await aiResize(new File([b], 'big.jpg', { type: 'image/jpeg' }), 1600);
       if (!a || !a.data || a.data.length < 1000) return ['ng', '変換後の画像が空です'];
@@ -19350,38 +19809,43 @@ async function dgRun() {
     }, 40000);
     /* 通信：ブロックされていないか（学校のフィルター・コンテンツブロッカーなど） */
     for (const [n, u] of [['Googleの配信サーバー（gstatic）', `https://www.gstatic.com/firebasejs/${FB_VER}/firebase-ai.js`], ['クラウドデータベース（Firestore）', 'https://firestore.googleapis.com/'], ['ログインの認証サーバー', 'https://identitytoolkit.googleapis.com/'], ['AIサーバー（Firebase AI Logic）', 'https://firebasevertexai.googleapis.com/'], ['App Checkの確認（reCAPTCHA）', 'https://www.google.com/recaptcha/enterprise.js']]) {
-      await dgT(G4, n, async () => {
+      await dgT(G5, n, async () => {
         const t = performance.now();
         try { await dgWait(fetch(u, { mode: 'no-cors', cache: 'no-store' }), 9000, n); }
         catch (e) { throw new Error('つながりません。学校のネットワークのフィルターや、Safariのコンテンツブロッカー（広告ブロック）が止めている可能性があります（' + dgErr(e) + '）'); }
         return `つながりました（${Math.round(performance.now() - t)}ms）`;
       }, 12000);
     }
-    await dgT(G4, 'AI部品の読み込み（firebase-ai）', async () => { const t = performance.now(); await dgAiMod(); return `読み込めました（${Math.round(performance.now() - t)}ms）`; }, 25000);
+    await dgT(G5, 'AI部品の読み込み（firebase-ai）', async () => { const t = performance.now(); await dgAiMod(); return `読み込めました（${Math.round(performance.now() - t)}ms）`; }, 25000);
     /* ログインと同期 */
     const mask = s => { s = String(s || ''); const [a, d] = s.split('@'); return a ? a.slice(0, 2) + '***' + (d ? '@' + d : '') : '不明'; };
-    await dgT(G5, 'Googleログイン', () => {
+    await dgT(G6, 'Googleログイン・同期の状態', () => {
       if (CLOUD.status === 'unconfigured') return ['ng', 'firebase-config.js のFirebase設定が未入力です'];
       if (!CLOUD.fb) return ['ng', 'Firebaseを初期化できていません（通信の結果を確認してください）'];
       if (!CLOUD.user) return ['warn', 'ログインしていません。AI・同期は、ログイン後に使えます'];
-      return ['ok', mask(CLOUD.user.email)];
+      const u = CLOUD.user, prov = (u.providerData || []).map(p => p.providerId).join(',') || '不明';
+      const wlen = (CLOUD.wlog || []).filter(t => Date.now() - t < 60000).length;
+      const flags = [`状態:${CLOUD.status}`, `UID:${String(u.uid || '').slice(0, 8)}…`, `方式:${prov}`, `保留:${CLOUD.hold ? 'あり' : 'なし'}`, `未送信:${CLOUD.dirty ? 'あり' : 'なし'}`, `直近書込:${wlen}/分`];
+      const errTxt = [CLOUD.err ? '同期エラー：' + CLOUD.err : '', CLOUD.fixErr ? '反映エラー：' + CLOUD.fixErr : ''].filter(Boolean).join('\n');
+      return [CLOUD.status === 'error' || CLOUD.hold ? 'warn' : 'ok', `${mask(u.email)}\n${flags.join(' ／ ')}${errTxt ? '\n' + errTxt : ''}`];
     });
-    const login = !!(CLOUD.fb && CLOUD.user);
     if (!login) {
-      DG.rows.push({ g: G5, n: 'クラウドの読み取り・同期の保存', s: 'warn', d: 'ログイン後に確認できます' }, { g: G6, n: 'App Check・AI', s: 'warn', d: 'ログイン後に確認できます' }); dgPaint();
+      DG.rows.push({ g: G6, n: 'クラウドの読み取り・同期の保存', s: 'warn', d: 'ログイン後に確認できます' }, { g: G7, n: 'App Check・AI', s: 'warn', d: 'ログイン後に確認できます' }); dgPaint();
     } else {
-      await dgT(G5, 'クラウドのデータ読み取り', async () => {
+      await dgT(G6, 'クラウドのデータ読み取り', async () => {
         const { fs, db } = CLOUD.fb, t = performance.now(), sn = await fs.getDocFromServer(fs.doc(db, 'users', CLOUD.user.uid)), d = sn.exists() ? sn.data() : null;
         if (!d) return ['warn', 'クラウドにはまだデータがありません'];
-        return ['ok', `${Math.round(String(d.json || '').length / 1024)}KB ／ 最終更新 ${d.mt ? new Date(d.mt).toLocaleString('ja-JP') : '不明'}（${Math.round(performance.now() - t)}ms）`];
+        return ['ok', `${Math.round(String(d.json || '').length / 1024)}KB ／ 最終更新 ${d.mt ? new Date(d.mt).toLocaleString('ja-JP') : '不明'} ／ 要約v${(d.sum && d.sum.ver) || 1}（${Math.round(performance.now() - t)}ms）`];
       });
-      await dgT(G5, '同期（クラウドへの保存）', async () => {
+      await dgT(G6, '同期（クラウドへの保存と反映確認）', async () => {
         if (CLOUD.hold) return ['warn', '端末とクラウドのデータがちがうため、同期を止めています。設定の「アカウントと同期」で選んでください'];
-        CLOUD.err = ''; await cloudPushNow();
+        CLOUD.err = ''; await cloudPushNow(); await stuFixFetchNow(true);
         const last = CLOUD.last ? new Date(CLOUD.last).toLocaleString('ja-JP') : '';
-        return CLOUD.status === 'ok' ? ['ok', `保存できました${last ? '（' + last + '）' : ''}`] : ['ng', CLOUD.err || '保存できませんでした'];
+        if (CLOUD.status !== 'ok') return ['ng', CLOUD.err || '保存できませんでした'];
+        if (CLOUD.fixErr) return ['warn', `保存できましたが、反映確認でエラー：${CLOUD.fixErr}`];
+        return ['ok', `保存・反映確認できました${last ? '（' + last + '）' : ''}`];
       }, 40000);
-      await dgT(G6, 'App Check（アプリの確認）', async () => {
+      await dgT(G7, 'App Check（アプリの確認）', async () => {
         if (!window.APPCHECK_SITE_KEY) return ['warn', 'キーが未設定です（firebase-config.js の APPCHECK_SITE_KEY）'];
         if (!CLOUD.ac) return ['ng', '初期化できていません。下の「最近のエラーの記録」を確認してください'];
         const t = performance.now(), r = await CLOUD.ac.mod.getToken(CLOUD.ac.inst, true);
@@ -19389,30 +19853,46 @@ async function dgRun() {
         if (!r || !r.token) throw new Error('トークンを取得できません');
         return `トークンを取得できました（${Math.round(performance.now() - t)}ms）`;
       }, 30000);
-      await dgT(G6, 'AIの返答（文章）', async () => {
+      await dgT(G7, 'AIの返答（文章）', async () => {
         const r = await dgProbe('「OK」とだけ答えてください。');
         return r.text ? ['ok', `返答あり（${r.ms}ms）：${r.text.slice(0, 40)}`] : ['ng', '返答が空でした'];
       }, 45000);
-      await dgT(G6, 'AIの写真の読み取り（写真からカードと同じ送り方）', async () => {
+      await dgT(G7, 'AIの写真の読み取り（写真からカードと同じ送り方）', async () => {
         if (!DG.img) return ['warn', '写真の縮小に失敗したため、確認できません'];
         const r = await dgProbe('画像に大きく書かれている数字だけを答えてください。', { img: DG.img });
         return /42/.test(r.text) ? ['ok', `読み取れました（${r.ms}ms、画像 約${Math.round(DG.img.data.length * .75 / 1024)}KB）`] : ['warn', `画像は届きましたが、読み取りが想定とちがいます：${r.text.slice(0, 60)}`];
       }, 60000);
-      await dgT(G6, 'AIのJSON形式の返答（カード作成と同じ）', async () => {
+      await dgT(G7, 'AIのJSON形式の返答（カード作成と同じ）', async () => {
         const r = await dgProbe('単語「book」の単語カードを1枚、JSONの配列だけで返してください。形は [{"f":"表","b":"裏"}] です。', { json: true });
         let j; try { j = JSON.parse(r.text.replace(/```json|```/g, '').trim()); } catch (e) { return ['ng', 'JSONとして読み取れません：' + r.text.slice(0, 80)]; }
         return Array.isArray(j) || (j && Array.isArray(j.cards)) ? ['ok', `読み取れました（${r.ms}ms）`] : ['warn', '配列ではない形で返ってきました'];
       }, 45000);
     }
     /* そのほか */
-    await dgT(G7, '音声の読み上げ・音声入力・音の再生', () => {
+    await dgT(G8, '音声の読み上げ・音声入力・音の再生', () => {
       const a = !!window.speechSynthesis, b = !!(window.SpeechRecognition || window.webkitSpeechRecognition), c = !!(window.AudioContext || window.webkitAudioContext);
       return [a && b && c ? 'ok' : 'warn', `読み上げ：${a ? 'OK' : '×'} ／ 音声入力：${b ? 'OK' : '×'} ／ 音の再生：${c ? 'OK' : '×'}`];
     });
-    await dgT(G7, 'クリップボード', () => navigator.clipboard && navigator.clipboard.writeText ? ['ok', '使えます'] : ['warn', '使えません（コピー機能が動かない場合があります）']);
-    let errs = []; try { errs = JSON.parse(localStorage.getItem('kosa-errlog') || '[]').slice(0, 5); } catch (e) { }
-    if (!errs.length) DG.rows.push({ g: G8, n: 'エラーの記録はありません', s: 'ok', d: '' });
-    else errs.forEach(x => DG.rows.push({ g: G8, n: `${x.t} v${x.v}`, s: 'warn', d: String(x.m || '') }));
+    await dgT(G8, 'クリップボード・通知の許可', () => {
+      const cp = !!(navigator.clipboard && navigator.clipboard.writeText);
+      const nt = typeof Notification !== 'undefined' ? Notification.permission : '非対応';
+      return [cp ? 'ok' : 'warn', `クリップボード：${cp ? 'OK' : '×'} ／ 通知の許可：${nt}`];
+    });
+    let errs = []; try { errs = JSON.parse(localStorage.getItem('kosa-errlog') || '[]').slice(0, 15); } catch (e) { }
+    if (!errs.length) DG.rows.push({ g: G9, n: 'エラーの記録はありません', s: 'ok', d: '' });
+    else errs.forEach(x => DG.rows.push({ g: G9, n: `${x.t || ''} v${x.v || ''}${x.tab ? ` [${x.tab}]` : ''}`, s: 'warn', d: String(x.m || '') }));
+    if (isAdm) {
+      await dgT(G10, '管理者権限・一覧読み取り', async () => {
+        if (!CLOUD.fb || !CLOUD.user) return ['warn', '未ログインです'];
+        const { fs, db } = CLOUD.fb, t = performance.now();
+        const [uSn, fSn] = await Promise.all([
+          fs.getDocsFromServer(fs.query(fs.collection(db, 'users'), fs.limit(3))),
+          fs.getDocsFromServer(fs.query(fs.collection(db, 'feedback'), fs.limit(1)))
+        ]);
+        const note = S.adminLv ? `※ 管理者テスト用レベル（Lv.${S.adminLv}）が有効です` : '管理者テスト用レベル：無効';
+        return [S.adminLv ? 'warn' : 'ok', `users読み取りOK（${uSn.size}件確認）・feedback読み取りOK（${fSn.size}件確認）・${Math.round(performance.now() - t)}ms\n${note}`];
+      });
+    }
   } catch (e) { DG.rows.push({ g: '診断', n: '診断中に予期しないエラー', s: 'ng', d: dgErr(e) }); }
   DG.busy = false; dgPaint();
 }
@@ -19429,14 +19909,15 @@ function dgCopy(t) {
 Object.assign(ACT, {
   diag() {
     openDlg(`<h2>${ms('troubleshoot')}動作の診断</h2>
-    <p class="muted" style="margin:-4px 0 8px;font-size:.88rem;line-height:1.7">同期・AI・写真の読み取りなどが、この端末で動くかを確認します。AIの利用回数には数えません。</p>
+    <p class="muted" style="margin:-4px 0 8px;font-size:.88rem;line-height:1.7">端末・保存データ・XPと同期の一致・AI・写真などが正常に動くかを確認します。AIの利用回数には数えません。</p>
     <p id="dgsum" style="font-weight:600;margin:0 0 4px"></p><div id="dglist"></div>
-    <div class="chips" style="margin:0 0 10px"><button type="button" class="btn tonal" data-act="pushdiag">${ms('notifications')}通知の診断</button><button type="button" class="btn tonal" data-act="cfgrefresh">${ms('sync')}設定を取り直す</button></div>
+    <div class="chips" style="margin:8px 0 10px"><button type="button" class="btn tonal" data-act="pushdiag">${ms('notifications')}通知の診断</button><button type="button" class="btn tonal" data-act="cfgrefresh">${ms('sync')}設定を取り直す</button><button type="button" class="btn text" data-act="diagclrerr">${ms('delete_sweep')}エラー記録を消去</button></div>
     <div class="dact"><button type="button" class="btn text" data-act="close">閉じる</button><span class="sp"></span><button type="button" class="btn tonal" id="dgcp" data-act="diagcopy" disabled>コピー</button><button type="button" class="btn" id="dggo" data-act="diagrun">もう一度</button></div>`);
     if (DG.busy) dgPaint(); else dgRun();
   },
   diagrun() { dgRun(); },
-  diagcopy() { if (DG.rows.length && !DG.busy) dgCopy(dgText()); }
+  diagcopy() { if (DG.rows.length && !DG.busy) dgCopy(dgText()); },
+  diagclrerr() { try { localStorage.removeItem(ERRK); } catch (e) { } toast('エラー記録を消去しました'); if (!DG.busy) dgRun(); }
 });
 
 /* ---- 単語帳のAI編集：指示を書くと、デッキの全カードの書き換え案を作り、確認してから反映する ---- */
@@ -20770,7 +21251,7 @@ function mergeHtml() {
   if (MG_BAN) return `<div class="rk-lock card mg-lux"><span class="rk-lk">${ms('lock', '', 'font-size:56px')}</span><h3>元素マージは、いま使えません</h3><p class="muted">先生の設定で、今は使えないようになっています。くわしくは、先生に聞いてください。</p></div>`;
   if (document.getElementById('mgov')) return `<div class="ps"><p class="muted ps-note" style="margin:10px 4px 0">全画面で遊んでいます。左上のホームボタンで、ツールの画面に戻ります。</p></div>`;
   if (lv < MG_LV && !toolOwned('merge')) {
-    const buy = `<div class="mg-buy"><button type="button" class="btn" data-act="toolbuy" data-id="merge" ${sp < TOOL_SHOP.merge.c ? 'disabled' : ''}>${ms('shopping_cart')}${TOOL_SHOP.merge.c} XPで使えるようにする</button><small class="muted">いまの使えるXP ${sp}</small></div>`;
+    const buy = `<div class="mg-buy"><button type="button" class="btn" data-act="toolbuy" data-id="merge" ${sp < TOOL_SHOP.merge.c ? 'disabled' : ''}>${ms('shopping_cart')}${TOOL_SHOP.merge.c} XPで使えるようにする</button><small class="muted">いまの使えるXP ${sp.toLocaleString('ja-JP')}</small></div>`;
     return `<div class="rk-lock card mg-lux"><span class="rk-lk">${ms('lock', '', 'font-size:56px')}</span><h3>元素マージは、レベル${MG_LV}で解放されます</h3><p class="muted">いまはレベル${lv}です。レベルを上げるか、XPを使うと、今すぐ遊べます。あと${MG_LV - lv}レベルです。</p>${buy}${lvNextHtml(MG_LV)}</div>`;
   }
   // 開いたら、そのまま全画面で遊べるようにする（画面の上の最高点・全画面ボタンは出さない）
