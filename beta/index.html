@@ -2916,6 +2916,76 @@ html.bg-idle #view .fsh-fw,html.bg-idle #view .fsh-fb,html.bg-idle #view .fsh-ta
 #dlg.fg-host .fg-foot{bottom:max(18px,env(safe-area-inset-bottom))}
 #dlg.fg-host .fg-tag{bottom:max(112px,calc(96px + env(safe-area-inset-bottom)))}
 .fg-foot{position:absolute;left:0;right:0;bottom:8px;text-align:center;z-index:4}
+/* ===== 水族館：iPadの大画面向けの刷新（後ろに書いたものが優先） ===== */
+.fsh-page{max-width:1180px;margin:0 auto}
+.fsh-big-top{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.fsh-big-top .fsh-gal{flex:1;min-width:0}
+.fsh-tank-wrap{margin:4px 0 0}
+.fsh-cab.big{padding:18px 18px 0;border-radius:34px}
+.fsh-cab.big .fsh-tank{height:clamp(240px,min(46vw,44vh),460px)}
+.fsh-cab.big .fsh-stand{margin:0 -18px;padding:14px 18px 18px;border-radius:0 0 34px 34px}
+.fsh-cab.big .fsh-plate{font-size:1.02rem}
+.fsh-dock{display:grid;gap:12px;margin:16px 0 6px}
+.fsh-gachas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fsh-bb{appearance:none;border:0;cursor:pointer;font:inherit;color:inherit;position:relative;overflow:hidden;isolation:isolate;display:grid;justify-items:center;align-content:center;gap:4px;min-height:112px;padding:18px 12px;border-radius:30px;box-shadow:0 14px 26px -12px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.45);transition:transform .12s}
+.fsh-bb:active{transform:scale(.97)}
+.fsh-bb:disabled{opacity:.45;cursor:default;transform:none}
+.fsh-bb .ms{font-size:42px}
+.fsh-bb b{font-size:1.25rem;letter-spacing:.04em}
+.fsh-bb small{font-size:.84rem;font-weight:700;opacity:.92}
+.fsh-bb.one{background:linear-gradient(180deg,#9aeeff,#2aa6d9 60%,#14699a);color:#06253a}
+.fsh-bb.ten{background:linear-gradient(180deg,#fff0b8,#e8a930 58%,#a86d12);color:#3b2400;box-shadow:0 14px 30px -10px rgba(255,190,80,.85),inset 0 2px 0 rgba(255,255,255,.6)}
+.fsh-bb::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 46%,transparent 62%);transform:translateX(-120%);animation:fshShine 3.6s ease-in-out infinite}
+@keyframes fshShine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+html.noanim .fsh-bb::after{animation:none}
+@media (prefers-reduced-motion:reduce){html:not(.noanim) .fsh-bb::after{animation:none}}
+.fsh-tools-big{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.fsh-tb{appearance:none;border:0;cursor:pointer;font:inherit;color:inherit;display:grid;justify-items:center;align-content:center;gap:4px;padding:14px 6px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(127,127,127,.12));box-shadow:inset 0 0 0 1.5px rgba(127,127,127,.25)}
+.fsh-tb:active{transform:scale(.97)}
+.fsh-tb .ms{font-size:32px;color:var(--primary)}
+.fsh-tb b{font-size:.92rem;line-height:1.2;text-align:center}
+.fsh-tb small{font-size:.72rem;opacity:.75;text-align:center}
+.fsh-tb.on{box-shadow:inset 0 0 0 2.5px var(--primary)}
+.fsh-note{margin:2px 2px 0;font-size:.86rem}
+@media (max-width:600px){.fsh-tools-big{grid-template-columns:repeat(3,minmax(0,1fr))}.fsh-gachas{gap:8px}.fsh-bb{min-height:118px}.fsh-cab.big .fsh-tank{height:clamp(240px,70vw,320px)}}
+.fsh-cols{display:grid;gap:18px;margin-top:14px}
+.fsh-main,.fsh-side{min-width:0}
+@media (min-width:900px){.fsh-cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start;gap:24px}.fsh-side{position:sticky;top:16px}}
+.fsh-grid{grid-template-columns:1fr}
+@media (min-width:700px){.fsh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.fsh-look{display:grid;gap:10px}
+.fsh-fig{padding:10px 8px;border-radius:20px;background:linear-gradient(180deg,rgba(127,127,127,.14),rgba(127,127,127,.04));box-shadow:inset 0 0 0 1.5px rgba(127,127,127,.2)}
+.fsh-fig.t2{box-shadow:inset 0 0 0 2px rgba(60,200,120,.55)}
+.fsh-fig.t3{box-shadow:inset 0 0 0 2px rgba(255,90,90,.6),0 0 22px -6px rgba(255,120,80,.6)}
+.fsh-fig.t3,.fsh-fig.t4,.fsh-fig.gold{background:radial-gradient(closest-side,rgba(255,200,120,.32),rgba(255,200,120,0))}
+.fsh-m-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;width:100%;margin-top:6px}
+.fsh-m{border-radius:18px;padding:8px 6px;display:grid;justify-items:center;gap:4px;background:rgba(127,127,127,.1);animation:fshPop .5s cubic-bezier(.2,1.3,.4,1) both;animation-delay:var(--md,0s)}
+.fsh-m .fsh-svg{width:100%}
+.fsh-m b{font-size:.8rem}
+.fsh-m.t2{box-shadow:inset 0 0 0 2px rgba(60,200,120,.5)}
+.fsh-m.t3{box-shadow:inset 0 0 0 2px rgba(255,90,90,.6),0 0 18px -6px rgba(255,120,80,.7)}
+.fsh-m.gold{background:radial-gradient(closest-side,rgba(255,220,120,.4),rgba(255,220,120,0))}
+@keyframes fshPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+html.noanim .fsh-m{animation:none}
+.fsh-look .fsh-themes{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* 演出：激レア・超激レア・伝説レアの順に、もっと派手に */
+.fg-call{position:absolute;left:0;right:0;top:12%;z-index:4;text-align:center;font-weight:900;letter-spacing:.12em;color:#fff;opacity:0;pointer-events:none;font-size:1.4rem;text-shadow:0 0 16px var(--gc),0 3px 8px rgba(0,0,0,.6);animation:fgCall 1.8s cubic-bezier(.2,1.4,.4,1) 1.25s both}
+.fg.t2 .fg-call{font-size:2rem;color:#f4e8ff}
+.fg.t3 .fg-call{font-size:2.6rem;background:linear-gradient(90deg,#ff5d6e,#ffd66b,#7dffb0,#7bb6ff,#d99bff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,220,120,.85))}
+@keyframes fgCall{0%{opacity:0;transform:scale(2.4)}22%{opacity:1;transform:scale(.9)}32%{transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
+.fg-aura{position:absolute;left:50%;top:44%;width:min(460px,92vw);height:min(460px,92vw);border-radius:50%;pointer-events:none;z-index:1;opacity:0;background:conic-gradient(from 0deg,#ff5e7a,#ffb84d,#f5f55a,#5ee38a,#4fb8ff,#a67bff,#ff5e7a);-webkit-mask:radial-gradient(circle,transparent 50%,#000 56%,#000 64%,transparent 70%);mask:radial-gradient(circle,transparent 50%,#000 56%,#000 64%,transparent 70%);animation:fgAuraSpin 7s linear 1.1s infinite,fgAuraIn .9s ease 1.1s forwards}
+@keyframes fgAuraSpin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes fgAuraIn{from{opacity:0}to{opacity:.7}}
+.fg.t2 .fg-aura{opacity:0}
+.fg.t2 .fg-fish{filter:drop-shadow(0 0 16px #c28bff)}
+.fg.t3 .fg-fish{filter:drop-shadow(0 0 22px #ffd66b) drop-shadow(0 0 40px #ffffff)}
+.fg.t3{animation:fgQuake .5s ease 1.2s 2}
+.fg.t3::before{content:"";position:absolute;inset:-25%;pointer-events:none;background:conic-gradient(from 0deg,#ff5e7a,#ffb84d,#f5f55a,#5ee38a,#4fb8ff,#a67bff,#ff5e7a);opacity:.22;animation:fgAuraSpin 12s linear infinite}
+.fg.t1{--gc:#5fd0ff}.fg.t2{--gc:#c28bff}.fg.t3{--gc:#ffd447}
+html.noanim .fg.t3{animation:none}
+html.noanim .fg-call{animation:none;opacity:1}
+html.noanim .fg-aura{animation:none;opacity:.5}
+@media (prefers-reduced-motion:reduce){html:not(.noanim) .fg-call{animation:none;opacity:1}html:not(.noanim) .fg-aura{animation:none;opacity:.5}html:not(.noanim) .fg.t3{animation:none}}
 .lb-card{text-align:center;display:grid;justify-items:center;gap:6px;padding:10px 4px 4px}
 .lb-ic{width:88px;height:88px;border-radius:30px;display:grid;place-items:center;background:var(--pc);color:var(--on-pc);box-shadow:0 14px 30px -12px var(--primary);animation:lbPop .7s var(--spring) both}
 .lb-ic .material-symbols-rounded,.lb-ic span{font-size:44px}
@@ -4203,8 +4273,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.8.8'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.8.8';
+const RELEASE_VER = '18.8.9'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.8.9';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -5635,6 +5705,7 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.8.9', d: '2026/12/03 17:30', t: '水族館を大きく刷新', n: ['水族館の画面を大きく作り直しました。iPadでは水槽を大きく見られます', '水槽は1人10個まで増やせるようになりました', '魚ガチャに「10連」を追加しました（900 XP。激レア以上が必ず1匹出ます）', '激レア・超激レア・伝説レアの演出を、レアなほど豪華にしました', '魚の種類を27種類増やしました（図鑑も増えています）', '水槽の飾りと、展示の見た目を豪華にしました'] },
   { v: '18.8.8', d: '2026/12/03 16:50', t: '同期の通信を減らす', n: ['同期の通信を減らし、同期が止まりにくくしました。データの内容は変わりません'] },
   { v: '18.8.7', d: '2026/12/03 14:30', t: '歴打を新しくし、レベルで使えるものを直す', n: ['歴打の画面と音楽を新しくしました。ランキングと石高の記録は、そのまま引き継がれます', 'レベルで使えるようになる背景・テーマ・文字・AIのモデルは、レベルに達したら、XPを使わずに使えるようにしました', '課題の「現在のページ」の欄に、最初のページより前の数字が出ていた問題を直しました（「まだ」と出るようにしました）', '同期で、変わっていないデータは送らないようにして、同期が止まりにくくしました'] },
   { v: '18.8.6', d: '2026/12/03 00:00', t: '水族館・経験値履歴・英文法ドリルを使いやすくする', n: ['経験値履歴を「実績・レベル」のタブにしました（ショップ・全実績の隣から開けます）', '水族館をポップアップからタブにしました（ホームのカードや「実績・レベル」から開けます）。iPadの大きな画面に合わせて、見やすく広げました', '水族館の魚の一覧で、ボタンと文字が重なる問題を直しました', '伝説レアの魚が、友だちの水槽で白く出てしまう問題を直しました', 'ガチャの演出を、画面いっぱいで豪華にしました', '英文法ドリルを、AIのタブのように画面いっぱいに出すようにしました（左上の「もどる」ボタンつき）。下までスクロールしたとき、画面全体が上にずれる問題も直しました'] },
@@ -7506,6 +7577,8 @@ const ACT = {
   close() { closeDlg(); },
   fshopen() { fshOpen(); },
   fshpull() { fshPull(); },
+  fshpull10() { fshPull10(); },
+  fshlook() { fshLookDlg(); },
   fshsell(id) { fshSell(id); },
   fshselm() { FSH_SELM = !FSH_SELM; FSH_SEL.clear(); fshOpen(); },
   fshpick(id) { if (FSH_SEL.has(id)) FSH_SEL.delete(id); else FSH_SEL.add(id); fshOpen(); },
@@ -15950,9 +16023,9 @@ function growPut(g) {
   const before = JSON.stringify(S.soc || null); S.soc = soc;
   if (JSON.stringify(soc) !== before) save();
 }
-const spendXp = () => Math.max(0, Math.floor(totals().xp) - growGet().spent) + fshEarn();
+const spendXp = () => Math.max(0, Math.floor(totals().xp) + fshEarn() - growGet().spent);   // 売ったXPも、同じ残高から引く（先に0で切ると、買い物の分が消えていた）
 // ===== 水槽（魚を育てる） =====
-const FSH_MAX = 20, FSH_TANK_MAX = 4, FSH_TANK_PRICE = [0, 300, 800, 1500], FSH_EX_MAX = 3, FSH_PRICE = 100, FSH_GROW = 2 * 3600 * 1000, FSH_FRY = 10, FSH_GOLD_X = 15, FSH_GOLD_P = 1 / 4096;
+const FSH_MAX = 20, FSH_TANK_MAX = 10, FSH_TANK_PRICE = [0, 300, 800, 1500, 2300, 3200, 4300, 5600, 7000, 8500], FSH_EX_MAX = 3, FSH_PRICE = 100, FSH_GROW = 2 * 3600 * 1000, FSH_FRY = 10, FSH_GOLD_X = 15, FSH_GOLD_P = 1 / 4096;
 const FSH_FOOD_XP = 5, FSH_FOOD_MS = 15 * 60 * 1000, FSH_DEX_REWARD = 1000;
 // 出る確率（合計100%）。「レア」は普通の魚です
 const FSH_TIERS = [
@@ -16062,6 +16135,33 @@ const FSH_SP = [
   { id: 'x83', n: 'うみの女王', t: 3, body: '#e8b9b0', fin: '#f2ede3', sh: 'long', pat: 'glow', pc: '#3dd6f5' },
   { id: 'x84', n: 'ふかみの王', t: 3, body: '#e8e5b0', fin: '#ecf2e3', sh: 'slim', pat: 'rainbow' },
   { id: 'x85', n: 'しんかいの白竜', t: 3, body: '#bfe8b0', fin: '#e3f2e6', sh: 'flat', pat: 'glow', pc: '#c43df5' },
+  { id: 'x86', n: 'ホンモロコ', t: 0, body: '#c9d8e0', fin: '#eaf2f6', sh: 'slim', pat: 'none' },
+  { id: 'x87', n: 'シマドジョウ', t: 0, body: '#a08a66', fin: '#cdb88f', sh: 'long', pat: 'vbars', pc: '#3a2c1c' },
+  { id: 'x88', n: 'タモロコ', t: 0, body: '#b5a86a', fin: '#e6dfa8', sh: 'round', pat: 'spots', pc: '#5a4a22' },
+  { id: 'x89', n: 'カワムツ', t: 0, body: '#4f9ea8', fin: '#b8dfe4', sh: 'flow', pat: 'hband', pc: '#b3262e' },
+  { id: 'x90', n: 'ヌマチチブ', t: 0, body: '#7a8f3c', fin: '#c7d88a', sh: 'flat', pat: 'spots', pc: '#2b3610' },
+  { id: 'x91', n: 'ハナカジカ', t: 0, body: '#d89a6a', fin: '#f2d2b6', sh: 'slim', pat: 'vbars', pc: '#7a2c10' },
+  { id: 'x92', n: 'ソードテール', t: 1, body: '#3fb35a', fin: '#c6f0a8', sh: 'long', pat: 'hband', pc: '#e8442a' },
+  { id: 'x93', n: 'プラティ', t: 1, body: '#ff7a3a', fin: '#ffd0a0', sh: 'round', pat: 'none' },
+  { id: 'x94', n: 'ジュリドクロミス', t: 1, body: '#2d6fd6', fin: '#9cc8ff', sh: 'slim', pat: 'vbars', pc: '#ffd23a' },
+  { id: 'x95', n: 'ルリスズメダイ', t: 1, body: '#2f5fe0', fin: '#8fb0ff', sh: 'round', pat: 'spots', pc: '#0a1f60' },
+  { id: 'x96', n: 'キンギョハナダイ', t: 1, body: '#ff8fa8', fin: '#ffd0dc', sh: 'flow', pat: 'none' },
+  { id: 'x97', n: 'ハナゴイ', t: 1, body: '#f28bd1', fin: '#ffd6f0', sh: 'flat', pat: 'hband', pc: '#ffe14a' },
+  { id: 'x98', n: 'ヒレナガネッタイスズメダイ', t: 1, body: '#1f8fb8', fin: '#e6fbff', sh: 'long', pat: 'none' },
+  { id: 'x99', n: 'ブラックアロワナ', t: 2, body: '#1b1b22', fin: '#4a4a5c', sh: 'long', pat: 'glow', pc: '#ffc83d' },
+  { id: 'x100', n: 'ファイヤーゴールド', t: 2, body: '#ffb020', fin: '#ffe39a', sh: 'flow', pat: 'glow', pc: '#ff3d1a' },
+  { id: 'x101', n: 'ルビーシャーク', t: 2, body: '#b0112b', fin: '#f0708a', sh: 'round', pat: 'glow', pc: '#ffd0d6' },
+  { id: 'x102', n: 'エンペラーエンジェル', t: 2, body: '#1c3d8a', fin: '#ffd23a', sh: 'flat', pat: 'vbars', pc: '#ffd23a' },
+  { id: 'x103', n: 'タイガーシャーク', t: 2, body: '#5b6d7a', fin: '#b8c6d0', sh: 'flow', pat: 'vbars', pc: '#1a232b' },
+  { id: 'x104', n: 'ムーンフィッシュ', t: 2, body: '#e6eef5', fin: '#b6d9ff', sh: 'round', pat: 'glow', pc: '#7fd8ff' },
+  { id: 'x105', n: 'ヒカリキンメ', t: 2, body: '#e05a3a', fin: '#ffc3a8', sh: 'slim', pat: 'glow', pc: '#b8ff5a' },
+  { id: 'x106', n: 'ほのおの竜魚', t: 3, body: '#ff3d00', fin: '#ffd08a', sh: 'long', pat: 'glow', pc: '#fff06a' },
+  { id: 'x107', n: 'ゆめみの魚', t: 3, body: '#c9b8ff', fin: '#f1ecff', sh: 'round', pat: 'rainbow' },
+  { id: 'x108', n: '星降りの竜', t: 3, body: '#2a2366', fin: '#7a6bd6', sh: 'long', pat: 'glow', pc: '#ffe98a' },
+  { id: 'x109', n: 'ふたつ月の魚', t: 3, body: '#e9f6ff', fin: '#bfe3ff', sh: 'flat', pat: 'rainbow' },
+  { id: 'x110', n: '天空のシャーク', t: 3, body: '#73a6ff', fin: '#e2f0ff', sh: 'flow', pat: 'glow', pc: '#ffffff' },
+  { id: 'x111', n: '深海の金龍', t: 3, body: '#2a1a05', fin: '#d9a53a', sh: 'long', pat: 'glow', pc: '#ffd66b' },
+  { id: 'x112', n: '虹の大蛇', t: 3, body: '#ffffff', fin: '#ffffff', sh: 'slim', pat: 'rainbow' },
 ];
 const FSH_THEMES = [
   { id: 'basic', n: 'ふつうの海', c: 0 },
@@ -16188,7 +16288,7 @@ function fshDecor(th, k) {
   if (th === 'river') extra = `<path d="M150 214 C170 196 230 194 262 206 C272 212 266 222 252 220 C220 216 186 218 160 224 C150 226 144 220 150 214 Z" fill="url(#${k}wd)"/><path d="M180 212 C200 204 230 204 250 210" stroke="#c7b08a" stroke-opacity=".35" stroke-width="1.4" fill="none"/>`;
   if (th === 'coral') extra = `<g stroke-linecap="round" fill="none"><path d="M300 230 Q296 198 312 174 M312 174 Q322 160 316 144 M306 198 Q292 188 288 172" stroke="#ff7f8f" stroke-width="6"/><path d="M48 230 Q52 202 40 182 M40 182 Q30 170 36 154 M46 206 Q62 198 66 184" stroke="#ff9a4a" stroke-width="5"/><path d="M190 232 Q186 214 196 204" stroke="#ffb3c6" stroke-width="4"/></g>`;
   const rocks = `<path d="M30 226 C30 196 70 182 104 188 C128 194 134 226 124 232 L36 232 Z" fill="url(#${k}rk)"/><path d="M52 204 C66 196 84 196 94 202" stroke="#ffffff" stroke-opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M286 230 C286 204 318 196 344 200 C366 204 372 230 362 236 L292 236 Z" fill="url(#${k}rk)"/><path d="M308 214 C322 206 340 206 352 212" stroke="#ffffff" stroke-opacity=".2" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  return `<svg class="fsh-deco" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${k}sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sand[0]}"/><stop offset="1" stop-color="${c.sand[1]}"/></linearGradient><linearGradient id="${k}rk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.rock[0]}"/><stop offset="1" stop-color="${c.rock[1]}"/></linearGradient><linearGradient id="${k}wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b6a44"/><stop offset="1" stop-color="#4a3420"/></linearGradient></defs><path d="M0 196 Q90 184 190 194 T400 190 V240 H0Z" fill="url(#${k}sd)"/>${peb}${rocks}${extra}</svg>`;
+  return `<svg class="fsh-deco" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${k}sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sand[0]}"/><stop offset="1" stop-color="${c.sand[1]}"/></linearGradient><linearGradient id="${k}rk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.rock[0]}"/><stop offset="1" stop-color="${c.rock[1]}"/></linearGradient><linearGradient id="${k}wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b6a44"/><stop offset="1" stop-color="#4a3420"/></linearGradient></defs><path d="M0 196 Q90 184 190 194 T400 190 V240 H0Z" fill="url(#${k}sd)"/>${peb}${rocks}${extra}${fshProps(th)}</svg>`;
 }
 // 水槽の中身。キャビネット（金の枠・ライト・台）の中に入れる
 function fshTankHtml(list, cls, th) {
@@ -16240,14 +16340,40 @@ function fshFriendsHtml() {
   return mineHtml + '<h3 class="fsh-h">友達の展示</h3>' + rows.map(r => `<div class="fsh-fr"><b>${esc(r.data.name || (r.f && r.f.name) || '名前なし')}</b><div class="fsh-fr-l">${r.data.mg.fi.slice(0, FSH_EX_MAX).map(fshFigHtml).join('')}</div></div>`).join('');
 }
 // 水族館は、タブ（全画面の画面）として開く。ここでは、その中身のHTMLを作る
+// 水族館の画面（iPadの大画面向け）：水槽を大きく → 大きなガチャのボタン → 道具のボタン → 魚の一覧と、友達の展示
 function fshPageHtml() {
   const a = fshGet(), sp = spendXp(), n = a.fish.length, ex = a.fish.filter(f => f.ex).length;
-  const cur = fshCurTank(a), inT = fshInTank(a, cur), room = fshRoom(a), can = fshCanPull() && !!room;
-  const note = !room ? '水槽がいっぱいです。水槽を買うか、魚を売ると空きができます' : fshFreeOk() ? '今日は1回、無料で引けます（1日1回）。2回目からは 100 XP' : sp < FSH_PRICE ? `あと${FSH_PRICE - sp} XP で、1回引けます` : '1回 100 XP。出る魚は、下の確率です';
+  const cur = fshCurTank(a), inT = fshInTank(a, cur), room = fshRoom(a), free = fshFreeOk();
+  const can1 = fshCanPull() && !!room, can10 = fshCanPull10();
+  const note = !room ? '水槽がいっぱいです。水槽を買うか、魚を売ると空きができます' : free ? '今日は1回、無料で引けます（1日1回）' : sp < FSH_PRICE ? `あと${FSH_PRICE - sp} XP で、1回引けます` : `10連は、激レア以上が必ず1匹出ます（${FSH_PULL10} XP）`;
   const gal = a.tanks.map(t => { const c = fshInTank(a, t).length, on = t.id === cur.id; return `<button type="button" class="fsh-gtab${on ? ' on' : ''}" data-act="fshtank" data-id="${t.id}" aria-pressed="${on}"><b>${ms('water')}${esc(fshTankName(a, t))}</b><span>${c} / ${FSH_MAX} 匹</span><i class="fsh-capbar"><u style="width:${Math.round(c / FSH_MAX * 100)}%"></u></i></button>`; }).join('')
     + (a.tanks.length < FSH_TANK_MAX ? `<button type="button" class="fsh-gtab add" data-act="fshbuytank"><b>${ms('add')}水槽を買う</b><span>${FSH_TANK_PRICE[a.tanks.length]} XP</span></button>` : '');
-  const themes = FSH_THEMES.map(t => { const own = a.own.includes(t.id), on = cur.th === t.id; return `<button type="button" class="fsh-th${on ? ' on' : ''}" data-act="fshtheme" data-id="${t.id}">${esc(t.n)}<small>${on ? '使用中' : own ? '持っている' : t.c + ' XP で買う'}</small></button>`; }).join('');
-  return `<div class="fsh-page"><div class="fsh-hd"><span class="sp" style="flex:1"></span><span class="pillchip">${ms('stars')}${sp} XP</span></div><div class="fsh-split"><div class="fsh-l"><div class="fsh-gal">${gal}</div>${fshCabinet(inT, true, cur.th, fshTankName(a, cur))}<p class="muted fsh-stat">この水槽 ${inT.length}/${FSH_MAX}匹・展示 ${ex}/${FSH_EX_MAX}（水族館の全部で ${n} 匹）</p><div class="fsh-gacha"><button type="button" class="btn" data-act="fshpull" ${can ? '' : 'disabled'}>${ms('casino')}${fshFreeOk() ? '魚ガチャ（今日は無料）' : '魚ガチャ（100 XP）'}</button><small class="muted">${note}</small></div><div class="fsh-tools"><button type="button" class="btn tonal sm" data-act="fshfeedall">${ms('set_meal')}稚魚に全部エサ（${FSH_FOOD_XP}XPずつ）</button><button type="button" class="btn tonal sm" data-act="fshdex">${ms('menu_book')}魚の図鑑</button><button type="button" class="btn tonal sm" data-act="fshmixdlg">${ms('blender')}ミキサー</button><button type="button" class="btn tonal sm" data-act="fshselm">${ms(FSH_SELM ? 'close' : 'checklist')}${FSH_SELM ? '選ぶのをやめる' : 'まとめて売る'}</button></div></div><div class="fsh-r"><h3 class="fsh-h">${esc(fshTankName(a, cur))}の水の色</h3><div class="fsh-themes">${themes}</div><details class="fsh-odds"><summary>魚の出る確率</summary><ul>${FSH_TIERS.map(t => `<li><span class="fsh-tier ${t.c}">${t.n}</span><b>${t.p}%</b><small>大人の売値 ${t.lo}〜${t.hi} XP</small></li>`).join('')}<li><span class="fsh-gold">色違い</span><b>4096分の1</b><small>全身が金色。売値は${FSH_GOLD_X}倍</small></li></ul></details></div></div><div class="fsh-wide"><h3 class="fsh-h">もっている魚（全部 ${n} 匹）</h3>${fshSelBar(a)}<div class="fsh-list">${a.fish.map(fshRowHtml).join('') || '<p class="muted">まだ魚がいません。魚ガチャで、最初の魚を手に入れましょう</p>'}</div><h3 class="fsh-h">友達の水槽（展示）</h3>${fshFriendsHtml()}</div></div>`;
+  const odds = FSH_TIERS.map(t => `<li><span class="fsh-tier ${t.c}">${t.n}</span><b>${t.p}%</b><small>大人の売値 ${t.lo}〜${t.hi} XP</small></li>`).join('');
+  const seenN = Object.keys(a.seen).length;
+  return `<div class="fsh-page fsh-big">` +
+    `<div class="fsh-big-top"><div class="fsh-gal">${gal}</div><span class="pillchip">${ms('stars')}${sp} XP</span></div>` +
+    `<div class="fsh-tank-wrap">${fshCabinet(inT, true, cur.th, fshTankName(a, cur))}</div>` +
+    `<p class="muted fsh-stat">${esc(fshTankName(a, cur))}：${inT.length} / ${FSH_MAX} 匹・展示 ${ex} / ${FSH_EX_MAX}（水族館の全部で ${n} 匹）</p>` +
+    `<div class="fsh-dock">` +
+    `<div class="fsh-gachas">` +
+    `<button type="button" class="fsh-bb one" data-act="fshpull" ${can1 ? '' : 'disabled'}>${ms('casino')}<b>魚ガチャ（一発）</b><small>${free ? '今日は無料' : `${FSH_PRICE} XP`}</small></button>` +
+    `<button type="button" class="fsh-bb ten" data-act="fshpull10" ${can10 ? '' : 'disabled'}>${ms('auto_awesome')}<b>魚ガチャ（10連）</b><small>${FSH_PULL10} XP ・ 激レア以上が1匹つき</small></button>` +
+    `</div>` +
+    `<div class="fsh-tools-big">` +
+    `<button type="button" class="fsh-tb" data-act="fshfeedall">${ms('set_meal')}<b>稚魚にえさ</b><small>${FSH_FOOD_XP}XPずつ</small></button>` +
+    `<button type="button" class="fsh-tb" data-act="fshlook">${ms('palette')}<b>水槽の見た目</b><small>水の色を変える</small></button>` +
+    `<button type="button" class="fsh-tb" data-act="fshdex">${ms('menu_book')}<b>魚の図鑑</b><small>${seenN} / ${FSH_SP.length} 種</small></button>` +
+    `<button type="button" class="fsh-tb" data-act="fshmixdlg">${ms('blender')}<b>ミキサー</b><small>3匹で1つ上へ</small></button>` +
+    `<button type="button" class="fsh-tb${FSH_SELM ? ' on' : ''}" data-act="fshselm">${ms(FSH_SELM ? 'close' : 'sell')}<b>${FSH_SELM ? '選ぶのをやめる' : 'まとめて売る'}</b><small>${FSH_SELM ? '売る魚を選ぶ' : '選んで一度に'}</small></button>` +
+    `</div>` +
+    `<p class="muted fsh-note">${note}</p>` +
+    `</div>` +
+    `${fshSelBar(a)}` +
+    `<div class="fsh-cols">` +
+    `<div class="fsh-main"><h3 class="fsh-h">もっている魚（全部 ${n} 匹）</h3><div class="fsh-list fsh-grid">${a.fish.map(fshRowHtml).join('') || '<p class="muted">まだ魚がいません。魚ガチャで、最初の魚を手に入れましょう</p>'}</div></div>` +
+    `<div class="fsh-side"><details class="fsh-odds" open><summary>魚の出る確率</summary><ul>${odds}<li><span class="fsh-gold">色違い</span><b>4096分の1</b><small>全身が金色。売値は${FSH_GOLD_X}倍</small></li></ul></details>` +
+    `<h3 class="fsh-h">友達の水槽（展示）</h3>${fshFriendsHtml()}</div>` +
+    `</div></div>`;
 }
 // 水族館のタブを開く（すでに開いているときは、いまの中身を描き直す）
 function fshOpen() {
@@ -16284,24 +16410,73 @@ function fshPull() {
 function fshGacha(f, info) {
   FSH_LAST = { f, info };
   if (fshReduced()) return fshReveal(f, info);
-  const s = fshSpec(f.s), T = FSH_TIERS[s.t], gold = !!f.g, tier = s.t;
+  const s = fshSpec(f.s), T = FSH_TIERS[s.t], gold = !!f.g, tier = s.t, CALL = ['', '激レア！', '超激レア！！', '伝説のレア！！！'][s.t];
   const burst = Array.from({ length: 30 }, (_, i) => `<i style="--an:${(i * 360 / 30 + fshHash('ga' + i) * 9).toFixed(1)}deg;--dist:${(110 + fshHash('gd' + i) * 120).toFixed(0)}px;--dl:${(1.1 + fshHash('gl' + i) * 0.12).toFixed(2)}s"></i>`).join('');
   const rings = [0, 0.18, 0.36].map(d => `<i class="fg-ring" style="animation-delay:${(1.1 + d).toFixed(2)}s"></i>`).join('');
   // きらきら（ずっと光る星）と、レア以上の紙吹雪（伝説と金色は、もっと多い）
   const spk = Array.from({ length: 26 }, (_, i) => `<i class="fg-spk" style="left:${(fshHash('sx' + i) * 96 + 2).toFixed(1)}%;top:${(fshHash('sy' + i) * 90 + 4).toFixed(1)}%;--sd:${(1.6 + fshHash('sd' + i) * 1.8).toFixed(2)}s;--sdl:${(1 + fshHash('sl' + i) * 1.4).toFixed(2)}s;--ss:${(4 + fshHash('ss' + i) * 6).toFixed(1)}px"></i>`).join('');
   const confN = gold || tier === 3 ? 36 : 22, conf = tier >= 2 ? `<div class="fg-conf">${Array.from({ length: confN }, (_, i) => `<i style="left:${(fshHash('cx' + i) * 100).toFixed(1)}%;--c:${['#ff5e7a', '#ffb84d', '#f5f55a', '#5ee38a', '#4fb8ff', '#a67bff', '#ffffff'][i % 7]};--cd:${(1.25 + fshHash('cd' + i) * 1.3).toFixed(2)}s;--cr:${(fshHash('cr' + i) * 540 - 270).toFixed(0)}deg"></i>`).join('')}</div>` : '';
-  openDlg(`<div class="fg t${tier}${gold ? ' gold' : ''}"><div class="fg-rays"></div><div class="fg-beam"></div>${spk}<div class="fg-orb"></div><div class="fg-flash"></div>${rings}<div class="fg-burst">${burst}</div>${conf}<div class="fg-fish">${fshFishSvg(s, gold, 'f')}</div><div class="fg-tag">${gold ? '<em>色違い！</em>' : ''}<b>${T.n}</b><span>${esc(s.n)}</span></div><div class="fg-foot"><button type="button" class="btn text" data-act="fshskip">スキップ</button></div></div>`);
+  openDlg(`<div class="fg t${tier}${gold ? ' gold' : ''}"><div class="fg-rays"></div><div class="fg-beam"></div>${spk}<div class="fg-orb"></div><div class="fg-flash"></div>${rings}<div class="fg-burst">${burst}</div>${conf}${tier >= 2 ? '<div class="fg-aura"></div>' : ''}<div class="fg-fish">${fshFishSvg(s, gold, 'f')}</div>${tier >= 1 ? `<div class="fg-call">${CALL}</div>` : ''}<div class="fg-tag">${gold ? '<em>色違い！</em>' : ''}<b>${T.n}</b><span>${esc(s.n)}</span></div><div class="fg-foot"><button type="button" class="btn text" data-act="fshskip">スキップ</button></div></div>`);
   dlg.classList.add('ty-full', 'fg-host');   // 演出の間は、画面いっぱいの舞台にする（結果の画面は、いつもの枠に戻す）
   clearTimeout(FSH_FG);
-  FSH_FG = setTimeout(() => { if (dlg.open && dlg.querySelector('.fg')) fshReveal(f, info); }, 4300);
+  FSH_FG = setTimeout(() => { if (dlg.open && dlg.querySelector('.fg')) fshReveal(f, info); }, [4300, 4300, 4900, 5400][tier]);
 }
 function fshSkip() { clearTimeout(FSH_FG); if (FSH_LAST) fshReveal(FSH_LAST.f, FSH_LAST.info); }
 function fshReveal(f, info) {
+  if (info && info.multi) return fshMultiReveal(info.multi, info);
   clearTimeout(FSH_FG);
   dlg.classList.remove('fg-host');
   const s = fshSpec(f.s), T = FSH_TIERS[s.t], gold = !!f.g, leg = s.t >= 2, can = fshCanPull() && !!fshRoom(fshGet());
   const fresh = info && info.fresh, bonus = info && info.bonus;
   openDlg(`<div class="fsh-rev${leg ? ' leg' : ''}"><div class="fsh-rev-fish">${fshFishSvg(s, gold, 'f')}</div><div class="fsh-rev-t"><span class="fsh-tier ${T.c}">${T.n}</span><span class="fsh-stars" aria-hidden="true">${'★'.repeat(s.t + 1)}</span>${gold ? '<span class="fsh-gold">色違い</span>' : ''}${fresh ? '<span class="fsh-new">図鑑に新登録！</span>' : ''}</div><h2>${gold ? '金色の' : ''}${esc(s.n)}</h2><p>稚魚を水槽に入れました。2時間ほどで大人になります。大人になったときの売値は ${f.v * (gold ? FSH_GOLD_X : 1)} XP です</p>${bonus ? `<p class="fsh-bonus">図鑑コンプリート！ ${bonus} XP を受け取りました</p>` : ''}<div class="dact"><button type="button" class="btn tonal" data-act="fshopen">${ms('visibility')}水槽を見る</button>${can ? `<button type="button" class="btn" data-act="fshpull">${ms('casino')}もう一回（100 XP）</button>` : ''}</div><div class="dact"><span class="sp"></span><button type="button" class="btn text" data-act="close">とじる</button></div></div>`);
+}
+// 水槽の飾り（宝箱・ヒトデ）。テーマの夜以外に置く
+function fshProps(th) {
+  const chest = th === 'night' ? '' : `<g transform="translate(196 0)"><rect x="0" y="212" width="40" height="22" rx="4" fill="#7a4a1e"/><path d="M0 212 Q20 194 40 212 Z" fill="#a0692a"/><rect x="0" y="219" width="40" height="3" fill="#ffd66b"/><rect x="16" y="210" width="8" height="11" rx="2" fill="#ffd66b"/></g>`;
+  const star = `<path d="M262 228 l2.6 5.4 5.8.8 -4.2 4.1 1 5.8 -5.2-2.8 -5.2 2.8 1-5.8 -4.2-4.1 5.8-.8z" fill="#ff8a5c" stroke="#7a2c10" stroke-opacity=".35" stroke-width=".5"/>`;
+  return `<g class="fsh-props">${chest}${star}</g>`;
+}
+// 売れる魚の数（全部の水槽の空き）
+const fshRoomCount = a => a.tanks.reduce((q, t) => q + Math.max(0, FSH_MAX - fshInTank(a, t).length), 0);
+const FSH_PULL10 = 900, FSH_PULL10_N = 10;   // 10連：900 XP（一発の9回ぶんより安い）
+const fshCanPull10 = () => spendXp() >= FSH_PULL10 && fshRoomCount(fshGet()) >= FSH_PULL10_N;
+function fshRollTier() { const r = Math.random() * 100; let acc = 0; for (let i = 0; i < FSH_TIERS.length; i++) { acc += FSH_TIERS[i].p; if (r < acc) return i; } return FSH_TIERS.length - 1; }
+// 10連：10匹ぶん抽選し、激レア以上が1匹も無ければ、10匹目を激レアにする
+function fshPull10() {
+  const a = fshGet(), sp = spendXp();
+  if (fshRoomCount(a) < FSH_PULL10_N) return toast(`空きが${FSH_PULL10_N}匹ぶんありません。水槽を買うか、魚を売ってください`);
+  if (sp < FSH_PULL10) return toast(`XPが${FSH_PULL10 - sp}足りません`);
+  const tiers = Array.from({ length: FSH_PULL10_N }, fshRollTier);
+  if (!tiers.some(t => t >= 1)) tiers[FSH_PULL10_N - 1] = 1;
+  const gg = growGet(); buyAdd(FSH_PULL10, '魚ガチャ（10連）'); growPut(gg);
+  const list = []; let bonus = 0, freshN = 0;
+  tiers.forEach(ti => {
+    const room = fshRoom(a); if (!room) return;
+    const pool = FSH_SP.filter(s => s.t === ti), sp2 = pool[Math.floor(Math.random() * pool.length)];
+    const g = Math.random() < FSH_GOLD_P ? 1 : 0, T = FSH_TIERS[ti], v = T.lo + Math.floor(Math.random() * (T.hi - T.lo + 1));
+    const f = { id: uid(), s: sp2.id, t: Date.now(), v, g, ex: false, b: 0, tk: room.id };
+    a.fish.push(f); if (!a.seen[sp2.id]) freshN++; a.seen[sp2.id] = Math.max(a.seen[sp2.id] || 0, g ? 2 : 1); list.push(f);
+  });
+  if (!a.rw && Object.keys(a.seen).length >= FSH_SP.length) { a.rw = true; fshSold(FSH_DEX_REWARD, 'dex'); bonus = FSH_DEX_REWARD; }
+  fshPut(a); render();
+  const best = list.reduce((b, f) => (fshSpec(f.s).t > fshSpec(b.s).t ? f : b), list[0]);
+  fshGacha(best, { fresh: freshN > 0, bonus, multi: list, n: freshN });
+}
+// 10連の結果（10匹を一覧で見せる）
+function fshMultiReveal(list, info) {
+  clearTimeout(FSH_FG); dlg.classList.remove('fg-host');
+  const bestT = Math.max(...list.map(f => fshSpec(f.s).t));
+  const cards = list.map((f, i) => { const s = fshSpec(f.s), T = FSH_TIERS[s.t]; return `<div class="fsh-m t${s.t}${f.g ? ' gold' : ''}" style="--md:${(i * 0.07).toFixed(2)}s">${fshFishSvg(s, !!f.g, 'f')}<b>${f.g ? '金色の' : ''}${esc(s.n)}</b><span class="fsh-tier ${T.c}">${T.n}</span></div>`; }).join('');
+  openDlg(`<div class="fsh-rev fsh-multi"><div class="fsh-hd"><h2 class="fsh-title">${ms('auto_awesome')}10連の結果</h2><span class="sp" style="flex:1"></span><span class="pillchip">${bestT >= 2 ? '大当たり！' : '稚魚を水槽に入れました'}</span></div>` +
+    `<p class="muted">${info && info.n ? `図鑑に ${info.n} 種を、新しく登録しました。` : ''}大人になるまで、約2時間です</p>` +
+    `<div class="fsh-m-grid">${cards}</div>${info && info.bonus ? `<p class="fsh-bonus">図鑑コンプリート！ ${info.bonus} XP を受け取りました</p>` : ''}` +
+    `<div class="dact"><button type="button" class="btn tonal" data-act="fshopen">${ms('visibility')}水槽を見る</button>${fshCanPull10() ? `<button type="button" class="btn" data-act="fshpull10">${ms('auto_awesome')}もう一回（${FSH_PULL10} XP）</button>` : ''}<span class="sp"></span><button type="button" class="btn text" data-act="close">とじる</button></div></div>`);
+}
+// 水槽の見た目を変える（水の色の一覧）
+function fshLookDlg() {
+  const a = fshGet(), cur = fshCurTank(a);
+  const themes = FSH_THEMES.map(t => { const own = a.own.includes(t.id), on = cur.th === t.id; return `<button type="button" class="fsh-th${on ? ' on' : ''}" data-act="fshtheme" data-id="${t.id}">${esc(t.n)}<small>${on ? '使用中' : own ? '持っている' : t.c + ' XP で買う'}</small></button>`; }).join('');
+  openDlg(`<div class="fsh-look"><div class="fsh-hd"><h2 class="fsh-title">${ms('palette')}水槽の見た目</h2></div><p class="muted">「${esc(fshTankName(a, cur))}」の水の色です。色は、一度買うと、どの水槽でも使えます</p><div class="fsh-themes">${themes}</div><div class="dact"><span class="sp"></span><button type="button" class="btn" data-act="fshopen">水槽にもどる</button></div></div>`);
 }
 // 図鑑：見つけた魚だけ絵が出る。全部そろうと XP がもらえる
 function fshDex() {
