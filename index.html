@@ -4203,8 +4203,8 @@ html[data-theme=dark] .navst-solo .ph.phone{background:#15181f;box-shadow:inset 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.8.6'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.8.6';
+const RELEASE_VER = '18.8.7'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.8.7';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
@@ -5648,6 +5648,7 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.8.7', d: '2026/12/03 14:30', t: '歴打を新しくし、レベルで使えるものを直す', n: ['歴打の画面と音楽を新しくしました。ランキングと石高の記録は、そのまま引き継がれます', 'レベルで使えるようになる背景・テーマ・文字・AIのモデルは、レベルに達したら、XPを使わずに使えるようにしました', '課題の「現在のページ」の欄に、最初のページより前の数字が出ていた問題を直しました（「まだ」と出るようにしました）', '同期で、変わっていないデータは送らないようにして、同期が止まりにくくしました'] },
   { v: '18.8.6', d: '2026/12/03 00:00', t: '水族館・経験値履歴・英文法ドリルを使いやすくする', n: ['経験値履歴を「実績・レベル」のタブにしました（ショップ・全実績の隣から開けます）', '水族館をポップアップからタブにしました（ホームのカードや「実績・レベル」から開けます）。iPadの大きな画面に合わせて、見やすく広げました', '水族館の魚の一覧で、ボタンと文字が重なる問題を直しました', '伝説レアの魚が、友だちの水槽で白く出てしまう問題を直しました', 'ガチャの演出を、画面いっぱいで豪華にしました', '英文法ドリルを、AIのタブのように画面いっぱいに出すようにしました（左上の「もどる」ボタンつき）。下までスクロールしたとき、画面全体が上にずれる問題も直しました'] },
   { v: '18.8.5', d: '2026/12/02 22:30', t: '英文法ドリル・単語帳・更新の画面を直す', n: ['英文法の「不定詞」「動名詞」「比較級・最上級」「現在完了」を、ひとつの「英文法ドリル」にまとめました（問題も増えています）', '単語帳で、番号の範囲のせいで学習に0枚と出てしまう問題を直しました（合わなくなった範囲は、自動で解除されます）', '更新のとき、「更新しています…」が2回出てしまう問題を直しました', 'English Tetrisを少し変えました'] },
   { v: '18.8.4', d: '2026/12/02 21:00', t: 'XPの表示と、履歴・集中タイマー・単語帳を改善', n: [
@@ -6154,7 +6155,7 @@ function taskCard(t, s) {
       <div class="tpg-top"><span class="tpg-lbl">${ms('bookmark')}現在のページ</span></div>
       <div class="tpg-ctl">
         <button type="button" data-act="inc" data-id="${t.id}" data-n="-1" aria-label="1ページ戻す">${ms('remove')}</button>
-        <label class="tpg-in"><span>p.</span><input type="number" inputmode="numeric" data-cur="${t.id}" min="${firstPage(t) - 1}" max="${end}" value="${t.done ? pageOf(t, t.done) : ''}" placeholder="${firstPage(t) - 1}" aria-label="現在のページ（ここまで終わった）"><em>/ ${end}</em></label>
+        <label class="tpg-in"><span>p.</span><input type="number" inputmode="numeric" data-cur="${t.id}" min="${firstPage(t) - 1}" max="${end}" value="${t.done ? pageOf(t, t.done) : ''}" placeholder="まだ" aria-label="現在のページ（ここまで終わった）"><em>/ ${end}</em></label>
         <button type="button" class="pl" data-act="inc" data-id="${t.id}" data-n="1" aria-label="1ページ進める">${ms('add')}</button>
         <button type="button" class="jmp" data-act="inc" data-id="${t.id}" data-n="5" aria-label="5ページ進める">+5</button>
         <button type="button" class="jmp" data-act="inc" data-id="${t.id}" data-n="10" aria-label="10ページ進める">+10</button>
@@ -6929,7 +6930,7 @@ function quickDlg(id) {
   const t = T(id), s = SUB(t.sid), a = firstPage(t), e = lastPage(t), cur = t.done ? pageOf(t, t.done) : a - 1; window._qt = t;
   openDlg(`<h2>進捗を記録</h2><p class="muted">${esc(s.name)}：${esc(t.title)}（p.${rangesText(t)}）</p>
   <form id="f"><div class="lbl" style="text-align:center">現在のページ（ここまで終わった）</div>
-  <div class="bignum"><span>p.</span><input id="qn" type="number" inputmode="numeric" min="${a - 1}" max="${e}" value="${t.done ? cur : ''}" placeholder="${a - 1}" aria-label="現在のページ"><span>/ p.${e}</span></div>
+  <div class="bignum"><span>p.</span><input id="qn" type="number" inputmode="numeric" min="${a - 1}" max="${e}" value="${t.done ? cur : ''}" placeholder="まだ" aria-label="現在のページ"><span>/ p.${e}</span></div>
   <div class="qpv" id="qpv"></div>
   <input id="qr" type="range" min="${a - 1}" max="${e}" value="${cur}" aria-label="スライダー">
   <div class="chips" style="margin-bottom:18px"><button type="button" class="chip" data-act="qadd" data-id="1">+1</button><button type="button" class="chip" data-act="qadd" data-id="5">+5</button><button type="button" class="chip" data-act="qadd" data-id="10">+10</button><button type="button" class="chip" data-act="qset" data-id="${pageOf(t, Math.ceil(t.total / 2))}">半分</button><button type="button" class="chip" data-act="qset" data-id="${e}">最後まで</button><button type="button" class="chip" data-act="qset" data-id="${a - 1}">未着手</button></div>
@@ -8707,6 +8708,7 @@ async function cloudPushNow(force) {
       }
       const js = JSON.stringify(S);
       if (js.length > CLOUD_MAX) throw new Error('too-large');
+      if (d && d.json === js && !force) return;   // 変わっていなければ書き込まない（書き込みの1日の上限を使い切らないため）
       tx.set(ref, { json: js, mt: S.mt, updatedAt: fs.serverTimestamp(), sum: sumNow() });
     });
     _noSync = true; try { save(); } finally { _noSync = false; }   // 取り込んだ分も、この端末に保存する
@@ -15934,7 +15936,7 @@ const TSTYLE_SHOP = {
 const SHOP_MAP = { bg: HOME_BG, sfx: SFX_T, theme: THEME_SHOP, font: FONT_SHOP, ai: AI_SHOP, pat: PAT_SHOP, tstyle: TSTYLE_SHOP };
 function tstyleSync(kind) { if (kind === 'tstyle' && TM.open) { try { renderFocus(); } catch (e) { } } }
 // 買っている、または、レベルで使える（lv があって c が 0のもの）
-function shopHas(kind, id) { const map = SHOP_MAP[kind], it = map && map[id]; if (!it) return false; if ((growGet().owned[kind] || []).includes(id)) return true; if (it.free) return level().L >= it.lv; return !it.c && (!it.lv || level().L >= it.lv); }
+function shopHas(kind, id) { const map = SHOP_MAP[kind], it = map && map[id]; if (!it) return false; if ((growGet().owned[kind] || []).includes(id)) return true; if (it.lv) return level().L >= it.lv; return !it.c; }
 // 集中・休憩の時間の選択肢（レベルで増える）
 const TIMER_EXTRA = { focus: [[50, 4], [90, 8], [120, 23]], brk: [[30, 12], [45, 25]] };
 function durList() { const base = (TM.mode === 'focus') ? [15, 25, 45, 60] : [3, 5, 10, 15, 20]; const ex = (TM.mode === 'focus' ? TIMER_EXTRA.focus : TIMER_EXTRA.brk).filter(([, lv]) => level().L >= lv).map(([m]) => m); return [...base, ...ex].sort((a, b) => a - b); }
