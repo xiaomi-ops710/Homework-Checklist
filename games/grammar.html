@@ -11,7 +11,7 @@
 :root[data-theme="dark"]{--bg:#17120e;--sc:#241e19;--sch:#2f2823;--text:#ece0d9;--sub:#d8c2b6;--primary:#ffb68a;--on-primary:#522300;--pc:#753400;--on-pc:#ffdcc3;--line:#52443b;--ok:#8be59a;--ok-bg:#12381d;--ng:#ffb4ab;--ng-bg:#5a1a16;--shadow:0 1px 3px rgba(0,0,0,.6)}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;line-height:1.7;font-size:16px;-webkit-text-size-adjust:100%}
-#app{max-width:760px;margin:0 auto;padding:0 16px calc(110px + env(safe-area-inset-bottom,0px))}
+#app{max-width:760px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom,0px))}
 .appbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;min-height:64px;padding:env(safe-area-inset-top,0px) 0 0;background:var(--bg)}
 .appbar .ttl{flex:1;font-size:22px;font-weight:700}.ttl small{font-size:13px;color:var(--sub);font-weight:600;margin-left:6px}
 .ib{width:48px;height:48px;border:none;border-radius:24px;background:transparent;color:var(--text);font-size:22px;cursor:pointer}.ib:active{background:var(--sch)}
@@ -23,7 +23,7 @@ h2{font-size:18px;margin:22px 4px 6px}h3{font-size:17px;margin:4px 0 6px}
 .btn.block{display:block;width:100%;margin-top:12px}
 .card{background:var(--sc);border-radius:24px;padding:18px;margin:12px 0}
 .hero{background:var(--pc);color:var(--on-pc)}.hs{font-size:14px;font-weight:700}.hn{font-size:40px;font-weight:800;line-height:1.2}.hn small{font-size:15px;font-weight:600}
-.topic{display:block;width:100%;text-align:left;font:inherit;color:inherit;border:none;cursor:pointer;min-height:92px;position:relative;padding-right:100px;border-left:8px solid hsl(var(--h) 65% 55%)}
+.topic{display:block;width:100%;text-align:left;font:inherit;color:inherit;border:none;cursor:pointer;min-height:92px;position:relative;padding-right:100px}
 .topic:active{background:var(--sch)}.topic .t{font-size:19px;font-weight:800}.topic .t small{font-size:12px;color:var(--sub);margin-left:6px}.topic .d{font-size:14px;color:var(--sub);margin-top:2px}
 .badge{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:var(--sch);border-radius:12px;padding:4px 12px;font-weight:800;font-size:15px;white-space:nowrap}
 .badge.done{background:var(--ok-bg);color:var(--ok)}
@@ -46,21 +46,19 @@ ul{padding-left:20px;margin:6px 0}li{margin:5px 0}b,.key{color:var(--primary)}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1;min-width:140px}
 .wi{padding:8px 0;border-top:1px solid var(--line);font-size:15px}.wi:first-child{border-top:none}.wi small{color:var(--sub)}
 .stat{margin:10px 0}.stat .l{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;background:var(--sc);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
-.nav button{flex:1;border:none;background:transparent;color:var(--sub);font:inherit;font-size:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.nav .ind{width:64px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:20px}
-.nav .on{color:var(--text)}.nav .on .ind{background:var(--pc)}
+
+
+
+
 @media (min-width:700px){.q{font-size:21px}}
 .ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;vertical-align:middle;width:1em;overflow:hidden;font-feature-settings:"liga";font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
-.btn .ms{margin-right:6px;font-size:22px;vertical-align:-5px}.nav .on .ms{font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24}
+.btn .ms{margin-right:6px;font-size:22px;vertical-align:-5px}
 .fig{margin:8px 0 10px;background:var(--bg);border-radius:16px;padding:10px 8px 6px}.fig svg{display:block;width:100%;height:auto;max-height:190px}.fig text{fill:var(--text);font-family:inherit}.fig .s{fill:var(--sub)}.figc{font-size:13px;color:var(--sub);text-align:center;margin-top:2px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes up{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-#app>.card,#app>.lead,#app>h2{animation:rise .34s cubic-bezier(.2,.8,.2,1) both}
-#app>*:nth-child(3){animation-delay:.04s}#app>*:nth-child(4){animation-delay:.08s}#app>*:nth-child(5){animation-delay:.12s}#app>*:nth-child(6){animation-delay:.16s}#app>*:nth-child(n+7){animation-delay:.2s}
-.fb{animation:pop .25s ease both}.choice,.btn,.chip,.nav .ind{transition:background .2s,border-color .2s,transform .12s,opacity .2s}.btn:active,.choice:active,.chip:active{transform:scale(.97)}
+.fb{animation:pop .25s ease both}.choice,.btn,.chip,.btn:active,.choice:active,.chip:active{transform:scale(.97)}
 .modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.42);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s both}.modal.out{opacity:0;transition:opacity .18s}
 .sheet{background:var(--bg);width:100%;max-width:760px;max-height:86vh;border-radius:28px 28px 0 0;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;animation:up .3s cubic-bezier(.2,.8,.2,1) both}
 .mh{display:flex;align-items:center}.mt{flex:1;font-size:20px;font-weight:800;padding-left:4px}.vt{overflow:auto;flex:1;margin-top:4px}
@@ -71,16 +69,85 @@ ul{padding-left:20px;margin:6px 0}li{margin:5px 0}b,.key{color:var(--primary)}
 .spb{min-height:40px;padding:0 16px;margin-top:8px;font-size:14px}
 .vtog{display:flex;align-items:center;gap:6px;min-height:40px;margin:8px 0 0;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;align-self:flex-start;transition:background .2s}.vtog.on{background:var(--pc);color:var(--on-pc);border-color:transparent}.vtog .ms{font-size:20px}
 .mem .vr:not(.show) .m{color:transparent;background:var(--sch);border-radius:6px;user-select:none}.vr .m{transition:background .2s,color .2s}
+/* ===== Material 3 Expressive ===== */
+:root{--bg:#fff8f3;--scl:#fbf0e6;--sc:#f5eadf;--sch:#efe3d8;--scx:#e9ddd2;--text:#201a14;--sub:#50453b;--outline:#82746a;--line:#d4c4b6;--primary:#8a4f00;--on-primary:#fff;--pc:#ffdcbc;--on-pc:#2b1700;--secondary:#725a43;--sec-c:#f1dfce;--on-sec-c:#281807;--tertiary:#55642a;--tc:#d8e8a4;--on-tc:#141f00;--ok:#1d6b37;--ok-bg:#bcf0c8;--okc:#bcf0c8;--ng:#ba1a1a;--ng-bg:#ffdad6;--shadow:0 1px 2px rgba(50,30,10,.18),0 6px 16px rgba(50,30,10,.14);--spring:cubic-bezier(.34,1.4,.64,1);--emph:cubic-bezier(.2,0,0,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17110b;--scl:#1f1812;--sc:#241d16;--sch:#2e261f;--scx:#38302a;--text:#ece0d5;--sub:#d3c3b5;--outline:#9b8c7e;--line:#4f4439;--primary:#ffb867;--on-primary:#482800;--pc:#673b00;--on-pc:#ffdcbc;--secondary:#dfc2a8;--sec-c:#584330;--on-sec-c:#f1dfce;--tertiary:#bccc86;--tc:#3e4a15;--on-tc:#d8e8a4;--ok:#88dc9c;--ok-bg:#0f3b20;--okc:#0f3b20;--ng:#ffb4ab;--ng-bg:#5a1a16;--shadow:0 1px 2px rgba(0,0,0,.6),0 8px 20px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg:#17110b;--scl:#1f1812;--sc:#241d16;--sch:#2e261f;--scx:#38302a;--text:#ece0d5;--sub:#d3c3b5;--outline:#9b8c7e;--line:#4f4439;--primary:#ffb867;--on-primary:#482800;--pc:#673b00;--on-pc:#ffdcbc;--secondary:#dfc2a8;--sec-c:#584330;--on-sec-c:#f1dfce;--tertiary:#bccc86;--tc:#3e4a15;--on-tc:#d8e8a4;--ok:#88dc9c;--ok-bg:#0f3b20;--okc:#0f3b20;--ng:#ffb4ab;--ng-bg:#5a1a16;--shadow:0 1px 2px rgba(0,0,0,.6),0 8px 20px rgba(0,0,0,.5)}
+.in{animation:enter .22s var(--emph) both}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.sw{animation:fade .18s both}
+.card{background:var(--sc);border-radius:28px}
+.ib{transition:background .2s,border-radius .3s var(--spring),transform .25s var(--spring)}.ib:active{border-radius:14px;transform:scale(.92)}
+.btn{border-radius:999px;transition:border-radius .35s var(--spring),transform .3s var(--spring),background .2s}.btn:active{border-radius:14px;transform:scale(.97);filter:none}
+.btn.sec{background:var(--sec-c);color:var(--on-sec-c)}.btn.txt{color:var(--primary)}
+.hero{background:var(--pc);color:var(--on-pc);border-radius:36px 36px 36px 12px;padding:22px 20px}.hero .hs{opacity:.85}
+.hn{font-size:56px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}.hn small{font-size:18px;letter-spacing:0}
+.hero .btn.sec{background:color-mix(in srgb,var(--on-pc) 14%,transparent);color:var(--on-pc)}.hero .btn.txt{color:var(--on-pc)}
+.bar{display:flex;gap:4px;height:10px;background:transparent;overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;flex:none;border-radius:5px;background:var(--primary);transition:width .5s var(--emph)}
+.bar::after{content:"";flex:1;min-width:0;height:100%;border-radius:5px;background:radial-gradient(circle at calc(100% - 5px) 50%,var(--primary) 2px,transparent 2.5px),var(--sch)}.hero .bar::after{background:radial-gradient(circle at calc(100% - 5px) 50%,var(--on-pc) 2px,transparent 2.5px),color-mix(in srgb,var(--on-pc) 18%,transparent)}.hero .bar i{background:var(--on-pc)}
+.glist{display:flex;flex-direction:column;gap:3px;margin:8px 0}
+.glist>.gi,.glist>.card{margin:0;border-radius:6px;background:var(--sc)}
+.glist>.gi:first-child,.glist>.card:first-child{border-radius:28px 28px 6px 6px}.glist>.gi:last-child,.glist>.card:last-child{border-radius:6px 6px 28px 28px}.glist>.gi:only-child,.glist>.card:only-child{border-radius:28px}
+.gi{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:12px 18px 12px 14px;border:none;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-radius .35s var(--spring),background .2s,transform .3s var(--spring)}
+.glist>.gi:hover{background:var(--sch)}.glist>.gi:active{border-radius:20px;transform:scale(.99)}
+.gi .ic{flex:none;width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;transition:border-radius .35s var(--spring)}.gi:active .ic{border-radius:50%}
+.ic.lvb{background:var(--pc);color:var(--on-pc)}.ic.lva{background:var(--tc);color:var(--on-tc)}.ic.done{background:var(--okc);color:var(--ok)}
+.gt{flex:1;min-width:0;display:flex;flex-direction:column}.gt b{color:var(--text);font-size:17px}.gt small{color:var(--sub);font-size:13px;line-height:1.4}
+.gc{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}.gc i{font-style:normal;font-weight:600;font-size:13px;color:var(--sub);margin-left:1px}
+.fchip{border-radius:999px;transition:border-radius .35s var(--spring),background .2s,transform .3s var(--spring)}.fchip.on{border-radius:12px;background:var(--sec-c);color:var(--on-sec-c);border-color:transparent}.fchip:active{border-radius:10px;transform:scale(.95)}
+.choice{border-radius:20px;border-width:1.5px;transition:border-radius .35s var(--spring),background .2s,border-color .2s,transform .3s var(--spring)}.choice:active{border-radius:12px;transform:scale(.985)}.choice.ok,.choice.ng{border-radius:28px}
+.kn{display:none;align-items:center;justify-content:center;width:24px;height:24px;margin-right:12px;border-radius:8px;background:var(--sch);color:var(--sub);font-size:13px;font-weight:800;vertical-align:1px}
+@media (hover:hover) and (pointer:fine){.kn{display:inline-flex}}
+.chip{border-radius:14px;transition:border-radius .3s var(--spring),transform .3s var(--spring),opacity .2s}.chip:active{border-radius:999px;transform:scale(.94)}.slot .chip{border-radius:999px}
+.vtog{border-radius:999px;transition:border-radius .35s var(--spring),background .2s}.vtog.on{border-radius:12px}
+.score{font-size:68px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.1}.qno{font-variant-numeric:tabular-nums;font-weight:700}.badge{font-variant-numeric:tabular-nums}
+
+
+.fig .bx{stroke-width:2}.fig .r0{fill:var(--pc);stroke:var(--primary)}.fig .r1{fill:var(--sec-c);stroke:var(--secondary)}.fig .r2{fill:var(--tc);stroke:var(--tertiary)}.fig .r3{fill:var(--ok-bg);stroke:var(--ok)}.fig .r4{fill:var(--sch);stroke:var(--outline)}.fig .r5{fill:var(--scx);stroke:var(--outline);stroke-dasharray:5 3}
+.fig .dt.r0{fill:var(--primary)}.fig .dt.r1{fill:var(--secondary)}.fig .dt.r2{fill:var(--tertiary)}.fig .dt.r3{fill:var(--ok)}.fig .dt.r4,.fig .dt.r5{fill:var(--outline)}
+.fig .nowl{stroke:var(--tertiary)}.fig .fx2{fill:var(--secondary)}.fig .fx3{fill:var(--primary)}.fig .fx4{fill:var(--tertiary)}.fig .fx5{fill:var(--sec-c);stroke:var(--secondary);stroke-width:2}
+.fig{background:var(--scl);border-radius:20px}
+/* ===== 解説強化・設定・FAB ===== */
+mark{background:var(--tc);color:var(--on-tc);border-radius:6px;padding:0 4px}
+.core{background:var(--sec-c);color:var(--on-sec-c);border-radius:28px 28px 28px 10px;margin-top:4px}.core .cl{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;margin-bottom:4px}.core .ms{font-size:20px}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:6px 0 0;scrollbar-width:none}.toc::-webkit-scrollbar{display:none}.toc .fchip{flex:none}
+.glist>.card{scroll-margin-top:76px}.glist h3 .ms{vertical-align:-5px;margin-right:6px;font-size:22px}
+.mr{padding:10px 12px;border-radius:16px;background:var(--bg);margin:8px 0}.mx,.mo{display:flex;align-items:flex-start;gap:6px;font-weight:700}.mx{color:var(--ng)}.mo{color:var(--ok)}.mo b{color:var(--ok)}.mr small{display:block;margin-top:2px;color:var(--sub)}.mr .ms{font-size:20px;flex:none}
+.fab{position:fixed;right:max(16px,calc(50% - 364px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 22px 0 18px;border:none;border-radius:20px;background:var(--pc);color:var(--on-pc);box-shadow:var(--shadow);font:inherit;font-weight:800;cursor:pointer;transition:border-radius .35s var(--spring),transform .3s var(--spring)}.fab:active{border-radius:999px;transform:scale(.96)}
+.hint{display:none;align-items:flex-start;gap:8px;background:var(--tc);color:var(--on-tc);border-radius:16px;padding:10px 14px;margin:4px 0 8px;font-size:14px}.hint .ms{font-size:20px;flex:none}.hbtn{min-height:36px;padding:0 12px;font-size:14px}
+.logr{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}.logr span{display:inline-flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--on-pc) 12%,transparent);border-radius:999px;padding:4px 12px 4px 8px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.logr .ms{font-size:18px}
+.sh{font-weight:800;font-size:14px;color:var(--sub);margin:16px 4px 8px}.pals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pal{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:none;border-radius:20px;background:transparent;color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s,border-radius .35s var(--spring)}.pal.on{background:var(--sch)}
+.pal .sw{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--p) 50%,var(--t) 50%);display:flex;align-items:center;justify-content:center;color:#fff;transition:border-radius .4s var(--spring),transform .3s var(--spring)}.pal .sw .ms{text-shadow:0 1px 3px rgba(0,0,0,.5)}.pal.on .sw{border-radius:18px;transform:scale(1.06)}.pal:active .sw{border-radius:12px}
+.seg{display:flex;gap:6px}.sgb{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;border:1.5px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:14px;font-weight:700;border-radius:999px;cursor:pointer;transition:border-radius .35s var(--spring),background .2s}.sgb.on{background:var(--sec-c);color:var(--on-sec-c);border-color:transparent;border-radius:14px}.sgb .ms{font-size:18px}
+/* ===== トップバー・2ペイン・横画面 ===== */
+.acts{display:flex;align-items:center;gap:2px}
+.ab{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;height:48px;padding:0;border:none;border-radius:999px;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:border-radius .35s var(--spring),background .2s,transform .3s var(--spring)}
+.ab .ms{font-size:24px}.ab .al{display:none}.ab:active{border-radius:14px;transform:scale(.94)}.ab.on{background:var(--sec-c);color:var(--on-sec-c);border-radius:14px}
+.ab .bdg{position:absolute;top:5px;right:3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--primary);color:var(--on-primary);font-size:11px;font-weight:800;line-height:18px;text-align:center;font-variant-numeric:tabular-nums}
+.two{display:block}.pane-l,.pane-r{min-width:0}.wide-only{display:none}.qcard{margin:12px 0}.sheet{overflow:auto}
+.gi.sm{min-height:52px;padding:8px 14px}.gi.sm .gt b{font-size:15px}.gi.wr{cursor:default}.gi .bar{margin:6px 0 0}
+@media (max-width:420px){.ttl small{display:none}.ttl{font-size:20px}}
+@media (min-width:700px){.ab{padding:0 18px 0 14px}.ab .al{display:inline}.ab .bdg{position:static;margin-left:2px}}
+.ab.ico{padding:0}
+@media (min-width:840px){
+ #app{max-width:840px}#app.wide{max-width:1180px}
+ .two{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}.two.t2{grid-template-columns:300px minmax(0,1fr)}
+ .pane-l{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;scrollbar-width:none}.pane-l::-webkit-scrollbar{display:none}
+ .wide-only{display:block}.glist.wide-only{display:flex}.narrow-only,.toc,.fab{display:none!important}
+ .ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .glist.ugrid>.gi,.glist.ugrid>.gi:first-child,.glist.ugrid>.gi:last-child,.glist.ugrid>.gi:only-child{border-radius:24px}.glist.ugrid>.gi:active{border-radius:16px}
+ .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choices .choice{margin:0}.kn{display:inline-flex}
+ .modal{align-items:center}.sheet{border-radius:28px;max-width:780px;max-height:82vh;padding-bottom:18px;animation:pop .25s var(--spring) both}
+}
+.sbox{position:relative;margin:14px 0 4px}.sbox .ms{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--sub);font-size:22px;pointer-events:none}.sbox .inp{padding-left:50px;margin:0}
+.rec{background:var(--tc);color:var(--on-tc);border-radius:28px 28px 28px 10px;margin:12px 0 0}.rec .cl{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px}.rec .cl .ms{font-size:20px}.rec .rt{font-size:22px;font-weight:800;margin:6px 0 2px}.rec .rw{font-size:14px;opacity:.92;margin-bottom:12px}
+.gi.sm.cur{background:var(--pc);color:var(--on-pc)}.gi.sm.cur .gt b{color:var(--on-pc)}.gi.sm.cur .ic{background:var(--primary);color:var(--on-primary)}
+.ctx{background:var(--scl);border-radius:20px;padding:14px 16px;margin:8px 0 12px}.ctl{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--sub);margin-bottom:6px}.ctl .ms{font-size:20px}.ptxt{margin:0;font-size:17px;line-height:1.75}.ctx .spb{margin-top:10px}
+.bub{display:flex;gap:8px;margin:8px 0;align-items:flex-end}.bub.b{flex-direction:row-reverse}.bub .who{flex:none;width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--sch);font-weight:800;font-size:13px}.bub .say{max-width:78%;padding:10px 14px;border-radius:18px 18px 18px 6px;background:var(--sec-c);color:var(--on-sec-c);font-size:16px;font-weight:600}.bub.b .say{border-radius:18px 18px 6px 18px;background:var(--pc);color:var(--on-pc)}.blank{display:inline-block;min-width:44px;text-align:center;border:2px dashed var(--primary);border-radius:10px;padding:0 8px;color:var(--primary)}
+.gt .bar{margin:4px 0 0}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<style>
-/* アプリの中に埋め込まれたとき（英文法ドリルのツール）は、余白を出さず、画面いっぱいに使う */
-html.embed #app{max-width:none;padding-top:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-html.embed .appbar{position:sticky;top:0;z-index:5;background:var(--bg)}
-@media (min-width:900px){html.embed .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
 <script>
 (function(){
 "use strict";
@@ -249,21 +316,21 @@ function tg(a){return a.map(function(x){return "<span class=\"tag\">"+x+"</span>
 
 /* ===== 図（SVG）ヘルパー ===== */
 function tw(s){var w=0;for(var i=0;i<s.length;i++)w+=s.charCodeAt(i)>255?15:8.6;return w;}
-var HU=[18,200,340,100,55,285];
+var HU=[0,1,2,3,4,5];
 function fig(svg,w,h,cap){return "<div class=\"fig\"><svg viewBox=\"0 0 "+w+" "+h+"\" role=\"img\" aria-label=\""+(cap||"図")+"\">"+svg+"</svg>"+(cap?"<div class=\"figc\">"+cap+"</div>":"")+"</div>";}
-function box(x,y,w,h,c){return "<rect x=\""+x+"\" y=\""+y+"\" width=\""+w+"\" height=\""+h+"\" rx=\"12\" fill=\"hsl("+c+" 70% 55% / .25)\" stroke=\"hsl("+c+" 65% 50%)\" stroke-width=\"2\"/>";}
+function box(x,y,w,h,c){return "<rect x=\""+x+"\" y=\""+y+"\" width=\""+w+"\" height=\""+h+"\" rx=\"12\" class=\"bx r"+(c%6)+"\"/>";}
 function tx(x,y,s,sz,cls){return "<text x=\""+x+"\" y=\""+y+"\" text-anchor=\"middle\" font-size=\""+sz+"\" font-weight=\"700\""+(cls?" class=\""+cls+"\"":"")+">"+s+"</text>";}
 /* 文の構造図：[文字, 小さい説明, 色番号] */
 function D(parts,cap){var x=6,o="";parts.forEach(function(p){var w=Math.max(tw(p[0])*1.1,tw(p[1]||"")*.75)+22,c=HU[(p[2]||0)%6];o+=box(x,10,w,58,c)+tx(x+w/2,36,p[0],16)+(p[1]?tx(x+w/2,57,p[1],11,"s"):"");x+=w+6;});return fig(o,x,78,cap);}
 /* 時間の流れ図：a,b は 0〜1（今は0.6）。a=b は点 */
-function TL(items,cap){var o="<line x1=\"10\" y1=\"78\" x2=\"330\" y2=\"78\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\".4\"/><line x1=\"200\" y1=\"26\" x2=\"200\" y2=\"92\" stroke=\"hsl(18 70% 50%)\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>"+tx(200,106,"今",12,"s")+tx(50,106,"過去",12,"s")+tx(290,106,"未来",12,"s");
-items.forEach(function(it){var x1=10+it.a*320,x2=10+it.b*320,c=it.h;if(it.b>it.a){o+="<rect x=\""+x1+"\" y=\"56\" width=\""+(x2-x1)+"\" height=\"20\" rx=\"10\" fill=\"hsl("+c+" 70% 55% / .35)\" stroke=\"hsl("+c+" 65% 50%)\" stroke-width=\"2\"/>"+tx((x1+x2)/2,48,it.t,13);}else{o+="<circle cx=\""+x1+"\" cy=\"66\" r=\"7\" fill=\"hsl("+c+" 70% 50%)\"/>"+tx(Math.min(Math.max(x1,40),300),36,it.t,13);}});return fig(o,340,116,cap);}
+function TL(items,cap){var o="<line x1=\"10\" y1=\"78\" x2=\"330\" y2=\"78\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\".4\"/><line x1=\"200\" y1=\"26\" x2=\"200\" y2=\"92\" class=\"nowl\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>"+tx(200,106,"今",12,"s")+tx(50,106,"過去",12,"s")+tx(290,106,"未来",12,"s");
+items.forEach(function(it){var x1=10+it.a*320,x2=10+it.b*320,c=it.h;if(it.b>it.a){o+="<rect x=\""+x1+"\" y=\"56\" width=\""+(x2-x1)+"\" height=\"20\" rx=\"10\" class=\"bx r"+(c%6)+"\"/>"+tx((x1+x2)/2,48,it.t,13);}else{o+="<circle cx=\""+x1+"\" cy=\"66\" r=\"7\" class=\"dt r"+(c%6)+"\"/>"+tx(Math.min(Math.max(x1,40),300),36,it.t,13);}});return fig(o,340,116,cap);}
 /* 棒グラフ：[名前, 高さ(〜90), 注釈] */
-function BAR(items,cap){var o="",x=30;items.forEach(function(it,i){var h=it[1],c=HU[(i*2+1)%6];o+=box(x,110-h,60,h,c)+tx(x+30,126,it[0],13)+tx(x+30,104-h,it[2],13,"s");x+=90;});return fig(o,300,136,cap);}
+function BAR(items,cap){var o="",x=30;items.forEach(function(it,i){var h=it[1],c=HU[i%6];o+=box(x,110-h,60,h,c)+tx(x+30,126,it[0],13)+tx(x+30,104-h,it[2],13,"s");x+=90;});return fig(o,300,136,cap);}
 /* 能動態⇄受動態 */
 function SW(a,b,v1,v2,cap){function ar(y,r,v){var l=r?"<line x1=\"116\" y1=\""+y+"\" x2=\"220\" y2=\""+y+"\"":"<line x1=\"124\" y1=\""+y+"\" x2=\"228\" y2=\""+y+"\"";return l+" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\""+(r?"224,"+y+" 214,"+(y-5)+" 214,"+(y+5):"116,"+y+" 126,"+(y-5)+" 126,"+(y+5))+"\" fill=\"currentColor\"/>"+tx(170,y-6,v,12,"s");}
 return fig(box(10,10,100,38,HU[1])+tx(60,35,a,15)+box(230,10,100,38,HU[2])+tx(280,35,b,15)+ar(29,1,v1)+box(10,82,100,38,HU[2])+tx(60,107,b,15)+box(230,82,100,38,HU[1])+tx(280,107,a,15)+ar(101,0,v2),340,130,cap);}
-var THERE=fig("<rect x=\"20\" y=\"84\" width=\"130\" height=\"9\" rx=\"3\" fill=\"hsl(30 45% 45%)\"/><rect x=\"30\" y=\"93\" width=\"8\" height=\"16\" fill=\"hsl(30 45% 40%)\"/><rect x=\"132\" y=\"93\" width=\"8\" height=\"16\" fill=\"hsl(30 45% 40%)\"/><ellipse cx=\"82\" cy=\"68\" rx=\"24\" ry=\"15\" fill=\"hsl(28 80% 60%)\"/><circle cx=\"106\" cy=\"54\" r=\"12\" fill=\"hsl(28 80% 60%)\"/><polygon points=\"97,46 99,34 106,44\" fill=\"hsl(28 80% 60%)\"/><polygon points=\"108,44 114,34 116,48\" fill=\"hsl(28 80% 60%)\"/><circle cx=\"102\" cy=\"54\" r=\"1.8\" fill=\"#222\"/><circle cx=\"111\" cy=\"54\" r=\"1.8\" fill=\"#222\"/>"+tx(85,126,"There is a cat",13)+"<rect x=\"205\" y=\"78\" width=\"120\" height=\"28\" rx=\"6\" fill=\"hsl(30 45% 55% / .4)\" stroke=\"hsl(30 45% 45%)\" stroke-width=\"2\"/><circle cx=\"232\" cy=\"68\" r=\"13\" fill=\"hsl(0 70% 55%)\"/><circle cx=\"265\" cy=\"68\" r=\"13\" fill=\"hsl(0 70% 55%)\"/><circle cx=\"298\" cy=\"68\" r=\"13\" fill=\"hsl(0 70% 55%)\"/>"+tx(265,126,"There are three apples",13),340,134,"単数ならis、複数ならare（あとの名詞に合わせる）");
+var THERE=fig("<rect x=\"20\" y=\"84\" width=\"130\" height=\"9\" rx=\"3\" class=\"fx2\"/><rect x=\"30\" y=\"93\" width=\"8\" height=\"16\" class=\"fx2\"/><rect x=\"132\" y=\"93\" width=\"8\" height=\"16\" class=\"fx2\"/><ellipse cx=\"82\" cy=\"68\" rx=\"24\" ry=\"15\" class=\"fx3\"/><circle cx=\"106\" cy=\"54\" r=\"12\" class=\"fx3\"/><polygon points=\"97,46 99,34 106,44\" class=\"fx3\"/><polygon points=\"108,44 114,34 116,48\" class=\"fx3\"/><circle cx=\"102\" cy=\"54\" r=\"1.8\" fill=\"#222\"/><circle cx=\"111\" cy=\"54\" r=\"1.8\" fill=\"#222\"/>"+tx(85,126,"There is a cat",13)+"<rect x=\"205\" y=\"78\" width=\"120\" height=\"28\" rx=\"6\" class=\"fx5\"/><circle cx=\"232\" cy=\"68\" r=\"13\" class=\"fx4\"/><circle cx=\"265\" cy=\"68\" r=\"13\" class=\"fx4\"/><circle cx=\"298\" cy=\"68\" r=\"13\" class=\"fx4\"/>"+tx(265,126,"There are three apples",13),340,134,"単数ならis、複数ならare（あとの名詞に合わせる）");
 
 /* 既存単元：解説の追加 */
 var MORE={
@@ -463,6 +530,104 @@ FIG.infinitive[7]=D([["It takes","",0],["me","人",1],["ten minutes","時間",3]
 FIG.modal[5]=D([["used to + 原形","以前は〜した",0],["be used to + -ing","〜に慣れている",5]],"似ているので注意");
 FIG["prep-pron"][5]=D([["many","数えられる",0],["much","数えられない",3],["a lot of","どちらにも",5]],"肯定文では a lot of が自然");
 FIG.misc[3]=D([["Don't you like cats?","ねこが好きじゃない？",0],["Yes, I do.","好き → Yes",3],["No, I don't.","好きでない → No",5]],"日本語の「はい／いいえ」と逆になる");
+/* ===== 新2単元＋既存3単元の末尾追加 ===== */
+var X3={
+"prep-pron":{s:[P("7. 手段・道具の by / on / with ／ between と among",["<b>by + 乗り物</b>（by bus / by train）、<b>on foot</b>「徒歩で」（冠詞なし）／<b>with + 道具</b>（with a pen）","<b>between</b>（2つのあいだ）／<b>among</b>（3つ以上のなか）"],[ex("I go to school by bus.","私はバスで通学している。"),ex("I came here on foot.","私はここへ歩いて来た。"),ex("She wrote it with a pen.","彼女はペンでそれを書いた。"),ex("Sit between Ken and Mei.","ケンとメイのあいだにすわって。"),ex("He is popular among students.","彼は生徒たちのあいだで人気だ。")])],q:[C("I go to school ___ bus.","私はバスで通学している。",["by","on","with","in"],"乗り物の手段は by + 乗り物（冠詞なし）。"),C("She wrote it ___ a pen.","彼女はペンでそれを書いた。",["with","by","on","in"],"道具は with を使います。"),C("Sit ___ Ken and Mei.","ケンとメイのあいだにすわって。",["between","among","in","with"],"2つ（2人）のあいだは between です。")]},
+"comparison":{s:[P("7. the + 比較級 of the two ／ 倍数表現",["<b>the + 比較級 + of the two</b>「2つ（2人）のうち〜なほう」","<b>twice as ～ as ...</b>「…の2倍〜」／<b>three times as ～ as ...</b>「…の3倍〜」"],[ex("Ken is the taller of the two.","ケンは2人のうち背が高いほうだ。"),ex("This room is twice as large as that one.","この部屋はあの部屋の2倍の広さだ。"),ex("He has three times as many books as I do.","彼は私の3倍の本を持っている。")])],q:[C("Ken is the ___ of the two.","ケンは2人のうち背が高いほうだ。",["taller","tallest","tall","more tall"],"2つのうちなので the + 比較級。"),C("This room is twice ___ large as that one.","この部屋はあの部屋の2倍の広さだ。",["as","than","so","more"],"twice as ～ as ... で「…の2倍〜」。"),C("He has three ___ as many books as I do.","彼は私の3倍の本を持っている。",["times","time","twice","double"],"3倍は three times as ～ as ... です。")]},
+"relative":{s:[P("4. 前置詞が文末に残る形／人＋物の先行詞は that",["前置詞つきの目的格は、<b>前置詞を文末に残し</b>、関係代名詞を省略できます：the town (which) I live <b>in</b>、the boy (who) I played tennis <b>with</b>","先行詞が<b>「人＋物」「人＋動物」</b>のときは who も which も使えないので<b>that</b>を使います。"],[ex("This is the town (which) I live in.","ここが私が住んでいる町です。"),ex("He is the boy (who) I played tennis with.","彼は私といっしょにテニスをした少年です。"),ex("Look at the boy and the dog that are running there.","あそこで走っている少年と犬を見て。")])],q:[C("This is the town (which) I live ___.","ここが私の住んでいる町です。",["in","to","of","on"],"live in the town の前置詞 in が文末に残ります。"),C("He is the boy ___ I played tennis with.","彼は私といっしょにテニスをした少年です。",["who","whose","where","what"],"先行詞が人の目的格なので who（省略も可）です。"),C("Look at the boy and the dog ___ are running.","走っている少年と犬を見て。",["that","who","which","whose"],"「人＋動物」の先行詞には that を使います。")]}
+};
+["prep-pron","comparison","relative"].forEach(function(id){ addTo(id,X3[id].s,X3[id].q); });
+TOPICS.push(
+T("conversation","会話表現・決まり文句","Conversation",0,"誘い・依頼と返答、買い物・電話・道案内、相づち・気遣い",[
+P("1. 誘い・依頼と返答",["誘う：<b>Why don't we ～?</b>「〜しませんか」／<b>What about ～ing?</b>「〜はどうですか」／<b>Shall we ～?</b>／<b>Would you like to ～?</b>","受ける：<b>I'd love to.</b>「喜んで」／<b>Sure. / Sounds good.</b>","ことわる：<b>I'm afraid I can't.</b>「残念ながらできません」／<b>I'm sorry, but I have to ～.</b>"],[ex("Why don't we play tennis? — Sounds good!","テニスをしませんか。— いいですね！"),ex("What about going to the movies? — I'd love to.","映画に行くのはどう？— 喜んで。"),ex("Can you come to my party? — I'm afraid I can't.","パーティーに来られる？— 残念ながら行けません。")]),
+P("2. 買い物・電話・道案内",["買い物：<b>May I help you?</b>「いらっしゃいませ」→ <b>I'm just looking.</b>「見ているだけです」／<b>How much is it?</b>／<b>I'll take it.</b>「それをください」","電話：<b>May I speak to ～?</b> → <b>Speaking.</b>「私です」／<b>Hold on, please.</b>「少々お待ちください」／<b>Can I take a message?</b>","道案内：<b>Could you tell me the way to ～?</b>／<b>Go straight and turn left at the corner.</b>／<b>It's on your right.</b>"],[ex("May I help you? — I'm just looking.","いらっしゃいませ。— 見ているだけです。"),ex("May I speak to Ken? — Speaking.","ケンさんをお願いします。— 私です。"),ex("Go straight and turn left at the corner.","まっすぐ行って、角を左に曲がってください。")]),
+P("3. 相づち・気遣い",["<b>Sounds great!</b>「いいですね」／<b>That's too bad.</b>「それは残念です」／<b>What's wrong?</b>「どうしたの？」","<b>Take care.</b>「気をつけてね」／<b>No problem.</b>「いいですよ」／<b>You're welcome.</b>「どういたしまして」／<b>Me, too.</b>「私もです」"],[ex("I lost my wallet. — That's too bad.","財布をなくした。— それは残念だね。"),ex("Thank you for your help. — No problem.","手伝ってくれてありがとう。— どういたしまして。"),ex("What's wrong? — I have a headache.","どうしたの？— 頭が痛いんだ。")])
+],[C("A: Why don't we play tennis?　B: ___","テニスをしませんか。— いいですね。",["Sounds good.","Speaking.","I'm just looking.","Hold on."],"誘いを受けるときは Sounds good. / Sure. などです。"),C("A: Can you come to my party?　B: I'm ___ I can't.","パーティーに来られる？— 残念ながら行けません。",["afraid","sorry for","glad","happy"],"I'm afraid (that) ～ で「残念ながら〜です」。"),C("A: What about going to the movies?　B: ___","映画に行くのはどう？— 喜んで。",["I'd love to.","You're welcome.","Hold on, please.","Take care."],"誘いを喜んで受けるときは I'd love to.。"),C("A: May I help you?　B: ___, I'm just looking.","いらっしゃいませ。— いえ、見ているだけです。",["No, thank you","Speaking","You're welcome","Hold on"],"店員への返答は No, thank you. I'm just looking. など。"),C("A: May I speak to Ken?　B: ___.","ケンさんをお願いします。— 私です。",["Speaking","Sounds great","That's too bad","I'm afraid"],"電話で「私です」は Speaking.。"),C("A: May I speak to Ken?　B: ___, please. I'll get him.","少々お待ちください。彼を呼んできます。",["Hold on","Take care","Go straight","Look up"],"「少々お待ちください」は Hold on, please.。"),C("A: Could you tell me the way to the station?　B: Go ___ and turn left.","まっすぐ行って左に曲がってください。",["straight","strait","long","front"],"「まっすぐ行く」は go straight です。"),C("A: I lost my wallet.　B: That's ___.","財布をなくした。— それは残念だね。",["too bad","very good","no problem","great"],"気の毒に思うときは That's too bad.。"),C("A: Thank you for your help.　B: ___.","手伝ってくれてありがとう。— どういたしまして。",["No problem","That's too bad","I'm afraid","Hold on"],"お礼への返事は No problem. / You're welcome.。"),W("A: What's ___?　B: I have a headache.","どうしたの？— 頭が痛いんだ。",["wrong"],"「どうしたの？」は What's wrong?。")]),
+T("idiom","よく出る熟語・群動詞","Idioms & Phrasal Verbs",0,"look for / take care of、be famous for、put on / turn off、on time",[
+P("1. look と take の熟語",["<b>look for</b>さがす／<b>look after</b>世話をする／<b>look up</b>（辞書などで）調べる／<b>look at</b>見る","<b>take care of</b>〜の世話をする（＝look after）"],[ex("I'm looking for my key.","私は鍵をさがしている。"),ex("She looks after her little brother.","彼女は弟の世話をする。"),ex("Look up the word in a dictionary.","辞書でその単語を調べなさい。"),ex("Please take care of my dog.","私の犬の世話をお願いします。")]),
+P("2. be + 形容詞 + 前置詞",["<b>be famous for</b> 〜で有名／<b>be proud of</b> 〜を誇りに思う／<b>be full of</b> 〜でいっぱい／<b>be late for</b> 〜に遅れる","<b>be good at</b> 〜が得意／<b>be afraid of</b> 〜をこわがる／<b>be different from</b> 〜とちがう"],[ex("Japan is famous for its food.","日本は食べ物で有名だ。"),ex("I'm proud of my school.","私は学校を誇りに思う。"),ex("The box is full of toys.","箱はおもちゃでいっぱいだ。"),ex("He was late for school.","彼は学校に遅れた。")]),
+P("3. 動詞 + 副詞（着脱・スイッチ・乗り降り）",["<b>put on</b>着る・身につける（動作）⇔ <b>take off</b>脱ぐ。「着ている」状態は wear。","<b>turn on</b>（つける）⇔ <b>turn off</b>（消す）／<b>get on</b>（乗る）⇔ <b>get off</b>（降りる）"],[ex("Put on your coat.","コートを着なさい。"),ex("Take off your shoes.","くつを脱いでください。"),ex("Turn on the light.","電気をつけて。"),ex("Get off the bus at the next stop.","次の停留所でバスを降りてください。")]),
+P("4. 時を表す表現・each other",["<b>for the first time</b>初めて／<b>on time</b>時間どおりに／<b>in time (for ～)</b>（〜に）間に合って","<b>each other</b>お互い（代名詞。前置詞なしで使うことが多い：help each other）"],[ex("I met him for the first time.","私は彼に初めて会った。"),ex("The train arrived on time.","電車は時間どおりに着いた。"),ex("We were in time for the last train.","私たちは終電に間に合った。"),ex("They help each other.","彼らはお互いに助け合っている。")])
+],[C("I'm ___ my key.","私は鍵をさがしている。",["looking for","looking after","looking up","looking at"],"「さがす」は look for です。"),C("She ___ her little brother every day.","彼女は毎日弟の世話をする。",["looks after","looks for","looks up","looks at"],"「世話をする」は look after です。"),C("Please ___ the word in a dictionary.","辞書でその単語を調べなさい。",["look up","look for","look after","look like"],"「調べる」は look up です。"),C("Japan is famous ___ its food.","日本は食べ物で有名だ。",["for","of","at","in"],"be famous for ～ です。"),C("I'm proud ___ my school.","私は学校を誇りに思う。",["of","for","at","with"],"be proud of ～ です。"),C("The box is full ___ toys.","箱はおもちゃでいっぱいだ。",["of","with","in","by"],"be full of ～ です。"),C("He was late ___ school.","彼は学校に遅れた。",["for","to","at","of"],"be late for ～ です。"),C("It's cold. Please ___ your coat.","寒いからコートを着て。",["put on","take off","turn on","get off"],"「着る」動作は put on です。"),C("Please ___ the light. It's dark.","暗いので電気をつけて。",["turn on","turn off","take off","get on"],"「つける」は turn on です。"),W("The train arrived ___ time.","電車は時間どおりに着いた。",["on"],"on time は「時間どおりに」、in time は「間に合って」。")])
+);
+LV.conversation="a"; LV.idiom="b";
+var TI={past:"history",future:"rocket_launch",modal:"rule",there:"location_on",wh:"help",adverb:"speed",idiom:"extension","prep-pron":"alt_route",infinitive:"arrow_right_alt",gerund:"autorenew",participle:"label",comparison:"bar_chart",passive:"swap_horiz",conjunction:"link",relative:"hub",svoo:"account_tree",exclam:"priority_high",misc:"chat_bubble","present-perfect":"update","perf-prog":"timelapse",subjunctive:"lightbulb",conversation:"forum"};
+ORDER=["past","future","modal","there","wh","adverb","idiom","prep-pron","infinitive","gerund","participle","comparison","passive","conjunction","relative","svoo","exclam","misc","present-perfect","perf-prog","subjunctive","conversation"];
+TOPICS.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
+FIG["prep-pron"][6]=D([["between","2つのあいだ",0],["among","3つ以上のなか",2]],"数で使い分ける");
+FIG.comparison[6]=BAR([["A",34,"1"],["B",68,"2倍"]],"twice as ～ as ... ＝ 2倍");
+FIG.relative[3]=D([["the town","先行詞",0],["(which)","省略OK",5],["I live","S V",2],["in","前置詞は残る",1]],"前置詞は文の最後に残る");
+FIG.conversation=[D([["Why don't we ～?","誘う",0],["I'd love to.","喜んで",3],["I'm afraid I can't.","ことわる",5]],"誘い → 受ける ／ ことわる"),D([["May I help you?","店員",1],["I'm just looking.","見ているだけ",2]],"買い物の決まり文句"),D([["That's too bad.","残念だね",4],["No problem.","いいですよ",0]],"相づち・気遣い")];
+FIG.idiom=[D([["look for","さがす",0],["look after","世話をする",1],["look up","調べる",2]],"look + 前置詞・副詞で意味が変わる"),null,D([["put on","着る",0],["take off","脱ぐ",4],["turn on","つける",2],["turn off","消す",1]],"反対の意味どうしで覚える"),D([["on time","時間どおり",0],["in time","間に合って",2]],"on time と in time の違い")];
+/* ===== 要点・よくあるミス・覚え方・例文ハイライト・追加図解 ===== */
+var CORE={
+past:"一般動詞は -ed か不規則変化。疑問・否定は did + 原形。be動詞は was / were。",
+future:"will + 原形（その場の意志・予想）／ be going to + 原形（前からの予定・兆候）。if / when の中は現在形。",
+modal:"助動詞のあとは原形。must not は禁止、don't have to は不必要。will can ではなく will be able to。",
+there:"There is + 単数／There are + 複数。be動詞はあとの名詞に合わせる。the / my がつくものには使わない。",
+wh:"疑問詞 + 疑問文の語順。疑問詞が主語なら do / does は不要。数は How many、量・値段は How much。",
+adverb:"頻度の副詞は be動詞・助動詞のあと、一般動詞のまえ。「〜も」は肯定文が too、否定文が either。",
+idiom:"動詞 + 前置詞・副詞はセットで覚える。on time は時間どおり、in time は間に合って。",
+"prep-pron":"in（広い）→ on（接する・日）→ at（一点）。by は期限、until は継続。a few / a little は「少しある」、a なしは「ほとんどない」。",
+infinitive:"to + 原形は「これから向かう矢印」。名詞的（〜すること）・形容詞的（〜するための）・副詞的（〜するために）の3用法。",
+gerund:"-ing は「すでにやっていること」。enjoy / finish / stop のあとと、前置詞のあとは -ing。",
+participle:"-ing は「〜している」、過去分詞は「〜された」。2語以上のまとまりは名詞のうしろから修飾する。",
+comparison:"比較級 + than、the + 最上級 + in / of。つづり変化（big → bigger）に注意。as ～ as は原級。",
+passive:"be動詞 + 過去分詞（+ by 〜）。助動詞つきは will be + 過去分詞。受け身 + 前置詞はセットで暗記。",
+conjunction:"when / if の中は未来でも現在形。「〜かどうか」は if / whether。so ～ that … ＝ too ～ to …。",
+relative:"先行詞が人なら who、物なら which、どちらにも that。目的格は省略できるが、主格は省略できない。",
+svoo:"SVOO は give + 人 + 物（to / for で書きかえ）。SVOC は O = C の関係（call / make / keep）。",
+exclam:"名詞があれば What (a) 形容詞 名詞、なければ How 形容詞 / 副詞。",
+misc:"命令文は原形（禁止は Don't）。付加疑問は肯定 ⇔ 否定。間接疑問は 疑問詞 + 主語 + 動詞。",
+"present-perfect":"have / has + 過去分詞で「今とのつながり」（経験・継続・完了・結果）。過去を表す語とは使わない。",
+"perf-prog":"have / has been + -ing で「ずっと〜し続けている」。状態動詞は進行形にしない。",
+subjunctive:"If + 過去形, would + 原形は今の事実と反対。I wish + 過去形 / could。be動詞は were。",
+conversation:"誘いは I'd love to.（受ける）／I'm afraid I can't.（ことわる）。電話は Speaking. / Hold on, please."
+};
+var MISS={
+past:[["I didn't went there.","I didn't go there.","did / didn't のあとは原形"],["Did he studied?","Did he study?","疑問文も原形"]],
+future:[["If it will rain tomorrow, ...","If it rains tomorrow, ...","時・条件の節は未来でも現在形"],["I'm going to visiting Kyoto.","I'm going to visit Kyoto.","be going to のあとは原形"]],
+modal:[["I will can swim.","I will be able to swim.","助動詞は2つ重ねない"],["He cans swim.","He can swim.","三単現の s はつけない"],["You must to go.","You must go.","助動詞のあとは to なしの原形"]],
+there:[["There is two books.","There are two books.","複数名詞には are"],["There is my bag on the desk.","My bag is on the desk.","特定のものには There is を使わない"]],
+wh:[["Where does he lives?","Where does he live?","does のあとは原形"],["Who does live here?","Who lives here?","主語になる疑問詞は do / does 不要"]],
+adverb:[["I get usually up at six.","I usually get up at six.","一般動詞のまえに置く"],["I don't like it too.","I don't like it either.","否定文の「〜も」は either"]],
+idiom:[["He was late to school.","He was late for school.","be late for"],["Look the word up in...(調べる＝look at)","look up the word","「調べる」は look up"]],
+"prep-pron":[["I go to school by foot.","I go to school on foot.","徒歩は on foot"],["I have a few water.","I have a little water.","数えられない名詞には a little"]],
+infinitive:[["I want play soccer.","I want to play soccer.","want のあとは to + 原形"],["It is kind for you to help me.","It is kind of you to help me.","人の性格を表す形容詞は of"]],
+gerund:[["I enjoy to play tennis.","I enjoy playing tennis.","enjoy は -ing だけをとる"],["I look forward to see you.","I look forward to seeing you.","この to は前置詞なので -ing"]],
+participle:[["The boy play soccer is Ken.","The boy playing soccer is Ken.","動詞をそのまま並べない"],["a breaking window","a broken window","「割られた」は過去分詞"]],
+comparison:[["more taller","taller","-er と more を重ねない"],["the most biggest","the biggest","最上級も重ねない"]],
+passive:[["I am interesting in music.","I am interested in music.","be interested in"],["English speaks in Canada.","English is spoken in Canada.","受け身は be + 過去分詞"]],
+conjunction:[["If it will rain tomorrow, ...","If it rains tomorrow, ...","条件の if の中は現在形"],["Neither he nor she know it.","Neither he nor she knows it.","動詞は近いほう（B）に合わせる"]],
+relative:[["the girl who she lives next door","the girl who lives next door","who が she の代わりをする"],["the book which I read it","the book which I read","目的語を重ねない"]],
+svoo:[["give a book me","give me a book","to / for なしなら 人 → 物"],["The news made me to happy.","The news made me happy.","SVOC に to はいらない"]],
+exclam:[["What beautiful flower!","What a beautiful flower!","単数の名詞には a / an"],["How a beautiful flower!","What a beautiful flower!","名詞があれば What"]],
+misc:[["I know where does he live.","I know where he lives.","間接疑問は肯定文の語順"],["Don't you like cats? — Yes, I don't.","Don't you like cats? — Yes, I do.","事実が肯定なら Yes"]],
+"present-perfect":[["I have visited Kyoto last year.","I visited Kyoto last year.","過去を表す語とは使わない"],["He has gone to Kyoto twice.","He has been to Kyoto twice.","経験は have been to"]],
+"perf-prog":[["I have been knowing him.","I have known him.","状態動詞は進行形にしない"],["I am studying for two hours.","I have been studying for two hours.","継続は完了進行形"]],
+subjunctive:[["If I am a bird, ...","If I were a bird, ...","仮定法の be動詞は were"],["I wish I can fly.","I wish I could fly.","I wish のあとは過去形・could"]],
+conversation:[["May I speak to Ken? — I'm Ken.","May I speak to Ken? — Speaking.","電話で「私です」は Speaking."]]
+};
+var WHY={
+future:"<b>will は「その場の気持ち・予想」、be going to は「前から決めた予定・目の前の兆候」。</b>「雲を見て雨が降りそう」は兆候があるので be going to、「手伝うよ」と今決めたなら will、と使い分けます。",
+modal:"<b>助動詞は「話し手の気持ち」を足す部品。</b>気持ちは1つだけ足すので助動詞は1語。足りない分は be able to / have to で言いかえます。",
+infinitive:"<b>to ＝ 向かう先（→）。</b>to 不定詞は「これから・まだ起きていない」ことを表します。want / hope / decide が to ～ をとるのは、どれも未来に向かう気持ちだからです。",
+gerund:"<b>-ing ＝ すでにやっていること（反復・現実）。</b>enjoy / finish / stop / mind は「やっていること」が対象なので -ing。「to ＝未来の矢印、-ing ＝過去・現実」と対比して覚えます。",
+participle:"<b>受け身と分詞はつながっています。</b>a letter (which was) written by Ken から「which was」を省くと、名詞を後ろから説明する過去分詞になります。",
+comparison:"<b>短い語は音で、長い語は more / most で比べる。</b>-er / -est は短い語、beautiful など長い語は more beautiful。重ねて more taller にはしません。",
+passive:"<b>受け身の be + 過去分詞から be を取ると、分詞の後置修飾になります。</b>the window (which was) broken by Tom。つながりで理解すると丸暗記が減ります。",
+conjunction:"<b>if / when の中が現在形なのは、「そうなったとき」を前提にした話だから。</b>結果のほう（主節）に will を置きます。",
+relative:"<b>関係代名詞は「2文をつなぐ接着剤 + 代名詞」。</b>the girl + She lives next door → the girl who lives next door。who が She の代わりをするので、she は書きません。",
+"present-perfect":"<b>過去形は「過去の一点」、現在完了は「今とのつながり」。</b>yesterday / last year / ago は過去の一点を指すので、つながりが切れてしまい現在完了とは使えません。",
+subjunctive:"<b>過去形は「今から距離がある」形。</b>時間の距離だけでなく「現実との距離」も表せるので、事実と反対の仮定にも過去形（were）を使います。"
+};
+TOPICS.forEach(function(t){ t.core=CORE[t.id]; t.miss=MISS[t.id]; t.why=WHY[t.id]; });
+var HLP=[["I want something cold to drink.","something cold to drink"],["I need a chair to sit on.","to sit on"],["It is kind of you to help me.","kind of you to help"],["He is too tired to walk.","too tired to walk"],["She is old enough to drive.","old enough to drive"],["My mother made me clean my room.","made me clean"],["It takes me ten minutes to walk to school.","takes me ten minutes to walk"],["I'm looking forward to seeing you.","looking forward to seeing"],["She is used to getting up early.","used to getting"],["Thank you for helping me.","for helping"],["She is good at singing.","good at singing"],["This room is larger than that one.","larger than"],["It is the hottest day of the year.","the hottest"],["Ken is the taller of the two.","the taller of the two"],["This room is twice as large as that one.","twice as large as"],["It is getting warmer and warmer.","warmer and warmer"],["This room was cleaned by Ken.","was cleaned by"],["English is spoken in many countries.","is spoken"],["The game will be held tomorrow.","will be held"],["I am interested in music.","am interested in"],["The box is filled with toys.","is filled with"],["I have been to Kyoto twice.","have been to"],["He has gone to Kyoto.","has gone to"],["She has been in Kyoto for a week.","has been in"],["I know the girl who lives next door.","who lives"],["This is a book which is popular in Japan.","which is"],["This is the town (which) I live in.","(which) I live in"],["Everything that he said was true.","that"],["The boy playing soccer is my brother.","playing soccer"],["This is a letter written by Ken.","written by Ken"],["the baby sleeping in the bed","sleeping in the bed"],["I have been studying English for two hours.","have been studying"],["It has been raining since this morning.","has been raining"],["I stayed home because I was sick.","because"],["If it rains tomorrow, we won't play tennis.","If it rains"],["I will call you when I get home.","when I get"],["He was so tired that he couldn't walk.","so tired that"],["I don't know if he will come.","if he will come"],["It will rain tomorrow.","will rain"],["I'm going to visit Kyoto next week.","going to visit"],["If it rains tomorrow, I will stay home.","If it rains"],["You must not run here.","must not"],["You don't have to come.","don't have to"],["I will be able to swim next year.","will be able to"],["I used to play soccer.","used to play"],["You had better go to bed early.","had better go"],["I gave Mari a book.","gave Mari a book"],["My father cooked dinner for us.","for us"],["She showed her ticket to the guard.","to the guard"],["We call the dog Pochi.","call the dog Pochi"],["There is a cat on the table.","There is"],["There are three apples in the box.","There are"],["If I were a bird, I would fly to you.","If I were"],["I wish I could fly.","I wish I could"],["What a beautiful flower this is!","What a beautiful flower"],["How fast he runs!","How fast"],["I don't know where he lives.","where he lives"],["You are a student, aren't you?","aren't you"],["I usually get up at six.","usually"],["I don't like tennis, either.","either"],["I like tennis, too.","too"],["I have already eaten lunch.","already"],["I'm looking for my key.","looking for"],["He was late for school.","late for"],["Put on your coat.","Put on"]];
+var HLM={}; HLP.forEach(function(p){ HLM[p[0]]=p[1]; });
+TOPICS.forEach(function(t){ t.explain.forEach(function(s){ (s.ex||[]).forEach(function(e){ var p=HLM[e.en]; if(p&&e.en.indexOf(p)>=0) e.en=e.en.replace(p,"[["+p+"]]"); }); }); });
+FIG.future[1]=D([["will","その場の決意・予想",0],["be going to","前からの予定・兆候",2]],"will と be going to の使い分け");
+FIG["present-perfect"][5]=TL([{a:.15,b:.15,t:"visited",h:0}],"過去形：その時点だけの話")+TL([{a:.15,b:.6,t:"ずっとここにいる",h:1}],"現在完了：今とつながっている");
+FIG.infinitive[5]=D([["too ～ to …","〜すぎて…できない",5],["～ enough to …","…できるほど〜",0]],"too は否定的、enough は肯定的");
 TOPICS.forEach(function(t){ (FIG[t.id]||[]).forEach(function(f,i){ if(f&&t.explain[i]) t.explain[i].svg=f; }); });
 
 /* ===== 保存 ===== */
@@ -480,10 +645,8 @@ var app=document.getElementById("app");
 function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-function clear(){ app.innerHTML=""; try{ window.scrollTo(0,0); }catch(e){} }
-// 左上の「もどる」：アプリの中（埋め込み）なら、ツール一覧へ戻るように親の画面へ伝える。単独で開いたときは、前の画面へ戻る
-function leaveDrill(){ if(window.parent!==window){ try{ window.parent.postMessage({kosa:"eng-back"}, location.origin); }catch(e){} } else { history.back(); } }
-if(window.parent!==window) document.documentElement.classList.add("embed");
+var kb=null;
+function clear(){ if(spy){ spy.disconnect(); spy=null; } kb=null; var f0=document.querySelector(".fab"); if(f0&&f0.parentNode) f0.parentNode.removeChild(f0); app.innerHTML=""; app.classList.remove("in"); void app.offsetWidth; app.classList.add("in"); try{ window.scrollTo(0,0); }catch(e){} }
 function topicBy(id){ for(var i=0;i<TOPICS.length;i++) if(TOPICS[i].id===id) return TOPICS[i]; return null; }
 function I(n){ return "<span class=\"ms\">"+n+"</span>"; }
 function norm(s){ return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?。]/g,"").replace(/\s+/g," ").trim(); }
@@ -491,25 +654,184 @@ function qOf(k){ var p=k.split(":"), t=topicBy(p[0]); return (t&&t.questions[+p[
 function allKeys(t){ return t.questions.map(function(_,i){return t.id+":"+i;}); }
 function qText(q){ return q.t==="o"?q.jp:q.q; }
 function endMark(q){ if(q.e!=null) return q.e; return /^(what|who|whom|whose|which|when|where|why|how|is|are|am|was|were|do|does|did|can|could|will|would|shall|should|may|might|must|have|has|had)$/i.test(q.a.split(" ")[0])?"?":"."; }
-function sentence(q){ var s; if(q.t==="o") return q.a+endMark(q); if(!/_{3}/.test(q.q)) return ""; s=q.q.replace(/_{3,}/,q.t==="c"?q.ch[q.a]:q.a[0]).replace(/[（(][^）)]*[\u3000-\u9fff][^）)]*[）)]/g,"").replace(/\s*\([^)]*\)/g,"").replace(/[—–]/g,". ").replace(/\u3000/g," ").replace(/\s+/g," ").trim(); return /[\u3000-\u9fff]/.test(s)?"":s; }
+function sentence(q){ var s; if(q.dlg) return dlgText(q.dlg,q.ch[q.a]); if(q.t==="o") return q.a+endMark(q); if(!/_{3}/.test(q.q)) return ""; s=q.q.replace(/_{3,}/,q.t==="c"?q.ch[q.a]:q.a[0]).replace(/[（(][^）)]*[\u3000-\u9fff][^）)]*[）)]/g,"").replace(/\s*\([^)]*\)/g,"").replace(/[—–]/g,". ").replace(/\u3000/g," ").replace(/\s+/g," ").trim(); return /[\u3000-\u9fff]/.test(s)?"":s; }
 function ansOf(q){ return q.t==="c"?q.ch[q.a]:(q.t==="w"?q.a[0]:q.a+endMark(q)); }
-function speak(t){ try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang="en-US"; u.rate=.9; speechSynthesis.speak(u); }catch(e){} }
+function speak(t){ try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang="en-US"; u.rate=prefs.rate||.9; speechSynthesis.speak(u); }catch(e){} }
 
+var curTab=null;
+function setNav(tab){ curTab=tab; app.classList.toggle("wide",tab==="home"); }
 function bar(label,fn){
   var h=el("header","appbar");
   if(fn){ var b=el("button","ib",I("arrow_back")); b.setAttribute("data-act","back"); b.setAttribute("aria-label","もどる"); b.onclick=fn; h.appendChild(b); }
   h.appendChild(el("div","ttl",label));
-  var th=el("button","ib"); th.setAttribute("aria-label","テーマ切り替え");
-  function ic(){ th.innerHTML=I(theme==="dark"?"dark_mode":(theme==="light"?"light_mode":"brightness_auto")); } ic();
-  th.onclick=function(){ theme=theme==="auto"?"light":(theme==="light"?"dark":"auto"); sv(TK,{m:theme}); applyTheme(); ic(); };
-  h.appendChild(th); return h;
+  var act=el("div","acts"), nw=wrong.filter(qOf).length;
+  var rb=el("button","ab"+(curTab==="review"?" on":""),I("replay")+"<span class=\"al\">復習</span>"+(nw?"<span class=\"bdg\">"+nw+"</span>":""));
+  rb.setAttribute("data-act","review"); rb.setAttribute("aria-label","復習"+(nw?"（"+nw+"問）":"")); rb.onclick=function(){ showReview(); };
+  var sb=el("button","ab"+(curTab==="stats"?" on":""),I("bar_chart")+"<span class=\"al\">成績</span>"); sb.setAttribute("data-act","stats"); sb.setAttribute("aria-label","成績"); sb.onclick=function(){ showStats(); };
+  var pb=el("button","ab ico",I("palette")); pb.setAttribute("aria-label","表示・カラー設定"); pb.onclick=showSettings;
+  act.appendChild(rb); act.appendChild(sb); act.appendChild(pb); h.appendChild(act); return h;
 }
-var nav=el("nav","nav");
-[["home",I("home"),"ホーム",function(){showList();}],["review",I("replay"),"復習",function(){showReview();}],["stats",I("bar_chart"),"成績",function(){showStats();}]].forEach(function(n){
-  var b=el("button",null,"<span class=\"ind\">"+n[1]+"</span>"+n[2]); b.setAttribute("data-tab",n[0]); b.onclick=n[3]; nav.appendChild(b);
-});
-document.body.appendChild(nav);
-function setNav(tab){ nav.style.display=tab?"flex":"none"; [].forEach.call(nav.children,function(b){ b.classList.toggle("on",b.getAttribute("data-tab")===tab); }); }
+
+/* ===== 学習ログ・設定（カラーテーマ／読み上げ速度） ===== */
+var PK="kosa-grammar-prefs-v1", LK="kosa-grammar-log-v1", prefs=ld(PK,{}), lg=ld(LK,{});
+var PALS=[["terracotta","テラコッタ"],["sage","セージ"],["ocean","オーシャン"],["iris","アイリス"],["berry","ベリー"],["slate","スレート"]];
+var PP={sage:[100,140,95,35,1],ocean:[205,205,215,170,1],iris:[255,255,270,320,1],berry:[335,335,345,20,1],slate:[215,215,225,200,.4]};
+if(!PP[prefs.pal]&&prefs.pal!=="terracotta") prefs.pal="terracotta"; if(prefs.rate!==.65) prefs.rate=.9;
+function palCss(id,v){ var hs=v[0],hp=v[1],hq=v[2],ht=v[3],k=v[4];
+  function h(a,s,l){ return "hsl("+a+" "+Math.round(s*k)+"% "+l+"%)"; }
+  var L="--bg:"+h(hs,70,97)+";--scl:"+h(hs,55,94.5)+";--sc:"+h(hs,40,92)+";--sch:"+h(hs,32,89.5)+";--scx:"+h(hs,28,87)+";--text:"+h(hs,25,9)+";--sub:"+h(hs,14,28)+";--outline:"+h(hs,8,47)+";--line:"+h(hs,20,80)+";--primary:"+h(hp,62,33)+";--on-primary:#fff;--pc:"+h(hp,90,88)+";--on-pc:"+h(hp,80,10)+";--secondary:"+h(hq,25,38)+";--sec-c:"+h(hq,40,90)+";--on-sec-c:"+h(hq,40,12)+";--tertiary:"+h(ht,38,33)+";--tc:"+h(ht,50,86)+";--on-tc:"+h(ht,60,10);
+  var D2="--bg:"+h(hs,28,7)+";--scl:"+h(hs,22,10)+";--sc:"+h(hs,20,13)+";--sch:"+h(hs,18,17)+";--scx:"+h(hs,16,21)+";--text:"+h(hs,20,90)+";--sub:"+h(hs,14,78)+";--outline:"+h(hs,8,58)+";--line:"+h(hs,12,28)+";--primary:"+h(hp,95,72)+";--on-primary:"+h(hp,90,14)+";--pc:"+h(hp,70,22)+";--on-pc:"+h(hp,90,90)+";--secondary:"+h(hq,40,78)+";--sec-c:"+h(hq,22,25)+";--on-sec-c:"+h(hq,40,90)+";--tertiary:"+h(ht,38,70)+";--tc:"+h(ht,35,22)+";--on-tc:"+h(ht,50,88);
+  var s=":root[data-pal=\""+id+"\"]";
+  return s+"{"+L+"}"+s+"[data-theme=\"dark\"]{"+D2+"}@media (prefers-color-scheme:dark){"+s+":not([data-theme=\"light\"]){"+D2+"}}";
+}
+var palStyle=null;
+function applyPal(){ var r=document.documentElement;
+  if(!palStyle){ palStyle=document.createElement("style"); var css=""; for(var k in PP) css+=palCss(k,PP[k]); palStyle.textContent=css; document.head.appendChild(palStyle); }
+  if(prefs.pal==="terracotta") r.removeAttribute("data-pal"); else r.setAttribute("data-pal",prefs.pal); }
+function swc(id){ if(id==="terracotta") return ["#8a4f00","#55642a"]; var v=PP[id]; return ["hsl("+v[1]+" "+Math.round(62*v[4])+"% 33%)","hsl("+v[3]+" "+Math.round(38*v[4])+"% 33%)"]; }
+function showSettings(){
+  var m=el("div","modal"), sh=el("div","sheet"), hd=el("div","mh","<div class=\"mt\">カラーと表示の設定</div>");
+  var cl=el("button","ib",I("close")); cl.setAttribute("aria-label","とじる"); hd.appendChild(cl);
+  function onKey(e){ if(e.key==="Escape") close(); }
+  function close(){ document.removeEventListener("keydown",onKey); m.classList.add("out"); setTimeout(function(){ if(m.parentNode) m.parentNode.removeChild(m); },180); }
+  cl.onclick=close; m.onclick=function(e){ if(e.target===m) close(); }; document.addEventListener("keydown",onKey);
+  var pr=el("div","pals"), pb=[];
+  PALS.forEach(function(p){ var c=swc(p[0]), b=el("button","pal"); b.style.setProperty("--p",c[0]); b.style.setProperty("--t",c[1]); b.setAttribute("data-pal",p[0]); b.setAttribute("aria-label",p[1]);
+    b.onclick=function(){ prefs.pal=p[0]; sv(PK,prefs); applyPal(); pd(); }; pb.push([b,p]); pr.appendChild(b); });
+  var md=el("div","seg"), mb=[]; [["auto","自動"],["light","ライト"],["dark","ダーク"]].forEach(function(r){ var b=el("button","sgb",r[1]); b.onclick=function(){ theme=r[0]; sv(TK,{m:theme}); applyTheme(); pd(); }; mb.push([b,r]); md.appendChild(b); });
+  var rt=el("div","seg"), rb=[];
+  [[.9,"ふつう（0.9x）"],[.65,"ゆっくり（0.65x）"]].forEach(function(r){ var b=el("button","sgb",r[1]); b.onclick=function(){ prefs.rate=r[0]; sv(PK,prefs); pd(); speak("Nice to meet you."); }; rb.push([b,r]); rt.appendChild(b); });
+  function pd(){ pb.forEach(function(x){ var on=prefs.pal===x[1][0]; x[0].className="pal"+(on?" on":""); x[0].innerHTML="<span class=\"sw\">"+(on?I("check"):"")+"</span><small>"+x[1][1]+"</small>"; });
+    mb.forEach(function(x){ var on=theme===x[1][0]; x[0].className="sgb"+(on?" on":""); x[0].innerHTML=(on?I("check"):"")+x[1][1]; });
+    rb.forEach(function(x){ var on=prefs.rate===x[1][0]; x[0].className="sgb"+(on?" on":""); x[0].innerHTML=(on?I("check"):"")+x[1][1]; }); }
+  sh.appendChild(hd); sh.appendChild(el("div","sh","外観モード")); sh.appendChild(md); sh.appendChild(el("div","sh","カラーテーマ")); sh.appendChild(pr); sh.appendChild(el("div","sh","音声読み上げの速さ")); sh.appendChild(rt);
+  m.appendChild(sh); document.body.appendChild(m); pd();
+}
+function ydate(off){ var d=new Date(); d.setDate(d.getDate()+off); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+function logAns(){ var t=ydate(0); if(lg.d!==t){ lg.d=t; lg.n=0; } lg.n=(lg.n||0)+1; if(lg.last!==t){ lg.streak=(lg.last===ydate(-1))?(lg.streak||0)+1:1; lg.last=t; } sv(LK,lg); }
+function logHtml(){ var t=ydate(0), n=lg.d===t?(lg.n||0):0, st=(lg.last===t||lg.last===ydate(-1))?(lg.streak||0):0;
+  return "<div class=\"logr\"><span>"+I("edit_note")+"今日 "+n+" 問</span><span>"+I("local_fire_department")+"連続 "+st+" 日</span></div>"; }
+function hintOf(t){ var c=t.core||""; var i=c.indexOf("。"); return i>0?c.slice(0,i+1):c; }
+function hl(s){ return esc(s).replace(/\[\[(.+?)\]\]/g,"<mark>$1</mark>"); }
+
+/* ===== 機能追加：誤答分析・用語検索・おすすめ・英検形式・目次連動 ===== */
+var MK="kosa-grammar-miss-v1", mstat=ld(MK,{}), spy=null, searchQ="";
+var CAT={past:"時制",future:"時制","present-perfect":"時制","perf-prog":"時制",subjunctive:"時制",modal:"助動詞",infinitive:"不定詞・動名詞",gerund:"不定詞・動名詞",participle:"関係詞・分詞",relative:"関係詞・分詞",comparison:"比較",passive:"受動態",idiom:"前置詞・熟語","prep-pron":"前置詞・熟語",there:"語順・文型",svoo:"語順・文型",exclam:"語順・文型",adverb:"語順・文型",wh:"疑問文",misc:"疑問文",conjunction:"接続詞",conversation:"読解・会話",reading:"読解・会話",dialog:"読解・会話"};
+var CATS=["時制","助動詞","不定詞・動名詞","関係詞・分詞","比較","受動態","前置詞・熟語","語順・文型","疑問文","接続詞","読解・会話","その他"];
+var CI={"時制":"history","助動詞":"rule","不定詞・動名詞":"arrow_right_alt","関係詞・分詞":"hub","比較":"bar_chart","受動態":"swap_horiz","前置詞・熟語":"alt_route","語順・文型":"account_tree","疑問文":"help","接続詞":"link","読解・会話":"forum","その他":"category"};
+function catOf(tid){ return CAT[tid]||"その他"; }
+function recMiss(key,ok){ var q=qOf(key); if(!q) return; var c=catOf(q.t.id); var s=mstat[c]||(mstat[c]={a:0,m:0}); s.a++; if(!ok) s.m++; sv(MK,mstat); }
+function plain(x){ return String(x).replace(/<[^>]+>/g,"").replace(/\[\[|\]\]/g,""); }
+function dlgText(lines,fill){ return lines.map(function(l){ return l[1].replace(/_{3,}/,fill); }).join(" "); }
+function ctxBox(q){
+  var b=el("div","ctx");
+  if(q.p){ b.innerHTML="<div class=\"ctl\">"+I("article")+"本文</div><p class=\"ptxt\">"+esc(q.p)+"</p>"; var sp=el("button","btn sec spb",I("volume_up")+"本文を聞く"); sp.onclick=function(){ speak(q.p); }; b.appendChild(sp); }
+  else { q.dlg.forEach(function(l){ b.appendChild(el("div","bub "+(l[0]==="A"?"a":"b"),"<span class=\"who\">"+esc(l[0])+"</span><span class=\"say\">"+esc(l[1]).replace(/___/g,"<span class=\"blank\">？？？</span>")+"</span>")); }); }
+  return b;
+}
+var ALIAS=[["受身","passive"],["受動態","passive"],["関係代名詞","relative"],["関係詞","relative"],["仮定","subjunctive"],["仮定法","subjunctive"],["未来","future"],["助動詞","modal"],["不定詞","infinitive"],["動名詞","gerund"],["分詞","participle"],["群動詞","idiom"],["熟語","idiom"],["前置詞","prep-pron"],["比較","comparison"],["最上級","comparison"],["疑問詞","wh"],["付加疑問","misc"],["間接疑問","misc"],["命令文","misc"],["感嘆","exclam"],["接続詞","conjunction"],["過去形","past"],["現在完了","present-perfect"],["進行形","perf-prog"],["文型","svoo"],["会話","conversation"],["長文","reading"],["読解","reading"],["空所","dialog"]];
+var SIDX=null;
+function sindex(){
+  if(SIDX) return SIDX; SIDX=[];
+  TOPICS.forEach(function(t){
+    SIDX.push({tid:t.id,sec:null,head:t.title,sub:t.en+"・"+t.desc,text:plain([t.title,t.en,t.desc,t.core||""].join(" "))});
+    t.explain.forEach(function(s,i){ SIDX.push({tid:t.id,sec:i,head:plain(s.h),sub:t.title,text:plain([s.h].concat(s.items,(s.ex||[]).map(function(e){ return e.en+" "+e.jp; })).join(" "))}); });
+  });
+  return SIDX;
+}
+function searchRun(q){
+  var toks=q.toLowerCase().split(/\s+/).filter(Boolean), out=[], seen={};
+  if(!toks.length) return out;
+  ALIAS.forEach(function(a){
+    var hit=toks.some(function(tk){ return a[0].indexOf(tk)>=0||tk.indexOf(a[0])>=0; });
+    var t=hit&&topicBy(a[1]);
+    if(t&&!seen[t.id+":"]){ seen[t.id+":"]=1; out.push({tid:t.id,sec:null,head:t.title,sub:"関連する単元",text:"",tag:"関連"}); }
+  });
+  sindex().forEach(function(e){
+    var tx=(e.head+" "+e.text).toLowerCase();
+    if(toks.every(function(tk){ return tx.indexOf(tk)>=0; })){ var k=e.tid+":"+(e.sec==null?"":e.sec); if(!seen[k]){ seen[k]=1; out.push(e); } }
+  });
+  return out.slice(0,40);
+}
+function snipOf(e,toks){
+  var tx=e.text||""; if(!tx) return e.sub||"";
+  var low=tx.toLowerCase(), idx=-1;
+  toks.forEach(function(tk){ if(idx<0){ var p=low.indexOf(tk); if(p>=0) idx=p; } });
+  if(idx<0) return tx.slice(0,60);
+  var st=Math.max(0,idx-30);
+  return (st>0?"…":"")+tx.slice(st,idx+60)+"…";
+}
+function hiQ(s,toks){
+  var out=esc(s);
+  toks.forEach(function(tk){ if(!tk) return; var re=new RegExp(tk.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"); out=out.replace(re,function(m){ return "<mark>"+m+"</mark>"; }); });
+  return out;
+}
+function renderSearch(box,q){
+  var qq=q.trim(), toks=qq.toLowerCase().split(/\s+/).filter(Boolean), res=searchRun(qq);
+  box.appendChild(el("div","sh","「"+esc(qq)+"」の検索結果："+res.length+"件"));
+  if(!res.length){ box.appendChild(el("div","card","<div class=\"msg\">見つかりませんでした。別の言葉で試してみてください。</div>")); return; }
+  var g=el("div","glist");
+  res.forEach(function(e){
+    var t=topicBy(e.tid), b=el("button","gi");
+    var cap=e.sec==null?(e.tag||"単元"):t.title;
+    var sub=e.sec==null?esc(e.sub):hiQ(snipOf(e,toks),toks);
+    b.innerHTML="<span class=\"ic "+(LV[e.tid]==="a"?"lva":"lvb")+"\">"+I(e.sec==null?(TI[e.tid]||"menu_book"):"segment")+"</span><span class=\"gt\"><small>"+esc(cap)+"</small><b>"+hiQ(e.head,toks)+"</b><small>"+sub+"</small></span>";
+    b.onclick=function(){ showTopic(e.tid,e.sec); };
+    g.appendChild(b);
+  });
+  box.appendChild(g);
+}
+function pickRec(){
+  var pool=TOPICS.filter(function(t){ return filt==="all"||LV[t.id]===filt; }); if(!pool.length) pool=TOPICS;
+  var rows=pool.map(function(t,i){ var n=t.questions.length, c=Math.min(best(t.id),n); return {t:t,n:n,c:c,w:wrong.filter(function(k){ return k.split(":")[0]===t.id; }).length,r:c/n,i:i}; });
+  rows.sort(function(a,b){ var fa=a.c>=a.n?1:0, fb=b.c>=b.n?1:0; if(fa!==fb) return fa-fb; if(a.r!==b.r) return a.r-b.r; if(a.w!==b.w) return b.w-a.w; return a.i-b.i; });
+  var top=rows[0]; if(!top) return null;
+  top.why=top.c>=top.n?"この範囲はすべて満点です。ミックステストで仕上げましょう。":(top.w>0?"まちがえた問題が"+top.w+"問あります。":(top.c===0?"まだ練習していない単元です。":"ベストは "+top.c+" / "+top.n+" です。"));
+  return top;
+}
+/* 英検形式：長文読解・会話文 */
+var RPA="Yuki went to the library on Saturday. She wanted to borrow a book about Japanese history. However, the library was closed for repairs, so she went to a bookstore instead. She bought a book about castles.";
+var RPB="Tom has a part-time job at a café near his school. He works on Wednesdays and Saturdays. Last week, he had a math test on Wednesday, so he asked his manager to change his shift. The manager agreed, and Tom worked on Friday instead.";
+var RPC="Ken found an old camera in his grandfather's room. It was broken, but his grandfather said it still had many good memories. Ken decided to repair it. After two weeks, the camera worked again, and Ken took pictures of his family at the park.";
+function RP(p,q,jp,ch,why){ var x=C(q,jp,ch,why); x.p=p; return x; }
+function DL(lines,ch,why){ var x=C("Choose the best response for the blank.","空所に入る最も適切な応答を選びなさい。",ch,why); x.dlg=lines; return x; }
+var RD=T("reading","長文読解（英検形式）","Reading",0,"短い英文を読み、設問に答える",[
+  P("1. 設問を先に読む",["設問（Why / What / When など）を先に読むと、本文のどこを探すかが決まります。","本文の答えは<b>言いかえ</b>で書かれていることが多いので、単語が一致しなくても慌てないこと。"],[ex("Why did she go to the bookstore?","なぜ彼女は本屋へ行きましたか。"),ex("The library was closed, so she went to a bookstore.","図書館が閉まっていたので、彼女は本屋へ行った。")]),
+  P("2. 言いかえに注意する",["本文の <b>was closed</b> が、選択肢では <b>could not be used</b> のように言いかえられることがある。","<b>only</b>・<b>always</b>・<b>not ～ any</b> などを含む選択肢は、本文と合っているか特に慎重に確かめる。"],[ex("The library could not be used that day.","その日、図書館は利用できなかった。")]),
+  P("3. 代名詞が指すものを確かめる",["<b>it / they / this / that</b> が何を指すかは、<b>直前の名詞</b>を見るのが基本。","名詞が複数あるときは、単数か複数かで判断する。"],[ex("She found an old camera. It was broken.","彼女は古いカメラを見つけた。それは壊れていた。")])
+],[
+  RP(RPA,"Why did Yuki go to the bookstore?","ユキはなぜ本屋へ行きましたか。",["Because the library was closed.","Because she wanted a book about castles.","Because she wanted to meet her friend.","Because the library was far away."],"本文の However のあとに、図書館が修理で閉まっていたとあります。"),
+  RP(RPA,"What did Yuki buy at the bookstore?","ユキは本屋で何を買いましたか。",["A book about castles.","A book about Japanese history.","A new bag.","A map of the city."],"最後の文に She bought a book about castles. とあります。"),
+  RP(RPB,"Why did Tom ask his manager to change his shift?","トムはなぜ店長にシフトの変更を頼みましたか。",["Because he had a math test on Wednesday.","Because he was sick on Saturday.","Because he wanted to go to a party.","Because the café was closed."],"水曜日に数学のテストがあったため、と書かれています。"),
+  RP(RPB,"What did the manager do?","店長は何をしましたか。",["He agreed to change Tom's shift.","He refused Tom's request.","He asked Tom to take a math test.","He closed the café on Friday."],"The manager agreed. とあります。"),
+  RP(RPC,"What did Ken find in his grandfather's room?","ケンは祖父の部屋で何を見つけましたか。",["An old camera.","A new computer.","A map of the park.","A box of photos."],"本文の最初の文に、見つけたものが書かれています。"),
+  RP(RPC,"What does \"it\" in \"It was broken\" refer to?","「It was broken」の It は何を指しますか。",["The old camera.","The room.","The park.","His grandfather."],"It の直前の文の an old camera を指します。")
+]);
+RD.explain[0].svg=D([["設問","探す場所を決める",0],["本文","言いかえを探す",3],["答え","選択肢で確認",2]],"読む順番");
+RD.core="設問を先に読み、本文の言いかえや代名詞の指すものを確かめて答える。";
+RD.miss=[["Yuki bought a book about Japanese history.","Yuki wanted to borrow a book about Japanese history.","「借りたかった本」と「買った本」を混同しない"],["Yuki went to the library because she wanted a castle book.","Yuki went to the bookstore because the library was closed.","理由（because）の部分を本文どおりに読む"]];
+RD.why="<b>答えは本文のどこかに、言いかえられて書かれています。</b>単語の一致だけで選ぶと、似た語の選択肢に引っかかりやすくなります。";
+var DT=T("dialog","会話文の空所補充（英検形式）","Dialogue",0,"会話の流れから、空所に入る応答を選ぶ",[
+  P("1. 応答の型を覚える",["Yes/No 疑問 → <b>Yes / No</b> で答える（Yes, I do. / No, I can't.）","<b>Why ～?</b> → <b>Because ～</b>／<b>How about ～?</b> → <b>Sounds great.</b> / <b>I'd love to.</b>","<b>Can you ～?</b> → <b>Sure.</b> / <b>Sorry, I can't.</b>"],[ex("Would you like some tea? — Yes, please.","お茶はいかがですか。— はい、お願いします。"),ex("Can you help me? — Sure.","手伝ってくれる？— もちろん。")]),
+  P("2. 前後の流れを見る",["空所は<b>前の発話への応答</b>のことも、<b>後の発話への前置き</b>のこともある。","前後の両方を読んで、話の流れに合うものを選ぶ。"],[ex("A: I'm so tired today. B: Why don't you take a rest?","A: 今日はすごく疲れた。B: 休んだらどう？")]),
+  P("3. 決まり文句の対応",["お礼には <b>You're welcome.</b> / <b>No problem.</b>","謝られたら <b>That's all right.</b> / <b>Don't worry.</b>","電話では <b>Speaking.</b>（私です）／<b>Hold on, please.</b>（少々お待ちください）"],[ex("Thanks for the gift. — You're welcome.","プレゼントをありがとう。— どういたしまして。"),ex("Sorry I'm late. — That's all right.","遅れてごめん。— 気にしないで。")])
+],[
+  DL([["A","Can I help you?"],["B","___ I'm looking for a jacket."]],["Yes, please.","Where is it?","I'm sorry, I can't.","No, I'm not."],"店員の問いかけには Yes, please. で応じ、続けて用件を伝えます。"),
+  DL([["A","Let's go to the movies this weekend."],["B","___ What time shall we meet?"]],["Sounds great!","That's too bad.","Take care.","No problem."],"誘いには Sounds great. で受けるのが自然です。"),
+  DL([["A","I lost my wallet on the train."],["B","___ Did you check the lost-and-found office?"]],["That's too bad.","You're welcome.","Hold on, please.","Speaking."],"相手の困りごとには、まず That's too bad. と気持ちを伝えます。"),
+  DL([["A","May I speak to Ms. Brown, please?"],["B","Sorry, she is out now. ___"]],["Can I take a message?","I'm just looking.","How much is it?","Sounds great!"],"電話で相手が不在のときは、伝言を申し出るのが自然です。"),
+  DL([["A","Why were you late this morning?"],["B","___ the train stopped suddenly."]],["Because","Although","If","Then"],"理由をたずねられたら Because で理由を答えます。"),
+  DL([["A","Excuse me. Where is the station?"],["B","Go straight and turn right at the bank. ___"]],["It's on your left.","I'm just looking.","Hold on, please.","I'd love to."],"道案内の最後は、場所の説明で締めくくるのが自然です。")
+]);
+DT.explain[1].svg=D([["A: 質問・提案","前の発話",0],["B: ___","応答を選ぶ",3],["A: 次の発話","流れを確認",2]],"前後の流れで選ぶ");
+DT.core="空所の前後の流れを見て、質問には答え、提案には受ける・ことわるで応答を選ぶ。";
+DT.miss=[["Do you want some tea? — Yes, I want.","Do you want some tea? — Yes, please.","Yes/No 疑問には Yes, please. / No, thank you. などで答える"],["Thank you. — I'm sorry.","Thank you. — You're welcome.","お礼には You're welcome. / No problem."]];
+DT.why="<b>会話は「質問→答え」「提案→受ける／ことわる」のペアで考えます。</b>空所の直前の発話に対して自然かを確かめ、そのあとの発話ともつながるかを見ましょう。";
+TOPICS.push(RD,DT);
+LV.reading="a"; LV.dialog="a"; TI.reading="auto_stories"; TI.dialog="record_voice_over";
+ORDER=ORDER.concat(["reading","dialog"]);
+TOPICS.sort(function(a,b){ return ORDER.indexOf(a.id)-ORDER.indexOf(b.id); });
+
 
 /* ===== よく出る不規則動詞 ===== */
 var IV="be,was / were,been,〜である;become,became,become,〜になる;begin,began,begun,始める;break,broke,broken,こわす;bring,brought,brought,持ってくる;build,built,built,建てる;buy,bought,bought,買う;catch,caught,caught,つかまえる;choose,chose,chosen,選ぶ;come,came,come,来る;cut,cut,cut,切る;do,did,done,する;draw,drew,drawn,描く;drink,drank,drunk,飲む;drive,drove,driven,運転する;eat,ate,eaten,食べる;fall,fell,fallen,落ちる;feel,felt,felt,感じる;find,found,found,見つける;fly,flew,flown,飛ぶ;forget,forgot,forgotten,忘れる;get,got,got / gotten,手に入れる;give,gave,given,与える;go,went,gone,行く;grow,grew,grown,育つ;have,had,had,持っている;hear,heard,heard,聞こえる;hit,hit,hit,打つ;hold,held,held,持つ;keep,kept,kept,保つ;know,knew,known,知っている;leave,left,left,去る;lend,lent,lent,貸す;let,let,let,させてあげる;lose,lost,lost,失う;make,made,made,作る;meet,met,met,会う;pay,paid,paid,払う;put,put,put,置く;read,read,read,読む（発音：リード→レッド→レッド）;ride,rode,ridden,乗る;run,ran,run,走る;say,said,said,言う;see,saw,seen,見る;sell,sold,sold,売る;send,sent,sent,送る;sing,sang,sung,歌う;sit,sat,sat,すわる;sleep,slept,slept,眠る;speak,spoke,spoken,話す;spend,spent,spent,使う;stand,stood,stood,立つ;swim,swam,swum,泳ぐ;take,took,taken,取る;teach,taught,taught,教える;tell,told,told,伝える;think,thought,thought,思う;throw,threw,thrown,投げる;understand,understood,understood,理解する;wake,woke,woken,目覚める;wear,wore,worn,着る;win,won,won,勝つ;write,wrote,written,書く".split(";");
@@ -533,55 +855,116 @@ function showVerbs(){
 }
 
 /* ===== ホーム ===== */
+function mixLabel(){ return "ミックステスト（"+(filt==="b"?"中2基本・":(filt==="a"?"英検3級・発展・":""))+"20問）"; }
 function showList(){
   clear(); setNav("home");
-  app.appendChild(bar("英文法ドリル <small>中2〜英検3級</small>",leaveDrill));
-  app.appendChild(el("p","lead","学びたい単元をえらぼう。解説を読んでから練習問題にチャレンジ！"));
+  app.appendChild(bar("英文法ドリル <small>中2〜英検3級</small>",null));
+  var two=el("div","two"), L=el("div","pane-l"), R=el("div","pane-r");
+  two.appendChild(L); two.appendChild(R); app.appendChild(two);
+  L.appendChild(el("p","lead","学びたい単元をえらぼう。解説を読んでから練習問題にチャレンジ！"));
+  var rec=pickRec();
+  if(rec){
+    var rc=el("div","card rec","<div class=\"cl\">"+I("flag")+"今日のおすすめ</div><div class=\"rt\">"+esc(rec.t.title)+"</div><div class=\"rw\">"+esc(rec.why)+"</div>");
+    var rr=el("div","row"), rb1=el("button","btn",I("play_arrow")+"練習する"), rb2=el("button","btn sec",I("menu_book")+"解説を見る");
+    rb1.setAttribute("data-act","rec"); rb1.onclick=function(){ startPractice(rec.t.id); };
+    rb2.onclick=function(){ showTopic(rec.t.id); };
+    rr.appendChild(rb1); rr.appendChild(rb2); rc.appendChild(rr); L.appendChild(rc);
+  }
   var tot=0,got=0; TOPICS.forEach(function(t){ tot+=t.questions.length; got+=Math.min(best(t.id),t.questions.length); });
-  var h=el("div","card hero","<div class=\"hs\">学習の進み具合（各単元のベストスコア合計）</div><div class=\"hn\">"+got+"<small> / "+tot+" 問</small></div><div class=\"bar\"><i style=\"width:"+(tot?got/tot*100:0)+"%\"></i></div>");
+  var h=el("div","card hero","<div class=\"hs\">学習の進み具合（各単元のベストスコア合計）</div><div class=\"hn\">"+got+"<small> / "+tot+" 問</small></div><div class=\"bar\"><i style=\"width:"+(tot?got/tot*100:0)+"%\"></i></div>"+logHtml());
   var row=el("div","row");
-  var mx=el("button","btn",I("shuffle")+"ミックステスト（20問）"); mx.setAttribute("data-act","mix"); mx.onclick=startMix;
+  var mx=el("button","btn"); mx.setAttribute("data-act","mix"); mx.onclick=function(){ startMix(); };
   var rv=el("button","btn sec",I("replay")+"復習（"+wrong.length+"問）"); rv.disabled=!wrong.length; rv.onclick=startReview;
-  row.appendChild(mx); row.appendChild(rv); h.appendChild(row); h.appendChild(vbtn("txt")); app.appendChild(h);
-  var chips=el("div","chips");
-  [["all","すべて"],["b","中2基本"],["a","英検3級・発展"]].forEach(function(f){ var c=el("button","fchip"+(filt===f[0]?" on":""),(filt===f[0]?I("check"):"")+f[1]); c.setAttribute("data-filter",f[0]); c.onclick=function(){ filt=f[0]; showList(); }; chips.appendChild(c); });
-  app.appendChild(chips);
-  TOPICS.filter(function(t){ return filt==="all"||LV[t.id]===filt; }).forEach(function(t){
-    var b=el("button","card topic"); b.style.setProperty("--h",t.hue); b.setAttribute("data-topic",t.id);
-    var n=t.questions.length,c=Math.min(best(t.id),n);
-    b.innerHTML="<div class=\"t\">"+t.title+"<small>"+t.en+"</small></div><div class=\"d\">"+t.desc+"</div><span class=\"badge"+(c>=n?" done":"")+"\">"+c+" / "+n+"</span>";
-    b.onclick=function(){ showTopic(t.id); }; app.appendChild(b);
-  });
+  row.appendChild(mx); row.appendChild(rv); h.appendChild(row); h.appendChild(vbtn("txt")); L.appendChild(h);
+  var sb=el("div","sbox"); sb.innerHTML=I("search");
+  var si=el("input","inp"); si.type="search"; si.placeholder="用語で検索（例：不定詞・過去形）"; si.setAttribute("autocomplete","off"); si.setAttribute("aria-label","用語で検索"); si.value=searchQ;
+  sb.appendChild(si); L.appendChild(sb);
+  var chips=el("div","chips"), cb=[], FL=[["all","すべて"],["b","中2基本"],["a","英検3級・発展"]];
+  var listEl=el("div","glist ugrid"), rbox=el("div"); R.appendChild(rbox);
+  function renderChips(){
+    cb.forEach(function(x){ var on=filt===x[1][0]; x[0].className="fchip"+(on?" on":""); x[0].innerHTML=(on?I("check"):"")+x[1][1]; x[0].setAttribute("aria-pressed",on?"true":"false"); });
+    mx.innerHTML=I("shuffle")+mixLabel();
+  }
+  function renderGrid(){
+    listEl.innerHTML="";
+    TOPICS.filter(function(t){ return filt==="all"||LV[t.id]===filt; }).forEach(function(t){
+      var n=t.questions.length, c=Math.min(best(t.id),n), dn=c>=n, b=el("button","gi");
+      b.setAttribute("data-topic",t.id);
+      b.innerHTML="<span class=\"ic "+(dn?"done":(LV[t.id]==="a"?"lva":"lvb"))+"\">"+I(dn?"check":(TI[t.id]||"menu_book"))+"</span><span class=\"gt\"><b>"+t.title+"</b><small>"+t.desc+"</small></span><span class=\"gc\">"+c+"<i>/"+n+"</i></span>";
+      b.onclick=function(){ showTopic(t.id); }; listEl.appendChild(b);
+    });
+    listEl.classList.remove("sw"); void listEl.offsetWidth; listEl.classList.add("sw");
+  }
+  function renderRight(){ rbox.innerHTML=""; if(searchQ.trim()){ renderSearch(rbox,searchQ); } else { renderGrid(); rbox.appendChild(listEl); } }
+  FL.forEach(function(f){ var c=el("button","fchip"); c.setAttribute("data-filter",f[0]); c.onclick=function(){ if(filt===f[0]) return; filt=f[0]; renderChips(); renderRight(); }; cb.push([c,f]); chips.appendChild(c); });
+  si.oninput=function(){ searchQ=si.value; renderRight(); };
+  L.appendChild(chips); renderChips(); renderRight();
 }
 
 /* ===== 解説 ===== */
-function showTopic(id){
-  var t=topicBy(id); clear(); setNav("home");
-  app.appendChild(bar(t.title+" <small>"+t.en+"</small>",showList));
-  app.appendChild(el("h2",null,"解説"));
-  t.explain.forEach(function(s){
-    var c=el("div","card"); c.appendChild(el("h3",null,s.h));
-    var ul=el("ul"); s.items.forEach(function(i){ ul.appendChild(el("li",null,i)); }); c.appendChild(ul);
-    if(s.svg) c.appendChild(el("div",null,s.svg));
-    (s.ex||[]).forEach(function(e){
-      var d=el("div","ex","<div class=\"en\">"+esc(e.en)+"</div><div class=\"jp\">"+esc(e.jp)+"</div>");
-      var sp=el("button","spk",I("volume_up")); sp.setAttribute("aria-label","発音を聞く"); sp.onclick=function(){ speak(e.en); }; d.appendChild(sp); c.appendChild(d);
-    });
-    app.appendChild(c);
-  });
-  app.appendChild(el("h2",null,"練習"));
-  var c2=el("div","card"), n=t.questions.length;
-  c2.appendChild(el("div",null,n+"問の練習問題です（選択・並べかえ・入力）。ベストスコア："+Math.min(best(id),n)+" / "+n));
+function mkPractice(id,n,cls){
+  var c=el("div","card "+cls);
+  c.appendChild(el("div",null,n+"問の練習問題です（選択・並べかえ・入力）。ベストスコア："+Math.min(best(id),n)+" / "+n));
   var go=el("button","btn block",I("play_arrow")+"練習をはじめる（全"+n+"問）"); go.setAttribute("data-act","start"); go.onclick=function(){ startPractice(id); };
   var go2=el("button","btn sec block",I("casino")+"ランダム10問だけ"); go2.onclick=function(){ startPractice(id,10); };
-  c2.appendChild(go); c2.appendChild(go2); app.appendChild(c2);
+  c.appendChild(go); c.appendChild(go2); return c;
+}
+function showTopic(id,si){
+  var t=topicBy(id), n=t.questions.length; clear(); setNav("home");
+  app.appendChild(bar(t.title+" <small>"+t.en+"</small>",showList));
+  var two=el("div","two t2"), L=el("div","pane-l"), R=el("div","pane-r");
+  two.appendChild(L); two.appendChild(R); app.appendChild(two);
+  if(t.core) L.appendChild(el("div","card core","<div class=\"cl\">"+I("lightbulb")+"この単元の要点</div><div>"+t.core+"</div>"));
+  L.appendChild(el("div","sh wide-only","もくじ"));
+  var tv=el("div","glist wide-only"); L.appendChild(tv);
+  L.appendChild(mkPractice(id,n,"wide-only"));
+  var toc=el("div","toc"); R.appendChild(toc);
+  R.appendChild(el("h2",null,"解説"));
+  var gl=el("div","glist"); R.appendChild(gl);
+  var cards=[], tocB=[], tvB=[];
+  t.explain.forEach(function(s,i){
+    var c=el("div","card"); c.id="sec"+i; c.appendChild(el("h3",null,s.h));
+    var ul=el("ul"); s.items.forEach(function(it){ ul.appendChild(el("li",null,it)); }); c.appendChild(ul);
+    if(s.svg) c.appendChild(el("div",null,s.svg));
+    (s.ex||[]).forEach(function(e){
+      var d=el("div","ex","<div class=\"en\">"+hl(e.en)+"</div><div class=\"jp\">"+esc(e.jp)+"</div>");
+      var sp=el("button","spk",I("volume_up")); sp.setAttribute("aria-label","発音を聞く"); sp.onclick=function(){ speak(e.en.replace(/\[\[|\]\]/g,"")); }; d.appendChild(sp); c.appendChild(d);
+    });
+    gl.appendChild(c); cards.push(c);
+    var lab=s.h.replace(/^\d+\.\s*/,""), go=function(){ c.scrollIntoView({behavior:"smooth",block:"start"}); };
+    var tb=el("button","fchip",esc(lab)); tb.onclick=go; toc.appendChild(tb); tocB.push(tb);
+    var ti=el("button","gi sm","<span class=\"ic lvb\">"+I("segment")+"</span><span class=\"gt\"><b>"+esc(lab)+"</b></span>"); ti.onclick=go; tv.appendChild(ti); tvB.push(ti);
+  });
+  function setCur(k){
+    tocB.forEach(function(b,j){ b.classList.toggle("on",j===k); });
+    tvB.forEach(function(b,j){ b.classList.toggle("cur",j===k); });
+    if(tocB[k]&&toc.scrollTo) toc.scrollTo({left:Math.max(0,tocB[k].offsetLeft-16),behavior:"smooth"});
+  }
+  if(cards.length) setCur(0);
+  if(window.IntersectionObserver&&cards.length){
+    var vis={}, cur=0;
+    spy=new IntersectionObserver(function(es){
+      es.forEach(function(e){ vis[e.target.id]=e.isIntersecting; });
+      for(var k=0;k<cards.length;k++){ if(vis[cards[k].id]){ if(k!==cur){ cur=k; setCur(k); } break; } }
+    },{rootMargin:"-30% 0px -60% 0px"});
+    cards.forEach(function(c){ spy.observe(c); });
+  }
+  if(t.miss||t.why){
+    var g2=el("div","glist"); R.appendChild(g2);
+    if(t.miss){ var mc=el("div","card"); mc.appendChild(el("h3",null,I("error")+"よくあるミス（× → ○）"));
+      t.miss.forEach(function(m){ mc.appendChild(el("div","mr","<div class=\"mx\">"+I("close")+"<s>"+esc(m[0])+"</s></div><div class=\"mo\">"+I("check")+"<b>"+esc(m[1])+"</b></div>"+(m[2]?"<small>"+esc(m[2])+"</small>":""))); }); g2.appendChild(mc); }
+    if(t.why){ var wc=el("div","card"); wc.appendChild(el("h3",null,I("psychology_alt")+"なぜそうなる？（覚え方のコツ）")); wc.appendChild(el("div",null,t.why)); g2.appendChild(wc); }
+  }
+  R.appendChild(el("h2","narrow-only","練習")); R.appendChild(mkPractice(id,n,"narrow-only"));
+  var fab=el("button","fab",I("edit_note")+"練習へ"); fab.setAttribute("data-act","fab"); fab.onclick=function(){ startPractice(id); }; document.body.appendChild(fab);
+  if(si!=null) setTimeout(function(){ var e=document.getElementById("sec"+si); if(e) e.scrollIntoView({behavior:"smooth",block:"start"}); },40);
 }
 
 /* ===== 練習 ===== */
 var S=null;
 function run(mode,id,keys,limit){ S={mode:mode,id:id,items:keys,i:0,score:0,wrong:[],limit:limit}; if(!keys.length){ showList(); return; } showQ(); }
 function startPractice(id,limit){ var k=shuffle(allKeys(topicBy(id))); run("topic",id,limit?k.slice(0,limit):k,limit); }
-function startMix(){ var k=[]; TOPICS.forEach(function(t){ k=k.concat(allKeys(t)); }); run("mix",null,shuffle(k).slice(0,20)); }
+function startMix(f){ f=f||filt; var k=[]; TOPICS.forEach(function(t){ if(f==="all"||LV[t.id]===f) k=k.concat(allKeys(t)); }); run("mix",null,shuffle(k).slice(0,20)); }
 function startReview(){ run("wrong",null,shuffle(wrong.filter(qOf))); }
 function backFn(){ if(S.mode==="topic") showTopic(S.id); else showList(); }
 
@@ -589,33 +972,37 @@ function showQ(){
   var it=qOf(S.items[S.i]), t=it.t, q=it.q, n=S.items.length, key=S.items[S.i];
   clear(); setNav(null);
   app.appendChild(bar(S.mode==="topic"?t.title+"の練習":(S.mode==="mix"?"ミックステスト":"復習"),backFn));
-  var card=el("div","card");
+  var card=el("div","card qcard");
   card.appendChild(el("div","qno","第 "+(S.i+1)+" 問 / "+n+"　（せいかい "+S.score+"）"+(S.mode!=="topic"?" ・ "+t.title:"")));
   card.appendChild(el("div","bar","<i style=\"width:"+(S.i/n*100)+"%\"></i>"));
-  var fb=el("div"), done=false;
+  var hd0=el("div","hint"), hb=el("button","btn txt hbtn",I("tips_and_updates")+"ヒントを見る"), hon=false;
+  hb.setAttribute("data-act","hint"); hd0.innerHTML=I("lightbulb")+"<span>"+hintOf(t)+"</span>";
+  hb.onclick=function(){ hon=!hon; hd0.style.display=hon?"flex":"none"; hb.innerHTML=I("tips_and_updates")+(hon?"ヒントをとじる":"ヒントを見る"); };
+  card.appendChild(hb); card.appendChild(hd0);
+  var fb=el("div"), done=false; kb={btns:[],isDone:function(){ return done; },nextBtn:null};
   function finish(ok,ansText){
     if(done) return; done=true;
-    if(ok) S.score++; else S.wrong.push(key);
+    logAns(); recMiss(key,ok); if(ok) S.score++; else S.wrong.push(key);
     setWrong(key,!ok);
     fb.className="fb "+(ok?"ok":"ng"); fb.setAttribute("data-result",ok?"ok":"ng");
     fb.innerHTML=(ok?"<b style=\"color:inherit\">正解！</b>":"<b style=\"color:inherit\">ちがいます。</b><div>正しい答え：<span class=\"ans\">"+esc(ansText)+"</span></div>")+"<div class=\"why\"><b>解説</b>　"+esc(q.why)+"</div>";
     var sn=sentence(q); if(sn){ var sp=el("button","btn sec spb",I("volume_up")+"正解の文を聞く"); sp.setAttribute("data-act","speak"); sp.onclick=function(){ speak(sn); }; fb.appendChild(sp); }
-    var nx=el("button","btn block",S.i+1>=n?"結果を見る":"次へ"); nx.setAttribute("data-act","next");
+    var nx=el("button","btn block",S.i+1>=n?"結果を見る":"次へ"); nx.setAttribute("data-act","next"); kb.nextBtn=nx;
     nx.onclick=function(){ S.i++; if(S.i>=n) showResult(); else showQ(); };
     card.appendChild(fb); card.appendChild(nx);
     if(nx.scrollIntoView) nx.scrollIntoView({block:"nearest",behavior:"smooth"});
   }
   if(q.t==="c"){
-    card.appendChild(el("div","q",esc(q.q))); if(q.jp) card.appendChild(el("div","qjp",esc(q.jp)));
-    var btns=[];
+    if(q.p||q.dlg) card.appendChild(ctxBox(q)); card.appendChild(el("div","q",esc(q.q))); if(q.jp) card.appendChild(el("div","qjp",esc(q.jp)));
+    var btns=[]; kb.btns=btns; var cw=el("div","choices"); card.appendChild(cw);
     shuffle(q.ch.map(function(_,i){return i;})).forEach(function(oi){
-      var b=el("button","choice",esc(q.ch[oi])); b.setAttribute("data-correct",oi===q.a?"1":"0");
+      var b=el("button","choice","<span class=\"kn\">"+(btns.length+1)+"</span>"+esc(q.ch[oi])); b.setAttribute("data-correct",oi===q.a?"1":"0");
       b.onclick=function(){
         if(done) return; var ok=(oi===q.a);
         btns.forEach(function(x){ x.disabled=true; if(x.getAttribute("data-correct")==="1") x.classList.add("ok"); });
         if(!ok) b.classList.add("ng"); finish(ok,q.ch[q.a]);
       };
-      btns.push(b); card.appendChild(b);
+      btns.push(b); cw.appendChild(b);
     });
   } else if(q.t==="w"){
     card.appendChild(el("div","q",esc(q.q))); card.appendChild(el("div","qjp",esc(q.jp)+"　（英語で入力）"));
@@ -672,24 +1059,48 @@ function showReview(){
   var list=wrong.filter(qOf), c=el("div","card");
   if(!list.length){ c.appendChild(el("div","msg","まちがえた問題はありません "+I("celebration")+"<br>練習やミックステストで間違えた問題が、ここにたまります。")); app.appendChild(c); return; }
   c.appendChild(el("div",null,"まちがえた問題が <b>"+list.length+"問</b> あります。正解すると一覧から消えます。"));
-  var go=el("button","btn block","復習をはじめる"); go.setAttribute("data-act","start"); go.onclick=startReview; c.appendChild(go); app.appendChild(c);
-  var l=el("div","card");
-  list.forEach(function(k){ var o=qOf(k); l.appendChild(el("div","wi","<small>"+o.t.title+"</small><br>"+esc(qText(o.q)))); });
+  var go=el("button","btn block",I("play_arrow")+"復習をはじめる"); go.setAttribute("data-act","start"); go.onclick=startReview; c.appendChild(go); app.appendChild(c);
+  var l=el("div","glist");
+  list.forEach(function(k){ var o=qOf(k); l.appendChild(el("div","gi wr","<span class=\"ic "+(LV[o.t.id]==="a"?"lva":"lvb")+"\">"+I(TI[o.t.id]||"menu_book")+"</span><span class=\"gt\"><small>"+o.t.title+"</small><b>"+esc(qText(o.q))+"</b></span>")); });
   app.appendChild(l);
 }
 function showStats(){
   clear(); setNav("stats"); app.appendChild(bar("成績",null));
-  var c=el("div","card"); c.appendChild(el("h3",null,"単元ごとのベストスコア"));
-  TOPICS.forEach(function(t){ var n=t.questions.length,b=Math.min(best(t.id),n); c.appendChild(el("div","stat","<div class=\"l\"><span>"+t.title+"</span><span>"+b+" / "+n+"</span></div><div class=\"bar\"><i style=\"width:"+(b/n*100)+"%\"></i></div>")); });
-  app.appendChild(c);
-  var vc=el("div","card"); vc.appendChild(el("div",null,"よく出る不規則動詞（原形・過去形・過去分詞）を確認できます。")); vc.appendChild(vbtn("sec")); app.appendChild(vc);
-  var r=el("div","card"); r.appendChild(el("div",null,"記録（ベストスコアと復習リスト）を消します。"));
+  app.appendChild(el("h2",null,"誤答パターン分析"));
+  var rows=CATS.filter(function(c){ return mstat[c]&&mstat[c].a>0; }).map(function(c){ var s=mstat[c]; return {c:c,a:s.a,m:s.m,r:s.m/s.a}; }).sort(function(x,y){ return (y.r-x.r)||(y.m-x.m); });
+  var c0=el("div","card");
+  if(!rows.length) c0.appendChild(el("div","msg","まだ練習データがありません。練習すると、間違えやすい分野がここに表示されます。"));
+  else if(rows[0].a>=3&&rows[0].r>0) c0.appendChild(el("div",null,"いちばん間違えやすいのは<b>「"+rows[0].c+"」</b>（誤答率 "+Math.round(rows[0].r*100)+"%）です。単元の「よくあるミス」を読み直すと効果的です。"));
+  else c0.appendChild(el("div",null,"練習データがまだ少ないため、傾向は練習を重ねるとより正確になります。"));
+  c0.appendChild(el("div","figc","練習・ミックステストの解答から集計されます。"));
+  app.appendChild(c0);
+  if(rows.length){
+    var g=el("div","glist");
+    rows.forEach(function(x){ g.appendChild(el("div","gi wr","<span class=\"ic lvb\">"+I(CI[x.c]||"category")+"</span><span class=\"gt\"><b>"+x.c+"</b><small>"+x.m+" / "+x.a+" 問まちがい</small><div class=\"bar\"><i style=\"width:"+Math.round(x.r*100)+"%\"></i></div></span><span class=\"gc\">"+Math.round(x.r*100)+"<i>%</i></span>")); });
+    app.appendChild(g);
+  }
+  app.appendChild(el("h2",null,"単元ごとのベストスコア"));
+  var g1=el("div","glist");
+  TOPICS.forEach(function(t){ var n=t.questions.length,b=Math.min(best(t.id),n);
+    g1.appendChild(el("div","gi wr","<span class=\"ic "+(b>=n?"done":(LV[t.id]==="a"?"lva":"lvb"))+"\">"+I(b>=n?"check":(TI[t.id]||"menu_book"))+"</span><span class=\"gt\"><b>"+t.title+"</b><div class=\"bar\"><i style=\"width:"+(b/n*100)+"%\"></i></div></span><span class=\"gc\">"+b+"<i>/"+n+"</i></span>")); });
+  app.appendChild(g1);
+  var g2=el("div","glist"); g2.style.marginTop="16px";
+  var vc=el("div","card"); vc.appendChild(el("div",null,"よく出る不規則動詞（原形・過去形・過去分詞）を確認できます。")); vc.appendChild(vbtn("sec")); g2.appendChild(vc);
+  var r=el("div","card"); r.appendChild(el("div",null,"記録（ベストスコア・復習リスト・誤答分析）を消します。"));
   var rb=el("button","btn sec block","記録をリセット");
-  rb.onclick=function(){ if(confirm("記録をすべて消しますか？")){ prog={}; wrong=[]; sv(KEY,prog); sv(WK,wrong); showStats(); } };
-  r.appendChild(rb); app.appendChild(r);
+  rb.onclick=function(){ if(confirm("記録をすべて消しますか？")){ prog={}; wrong=[]; mstat={}; sv(KEY,prog); sv(WK,wrong); sv(MK,mstat); showStats(); } };
+  r.appendChild(rb); g2.appendChild(r); app.appendChild(g2);
 }
 
 applyTheme();
+document.addEventListener("keydown",function(e){
+  if(!kb||e.metaKey||e.ctrlKey||e.altKey||e.isComposing||document.querySelector(".modal")) return;
+  var a=document.activeElement, tg=a&&a.tagName;
+  if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT") return;
+  if(kb.isDone()){ if(e.key==="Enter"&&kb.nextBtn&&!(a&&a.getAttribute&&a.getAttribute("data-act")==="next")){ e.preventDefault(); kb.nextBtn.click(); } return; }
+  if(/^[1-4]$/.test(e.key)&&kb.btns[+e.key-1]){ e.preventDefault(); kb.btns[+e.key-1].click(); }
+});
+applyPal();
 window.__GRAMMAR__=TOPICS;
 var want=null; try{ want=new URLSearchParams(location.search).get("topic"); }catch(e){}
 if(want && topicBy(want)) showTopic(want); else showList();
