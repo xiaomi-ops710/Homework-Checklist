@@ -4920,6 +4920,7 @@ html[data-theme="dark"] .thub-top .tsub:not(.on){background:var(--s3);color:var(
   .tb-calc .kc-hp{max-height:calc(100dvh - 172px)}
 }
 html[data-navmode=menu] body:not(.ai-full):not(.set-full) #main{padding-top:calc(92px + env(safe-area-inset-top,0px))!important}
+@media (min-width:700px){html body:not(.ai-full):not(.set-full) #main:has(.greet){padding-top:calc(40px + env(safe-area-inset-top,0px))!important}}
 .tsub-row{top:calc(64px + env(safe-area-inset-top,0px))}
 @media (min-width:1000px){.cal-side{top:calc(72px + env(safe-area-inset-top,0px))}}
 /* 数学の証明：四角形（平行四辺形・長方形・ひし形・正方形） */
@@ -5026,14 +5027,14 @@ html[data-navmode=menu] body:not(.ai-full):not(.set-full) #main{padding-top:calc
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.10.1'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.10.1';
+const RELEASE_VER = '18.10.2'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.10.2';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
 const APP_VERSION = IS_BETA ? BETA_VER : STABLE_VER;
 // この版より古いアプリを開いた端末は、設定でアップデートをオフにしていても、新しい版が見つかり次第かならず更新する
-const FORCE_UPD_VER = '18.10.1';
+const FORCE_UPD_VER = '18.10.2';
 const verLess = (a, b) => { const x = String(a).split(/[^0-9]+/).filter(Boolean).map(Number), y = String(b).split(/[^0-9]+/).filter(Boolean).map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const p = x[i] || 0, q = y[i] || 0; if (p !== q) return p < q; } return false; };
 const MUST_UPD = verLess(APP_VERSION, FORCE_UPD_VER);
 if (IS_BETA) document.documentElement.classList.add('is-beta');
@@ -5416,7 +5417,7 @@ function syncQLoad() {
   } catch (e) { }
   return def;
 }
-const SYNCQ = syncQLoad();
+const SYNCQ = syncQLoad(); SYNCQ.acts = [];
 const syncQSave = () => { try { localStorage.setItem(SYNC_Q_KEY, JSON.stringify(SYNCQ)); } catch (e) { } };
 const isQuotaErr = e => {
   if (!e) return false;
@@ -5555,17 +5556,6 @@ async function syncQueueFlush(manual) {
     if (allOk && SYNCQ.pushAt) {
       SYNCQ.pushAt = 0; syncQSave();
       try { if (typeof tlPush === 'function') tlPush(); if (typeof pushSyncNow === 'function') await pushSyncNow(); } catch (e) { }
-    }
-    if (allOk && SYNCQ.acts && SYNCQ.acts.length) {
-      const { fs, db } = CLOUD.fb, uid = CLOUD.user.uid, cut = Date.now() - 24 * 3600 * 1000;
-      const todo = SYNCQ.acts.filter(x => x && x.t > cut).slice(0, 10), keep = SYNCQ.acts.filter(x => x && x.t > cut).slice(10);
-      for (let i = 0; i < todo.length; i++) {
-        try {
-          const x = todo[i], id = x.t.toString(36) + Math.random().toString(36).slice(2, 7);
-          await fs.setDoc(fs.doc(db, 'activity', uid, 'ev', id), { k: x.k, d: x.d, t: x.t });
-        } catch (e) { SYNCQ.acts = [...todo.slice(i), ...keep].slice(-20); syncQSave(); syncMarkQuota(e); allOk = false; break; }
-      }
-      if (allOk) { SYNCQ.acts = keep; syncQSave(); }
     }
     if (allOk) {
       syncQuotaClear();
@@ -5770,30 +5760,10 @@ function sumNow(st, opts) {
     };
   } catch (e) { return null; }
 }
-// 活動ログ（先生だけが見られます。生徒の画面には出しません）
-function actLog(k, d) {
-  try {
-    if (!CLOUD.user || !CLOUD.fb || syncQuotaCool()) { if (syncQUid() || localStorage.getItem('kosa-sync-uid')) syncActQueue(k, d); return; }
-    const { fs, db } = CLOUD.fb, id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    fs.setDoc(fs.doc(db, 'activity', CLOUD.user.uid, 'ev', id), { k: String(k).slice(0, 20), d: String(d || '').slice(0, 200), t: Date.now() }).catch(e => { syncMarkQuota(e); syncActQueue(k, d); });
-  } catch (e) { syncActQueue(k, d); }
-}
-async function actPrune() {   // 1日より前の自分の記録を消す
-  try {
-    if (!CLOUD.user || !CLOUD.fb) return;
-    const { fs, db } = CLOUD.fb;
-    const old = await fs.getDocs(fs.query(fs.collection(db, 'activity', CLOUD.user.uid, 'ev'), fs.where('t', '<', Date.now() - ACT_KEEP), fs.limit(300)));
-    await Promise.all(old.docs.map(x => fs.deleteDoc(x.ref)));
-  } catch (e) { }
-}
-function openLogOnce() {   // 1日に1回だけ「開いた」を記録し、1日より前の記録を消す（書き込みを減らすため）
-  try {
-    const d = today(), k = 'kosa-act-day';
-    if (localStorage.getItem(k) === d) return;
-    localStorage.setItem(k, d);
-    setTimeout(() => { actLog('open', ''); actPrune(); }, 3000);
-  } catch (e) { }
-}
+// 生徒の活動ログ（先生の画面の履歴）は、18.10.2 で廃止した（読み取り・書き込みを減らすため）。呼び出し元は残すが、何もしない
+function actLog() { }
+async function actPrune() { }
+function openLogOnce() { }
 function lvWatch() {   // レベルが上がったら記録する（この端末で覚えておく）
   try {
     const L = totals().lv, p = +localStorage.getItem('kosa-lv-last') || 0;
@@ -5927,7 +5897,7 @@ function admOnShow() {
   if (tab === 'tool') admToolAllLoad();
   if (tab === 'stu') {
     if (ui.admStu) { if (!(ui.admDetUid === ui.admStu && ui.admDetHtml)) admDetLoad(ui.admStu); }
-    else if (!ui.admListHtml || ui.admListDirty || Date.now() - (ui.admListAt || 0) > 180000) { ui.admListDirty = false; admList(); }
+    else if (!ui.admListHtml || ui.admListDirty || Date.now() - (ui.admListAt || 0) > 600000) { ui.admListDirty = false; admList(); }
   }
 }
 // 届ける画面の入力を覚えておく（画面が描き直されても、書きかけの内容を失わないように）
@@ -6214,9 +6184,8 @@ async function admDetLoad(uid) {
   const el = document.getElementById('admDet');
   try {
     const { fs, db } = CLOUD.fb;
-    const [u, ev, bt, mb, tb, sfSn] = await Promise.all([
+    const [u, bt, mb, tb, sfSn] = await Promise.all([
       fsGetDocFresh(fs, fs.doc(db, 'users', uid)),
-      fsGetDocsFresh(fs, fs.query(fs.collection(db, 'activity', uid, 'ev'), fs.where('t', '>=', Date.now() - ACT_KEEP), fs.orderBy('t', 'desc'), fs.limit(100))),
       fsGetDocFresh(fs, fs.doc(db, 'betaTesters', uid)).catch(() => null),
       fsGetDocFresh(fs, fs.doc(db, 'mgBan', uid)).catch(() => null),
       fsGetDocFresh(fs, fs.doc(db, 'toolBan', uid)).catch(() => null),
@@ -6241,15 +6210,11 @@ async function admDetLoad(uid) {
     } : sm;
     const sumDiff = !!(calc && sm && (sm.xp != null || sm.spend != null) && (sm.xp !== calc.xp || sm.lv !== calc.lv || (sm.spend != null && sm.spend !== calc.spendXp)));
     const testLvNote = isMeAdm && data && data.adminLv ? `（自分のテスト表示 Lv.${data.adminLv}）` : '';
-    const KL = { open: 'アプリを開いた', tab: '開いた画面', add: '課題を作った', del: '課題を消した', pg: 'ページを進めた', task: '課題を完了', min: '勉強した時間', sync: '同期（レベル・XP）', cheat: '不正の疑い（XPを減らした）', adm: '先生が直した', xp: 'XPをもらった', lv: 'レベルアップ', mg: '元素マージの結果' };
-    const acts = []; ev.forEach(d => acts.push(d.data()));
     const fmt = t => new Date(t).toLocaleString('ja-JP');
     const detHtml = `${betaHtml}${toolBoxHtml}${rkFixHtml(uid)}${stuFixHtml(uid, viewSm, data, calc, pendInfo)}${admProgHtml(data)}<div class="adm-sum"><p><b>${esc(viewSm.name || '（名前なし）')}</b></p>
       <p>Lv.${viewSm.lv ?? '-'}${testLvNote}・もっているXP ${viewSm.spend != null ? viewSm.spend.toLocaleString('ja-JP') : '-'}・経験値 ${viewSm.xp != null ? viewSm.xp.toLocaleString('ja-JP') : '-'}・ページ ${viewSm.pg ?? '-'}・勉強 ${viewSm.min ?? '-'}分・完了 ${viewSm.done ?? '-'}件・連続 ${viewSm.streak ?? '-'}日</p>
       ${sumDiff ? `<p class="muted" style="font-weight:500;font-size:.82rem">※ 端末の最新データから正確に再計算して表示しています（保存済み要約：Lv.${sm.lv ?? '-'} / 持 ${sm.spend ?? '-'} / 経 ${sm.xp ?? '-'}）</p>` : ''}
       <p class="muted" style="font-weight:500">最終同期：${viewSm.at ? fmt(viewSm.at) : 'なし'}</p></div>
-      <div class="lbl" style="margin-top:12px">いつ・何をしたか（直近1日）</div>
-      ${acts.length ? `<ul class="adm-acts">${acts.map(a => `<li><small>${fmt(a.t)}</small>　${esc(KL[a.k] || a.k)}${a.d ? `：${esc(a.d)}` : ''}</li>`).join('')}</ul>` : '<p class="muted">記録はありません</p>'}
       <details class="adm-raw" style="margin-top:12px"><summary>すべてのデータ（くわしく）</summary><pre>${esc(data ? JSON.stringify(data, null, 2) : '（データがありません）')}</pre></details>`;
     ui.admDetHtml = detHtml; ui.admDetUid = uid; ui.admDetBusy = ''; ui.admDetP = null; if (el) el.innerHTML = detHtml;
   } catch (e) { ui.admDetBusy = ''; ui.admDetP = null; if (el) el.innerHTML = `<p class="muted">読み込めませんでした（${esc(String((e && (e.code || e.message)) || e).slice(0, 120))}）</p>`; }
@@ -7147,6 +7112,14 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.10.2', d: '2026/12/04 17:40', t: '英文法・ツール・集中タイマーを直しました', n: [
+    '英文法ドリルの最初の画面に「もどる」ボタンを追加しました',
+    '英文法ドリルのタイトルが、iPadの上のメニューバーに隠れないように下げました',
+    '「英語の時制・品詞」と「年表」のツールを削除しました（時制・品詞は英文法ドリルにあります）',
+    '集中タイマーのチップを下へも動かせるようにし、「移動を止める」ボタンを追加しました',
+    'ホームの上の余白を少し小さくしました',
+    '通信量を減らしました',
+  ] },
   { v: '18.10.1', d: '2026/12/04 14:10', t: 'ツール・音楽・同期・テトリスを更新しました', n: [
     'ツール一覧に検索バーと「最近使ったツール」を追加し、ツールから戻ったときに元のスクロール位置へ戻るようにしました',
     '数学の証明ツールに、平行四辺形・長方形・ひし形・正方形の定義・定理・成り立つ条件と証明を追加しました',
@@ -8777,7 +8750,7 @@ const timerReduced = () => reduced() || S.set.timerAnim === false;
 function renderMini0() {
   const m = $('#mini'), show = !TM.open && (TM.min || TM.running || TM.remain < TM.total || !!NS.kind);
   m.classList.toggle('show', show);
-  m.innerHTML = `<button class="rp" data-act="fopen" style="display:flex;align-items:center;gap:10px;border-radius:24px;height:48px;padding-right:6px">${ms('timer', 'f')}<b id="mtime">${fmtT(TM.remain)}</b></button><button class="ibtn" data-act="fplay" aria-label="${TM.running ? '一時停止' : '再開'}">${ms(TM.running ? 'pause' : 'play_arrow', 'f')}</button>${NS.kind ? `<button class="ibtn" data-act="natoff" aria-label="自然の音を止める">${ms('music_off')}</button>` : ''}${MINI.mv ? `<button type="button" class="mini-mv" aria-label="ドラッグして好きな位置へ動かす">${ms('open_with')}</button>${miniPosGet() ? `<button type="button" class="mini-mv" data-act="minireset" aria-label="最初の位置にもどす">${ms('restart_alt')}</button>` : ''}` : ''}`;
+  m.innerHTML = `<button class="rp" data-act="fopen" style="display:flex;align-items:center;gap:10px;border-radius:24px;height:48px;padding-right:6px">${ms('timer', 'f')}<b id="mtime">${fmtT(TM.remain)}</b></button><button class="ibtn" data-act="fplay" aria-label="${TM.running ? '一時停止' : '再開'}">${ms(TM.running ? 'pause' : 'play_arrow', 'f')}</button>${NS.kind ? `<button class="ibtn" data-act="natoff" aria-label="自然の音を止める">${ms('music_off')}</button>` : ''}${MINI.mv ? `<button type="button" class="mini-mv" aria-label="ドラッグして好きな位置へ動かす">${ms('open_with')}</button><button type="button" class="mini-mv" data-act="mvdone" aria-label="移動を止める">${ms('check')}</button>${miniPosGet() ? `<button type="button" class="mini-mv" data-act="minireset" aria-label="最初の位置にもどす">${ms('restart_alt')}</button>` : ''}` : ''}`;
 }
 /* ===== 集中タイマーのチップ（18.8.4）：長押しで「移動」を出し、好きな位置に置ける。タブバーには重ならない。位置は、この端末に覚える ===== */
 const MINI = { mv: false, lpT: 0, hideT: 0, held: false, cur: null };
@@ -8787,7 +8760,7 @@ function miniPosSet(p) { try { if (p) localStorage.setItem('kosa-mini-pos', JSON
 function miniClamp(x, y) {
   const m = document.getElementById('mini'); if (!m) return { x, y };
   const w = m.offsetWidth || 186, h = m.offsetHeight || 56, nav = document.getElementById('nav'), nr = nav && getComputedStyle(nav).display !== 'none' && nav.getBoundingClientRect().height ? nav.getBoundingClientRect() : null;
-  const minX = w / 2 + 8, maxX = innerWidth - w / 2 - 8, minY = 56, maxY = (nr && nr.height ? nr.top - 12 : innerHeight - 28) - h;
+  const side = !!(nr && nr.height > nr.width * 1.5 && nr.left < 4), minX = side ? nr.right + w / 2 + 8 : w / 2 + 8, maxX = innerWidth - w / 2 - 8, minY = 56, maxY = (nr && nr.height && nr.top > innerHeight / 2 ? nr.top - 12 : innerHeight - 12) - h;
   return { x: Math.min(maxX, Math.max(minX, x)), y: Math.max(minY, Math.min(y, Math.max(minY, maxY))) };
 }
 function miniApply() {
@@ -9456,6 +9429,7 @@ const ACT = {
   fopen() { openFocus(); },
   fclose() { if (TM.running || TM.remain < TM.total - .5) return confirmDlg('集中タイマーを閉じますか？', 'タイマーを止めて、閉じます。ここまでの時間は記録されます。', '止めて閉じる', tmStop); closeFocus(); },
   fmin() { minimizeFocus(); },
+  mvdone() { MINI.mv = false; clearTimeout(MINI.hideT); renderMini(); },
   fmusic() { minimizeFocus(); ACT.tab('tool:music'); },
   fplay() { TM.running ? tmPause() : tmStart(); },
   freset() { tmReset(TM.mode); renderFocus(); renderMini(); },
@@ -11336,7 +11310,7 @@ const TOOLS = [['tetris', 'English Tetris', 'crossword', 'テトリスでライ�
   ['sim', '連立方程式', 'equal', '2元・3元の連立1次方程式', 205, 'c'], ['poly', '展開・因数分解', 'superscript', '式の展開と、二次式の因数分解', 280, 'c'], ['stat', '統計', 'analytics', '平均・中央値・分散・標準偏差', 160, 'c'], ['comb', '順列・組合せ', 'shuffle', 'nPr・nCr・階乗など', 35, 'c'], ['line', '座標と直線', 'polyline', '2点間の距離・直線の式', 95, 'c'], ['trig', '三角比', 'change_history', 'sin・cos・tanと直角三角形', 345, 'c'], ['sqrt', '平方根', 'functions', '√の簡単化と近似値', 240, 'c'], ['seq', '数列', 'format_list_numbered', '等差数列・等比数列', 15, 'c'],
   ['board', '板書', 'photo_library', '撮った黒板・ホワイトボードを見返し、AIで要点をまとめる', 205, 'c'], ['kanji', '漢字練習', 'draw', '漢字を書いて練習。読みと二字熟語もわかる', 20, 'b'], ['gram', '国語文法', 'auto_stories', '表を隠して覚え、テストで確かめる。活用・音便・品詞', 285, 'b'], ['focus', '集中タイマー', 'timer', '時間を区切って、集中と休憩をくり返す', 210, 'b'], ['card', '単語帳', 'style', 'カードをめくって暗記', 340, 'b'], ['sheet', '暗記シート', 'visibility_off', '赤シートで用語を隠して確認', 10, 'b'], ['rekida', '歴打', 'keyboard', '中学歴史のタイピング。石高を集めて天下をめざす（レベル5で解放）', 25, 'b'], ['merge', '元素マージ', 'bubble_chart', '同じ元素をくっつけて進化させるパズル（レベル7で解放）', 210, 'b'],
   ['shiri', 'しりとり', 'forum', 'AIと対戦、または友達とオンラインで対戦（レベル7で解放）', 300, 'b'], ['quiz', '暗記クイズ', 'quiz', '県庁所在地・元素記号・不規則動詞', 200, 'b'], 
-  ['formula', '公式集', 'menu_book', '数学・理科の公式を検索して確認', 70, 'b'], ['ptable', '元素ラボ', 'science', '118元素・くっつけて反応を見る実験・分子量の計算', 150, 'b'], ['pct', '割合・パーセント', 'percent', '○％の計算・割引・増減率', 45, 'a'], ['sw', 'ストップウォッチ', 'timer', 'ラップも記録できる', 200, 'a'], ['tbl', '時間割', 'calendar_view_week', '曜日ごとの時間割と、あしたの確認', 170, 'b'], ['memo', 'ふせんメモ', 'sticky_note_2', '思いついたことを、すぐ書き留める', 50, 'b'], ['rika', '理科の計算', 'science', '速さ・密度・濃度・オームの法則', 175, 'c'], ['nengo', '年号・西暦', 'history_edu', '社会：明治以降の年号と西暦を、互いに変換', 30, 'c'], ['jisa', '時差計算', 'public', '地理：経度から、日本との時差と現地の時刻', 190, 'c'], ['gcd', '最大公約数・最小公倍数', 'numbers', '数学（中学）：素因数分解と、公約数・公倍数', 120, 'c'], ['quad', '二次関数の頂点', 'show_chart', '数学（高校）：頂点・軸・平方完成・判別式', 260, 'c'], ['res', '合成抵抗', 'electric_bolt', '理科（中学・高校）：直列・並列の抵抗を計算', 55, 'c'], ['iden', '遺伝の確率', 'biotech', '生物（中学・高校）：かけ合わせの表と、現れる割合', 330, 'c'], ['jnen', '日本史年表', 'auto_stories', '社会：旧石器〜昭和。重要な語は、暗記モードでタップして確かめる', 40, 'b'], ['shusho', '歴代総理大臣', 'account_balance', '明治から今まで、在任中の年号と主な出来事を年表で', 12, 'b'], ['sekai', '世界史年表', 'public', '社会：古代〜現代。重要な語は、暗記モードでタップして確かめる', 200, 'b'], ['nenpyo', '年表', 'timeline', '出来事を、年の順に自分で並べる', 25, 'b'], ['eigo', '英語の時制・品詞', 'menu_book', '時制と品詞を、例文つきで確かめる', 220, 'b'], ['verbs', '不規則動詞表', 'spellcheck', '原形・過去形・過去分詞を隠してチェック', 310, 'b'], ['eng-drill', '英文法ドリル', 'school', '不定詞・動名詞・比較・現在完了などを、例文つきで確かめて練習する', 145, 'b']];
+  ['formula', '公式集', 'menu_book', '数学・理科の公式を検索して確認', 70, 'b'], ['ptable', '元素ラボ', 'science', '118元素・くっつけて反応を見る実験・分子量の計算', 150, 'b'], ['pct', '割合・パーセント', 'percent', '○％の計算・割引・増減率', 45, 'a'], ['sw', 'ストップウォッチ', 'timer', 'ラップも記録できる', 200, 'a'], ['tbl', '時間割', 'calendar_view_week', '曜日ごとの時間割と、あしたの確認', 170, 'b'], ['memo', 'ふせんメモ', 'sticky_note_2', '思いついたことを、すぐ書き留める', 50, 'b'], ['rika', '理科の計算', 'science', '速さ・密度・濃度・オームの法則', 175, 'c'], ['nengo', '年号・西暦', 'history_edu', '社会：明治以降の年号と西暦を、互いに変換', 30, 'c'], ['jisa', '時差計算', 'public', '地理：経度から、日本との時差と現地の時刻', 190, 'c'], ['gcd', '最大公約数・最小公倍数', 'numbers', '数学（中学）：素因数分解と、公約数・公倍数', 120, 'c'], ['quad', '二次関数の頂点', 'show_chart', '数学（高校）：頂点・軸・平方完成・判別式', 260, 'c'], ['res', '合成抵抗', 'electric_bolt', '理科（中学・高校）：直列・並列の抵抗を計算', 55, 'c'], ['iden', '遺伝の確率', 'biotech', '生物（中学・高校）：かけ合わせの表と、現れる割合', 330, 'c'], ['jnen', '日本史年表', 'auto_stories', '社会：旧石器〜昭和。重要な語は、暗記モードでタップして確かめる', 40, 'b'], ['shusho', '歴代総理大臣', 'account_balance', '明治から今まで、在任中の年号と主な出来事を年表で', 12, 'b'], ['sekai', '世界史年表', 'public', '社会：古代〜現代。重要な語は、暗記モードでタップして確かめる', 200, 'b'], ['verbs', '不規則動詞表', 'spellcheck', '原形・過去形・過去分詞を隠してチェック', 310, 'b'], ['eng-drill', '英文法ドリル', 'school', '不定詞・動名詞・比較・現在完了などを、例文つきで確かめて練習する', 145, 'b']];
 // 以前の「分子量・物質の量」のツールは、元素ラボの中へ
 function mgTileIcon() { return '<span class="mgb" aria-hidden="true"><i class="mgb-a"></i><i class="mgb-b"></i><i class="mgb-c"></i></span>'; }
 /* ===== 18.3.3：歴代総理大臣（在任期間ごとの年号・主な出来事）。和風・Material 3 Expressive ===== */
@@ -11484,9 +11458,9 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'shq')
 
 /* ツールを教科ごとに分ける（ここにないツールは「勉強」に入る） */
 const TOOL_SUBJ = { math: '数学', frac: '数学', shape: '数学', sim: '数学', poly: '数学', stat: '数学', comb: '数学', line: '数学', trig: '数学', sqrt: '数学', seq: '数学', gcd: '数学', quad: '数学', graph: '数学', pct: '数学',
-  tetris: '英語', eigo: '英語', verbs: '英語', tr: '英語', 'eng-drill': '英語',
+  tetris: '英語', verbs: '英語', tr: '英語', 'eng-drill': '英語',
   rika: '理科', res: '理科', iden: '理科', ptable: '理科', merge: '理科', unit: '理科',
-  shusho: '社会', jnen: '社会', sekai: '社会', nenpyo: '社会', nengo: '社会', jisa: '社会', rekida: '社会',
+  shusho: '社会', jnen: '社会', sekai: '社会', nengo: '社会', jisa: '社会', rekida: '社会',
   kanji: '国語', gram: '国語', calc: '数学' };
 const TOOL_SUBJ_META = [['数学', 'calculate', '#2563eb'], ['英語', 'translate', '#db2777'], ['理科', 'science', '#059669'], ['社会', 'public', '#b45309'], ['国語', 'menu_book', '#dc2626'], ['勉強', 'library_books', '#475569']];
 const tqNorm = s => String(s || '').toLowerCase().trim().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
@@ -11535,7 +11509,7 @@ function viewTools() {
     const search = `<div class="thub-q">${ms('search')}<input id="toolq" type="search" value="${esc(ui.tq || '')}" placeholder="ツールを検索（例：漢字・計算・時制）" autocomplete="off" aria-label="ツールを検索"><button type="button" class="ibtn" id="tqclr" data-act="tqclr" aria-label="検索をクリア" ${ui.tq ? '' : 'hidden'}>${ms('close')}</button></div>`;
     return `<div class="thub-top">${search}${chips}</div><div id="tools-hub-body">${toolsGridHtml()}</div>`;
   }
-  const T = TOOLS.find(x => x[0] === tl), body = { ...NT_BODY, shusho: shushoHtml, board: boardHtml, kanji: kjHtml, gram: gramHtml, rekida: rekidaHtml, merge: mergeHtml, tetris: tetrisHtml, shiri: shiriHtml, calc: calcHtml, graph: graphHtml, cur: curHtml, tr: trHtml, card: cardsHtml, sheet: sheetHtml, unit: unitHtml, math: mathHtml, frac: fracHtml, sim: simHtml, poly: polyHtml, stat: statHtml, comb: combHtml, line: lineHtml, trig: trigHtml, sqrt: sqrtHtml, seq: seqHtml, shape: shapeHtml, date: dateHtml, quiz: quizHtml, formula: formulaHtml, ptable: ptableHtml, verbs: verbsHtml, pct: pctHtml, sw: swHtml, tbl: tblHtml, memo: memoHtml, sensei: snHtml, aiquiz: aqHtml, music: muHtml, focus: focusToolHtml, rika: rikaHtml, jnen: jnenHtml, sekai: sekaiHtml, nenpyo: nenpyoHtml, eigo: engHtml, 'eng-drill': () => engFrame(''),nengo: nengoHtml, jisa: jisaHtml, gcd: gcdHtml, quad: quadHtml, mol: molHtml, res: resHtml, iden: idenHtml }[tl]();
+  const T = TOOLS.find(x => x[0] === tl), body = { ...NT_BODY, shusho: shushoHtml, board: boardHtml, kanji: kjHtml, gram: gramHtml, rekida: rekidaHtml, merge: mergeHtml, tetris: tetrisHtml, shiri: shiriHtml, calc: calcHtml, graph: graphHtml, cur: curHtml, tr: trHtml, card: cardsHtml, sheet: sheetHtml, unit: unitHtml, math: mathHtml, frac: fracHtml, sim: simHtml, poly: polyHtml, stat: statHtml, comb: combHtml, line: lineHtml, trig: trigHtml, sqrt: sqrtHtml, seq: seqHtml, shape: shapeHtml, date: dateHtml, quiz: quizHtml, formula: formulaHtml, ptable: ptableHtml, verbs: verbsHtml, pct: pctHtml, sw: swHtml, tbl: tblHtml, memo: memoHtml, sensei: snHtml, aiquiz: aqHtml, music: muHtml, focus: focusToolHtml, rika: rikaHtml, jnen: jnenHtml, sekai: sekaiHtml, 'eng-drill': () => engFrame(''),nengo: nengoHtml, jisa: jisaHtml, gcd: gcdHtml, quad: quadHtml, mol: molHtml, res: resHtml, iden: idenHtml }[tl]();
   // 英文法ドリルは、上のバーを出さず、画面いっぱいに使う（もどるは中の左上にある）
   if (tl === 'eng-drill') return `<div class="tbody tb-eng-drill drill-full"><div class="tool-eng-drill">${body}</div></div>`;
   const subj = TOOL_SUBJ[tl] || '勉強', subCol = (TOOL_SUBJ_META.find(x => x[0] === subj) || [])[2] || 'var(--primary)';
@@ -16339,19 +16313,6 @@ const t3num = s => { const t = String(s == null ? '' : s).trim(); return t === '
 const t3fix = x => { if (!isFinite(x)) return '—'; const r = Math.round(x * 1000) / 1000; return String(r); };
 function t3read(id) { const st = t3st(id); document.querySelectorAll(`[data-t3="${id}"]`).forEach(el => { st.v[el.dataset.k] = el.value; }); return st; }
 
-/* 年表（社会）：自分で出来事を並べる */
-function nenpyoHtml() {
-  const list = (S.nenpyo || []).slice().sort((a, b) => (parseInt(a.y, 10) || 0) - (parseInt(b.y, 10) || 0));
-  return `<div class="ny-wrap"><div class="card ny-add"><div class="fld2"><div class="fld"><label for="nyy">年（西暦・年号など）</label><input id="nyy" type="text" maxlength="12" placeholder="例：794"></div><div class="fld"><label for="nyt">出来事</label><input id="nyt" type="text" maxlength="60" placeholder="例：平安京に都が移る"></div></div><div class="dact" style="margin:4px 0 0"><span class="sp"></span><button type="button" class="btn" data-act="nyadd">${ms('add')}追加</button></div></div>
-  <div class="ny-l stg">${list.length ? list.map(x => `<div class="ny-r"><b>${esc(x.y)}</b><span>${esc(x.t)}</span><button type="button" class="ibtn" data-act="nydel" data-id="${x.id}" aria-label="削除">${ms('delete')}</button></div>`).join('') : '<div class="card muted" style="text-align:center;padding:24px 16px">出来事を追加すると、年の順に並びます</div>'}</div></div>`;
-}
-/* 英語の時制・品詞（参照） */
-function engHtml() {
-  const tenses = [['現在形','I play.','ふつうの動作・習慣','動詞の原形（主語が三人称単数なら s）'],['過去形','I played.','終わった動作','動詞の過去形（規則は ed）'],['未来形','I will play.','これからのこと','will ＋ 動詞の原形'],['現在進行形','I am playing.','いま進行中','am/is/are ＋ ing形'],['現在完了形','I have played.','過去からの経験・完了・継続','have/has ＋ 過去分詞']];
-  const pos = [['名詞','noun','book, Tokyo','ものや人の名前'],['動詞','verb','run, eat','動作や状態'],['形容詞','adjective','big, happy','名詞の様子を説明'],['副詞','adverb','quickly, here','動詞などの様子・場所・時を説明'],['代名詞','pronoun','I, it, they','名詞の代わり'],['前置詞','preposition','in, on, at','名詞の前にあり、場所や時を表す']];
-  return `<div class="en-grid"><div class="card en"><div class="lbl">時制（「する」の例）</div><div class="en-t">${tenses.map(([n, ex, use, form]) => `<div class="en-r tense"><div class="en-t-top"><b>${n}</b><span class="en-ex">${ex}</span><button type="button" class="ibtn en-spk" data-act="say" data-id="${esc(ex)}" aria-label="${esc(ex)}を発音">${ms('volume_up')}</button></div><div class="en-t-bot"><small>${use}</small><span class="en-fpill">${form}</span></div></div>`).join('')}</div></div>
-  <div class="card en"><div class="lbl">品詞</div><div class="en-t">${pos.map(([j, e, ex, role]) => `<div class="en-r pos"><b>${j}<em>${e}</em></b><span class="en-exw"><span class="en-ex">${ex}</span><button type="button" class="ibtn en-spk" data-act="say" data-id="${esc(ex)}" aria-label="${esc(ex)}を発音">${ms('volume_up')}</button></span><small>${role}</small></div>`).join('')}</div></div></div>`;
-}
 /* 理科の計算：速さ・密度・濃度・オームの法則（空欄の一つを計算） */
 const RK_DEF = { speed: ['速さ', ['距離（m）', '時間（秒）', '速さ（m/秒）'], '速さ＝距離÷時間'], density: ['密度', ['質量（g）', '体積（cm³）', '密度（g/cm³）'], '密度＝質量÷体積'], conc: ['濃度', ['溶質（g）', '溶液（g）', '濃度（％）'], '濃度（％）＝溶質÷溶液×100'], ohm: ['オームの法則', ['電圧（V）', '電流（A）', '抵抗（Ω）'], '電圧＝電流×抵抗'] };
 function rikaHtml() {
@@ -17040,14 +17001,6 @@ function rikaCalc(st) {
   st.res = isFinite(out) ? `答え：<b>${t3fix(out)}</b> ${unit}` : '計算できません（0で割っています）';
   toolsRefresh();
 }
-Object.assign(ACT, {
-  nyadd() {
-    const y = ($('#nyy') || {}).value.trim(), t = ($('#nyt') || {}).value.trim();
-    if (!y || !t) return toast('年と出来事を入れてください');
-    S.nenpyo = [...(S.nenpyo || []), { id: uid(), y: y.slice(0, 12), t: t.slice(0, 60) }].slice(-200); save(); toolsRefresh();
-  },
-  nydel(id) { S.nenpyo = (S.nenpyo || []).filter(x => x.id !== id); save(); toolsRefresh(); }
-});
 /* ====================== 日本史年表（18.0）：旧石器〜昭和。重要な語は、暗記モードでタップして確かめる ====================== */
 const JN_ERAS = ['旧石器', '縄文', '弥生', '古墳', '飛鳥', '奈良', '平安', '鎌倉', '室町', '戦国', '安土桃山', '江戸', '明治', '大正', '昭和'];
 // [年の表示, 並び用の年, 時代, 出来事（重要な語は {　} で囲む）]
