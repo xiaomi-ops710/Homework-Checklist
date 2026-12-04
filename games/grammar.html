@@ -144,6 +144,10 @@ mark{background:var(--tc);color:var(--on-tc);border-radius:6px;padding:0 4px}
 .ctx{background:var(--scl);border-radius:20px;padding:14px 16px;margin:8px 0 12px}.ctl{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--sub);margin-bottom:6px}.ctl .ms{font-size:20px}.ptxt{margin:0;font-size:17px;line-height:1.75}.ctx .spb{margin-top:10px}
 .bub{display:flex;gap:8px;margin:8px 0;align-items:flex-end}.bub.b{flex-direction:row-reverse}.bub .who{flex:none;width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--sch);font-weight:800;font-size:13px}.bub .say{max-width:78%;padding:10px 14px;border-radius:18px 18px 18px 6px;background:var(--sec-c);color:var(--on-sec-c);font-size:16px;font-weight:600}.bub.b .say{border-radius:18px 18px 6px 18px;background:var(--pc);color:var(--on-pc)}.blank{display:inline-block;min-width:44px;text-align:center;border:2px dashed var(--primary);border-radius:10px;padding:0 8px;color:var(--primary)}
 .gt .bar{margin:4px 0 0}
+html.embed #app{max-width:none;padding-top:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+html.embed .appbar{position:sticky;top:0;z-index:5;background:var(--bg)}
+@media (min-width:900px){html.embed .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html.embed .appbar{padding-top:calc(env(safe-area-inset-top,0px) + 30px)}
 </style>
 </head>
 <body>
@@ -856,9 +860,11 @@ function showVerbs(){
 
 /* ===== ホーム ===== */
 function mixLabel(){ return "ミックステスト（"+(filt==="b"?"中2基本・":(filt==="a"?"英検3級・発展・":""))+"20問）"; }
+function leaveDrill(){ if(window.parent!==window){ try{ window.parent.postMessage({kosa:"eng-back"}, location.origin); }catch(e){} } else { history.back(); } }
+if(window.parent!==window) document.documentElement.classList.add("embed");
 function showList(){
   clear(); setNav("home");
-  app.appendChild(bar("英文法ドリル <small>中2〜英検3級</small>",null));
+  app.appendChild(bar("英文法ドリル <small>中2〜英検3級</small>",leaveDrill));
   var two=el("div","two"), L=el("div","pane-l"), R=el("div","pane-r");
   two.appendChild(L); two.appendChild(R); app.appendChild(two);
   L.appendChild(el("p","lead","学びたい単元をえらぼう。解説を読んでから練習問題にチャレンジ！"));
