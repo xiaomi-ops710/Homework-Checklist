@@ -4591,20 +4591,332 @@ html.bg-idle:not(.tab-hidden) #view .fsh-fw,html.bg-idle:not(.tab-hidden) #view 
   .memo-g{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 </style>
+<style id="v1894-tools">
+/* ===== 18.9.4+: 全ツール（数・国・社・理・英・勉強）Material 3 Expressive UI ＆ iPad最適化 ===== */
+/* 1. ツールハブ：検索バー・教科ピル・最近使ったツール・M3E Expressiveカード */
+.thub-top{position:sticky;top:calc(4px + env(safe-area-inset-top));z-index:8;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;margin:0 -4px 10px;border-radius:28px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--out-v) 55%,transparent),0 8px 24px -16px rgba(0,0,0,.22)}
+.thub-q{flex:1 1 240px;min-width:0;display:flex;align-items:center;gap:8px;height:46px;padding:0 8px 0 16px;border-radius:999px;background:var(--s2);color:var(--on-v);transition:box-shadow .2s,background .2s}
+.thub-q:focus-within{background:var(--s1);box-shadow:inset 0 0 0 2px var(--primary)}
+.thub-q input{flex:1;min-width:0;height:100%;border:0;background:none;font:inherit;font-size:.96rem;font-weight:600;color:var(--on);outline:0}
+.thub-q input::placeholder{color:var(--on-v);opacity:.78}
+.thub-q .ibtn{width:34px;height:34px;flex:none}
+.thub-top .tsub-row{position:static;top:auto;z-index:auto;flex:2 1 380px;min-width:0;background:none;padding:2px;margin:0;gap:8px}
+.thub-top .tsub{height:40px;padding:0 15px;border-radius:16px;border:0;background:var(--s2);color:var(--on-v);box-shadow:inset 0 0 0 1px var(--out-v);font-size:.9rem;font-weight:700;gap:6px;transition:border-radius .4s var(--spring),background .2s,color .2s,transform .25s var(--spring)}
+.thub-top .tsub:active{transform:scale(.94)}
+.thub-top .tsub.on{border-radius:999px;background:var(--tc,var(--primary));color:#fff;box-shadow:0 6px 16px -8px var(--tc,var(--primary))}
+html[data-theme="dark"] .thub-top .tsub:not(.on){background:var(--s3);color:var(--on-v);box-shadow:inset 0 0 0 1px var(--out-v)}
+@media(min-width:760px){.thub-q{flex:0 1 285px}}
 
+.thub-rec-wrap{margin:12px 2px 6px}
+.thub-rec-h{display:flex;align-items:center;gap:6px;margin:0 4px 8px;font-size:.82rem;font-weight:800;color:var(--on-v);letter-spacing:.03em}
+.thub-rec-h .ms{font-size:18px;color:var(--primary)}
+.thub-rec{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
+.thub-rec::-webkit-scrollbar{display:none}
+.thub-rc{flex:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 10px;border-radius:21px;background:var(--s1);color:var(--on);box-shadow:inset 0 0 0 1px var(--out-v);font-size:.9rem;font-weight:700;transition:transform .25s var(--spring),border-radius .35s var(--spring),background .2s}
+.thub-rc:active{transform:scale(.94);border-radius:14px}
+.thub-rc i{width:28px;height:28px;border-radius:12px;display:grid;place-items:center;background:hsl(var(--sh,220) 80% var(--scl));color:hsl(var(--sh,220) 65% var(--osl));font-style:normal}
+.thub-rc i .ms{font-size:18px}
+.thub-empty{text-align:center;padding:34px 20px;border-radius:28px;background:var(--s1);margin-top:16px}
+.thub-empty p{margin:0 0 12px;color:var(--on-v);font-weight:600}
+
+.tcard{border-radius:28px;min-height:152px;padding:18px 18px 20px;gap:8px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 14%,transparent)}
+.tcard .tc-i{width:50px;height:50px;border-radius:18px;transition:border-radius .45s var(--spring),transform .35s var(--spring)}
+@media(hover:hover){.tcard:hover .tc-i{border-radius:25px;transform:scale(1.06)}}
+.tcard b{font-size:1.12rem;font-weight:750;line-height:1.3}
+.tcard>span:not(.tc-i):not(.tc-pop){font-size:.82rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:699px){.tcard{min-height:142px;padding:15px 14px 16px;border-radius:24px}.tcard .tc-i{width:44px;height:44px;border-radius:15px}.tcard b{font-size:1rem}}
+
+/* 2. 各ツール共通 M3E ヘッダー・カード・入力・結果ボックス・プリセット */
+.tbar{gap:10px;margin:2px 0 18px;min-height:48px}
+.tbar .ibtn[data-act="toolback"]{width:44px;height:44px;border-radius:22px;background:var(--s2);color:var(--on);flex:none}
+.tbar h2{font-size:clamp(1.22rem,2.6vw,1.58rem);font-weight:750;letter-spacing:-.01em;min-width:0}
+.tbar-sub{flex:none;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font-size:.78rem;font-weight:800;background:color-mix(in srgb,var(--tc,var(--primary)) 16%,var(--s1));color:var(--tc,var(--primary));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tc,var(--primary)) 26%,transparent)}
+:root[data-theme="dark"] .tbar-sub{color:color-mix(in srgb,var(--tc,var(--primary)) 72%,#fff);background:color-mix(in srgb,var(--tc,var(--primary)) 24%,var(--s2))}
+@media(min-width:700px){#view>.notice:first-child{margin-right:calc(var(--acct-w,160px) + 56px)}}
+
+.tbody .card{border-radius:28px;padding:20px 22px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--out-v) 52%,transparent)}
+@media(max-width:699px){.tbody .card{padding:16px;border-radius:24px}}
+.mres:empty{display:none}
+.mres:not(:empty){margin-top:14px;padding:14px 18px;border-radius:22px;background:var(--pc);color:var(--on-pc);font-size:1.03rem;line-height:1.85;font-weight:500;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 18%,transparent)}
+.mres b{color:var(--primary);font-weight:800}
+.tpre-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tpre{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 13px;border-radius:999px;background:var(--s2);color:var(--on-v);box-shadow:inset 0 0 0 1px var(--out-v);font-size:.82rem;font-weight:700;transition:transform .25s var(--spring),background .2s}
+.tpre:hover{background:var(--s3);color:var(--on)}
+.tpre:active{transform:scale(.93)}
+.tseg{gap:8px;margin-bottom:14px}
+.tchip{border-radius:14px;transition:border-radius .35s var(--spring),background .2s,transform .2s var(--spring)}
+.tchip.on{border-radius:999px}
+
+/* 3. 数学系ツール：連立方程式・展開・二次関数・図形・統計・三角比・分数・日付 */
+.mq2,.mq3{display:grid;gap:10px;margin-bottom:8px}
+.mq2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mq3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mq2 .fld,.mq3 .fld{margin-bottom:0}
+@media(max-width:520px){.mq2{grid-template-columns:1fr}}
+
+.tool-sim,.tool-cur,.tool-tr,.tool-math,.tool-comb,.tool-sqrt{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.tool-sim>.card,.tool-cur>.card,.tool-tr>.card,.tool-math>.card{margin-top:0!important}
+@media(min-width:860px){.tool-math{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:860px){.tool-sim{grid-template-columns:minmax(0,1.38fr) minmax(0,.82fr)}}
+.eqr{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:10px 0;overflow-x:auto;padding:2px 0;scrollbar-width:none}
+.eqr::-webkit-scrollbar{display:none}
+.eqr input{flex:1 1 56px;min-width:52px;max-width:88px;width:auto!important;height:48px!important;padding:0 8px!important;text-align:center;font-weight:700;border-radius:16px!important}
+.eqr.n3 input{flex:1 1 46px;min-width:44px;max-width:74px}
+@media(max-width:520px){.eqr{gap:4px}.eqr input{flex:1 1 38px;min-width:38px;max-width:64px;height:44px!important;padding:0 4px!important;font-size:.95rem}.eqr.n3 input{flex:1 1 32px;min-width:32px;max-width:52px}.eqr span{font-size:.9rem}}
+.eqr span{flex:none;font-weight:700;font-size:1rem;white-space:nowrap}
+.sim-empty:empty{display:none}
+.sim-empty{font-size:.94rem;color:var(--on-v);font-weight:500}
+
+.tool-comb,.tool-sqrt{max-width:760px;margin:0 auto;grid-template-columns:1fr}
+.tool-pct,.tool-poly,.tool-line,.tool-trig,.tool-seq,.tool-date{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+.tool-pct>.card,.tool-poly>.card,.tool-line>.card,.tool-trig>.card,.tool-seq>.card,.tool-date>.card{margin-top:0!important}
+@media(min-width:840px){.tool-pct,.tool-poly,.tool-line,.tool-trig,.tool-seq,.tool-date{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:700px){.tool-stat #stres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}}
+.tool-stat #stres>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tool-stat #stres>div span{width:auto;min-width:0;font-size:.86rem}
+.tool-stat #stres>div b{white-space:nowrap;text-align:right}
+.tool-shape .sh-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;padding:0;overflow:visible}
+.tool-shape .sh-chips .tchip{height:36px;padding:0 13px;font-size:.86rem}
+.sh-form{display:inline-block;padding:8px 14px;border-radius:16px;background:var(--s1);color:var(--on-v);font-size:.88rem;font-weight:600;margin-top:12px}
+.tool-shape .shout{background:var(--s2);border-radius:24px;padding:18px 20px;min-height:140px;display:flex;flex-direction:column;justify-content:center}
+.tool-shape .shout .mres:not(:empty){margin-top:0}
+.frrow select#frop{width:54px;height:54px;min-width:54px;border-radius:50%;background:var(--pc);color:var(--on-pc);font-weight:800;font-size:1.35rem;padding:0;text-align-last:center}
+.frp input{width:90px;text-align:center;font-weight:700}
+
+/* 4. t3card 共通 2カラム分割＆ラベル位置バグ修正（理科の計算・年号・時差・GCD・二次関数・モル・抵抗・遺伝） */
+.t3-fld{display:grid;gap:6px;min-width:0}
+.t3-fld .t3-l{margin:0 0 0 4px;font-size:.84rem;font-weight:700;color:var(--on-v)}
+.t3-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.t3-split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.t3-split{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px}}
+.t3-out{display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:148px;background:var(--s1);transition:background .3s}
+.t3-out.has-res{background:var(--pc);color:var(--on-pc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 22%,transparent)}
+.t3-out .t3-res{margin:0;padding:0;background:transparent;border-radius:0}
+.t3-out-empty{display:flex;align-items:center;gap:10px;color:var(--on-v);font-weight:500;font-size:.95rem;line-height:1.6}
+.t3-out-empty .ms{color:var(--primary);font-size:24px;flex:none}
+.t3-pun{max-width:340px;margin:4px 0 8px}
+.t3-c.dom{background:var(--s1);color:var(--primary);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--primary) 35%,transparent)}
+.t3-c.rec{background:var(--ter-c);color:var(--on-ter-c)}
+
+/* 5. 国語ツール（国語文法・漢字練習） */
+.gr-wrap .gr-hero{border-radius:28px;padding:20px 24px;background:linear-gradient(135deg,color-mix(in srgb,hsl(285 70% 55%) 22%,var(--s1)),var(--s2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--out-v) 45%,transparent)}
+.gr-hpg{margin-top:12px;display:grid;gap:6px}
+.gr-hpg-t{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--on-v)}
+.gr-wrap .gr-card{display:flex!important;align-items:center;gap:14px;padding:16px 18px;border-radius:26px;background:var(--s1);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--out-v) 65%,transparent);transition:transform .25s var(--spring),border-radius .35s var(--spring)}
+@media(hover:hover){.gr-wrap .gr-card:hover{transform:translateY(-2px);background:var(--s2)}}
+.gr-wrap .gr-pg{padding:5px 11px;border-radius:999px;background:var(--s2);color:var(--on-v);font-size:.8rem;font-weight:800}
+.gr-wrap .gr-pg.ok{background:var(--pc);color:var(--on-pc)}
+@media(min-width:1040px){.gr-wrap .gr-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+
+.kj-top2,.kj-studio{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.kj-studio-r{display:grid;gap:14px}
+@media(min-width:860px){
+  .kj-top2{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:stretch}
+  .kj-studio{grid-template-columns:minmax(340px,430px) minmax(0,1fr);gap:18px}
+  .kj-studio .kj-stage{width:min(380px,100%)}
+}
+
+/* 6. 社会ツール（日本史年表・世界史年表・年表ビルダー・歴代総理大臣） */
+.jn-top{background:var(--s1);border-radius:28px;padding:16px 18px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--out-v) 52%,transparent)}
+.jn-r{border-left:4px solid color-mix(in srgb,var(--primary) 35%,transparent);border-radius:16px 22px 22px 16px;padding:12px 16px;transition:background .2s,border-color .2s}
+.jn-r.sel{border-left-color:var(--primary);background:var(--pc);color:var(--on-pc)}
+.ny-wrap{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+.ny-wrap .ny-add .fld2{grid-template-columns:1fr;gap:10px}
+@media(min-width:860px){.ny-wrap{grid-template-columns:360px minmax(0,1fr);gap:18px}.ny-wrap .ny-add{position:sticky;top:16px}}
+@media(min-width:980px){.sh-wrap{max-width:940px;margin:0 auto}}
+
+/* 7. 理科ツール（元素ラボ・単位換算） */
+.pt-bar{display:grid;gap:10px;margin-bottom:10px}
+@media(min-width:780px){
+  .pt-bar{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+  .pt-bar .ptq{flex:1 1 auto;margin:0}
+  .pt-bar .tseg{flex:none;margin:0}
+}
+.ptgo-g{display:grid;gap:10px;margin-top:8px}
+@media(min-width:700px){.ptgo-g{grid-template-columns:1fr 1fr;gap:16px}}
+.tool-unit #untab>div{padding:10px 14px;border-radius:16px;background:var(--s2)}
+
+/* 8. 英語ツール（時制品詞・不規則動詞・翻訳） */
+.en-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:1020px){.en-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px}}
+.en-r.tense{display:grid;grid-template-columns:1fr;gap:6px;padding:12px 16px;border-radius:22px;background:var(--s2)}
+.en-t-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.en-t-top b{min-width:88px;font-size:.98rem}
+.en-t-top .en-ex{flex:1;min-width:140px;font-size:1.05rem;font-weight:750;color:var(--primary)}
+.en-t-bot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.en-fpill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--s1);color:var(--on-v);font-size:.78rem;font-weight:700}
+.en-spk{width:38px!important;height:38px!important;flex:none;border-radius:19px!important;background:var(--s1)!important;color:var(--primary)!important}
+.en-r.pos{display:grid;grid-template-columns:1fr;gap:4px;padding:12px 16px;border-radius:22px;background:var(--s2)}
+.en-r.pos .en-exw{display:flex;align-items:center;gap:8px}
+@media(min-width:640px){.en-r.pos{grid-template-columns:126px minmax(0,1fr) minmax(0,1.1fr);gap:10px;align-items:center}}
+
+.vb-top{margin-bottom:14px;display:grid;gap:10px}
+.vb-top .fld{margin-bottom:0}
+.vb-top .tseg{margin-bottom:0}
+.vbr-w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center;border-radius:18px;transition:background .15s}
+.vbr-w:nth-child(even){background:color-mix(in srgb,var(--s2) 60%,transparent)}
+.vbr-w .vbr{border-radius:18px}
+.vb-spk{width:40px!important;height:40px!important;flex:none;color:var(--primary)!important}
+.vbh{display:inline-block;padding:2px 9px;border-radius:10px;background:var(--s3);color:var(--on-v);font-size:.78rem;font-weight:700}
+.tool-verbs .vbhd{padding-right:58px}
+@media(max-width:699px){.tool-verbs .vbhd{padding-right:52px}}
+
+@media(min-width:840px){.tool-tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tr-out-card{min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+.tr-out-empty{margin:auto 0;text-align:center;color:var(--on-v);font-weight:500;padding:24px 8px}
+
+/* 9. 勉強・実用ツール（公式集・時間割・通貨・板書・集中・AI小テスト） */
+.fm-top{margin-bottom:14px;display:grid;gap:10px}
+.fm-top .fld,.fm-top .tseg{margin-bottom:0}
+.tool-formula .fml{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:820px){.tool-formula .fml{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.fmi-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.fmi-h .fmn{margin-bottom:0}
+.fmi-h .ms{font-size:18px;color:var(--on-v);opacity:.75}
+
+.tbl-top2{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
+@media(min-width:900px){.tbl-top2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.tbl-top2>.card{margin:0}}
+
+@media(min-width:820px){.tool-cur{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}}
+.cur2 select{font-size:.98rem;padding:0 10px}
+
+.bd-split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:900px){.bd-split{grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:16px}}
+
+.tool-focus{max-width:820px;margin:0 auto}
+.ft-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ft-pills span{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--s2);color:var(--on-v);font-size:.78rem;font-weight:700}
+
+@media(max-width:480px){.tbar:has(.wc-tacts) .tbar-sub{display:none}}
+.tool-aiquiz .aq-set{max-width:780px;margin:0 auto}
+.aq-row2{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.aq-row2{grid-template-columns:1fr 1fr;gap:14px}}
+</style>
+<style id="v1895-newtools">
+.nt{display:grid;gap:14px;min-width:0}
+.nt-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.nt-tab{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--out-v);background:var(--s1);color:var(--on);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+.nt-tab .ms{font-size:20px}
+.nt-tab.on{background:var(--pc);color:var(--on-pc);border-color:transparent}
+.nt-card{background:var(--s1);border:1px solid var(--out-v);border-radius:24px;padding:16px;min-width:0;display:grid;gap:12px;align-content:start}
+.nt-split{display:grid;gap:14px;min-width:0}
+@media(min-width:860px){.nt-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.nt-split.sk{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.nt-pills{display:flex;flex-wrap:wrap;gap:6px}
+.nt-pill{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 13px;border-radius:12px;border:1px solid var(--out-v);background:transparent;color:var(--on);font:inherit;font-size:.88rem;cursor:pointer}
+.nt-pill .ms{font-size:18px}
+.nt-pill small{opacity:.7;font-size:.72rem}
+.nt-pill.on{background:var(--ter-c);color:var(--on-ter-c);border-color:transparent;font-weight:700}
+.nt-in{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--out-v);background:var(--s2);color:var(--on);width:100%;min-width:0;box-sizing:border-box}
+.nt-in:focus{outline:2px solid var(--primary);outline-offset:1px}
+.nt-in.sm{width:90px}
+.nt-ta{min-height:220px;padding:12px;line-height:1.7;resize:vertical}
+.nt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.nt-lab{display:grid;gap:4px;font-size:.8rem;color:var(--on-v);font-weight:700;min-width:0}
+.nt-lab.inl{display:inline-flex;align-items:center;gap:6px}
+.nt-res{display:grid;gap:8px;align-content:start}
+.nt-kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;border-radius:12px;background:var(--s2);min-width:0}
+.nt-kv>span{color:var(--on-v);font-size:.86rem;flex:0 1 auto}
+.nt-kv>b{text-align:right;overflow-wrap:anywhere}
+.nt-kv.sm{padding:7px 10px;font-size:.88rem}
+.nt-kv.sm>b{text-align:left;flex:0 0 auto;min-width:3.5em}
+.nt-kv.sm>span:last-child{text-align:right}
+.nt-h{margin:0;font-size:1rem;display:flex;align-items:center;gap:6px}
+.nt-mut{margin:0;color:var(--on-v);font-size:.84rem;line-height:1.6}
+.nt-svg{width:100%;height:auto;display:block;color:var(--on);max-height:420px}
+.nt-verdict{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--s2)}
+.nt-verdict>.ms{font-size:24px;flex:none}
+.nt-verdict div{display:grid;gap:2px;min-width:0}
+.nt-verdict span{font-size:.86rem;color:var(--on-v);line-height:1.55}
+.nt-verdict.ok{background:var(--pc);color:var(--on-pc)}.nt-verdict.ok span{color:inherit;opacity:.85}
+.nt-verdict.warn{background:var(--ter-c);color:var(--on-ter-c)}.nt-verdict.warn span{color:inherit;opacity:.9}
+.nt-verdict.ng{background:var(--err-c);color:var(--on-err-c)}.nt-verdict.ng span{color:inherit;opacity:.9}
+.nt-conds{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.nt-cond{display:grid;gap:6px;text-align:left;padding:10px;border-radius:16px;border:1px solid var(--out-v);background:var(--s2);color:var(--on);font:inherit;cursor:pointer;position:relative}
+.nt-cond>b{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--bg);font-size:.8rem}
+.nt-cond span{font-size:.84rem;font-weight:700}
+.nt-proof{margin:0;padding-left:1.4em;display:grid;gap:8px}
+.nt-proof li{display:grid;gap:2px}.nt-proof span{font-size:.8rem;color:var(--on-v)}
+.nt-ul{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:.9rem}
+.nt-ul.warn li::marker{color:var(--err)}
+.nt-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nt-q{flex:1 1 220px;position:relative;min-width:0}
+.nt-q>.ms{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--on-v);pointer-events:none}
+.nt .nt-q input.nt-in{padding-left:40px!important}
+.nt-sw{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--out-v);background:var(--s1);color:var(--on);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.nt-sw.on{background:var(--primary);color:var(--bg);border-color:transparent}
+.nt-hide{background:var(--on-v);color:transparent;border-radius:6px;padding:0 4px;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .15s}
+.nt-hide.rev{background:var(--pc);color:var(--on-pc)}
+.nt-key{color:var(--primary)}
+.nt-tblw{overflow-x:auto;border-radius:16px;border:1px solid var(--out-v);-webkit-overflow-scrolling:touch;max-width:100%}
+.nt-tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
+.nt-tbl th,.nt-tbl td{padding:9px 10px;border-bottom:1px solid var(--out-v);text-align:left;vertical-align:top;line-height:1.55}
+.nt-tbl thead th{background:var(--s2);font-size:.82rem;position:sticky;top:0}
+.nt-tbl thead small{display:block;font-weight:400;color:var(--on-v)}
+.nt-tbl tbody th{white-space:nowrap}
+.nt-dh{min-width:0}.nt-dh td{text-align:right}.nt-dh td.win{background:var(--pc);color:var(--on-pc);font-weight:800}
+.nt-list{display:grid;gap:8px}
+.nt-item{padding:12px;border-radius:16px;background:var(--s2);display:grid;gap:6px;min-width:0}
+.nt-cards2{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.nt-ng{color:var(--err);font-weight:700}
+.nt-okl{font-weight:700}
+.nt-yoji{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.nt-yoji b{font-size:1.2rem;letter-spacing:.06em}.nt-yoji small{color:var(--on-v)}
+.nt-prog{display:grid;gap:6px}
+.nt-prog-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.nt-prog-h b{font-size:2rem;line-height:1}
+.nt-prog-h em{margin-left:auto;font-style:normal;font-weight:700;font-size:.82rem;padding:3px 10px;border-radius:999px;background:var(--s2)}
+.nt-prog-h em.ok{background:var(--pc);color:var(--on-pc)}.nt-prog-h em.ng{background:var(--err-c);color:var(--on-err-c)}.nt-prog-h em.warn{background:var(--ter-c);color:var(--on-ter-c)}
+.nt-bar-o{position:relative;height:12px;border-radius:999px;background:var(--s3);overflow:hidden}
+.nt-bar-o i{position:absolute;inset:0 auto 0 0;background:var(--primary);border-radius:999px;transition:width .2s}.nt-bar-o i.ng{background:var(--err)}
+.nt-bar-o s{position:absolute;top:0;bottom:0;width:2px;background:var(--on-v);opacity:.6}
+.nt-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.nt-stats div{display:grid;padding:10px;border-radius:14px;background:var(--s1);border:1px solid var(--out-v);text-align:center}
+.nt-stats b{font-size:1.3rem}.nt-stats span{font-size:.74rem;color:var(--on-v)}
+.nt-gk{display:flex;flex-direction:row-reverse;overflow-x:auto;padding:4px;border:2px solid #c0504d;border-radius:4px;max-width:100%;-webkit-overflow-scrolling:touch}
+.nt-gk-col{display:grid;grid-template-rows:repeat(20,24px);flex:none;border-left:1px solid rgba(192,80,77,.55)}
+.nt-gk-col span{width:24px;height:24px;box-sizing:border-box;border-bottom:1px solid rgba(192,80,77,.3);display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:15px;line-height:1;overflow:visible;white-space:nowrap}
+.nt-map{max-height:380px}
+.nt-tile{cursor:pointer}.nt-tile.dim{opacity:.22}.nt-tile.sel rect{stroke:var(--on);stroke-width:3}
+.nt-tile:focus{outline:none}.nt-tile:focus rect{stroke:var(--primary);stroke-width:3}
+.nt-dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.nt-pref{border-left:5px solid var(--rc)}.nt-pref.sel{outline:2px solid var(--primary)}
+.nt-pref-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.nt-pref-h small{color:var(--on-v)}
+.nt-scroll{max-height:560px;overflow:auto;padding-right:2px}
+.nt-badge{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--s2);font-size:.76rem}
+.nt-quiz{display:grid;gap:8px}
+.nt-ar{cursor:pointer}.nt-arl{stroke:var(--on-v)}.nt-ar.on .nt-arl{stroke:var(--primary)}
+.nt-arn{fill:var(--s1);stroke:var(--on-v)}.nt-ar.on .nt-arn{fill:var(--primary);stroke:var(--primary)}.nt-art{fill:var(--on)}.nt-ar.on .nt-art{fill:var(--bg)}
+.nt-row{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border:0;border-radius:12px;background:var(--s2);color:var(--on);font:inherit;text-align:left;cursor:pointer}
+.nt-row b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--s3);font-size:.78rem;flex:none}
+.nt-row.on{background:var(--pc);color:var(--on-pc)}.nt-row.on b{background:var(--primary);color:var(--bg)}
+.nt-rowd{padding:0 10px 4px 44px;font-size:.88rem;margin-top:-4px}
+.nt-flow{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nt-flow li{display:grid;gap:4px}
+.nt-flow button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 12px;border-radius:14px;border:1px solid var(--out-v);background:var(--s2);color:var(--on);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.nt-flow b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--s3);flex:none}
+.nt-flow li.done button{opacity:.65}.nt-flow li.cur button{background:var(--pc);color:var(--on-pc);border-color:transparent}.nt-flow li.cur b{background:var(--primary);color:var(--bg)}
+.nt-flow p{margin:0 0 0 48px;font-size:.9rem;color:var(--on-v)}
+.nt-art header{display:grid;gap:2px}.nt-art header small{color:var(--on-v)}
+.nt-art p{margin:0;line-height:1.95;font-size:.95rem}
+.nt-art.k{border-top:4px solid #2563eb}.nt-art.r{border-top:4px solid #b45309}
+.nt-fg{display:grid;gap:6px}.nt-fg>b{font-size:.84rem;color:var(--on-v)}
+.nt-chem small{line-height:1.55}
+.nt-chips{display:flex;flex-wrap:wrap;gap:4px}.nt-chips span{font-size:.76rem;padding:3px 8px;border-radius:8px;background:var(--s1);border:1px solid var(--out-v)}
+.nt-liq{font-size:.76rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--s3);white-space:nowrap}
+.nt-liq.a{background:#fde68a;color:#78350f}.nt-liq.n{background:#bbf7d0;color:#14532d}.nt-liq.b{background:#bfdbfe;color:#1e3a8a}
+@media(max-width:520px){.nt-card{padding:12px;border-radius:20px}.nt-tab{padding:0 12px;font-size:.86rem}.nt-cards2{grid-template-columns:1fr}.nt-conds{grid-template-columns:1fr 1fr}.nt-kv{flex-wrap:wrap}.nt-kv>b{text-align:left}.nt-grid{grid-template-columns:1fr 1fr}.nt-rowd{padding-left:10px}}
+</style>
 <script src="firebase-config.js"></script>
 <script>
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.9.4'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.9.4';
+const RELEASE_VER = '18.10'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.10';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
 const APP_VERSION = IS_BETA ? BETA_VER : STABLE_VER;
 // この版より古いアプリを開いた端末は、設定でアップデートをオフにしていても、新しい版が見つかり次第かならず更新する
-const FORCE_UPD_VER = '18.9.4';
+const FORCE_UPD_VER = '18.10';
 const verLess = (a, b) => { const x = String(a).split(/[^0-9]+/).filter(Boolean).map(Number), y = String(b).split(/[^0-9]+/).filter(Boolean).map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const p = x[i] || 0, q = y[i] || 0; if (p !== q) return p < q; } return false; };
 const MUST_UPD = verLess(APP_VERSION, FORCE_UPD_VER);
 if (IS_BETA) document.documentElement.classList.add('is-beta');
@@ -5114,7 +5426,16 @@ const titleOf = L => { let t = LV_TITLES[0][1]; for (const [n, s] of LV_TITLES) 
 const safeN = f => { try { return +f() || 0; } catch (e) { return 0; } };
 // 使ったツールの一覧（違うツールを開いたときだけ、この端末に記録する）
 const tuList = () => { try { const a = JSON.parse(localStorage.getItem(TU_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
-function tuNote(id) { if (!id) return; const a = tuList(); if (a.includes(id)) return; a.push(id); try { localStorage.setItem(TU_KEY, JSON.stringify(a)); } catch (e) { } checkBadges(false); }
+const TU_REC_KEY = 'kosa-turec';
+const tuRecent = () => { try { const a = JSON.parse(localStorage.getItem(TU_REC_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+function tuNote(id) {
+  if (!id) return;
+  try {
+    const r = tuRecent();
+    if (r[0] !== id) localStorage.setItem(TU_REC_KEY, JSON.stringify([id, ...r.filter(x => x !== id)].slice(0, 8)));
+  } catch (e) { }
+  const a = tuList(); if (a.includes(id)) return; a.push(id); try { localStorage.setItem(TU_KEY, JSON.stringify(a)); } catch (e) { } checkBadges(false);
+}
 // ===== 17.91：先生（管理者）の機能・活動ログ・レベルの特典 =====
 const RW_LV = { medal: 4, guard: 6, cardpat: 12, mgep: 15 };   // 特典が使えるようになるレベル
 const ACT_KEEP = 864e5;   // 活動ログは1日分だけ残す
@@ -6522,6 +6843,11 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.10', d: '2026/12/04 11:40', t: 'ツールとテトリスを更新しました', n: [
+    'ツール一覧に検索バーと「最近使ったツール」を追加しました',
+    'ツールの画面を見やすく整えました',
+    'テトリスで、Tスピンを決めると +10000 点になりました',
+  ] },
   { v: '18.9.4', d: '2026/12/04 10:30', t: '通信量を減らしました', n: [
     '掲示やアンケートを、常に読み込むのをやめ、起動時と時々だけ読むようにしました',
     '画面を切り替えたときの再接続を減らしました',
@@ -10665,11 +10991,11 @@ async function trRun() {
 function trHtml() {
   const opt = (v, auto) => (auto ? `<option value="auto" ${v === 'auto' ? 'selected' : ''}>言語を自動判定</option>` : '') + LANGS.map(([c, n]) => `<option value="${c}" ${c === v ? 'selected' : ''}>${n}</option>`).join('');
   if (!CLOUD.user) return `<div class="card"><p class="muted" style="margin-bottom:14px">翻訳には、Googleログインが必要です（AIを使って翻訳します）。</p>${gBtn()}</div>`;
-  return `<div class="cur2"><select data-tr="from" aria-label="翻訳元">${opt(TR.from, true)}</select><button class="ibtn" data-act="trswap" aria-label="入れ替え">${ms('swap_horiz')}</button><select data-tr="to" aria-label="翻訳先">${opt(TR.to)}</select></div>
-  <div class="card" style="margin-top:12px"><textarea id="trtxt" class="trta" rows="5" maxlength="2000" placeholder="翻訳する文章を入力" aria-label="翻訳する文章">${esc(TR.text)}</textarea>
-  <div class="dact" style="margin:10px 0 0"><button class="btn text" data-act="trclr">${ms('close')}クリア</button><span class="sp"></span><button class="btn" data-act="trgo" ${TR.busy ? 'disabled' : ''}>${ms('translate')}${TR.busy ? '翻訳中…' : '翻訳'}</button></div></div>
-  ${TR.out || TR.err ? `<div class="card" style="margin-top:12px">${TR.err ? `<p class="muted">${esc(TR.err)}</p>` : `<div class="trout">${esc(TR.out).replace(/\n/g, '<br>')}</div><div class="dact" style="margin:10px 0 0"><button class="btn text" data-act="trspeak">${ms('volume_up')}読み上げ</button><button class="btn text" data-act="trcopy">${ms('content_copy')}コピー</button></div>`}</div>` : ''}
-  <p class="muted" style="font-size:.8rem;margin-top:10px">入力した文章がGoogleのAIに送られます。個人情報は入力しないでください。</p>`;
+  const srcCard = `<div class="card"><div class="cur2"><select data-tr="from" aria-label="翻訳元">${opt(TR.from, true)}</select><button class="ibtn" data-act="trswap" aria-label="入れ替え">${ms('swap_horiz')}</button><select data-tr="to" aria-label="翻訳先">${opt(TR.to)}</select></div>
+  <div style="margin-top:12px"><textarea id="trtxt" class="trta" rows="5" maxlength="2000" placeholder="翻訳する文章を入力" aria-label="翻訳する文章">${esc(TR.text)}</textarea></div>
+  <div class="dact" style="margin:10px 0 0"><span class="muted" id="trcnt" style="font-size:.8rem;font-weight:600">${(TR.text || '').length} / 2000</span><span class="sp"></span><button class="btn text" data-act="trclr">${ms('close')}クリア</button><button class="btn" data-act="trgo" ${TR.busy ? 'disabled' : ''}>${ms('translate')}${TR.busy ? '翻訳中…' : '翻訳'}</button></div></div>`;
+  const outCard = `<div class="card tr-out-card"><h3 class="mh" style="margin-bottom:8px">翻訳結果</h3>${TR.err ? `<p class="muted">${esc(TR.err)}</p>` : TR.out ? `<div class="trout">${esc(TR.out).replace(/\n/g, '<br>')}</div><div class="dact" style="margin:10px 0 0"><button class="btn text" data-act="trspeak">${ms('volume_up')}読み上げ</button><span class="sp"></span><button class="btn text" data-act="trcopy">${ms('content_copy')}コピー</button></div>` : `<div class="tr-out-empty">左の欄に文章を入力して「翻訳」を押すと、ここに結果が表示されます。</div>`}</div>`;
+  return `${srcCard}${outCard}<p class="muted" style="font-size:.8rem;margin:0 4px;grid-column:1/-1">入力した文章がGoogleのAIに送られます。個人情報は入力しないでください。</p>`;
 }
 // 英文法ドリル：画面いっぱいに出す（AIタブと同じ全画面）。左上のもどるは、埋め込みの中にあり、この画面のツール一覧へ戻る
 function engFrame(topic) { return `<div class="gr-frame"><iframe src="games/grammar.html?topic=${topic}" title="英文法ドリル" style="width:100%;height:100%;border:0;display:block;background:transparent"></iframe></div>`; }
@@ -10831,31 +11157,58 @@ const TOOL_SUBJ = { math: '数学', frac: '数学', shape: '数学', sim: '数�
   rika: '理科', res: '理科', iden: '理科', ptable: '理科', merge: '理科', unit: '理科',
   shusho: '社会', jnen: '社会', sekai: '社会', nenpyo: '社会', nengo: '社会', jisa: '社会', rekida: '社会',
   kanji: '国語', gram: '国語', calc: '数学' };
+const TOOL_SUBJ_META = [['数学', 'calculate', '#2563eb'], ['英語', 'translate', '#db2777'], ['理科', 'science', '#059669'], ['社会', 'public', '#b45309'], ['国語', 'menu_book', '#dc2626'], ['勉強', 'library_books', '#475569']];
+const tqNorm = s => String(s || '').toLowerCase().trim().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+function toolsGridHtml() {
+  const card = ([id, l, i, d, h]) => `<button class="tcard sc${id === 'rekida' ? ' rk-tcard' : ''}${['merge', 'rekida', 'ptable', 'tetris'].includes(id) ? ' pop' : ''}${id === 'ptable' ? ' lux lux-ptable' : ''}${id === 'tetris' ? ' lux lux-tetris' : ''}${id === 'merge' ? ' lux lux-merge' : ''}" style="--sh:${h}" data-act="tool" data-id="${id}">${['merge', 'rekida', 'ptable', 'tetris'].includes(id) ? '<span class="tc-pop">人気</span>' : ''}<span class="tc-i${id === 'merge' ? ' mgt' : ''}">${id === 'merge' ? mgTileIcon() : ms(i, '', 'font-size:32px')}</span><b>${l}</b><span>${d}</span></button>`;
+  const subjOf = t => TOOL_SUBJ[t[0]] || '勉強';
+  const POP = ['merge', 'rekida', 'ptable', 'tetris'];
+  const byPop = list => list.slice().sort((a, b) => (POP.includes(b[0]) ? 1 : 0) - (POP.includes(a[0]) ? 1 : 0));
+  const sec = (name, icon, col, list) => `<div class="tsec-h" style="--sc:${col}"><span class="tsi">${ms(icon)}</span><b>${name}</b><small>${list.length}件</small></div><div class="tgrid2">${list.map(card).join('')}</div>`;
+  const SUB_OF = { '国語': '国語', '数学': '数学', '英語': '英語', '社会': '社会', '理科': '理科', '期末考査': '勉強' };
+  const subNow = ui.tsub || 'all', q = tqNorm(ui.tq);
+  if (q) {
+    const scope = TOOLS.filter(t => subNow === 'all' || subjOf(t) === SUB_OF[subNow]);
+    const hits = scope.filter(t => tqNorm(t[1] + ' ' + t[3] + ' ' + t[0] + ' ' + subjOf(t)).includes(q));
+    if (!hits.length) return `<div class="thub-empty"><p>「${esc(ui.tq)}」に合うツールは見つかりませんでした。</p><button type="button" class="btn tonal" data-act="tqreset">${ms('restart_alt')}検索と絞り込みを戻す</button></div>`;
+    return sec(`検索結果「${esc(ui.tq)}」`, 'search', 'var(--primary)', byPop(hits));
+  }
+  const recIds = tuRecent().filter(id => TOOLS.some(t => t[0] === id)).slice(0, 6);
+  const recHtml = (subNow === 'all' && recIds.length)
+    ? `<div class="thub-rec-wrap"><div class="thub-rec-h">${ms('history')}<span>最近使ったツール</span></div><div class="thub-rec">${recIds.map(id => { const t = TOOLS.find(x => x[0] === id); return `<button type="button" class="thub-rc" data-act="tool" data-id="${t[0]}"><i style="--sh:${t[4]}">${t[0] === 'merge' ? mgTileIcon() : ms(t[2])}</i><span>${t[1]}</span></button>`; }).join('')}</div></div>`
+    : '';
+  return recHtml
+    + (subNow === 'all' ? sec('人気', 'local_fire_department', '#e11d48', POP.map(id => TOOLS.find(x => x[0] === id)).filter(Boolean)) : '')
+    + TOOL_SUBJ_META.filter(([name]) => subNow === 'all' || name === SUB_OF[subNow]).map(([name, icon, col]) => { const list = TOOLS.filter(t => subjOf(t) === name); return list.length ? sec(name, icon, col, byPop(list)) : ''; }).join('');
+}
+Object.assign(ACT, {
+  tqclr() { ui.tq = ''; const q = $('#toolq'), b = $('#tqclr'); if (q) { q.value = ''; q.focus(); } if (b) b.hidden = true; put('tools-hub-body', toolsGridHtml()); },
+  tqreset() { ui.tq = ''; ui.tsub = 'all'; render(); }
+});
+document.addEventListener('input', e => {
+  if (!e.target || e.target.id !== 'toolq') return;
+  ui.tq = e.target.value;
+  const b = $('#tqclr'); if (b) b.hidden = !ui.tq;
+  put('tools-hub-body', toolsGridHtml());
+});
 function viewTools() {
   if (ui.tool === 'mol') { ui.tool = 'ptable'; PT.mode = 'mol'; }
   if (TOOL_ALIAS[ui.tool]) ui.tool = TOOL_ALIAS[ui.tool];
   const tl = ui.tool || '';
-  const card = ([id, l, i, d, h]) => `<button class="tcard sc${id === 'rekida' ? ' rk-tcard' : ''}${['merge', 'rekida', 'ptable', 'tetris'].includes(id) ? ' pop' : ''}${id === 'ptable' ? ' lux lux-ptable' : ''}${id === 'tetris' ? ' lux lux-tetris' : ''}${id === 'merge' ? ' lux lux-merge' : ''}" style="--sh:${h}" data-act="tool" data-id="${id}">${['merge', 'rekida', 'ptable', 'tetris'].includes(id) ? '<span class="tc-pop">人気</span>' : ''}<span class="tc-i${id === 'merge' ? ' mgt' : ''}">${id === 'merge' ? mgTileIcon() : ms(i, '', 'font-size:32px')}</span><b>${l}</b><span>${d}</span></button>`;
   if (!tl) {
-    const SUBJ_ORDER = [['数学', 'calculate', '#2563eb'], ['英語', 'translate', '#db2777'], ['理科', 'science', '#059669'], ['社会', 'public', '#b45309'], ['国語', 'menu_book', '#dc2626'], ['勉強', 'library_books', '#475569']];
-    const subjOf = t => TOOL_SUBJ[t[0]] || '勉強';
-    const POP = ['merge', 'rekida', 'ptable', 'tetris'];
-    const byPop = list => list.slice().sort((a, b) => (POP.includes(b[0]) ? 1 : 0) - (POP.includes(a[0]) ? 1 : 0));
-    const sec = (name, icon, col, list) => `<div class="tsec-h" style="--sc:${col}"><span class="tsi">${ms(icon)}</span><b>${name}</b><small>${list.length}件</small></div><div class="tgrid2">${list.map(card).join('')}</div>`;
-    // 上の教科ボタンで絞る（全教科のときは、人気も全部出す）
     const SUB_CHIPS = [['all', '全教科', ''], ['国語', '国語', 'menu_book'], ['数学', '数学', 'calculate'], ['英語', '英語', 'translate'], ['社会', '社会', 'public'], ['理科', '理科', 'science'], ['期末考査', '勉強', 'menu_book']];
     const SUB_OF = { '国語': '国語', '数学': '数学', '英語': '英語', '社会': '社会', '理科': '理科', '期末考査': '勉強' };
     const subNow = ui.tsub || 'all';
-    const colOfSub = k => k === 'all' ? 'var(--primary)' : ((SUBJ_ORDER.find(x => x[0] === SUB_OF[k]) || [])[2] || 'var(--primary)');
+    const colOfSub = k => k === 'all' ? 'var(--primary)' : ((TOOL_SUBJ_META.find(x => x[0] === SUB_OF[k]) || [])[2] || 'var(--primary)');
     const chips = `<div class="tsub-row" role="group" aria-label="教科で絞る">${SUB_CHIPS.map(([k, l, ic]) => `<button type="button" class="tsub${subNow === k ? ' on' : ''}" style="--tc:${colOfSub(k)}" data-act="tsub" data-id="${k}">${ic ? ms(ic) : ''}${l}</button>`).join('')}</div>`;
-    return chips
-      + (subNow === 'all' ? sec('人気', 'local_fire_department', '#e11d48', ['merge', 'rekida', 'ptable', 'tetris'].map(id => TOOLS.find(x => x[0] === id))) : '')
-      + SUBJ_ORDER.filter(([name]) => subNow === 'all' || name === SUB_OF[subNow]).map(([name, icon, col]) => { const list = TOOLS.filter(t => subjOf(t) === name); return list.length ? sec(name, icon, col, byPop(list)) : ''; }).join('');
+    const search = `<div class="thub-q">${ms('search')}<input id="toolq" type="search" value="${esc(ui.tq || '')}" placeholder="ツールを検索（例：漢字・計算・時制）" autocomplete="off" aria-label="ツールを検索"><button type="button" class="ibtn" id="tqclr" data-act="tqclr" aria-label="検索をクリア" ${ui.tq ? '' : 'hidden'}>${ms('close')}</button></div>`;
+    return `<div class="thub-top">${search}${chips}</div><div id="tools-hub-body">${toolsGridHtml()}</div>`;
   }
-  const T = TOOLS.find(x => x[0] === tl), body = { shusho: shushoHtml, board: boardHtml, kanji: kjHtml, gram: gramHtml, rekida: rekidaHtml, merge: mergeHtml, tetris: tetrisHtml, shiri: shiriHtml, calc: calcHtml, graph: graphHtml, cur: curHtml, tr: trHtml, card: cardsHtml, sheet: sheetHtml, unit: unitHtml, math: mathHtml, frac: fracHtml, sim: simHtml, poly: polyHtml, stat: statHtml, comb: combHtml, line: lineHtml, trig: trigHtml, sqrt: sqrtHtml, seq: seqHtml, shape: shapeHtml, date: dateHtml, quiz: quizHtml, formula: formulaHtml, ptable: ptableHtml, verbs: verbsHtml, pct: pctHtml, sw: swHtml, tbl: tblHtml, memo: memoHtml, sensei: snHtml, aiquiz: aqHtml, music: muHtml, focus: focusToolHtml, rika: rikaHtml, jnen: jnenHtml, sekai: sekaiHtml, nenpyo: nenpyoHtml, eigo: engHtml, 'eng-drill': () => engFrame(''),nengo: nengoHtml, jisa: jisaHtml, gcd: gcdHtml, quad: quadHtml, mol: molHtml, res: resHtml, iden: idenHtml }[tl]();
+  const T = TOOLS.find(x => x[0] === tl), body = { ...NT_BODY, shusho: shushoHtml, board: boardHtml, kanji: kjHtml, gram: gramHtml, rekida: rekidaHtml, merge: mergeHtml, tetris: tetrisHtml, shiri: shiriHtml, calc: calcHtml, graph: graphHtml, cur: curHtml, tr: trHtml, card: cardsHtml, sheet: sheetHtml, unit: unitHtml, math: mathHtml, frac: fracHtml, sim: simHtml, poly: polyHtml, stat: statHtml, comb: combHtml, line: lineHtml, trig: trigHtml, sqrt: sqrtHtml, seq: seqHtml, shape: shapeHtml, date: dateHtml, quiz: quizHtml, formula: formulaHtml, ptable: ptableHtml, verbs: verbsHtml, pct: pctHtml, sw: swHtml, tbl: tblHtml, memo: memoHtml, sensei: snHtml, aiquiz: aqHtml, music: muHtml, focus: focusToolHtml, rika: rikaHtml, jnen: jnenHtml, sekai: sekaiHtml, nenpyo: nenpyoHtml, eigo: engHtml, 'eng-drill': () => engFrame(''),nengo: nengoHtml, jisa: jisaHtml, gcd: gcdHtml, quad: quadHtml, mol: molHtml, res: resHtml, iden: idenHtml }[tl]();
   // 英文法ドリルは、上のバーを出さず、画面いっぱいに使う（もどるは中の左上にある）
   if (tl === 'eng-drill') return `<div class="tbody tb-eng-drill drill-full"><div class="tool-eng-drill">${body}</div></div>`;
-  return `<div class="tbar"><button class="ibtn" data-act="toolback" aria-label="ツール一覧へ戻る">${ms('arrow_back')}</button><h2>${ms(T[2])}${T[1]}</h2>${tl === 'card' ? wcTbarActs() : ''}</div><div class="tbody tb-${tl} ${tl === 'graph' && FNG.kbOpen ? 'gkb' : ''}"><div class="tool-${tl}">${body}</div></div>`;
+  const subj = TOOL_SUBJ[tl] || '勉強', subCol = (TOOL_SUBJ_META.find(x => x[0] === subj) || [])[2] || 'var(--primary)';
+  return `<div class="tbar"><button class="ibtn" data-act="toolback" aria-label="ツール一覧へ戻る">${ms('arrow_back')}</button><h2>${ms(T[2])}${T[1]}</h2><span class="tbar-sub" style="--tc:${subCol}">${subj}</span>${tl === 'card' ? wcTbarActs() : ''}</div><div class="tbody tb-${tl} ${tl === 'graph' && FNG.kbOpen ? 'gkb' : ''}"><div class="tool-${tl}">${body}</div></div>`;
 }
 /* ===== 単語帳：複数の単語帳・めくる／スワイプのアニメーション・写真から追加 ===== */
 const WC_HUES = [340, 200, 150, 40, 260, 20, 180, 300];
@@ -11463,7 +11816,7 @@ function unConv(x, f, t) {
 function unitHtml() {
   const us = UNITS[UN.cat][1], opt = v => us.map((u, i) => `<option value="${i}" ${i === v ? 'selected' : ''}>${esc(u[0])}</option>`).join('');
   return `<div class="tseg">${Object.entries(UNITS).map(([k, [n]]) => `<button class="tchip ${UN.cat === k ? 'on' : ''}" data-act="uncat" data-id="${k}">${n}</button>`).join('')}</div>
-  <div class="card"><div class="fld"><label for="unamt">数値</label><input id="unamt" type="number" inputmode="decimal" value="${esc(UN.amt)}"></div><div class="cur2"><select data-un="from" aria-label="変換前">${opt(UN.from)}</select><span class="muted">→</span><select data-un="to" aria-label="変換後">${opt(UN.to)}</select></div><div class="crres" id="unres"></div></div>
+  <div class="card"><div class="fld"><label for="unamt">数値</label><input id="unamt" type="number" inputmode="decimal" value="${esc(UN.amt)}"></div><div class="cur2"><select data-un="from" aria-label="変換前">${opt(UN.from)}</select><button type="button" class="ibtn" data-act="unswap" aria-label="変換前と変換後を入れ替え">${ms('swap_horiz')}</button><select data-un="to" aria-label="変換後">${opt(UN.to)}</select></div><div class="crres" id="unres"></div></div>
   <div class="card chist" id="untab" style="margin-top:12px"></div>`;
 }
 function unPaint() {
@@ -11473,10 +11826,10 @@ function unPaint() {
 }
 function mathHtml() {
   const inp = (id, ph, mode = 'numeric', v = '') => `<input id="${id}" data-mt inputmode="${mode}" placeholder="${ph}" value="${v}" autocomplete="off">`;
-  return `<div class="card"><h3 class="mh">素因数分解・約数・素数判定</h3><div class="fld">${inp('mtn', '例：360')}</div><div class="mres" id="mt1"></div></div>
-  <div class="card" style="margin-top:12px"><h3 class="mh">最大公約数・最小公倍数</h3><div class="fld">${inp('mtg', '例：12 18 30（スペースで区切る）', 'text')}</div><div class="mres" id="mt2"></div></div>
-  <div class="card" style="margin-top:12px"><h3 class="mh">二次方程式　ax² + bx + c = 0</h3><div class="mq">${inp('mqa', 'a', 'decimal')}${inp('mqb', 'b', 'decimal')}${inp('mqc', 'c', 'decimal')}</div><div class="mres" id="mt3"></div></div>
-  <div class="card" style="margin-top:12px"><h3 class="mh">進数変換</h3><div class="mq">${inp('mtb', '数値', 'text')}<select id="mtbr" data-mt aria-label="入力の進数"><option value="10">10進数</option><option value="2">2進数</option><option value="8">8進数</option><option value="16">16進数</option></select></div><div class="mres" id="mt4"></div></div>`;
+  return `<div class="card"><h3 class="mh">素因数分解・約数・素数判定</h3><div class="fld"><label for="mtn">自然数</label>${inp('mtn', '例：360')}</div><div class="mres" id="mt1"></div></div>
+  <div class="card" style="margin-top:12px"><h3 class="mh">最大公約数・最小公倍数</h3><div class="fld"><label for="mtg">整数（スペース区切り）</label>${inp('mtg', '例：12 18 30', 'text')}</div><div class="mres" id="mt2"></div></div>
+  <div class="card" style="margin-top:12px"><h3 class="mh">二次方程式　ax² + bx + c = 0</h3><div class="mq3"><div class="fld"><label for="mqa">a</label>${inp('mqa', '1', 'decimal')}</div><div class="fld"><label for="mqb">b</label>${inp('mqb', '-5', 'decimal')}</div><div class="fld"><label for="mqc">c</label>${inp('mqc', '6', 'decimal')}</div></div><div class="mres" id="mt3"></div></div>
+  <div class="card" style="margin-top:12px"><h3 class="mh">進数変換</h3><div class="mq2"><div class="fld"><label for="mtb">数値</label>${inp('mtb', '例：255', 'text')}</div><div class="fld"><label for="mtbr">入力の進数</label><select id="mtbr" data-mt aria-label="入力の進数"><option value="10">10進数</option><option value="2">2進数</option><option value="8">8進数</option><option value="16">16進数</option></select></div></div><div class="mres" id="mt4"></div></div>`;
 }
 function mathPaint() {
   const v = id => { const e = $('#' + id); return e ? e.value.trim() : ''; }, put = (id, h) => { const e = $('#' + id); if (e) e.innerHTML = h; };
@@ -11577,13 +11930,13 @@ function fmPaint() {
   const q = normQ(TV.fmq);
   const items = FM_DATA.filter(d => (FM.cat === 'all' || d[0] === FM.cat) && (!q || normQ(d[1] + d[2] + d[3]).includes(q)));
   put('fmc', FM_CATS.map(([k, n]) => `<button class="tchip ${FM.cat === k ? 'on' : ''}" data-act="fmcat" data-id="${k}">${n}</button>`).join(''));
-  put('fml', items.length ? items.map(d => `<button class="fmi" data-act="fmcopy" data-id="${FM_DATA.indexOf(d)}" aria-label="${esc(d[1])}の公式をコピー"><span class="fmn">${esc(d[1])}</span><b>${esc(d[2]).replace(/\n/g, '<br>')}</b>${d[3] ? `<small>${esc(d[3])}</small>` : ''}</button>`).join('') : '<div class="card muted" style="font-weight:500">見つかりませんでした。別の言葉で探してみてください。</div>');
+  put('fml', items.length ? items.map(d => `<button class="fmi" data-act="fmcopy" data-id="${FM_DATA.indexOf(d)}" aria-label="${esc(d[1])}の公式をコピー"><div class="fmi-h"><span class="fmn">${esc(d[1])}</span>${ms('content_copy')}</div><b>${esc(d[2]).replace(/\n/g, '<br>')}</b>${d[3] ? `<small>${esc(d[3])}</small>` : ''}</button>`).join('') : '<div class="card muted" style="font-weight:500">見つかりませんでした。別の言葉で探してみてください。</div>');
   put('fmn', `${items.length}件`);
 }
 TPAINT.formula = fmPaint;
 function formulaHtml() {
-  return `<div class="fld"><label for="fmq">公式を検索</label><input id="fmq" data-tp="formula" autocomplete="off" placeholder="例：円、三平方、オーム" value="${esc(TV.fmq || '')}"></div>
-  <div class="tseg" id="fmc"></div><div class="lbl" id="fmn" style="margin:0 4px 10px"></div><div class="fml" id="fml"></div><p class="muted" style="margin:14px 4px 0;font-weight:500">公式をタップすると、式をコピーできます。</p>`;
+  return `<div class="card fm-top"><div class="fld"><label for="fmq">公式を検索</label><input id="fmq" data-tp="formula" autocomplete="off" placeholder="例：円、三平方、オーム" value="${esc(TV.fmq || '')}"></div>
+  <div class="tseg" id="fmc"></div><div class="lbl" id="fmn" style="margin:0 2px"></div></div><div class="fml" id="fml"></div><p class="muted" style="margin:14px 4px 0;font-weight:500">公式をタップすると、式をコピーできます。</p>`;
 }
 
 /* ---------- 周期表・元素ラボ（118元素・くっつけて反応を見る） ---------- */
@@ -11641,13 +11994,13 @@ function ptableHtml() {
   if (PT.mode === 'lab') return tabs + labHtml();
   if (PT.mode === 'mol') return `${tabs}<div class="ptmol">${molHtml()}</div>`;
   if (PT.mode === 'game') return tabs + gameHtml();
-  return `${tabs}<div class="ptq"><input id="ptq" type="search" placeholder="元素名・記号・原子番号で探す" value="${esc(PT.q)}" autocomplete="off"></div>
-  <div class="tseg"><button class="tchip ${PT.hide ? 'on' : ''}" id="pthide" data-act="pthide">${ms('visibility_off')}記号を隠して覚える</button><button class="tchip" data-act="ptreset">${ms('restart_alt')}元に戻す</button></div>
+  return `${tabs}<div class="pt-bar"><div class="ptq"><input id="ptq" type="search" placeholder="元素名・記号・原子番号で探す" value="${esc(PT.q)}" autocomplete="off"></div>
+  <div class="tseg"><button class="tchip ${PT.hide ? 'on' : ''}" id="pthide" data-act="pthide">${ms('visibility_off')}記号を隠して覚える</button><button class="tchip" data-act="ptreset">${ms('restart_alt')}元に戻す</button></div></div>
   <div id="ptd" style="margin-bottom:14px"></div>
   <div class="ptw"><div class="ptg" id="ptg"></div></div>
   <div class="ptk">${Object.entries(PT_T).map(([k, [n, h]]) => `<button class="sc" style="--sh:${h}" data-act="ptcat" data-id="${k}"><i></i>${n}</button>`).join('')}</div>
   <p class="muted" style="margin:10px 4px 0;font-weight:500;font-size:.88rem">色の名前をタップすると、その仲間だけが目立ちます。</p>
-  <div class="card ptgo"><div class="mh">${ms('lightbulb')}語呂合わせ（最初の20元素）</div><p><b>水兵リーベ 僕の船</b><br><span>H・He・Li・Be・B・C・N・O・F・Ne</span></p><p><b>七曲がり シップス クラーク</b><br><span>Na・Mg・Al・Si・P・S・Cl・Ar・K・Ca</span></p></div>
+  <div class="card ptgo"><div class="mh">${ms('lightbulb')}語呂合わせ（最初の20元素）</div><div class="ptgo-g"><p><b>水兵リーベ 僕の船</b><br><span>H・He・Li・Be・B・C・N・O・F・Ne</span></p><p><b>七曲がり シップス クラーク</b><br><span>Na・Mg・Al・Si・P・S・Cl・Ar・K・Ca</span></p></div></div>
   <p class="muted" style="margin:14px 4px 0;font-weight:500;font-size:.88rem">118元素を、実際の周期表の並びで表示しています。ランタノイド・アクチノイドは、表の下に並べています。</p>`;
 }
 
@@ -12072,7 +12425,11 @@ function vbPaint() {
   const items = VB_D.filter(v => !q || (/^[a-z]+$/.test(q) ? v.slice(0, 3).join(' ').toLowerCase().split(/[\s/]+/).some(w => w.startsWith(q)) : normQ(v[3]).includes(q)));
   put('vbc', VB_MODES.map(([k, n]) => `<button class="tchip ${VB.mode === k ? 'on' : ''}" data-act="vbmode" data-id="${k}">${n}</button>`).join(''));
   const cell = (v, i) => { const hidden = VB.mode === 'all' ? false : VB.mode === 'base' ? i > 0 : (i === 1 || i === 2 || i === 0); return hidden && !VB.rev[v[0]] ? `<span class="vbh">タップ</span>` : esc(v[i]); };
-  put('vbl', items.length ? items.map(v => `<button class="vbr" data-act="vbrev" data-id="${esc(v[0])}" aria-label="${esc(v[0])}の答えを表示"><span class="vb0">${cell(v, 0)}</span><span>${cell(v, 1)}</span><span>${cell(v, 2)}</span><span class="vb3">${VB.mode === 'mean' ? esc(v[3]) : cell(v, 3)}</span></button>`).join('') : '<div class="card muted" style="font-weight:500">見つかりませんでした。</div>');
+  put('vbl', items.length ? items.map(v => {
+    const spk = `${v[0].split('/')[0].trim()}, ${v[1].split('/')[0].trim()}, ${v[2].split('/')[0].trim()}`;
+    const hideSpk = VB.mode === 'mean' && !VB.rev[v[0]] ? 'style="visibility:hidden;pointer-events:none"' : '';
+    return `<div class="vbr-w"><button class="vbr" data-act="vbrev" data-id="${esc(v[0])}" aria-label="${esc(v[0])}の答えを表示"><span class="vb0">${cell(v, 0)}</span><span>${cell(v, 1)}</span><span>${cell(v, 2)}</span><span class="vb3">${VB.mode === 'mean' ? esc(v[3]) : cell(v, 3)}</span></button><button type="button" class="ibtn vb-spk" data-act="say" data-id="${esc(spk)}" aria-label="${esc(v[0])}を発音" ${hideSpk}>${ms('volume_up')}</button></div>`;
+  }).join('') : '<div class="card muted" style="font-weight:500">見つかりませんでした。</div>');
   put('vbn', `${items.length}語`);
 }
 TPAINT.verbs = vbPaint;
@@ -12156,13 +12513,12 @@ function kjStageHtml(guide) {
 function kjBody(e) {
   const ch = KJ.cur, rec = kjRec(ch), mode = KJ.mode;
   const recRow = `<div class="kj-rec"><span>${ms('edit')}書いた ${rec.w}回</span><span>${ms('keyboard')}読み ${rec.r}回</span><span>${ms('spellcheck')}熟語 ${rec.t}回</span></div>`;
-  if (mode === 'trace') return `${kjStageHtml(KJ.showGuide)}<p class="kj-note">Apple Pencilや指で、お手本の上をなぞって練習します。</p><div class="kj-big-wrap">${kjInfo(e)}</div>${recRow}`;
+  if (mode === 'trace') return `<div class="kj-studio"><div>${kjStageHtml(KJ.showGuide)}<p class="kj-note">Apple Pencilや指で、お手本の上をなぞって練習します。</p></div><div class="kj-studio-r"><div class="kj-big-wrap">${kjInfo(e)}</div>${recRow}</div></div>`;
   if (mode === 'write') {
     const pct = Math.min(100, (rec.w / KJ_WRITE_GOAL) * 100);
-    return `<div class="kj-card kj-goal"><div class="kj-ch">何度も書いて覚える</div><div class="kj-prog"><i style="width:${pct}%"></i></div>
+    return `<div class="kj-studio"><div>${kjStageHtml(KJ.showGuide)}</div><div class="kj-studio-r"><div class="kj-card kj-goal"><div class="kj-ch">何度も書いて覚える</div><div class="kj-prog"><i style="width:${pct}%"></i></div>
       <div class="kj-gl"><span>${rec.w} / ${KJ_WRITE_GOAL}回</span><button type="button" class="btn" data-act="kjwdone">${ms('check')}1回書けた</button></div>
-      <p class="kj-note">お手本を見ずに、何度も書いてみましょう。書けたら「1回書けた」を押すと、回数が増えます。</p></div>
-      ${kjStageHtml(KJ.showGuide)}${recRow}`;
+      <p class="kj-note">お手本を見ずに、何度も書いてみましょう。書けたら「1回書けた」を押すと、回数が増えます。</p></div>${recRow}</div></div>`;
   }
   if (mode === 'read' || mode === 'word') {
     if (!KJ.q) return `<div class="kj-card kj-q"><small>${mode === 'read' ? 'この漢字の読みを、書いて確かめます' : 'この漢字を使う二字熟語を、書いて確かめます'}</small><button type="button" class="btn" data-act="kjnew">${ms('play_arrow')}問題を出す</button></div>${recRow}`;
@@ -12190,7 +12546,7 @@ function kjHtml() {
       <p class="kj-note">漢字プリントの写真を撮ると、AIが漢字・読み・二字熟語を読み取り、練習の順番を提案します。いくつまとめて入れてもOK。</p>
     </div>`;
   const modes = `<div class="wx-seg kj-modes" role="radiogroup" aria-label="練習の方法">${KJ_MODES.map(([k, t, i]) => `<button type="button" role="radio" aria-checked="${KJ.mode === k}" class="wx-sg ${KJ.mode === k ? 'on' : ''}" data-act="kjmode" data-id="${k}">${ms(i, '', 'font-size:18px;vertical-align:-4px;margin-right:4px')}${t}</button>`).join('')}</div>`;
-  return `<div class="kj">${plan}${add}${L.length ? `<div class="kj-list" aria-label="練習する漢字">${chips}</div>` : '<div class="kj-empty">練習したい漢字を入れると、ここに並びます。</div>'}${txCard(false)}${KJ.cur ? `${modes}${kjBody(e)}` : ''}</div>`;
+  return `<div class="kj">${plan}<div class="kj-top2">${add}${txCard(false)}</div>${L.length ? `<div class="kj-list" aria-label="練習する漢字">${chips}</div>` : '<div class="kj-empty">練習したい漢字を入れると、ここに並びます。</div>'}${KJ.cur ? `${modes}${kjBody(e)}` : ''}</div>`;
 }
 function kjDraw(c) {
   const ctx = c.getContext('2d'), W = c.width, H = c.height; if (!W || !H) return;
@@ -12767,8 +13123,8 @@ Object.assign(ACT, {
 });
 
 function verbsHtml() {
-  return `<div class="fld"><label for="vbq">検索（英語・日本語）</label><input id="vbq" data-tp="verbs" autocomplete="off" placeholder="例：go、食べる" value="${esc(TV.vbq || '')}"></div>
-  <div class="tseg" id="vbc"></div><div class="chips" style="margin:0 4px 10px;align-items:center"><span class="lbl" id="vbn"></span><span class="sp"></span><button class="tchip" data-act="vbclear">${ms('visibility_off')}もう一度隠す</button></div>
+  return `<div class="card vb-top"><div class="fld"><label for="vbq">検索（英語・日本語）</label><input id="vbq" data-tp="verbs" autocomplete="off" placeholder="例：go、食べる" value="${esc(TV.vbq || '')}"></div>
+  <div class="tseg" id="vbc"></div><div class="chips" style="margin:0 2px;align-items:center"><span class="lbl" id="vbn"></span><span class="sp"></span><button class="tchip" data-act="vbclear">${ms('visibility_off')}もう一度隠す</button></div></div>
   <div class="vbt"><div class="vbhd"><span>原形</span><span>過去形</span><span>過去分詞</span><span>意味</span></div><div id="vbl"></div></div>
   <p class="muted" style="margin:14px 4px 0;font-weight:500">「原形だけ見る」で答えを隠し、行をタップして確認します。「意味だけ見る」では、日本語から英語を思い出せるか試せます。</p>`;
 }
@@ -12826,8 +13182,8 @@ function tblHtml() {
   const pills = nxt.map((v, i) => v ? `<span class="tbl-pill sc" style="--sh:${ttHue(v)}"><i>${i + 1}</i>${esc(v)}</span>` : '').join('');
   let g = '<span></span>' + days.map((d, i) => `<b class="tbl-h ${i === today ? 'tod' : ''}">${d}</b>`).join('');
   for (let p = 0; p < t.p; p++) { g += `<button type="button" class="tbl-p" data-act="tbltm" data-id="${p}" aria-label="${p + 1}時間目の時間を決める">${p + 1}${tblTmRowHtml(p)}</button>`; for (let d = 0; d < n; d++) { const v = t.c[d + '-' + p]; g += `<button type="button" class="tbl-c ${v ? 'sc' : 'emp'} ${d === today ? 'tod' : ''}" ${v ? `style="--sh:${ttHue(v)}"` : ''} data-act="tblcell" data-id="${d}-${p}" aria-label="${days[d]}曜 ${p + 1}時間目 ${v ? esc(v) : '未入力'}">${v ? esc(v) : ms('add')}</button>`; } }
-  return `<div class="card tbl-nx"><span class="tbl-day">${TBL_DAYS[nx.idx]}</span><div class="tbl-nxb"><b>${nx.tomorrow ? 'あした' : 'つぎの登校日'}の時間割<small>${TBL_DAYS[nx.idx]}曜日</small></b>${pills ? `<div class="tbl-pills stg">${pills}</div>` : '<p class="muted" style="margin:8px 0 0">まだ入力されていません</p>'}</div></div>
-  <div class="card tbl-bag" id="tblbag">${bagHtml()}</div>
+  return `<div class="tbl-top2"><div class="card tbl-nx"><span class="tbl-day">${TBL_DAYS[nx.idx]}</span><div class="tbl-nxb"><b>${nx.tomorrow ? 'あした' : 'つぎの登校日'}の時間割<small>${TBL_DAYS[nx.idx]}曜日</small></b>${pills ? `<div class="tbl-pills stg">${pills}</div>` : '<p class="muted" style="margin:8px 0 0">まだ入力されていません</p>'}</div></div>
+  <div class="card tbl-bag" id="tblbag">${bagHtml()}</div></div>
   <div class="card tbl-gc"><div class="tbl" style="--nd:${n}">${g}</div><div class="tbl-f"><span class="muted">マスをタップして、教科を選びます</span><span class="sp" style="flex:1"></span><button type="button" class="tchip ${n > 5 ? 'on' : ''}" data-act="tblsat" aria-pressed="${n > 5}">${ms(n > 5 ? 'check' : 'calendar_view_week')}土曜日</button><div class="tbl-step"><button type="button" class="ibtn" data-act="tblp" data-id="-1" ${t.p <= 7 ? 'disabled' : ''} aria-label="時間を減らす">${ms('remove')}</button><b>${t.p}時間</b><button type="button" class="ibtn" data-act="tblp" data-id="1" ${t.p >= 8 ? 'disabled' : ''} aria-label="時間を増やす">${ms('add')}</button></div></div></div>`;
 }
 Object.assign(ACT, { tblsat() { const t = tblData(); t.nosat = !t.nosat; save(); toolsRefresh(); } });
@@ -12886,9 +13242,9 @@ const SH = { id: 'circle', v: {} };
 function piForm(x) { const k = x / Math.PI; for (let d = 1; d <= 12; d++) { const n = Math.round(k * d); if (n && Math.abs(k * d - n) < 1e-9) return `${n}${d > 1 ? '/' + d : ''}π`; } return ''; }
 function shapeHtml() {
   const s = SHP.find(x => x[0] === SH.id);
-  return `<div class="card shwide"><div><div class="fld"><label for="shsel">図形</label><select id="shsel" class="sel">${SHP.map(x => `<option value="${x[0]}" ${x[0] === SH.id ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></div>
+  return `<div class="card shwide"><div><div class="sh-chips" role="group" aria-label="図形を選ぶ">${SHP.map(x => `<button type="button" class="tchip ${x[0] === SH.id ? 'on' : ''}" data-act="shpick" data-id="${x[0]}">${x[1]}</button>`).join('')}</div><select id="shsel" class="sel" hidden>${SHP.map(x => `<option value="${x[0]}" ${x[0] === SH.id ? 'selected' : ''}>${x[1]}</option>`).join('')}</select>
   <div class="mq" style="flex-wrap:wrap">${s[2].map(([k, l]) => `<div class="fld" style="flex:1;min-width:150px"><label for="sh_${k}">${l}</label>${numIn('sh_' + k, 'shape', '', SH.v[k] ?? '')}</div>`).join('')}</div></div>
-  <div class="shout"><div class="mres" id="shres"></div><div class="muted" style="font-size:.9rem;margin-top:10px">${s[4]}</div></div></div>`;
+  <div class="shout"><div class="mres" id="shres"></div><div class="sh-form">${s[4]}</div></div></div>`;
 }
 TPAINT.shape = () => {
   const s = SHP.find(x => x[0] === SH.id), v = {}; let ok = true;
@@ -12905,7 +13261,7 @@ function dateHtml() {
   DT.d1 = DT.d1 || td; DT.d2 = DT.d2 || (ex && ex.date) || td; DT.d3 = DT.d3 || td;
   return `${dl !== null && dl >= 0 ? `<div class="card dtban"><b>${esc(ex.name)}まで あと ${dl} 日</b>（${dstr(dpar(ex.date))}）</div>` : ''}
   <div class="card"><h3 class="mh">日数の差</h3><div class="mq"><div class="fld" style="flex:1"><label for="dt1">はじめの日</label><input id="dt1" data-tp="date" type="date" value="${DT.d1}"></div><div class="fld" style="flex:1"><label for="dt2">おわりの日</label><input id="dt2" data-tp="date" type="date" value="${DT.d2}"></div></div><div class="mres" id="dtres1"></div></div>
-  <div class="card" style="margin-top:12px"><h3 class="mh">○日後・○日前の日付</h3><div class="mq" style="flex-wrap:wrap"><div class="fld" style="flex:2;min-width:160px"><label for="dt3">もとになる日</label><input id="dt3" data-tp="date" type="date" value="${DT.d3}"></div><div class="fld" style="flex:1;min-width:100px"><label for="dtn">日数</label>${numIn('dtn', 'date', '', DT.n, '1')}</div><div class="fld" style="flex:1;min-width:100px"><label for="dts">後・前</label><select id="dts" data-tp="date" class="sel"><option value="1" ${DT.sign === '1' ? 'selected' : ''}>後</option><option value="-1" ${DT.sign === '-1' ? 'selected' : ''}>前</option></select></div></div><div class="mres" id="dtres2"></div></div>`;
+  <div class="card" style="margin-top:12px"><h3 class="mh">○日後・○日前の日付</h3><div class="mq" style="flex-wrap:wrap"><div class="fld" style="flex:2;min-width:160px"><label for="dt3">もとになる日</label><input id="dt3" data-tp="date" type="date" value="${DT.d3}"></div><div class="fld" style="flex:1;min-width:100px"><label for="dtn">日数</label>${numIn('dtn', 'date', '', DT.n, '1')}</div><div class="fld" style="flex:1;min-width:100px"><label for="dts">後・前</label><select id="dts" data-tp="date" class="sel"><option value="1" ${DT.sign === '1' ? 'selected' : ''}>後</option><option value="-1" ${DT.sign === '-1' ? 'selected' : ''}>前</option></select></div></div><div class="tpre-row">${[7, 14, 30, 100].map(d => `<button type="button" class="tpre" data-act="tpre" data-id="dtn:${d}|date">+${d}日</button>`).join('')}</div><div class="mres" id="dtres2"></div></div>`;
 }
 TPAINT.date = () => {
   DT.d1 = ($('#dt1') || {}).value; DT.d2 = ($('#dt2') || {}).value; DT.d3 = ($('#dt3') || {}).value; DT.n = ($('#dtn') || {}).value; DT.sign = ($('#dts') || {}).value || '1';
@@ -13002,7 +13358,7 @@ function boardHtml() {
       ${cur.summary ? `<div class="td-ai">${gem(22)}<span>${esc(cur.summary).replace(/\n/g, '<br>')}</span></div>` : `<p class="muted" style="margin:0 0 10px;font-weight:500">まだ要約はありません。AIで、写真の内容の要点をまとめられます。</p>`}
       <div class="bd-btns"><button type="button" class="btn tonal" data-act="bdai" data-id="${esc(cur.id)}">${gem(18)}${cur.summary ? 'AIでまとめ直す' : 'AIで要点をまとめる'}</button><span class="sp"></span><button type="button" class="btn text" data-act="bddel" data-id="${esc(cur.id)}">${ms('delete')}消す</button></div>
     </div>` : '';
-  return `<div class="bd">${top}${grid}${det}</div>`;
+  return `<div class="bd">${top}${cur ? `<div class="bd-split">${grid}${det}</div>` : `${grid}${det}`}</div>`;
 }
 TPAINT.board = () => { if (BD.list === null) bdLoad(); };
 document.addEventListener('change', e => {
@@ -13245,12 +13601,17 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id
 const SM = { n: 2 };
 function gauss(M) { const n = M.length; for (let i = 0; i < n; i++) { let p = i; for (let r = i + 1; r < n; r++) if (Math.abs(M[r][i]) > Math.abs(M[p][i])) p = r; if (Math.abs(M[p][i]) < 1e-12) return null; [M[i], M[p]] = [M[p], M[i]]; for (let r = 0; r < n; r++) if (r !== i) { const f = M[r][i] / M[i][i]; for (let c = i; c <= n; c++) M[r][c] -= f * M[i][c]; } } return M.map((r, i) => r[n] / r[i]); }
 function simHtml() {
-  const N = SM.n, vs = ['x', 'y', 'z'].slice(0, N), row = r => `<div class="eqr">${vs.map((v, c) => `${numIn(`s${r}${c}`, 'sim')}<span>${v}</span>${c < N - 1 ? '<span>＋</span>' : ''}`).join('')}<span>＝</span>${numIn(`s${r}k`, 'sim')}</div>`;
-  return `<div class="card"><div class="tseg" style="margin-bottom:12px"><button class="tchip ${N === 2 ? 'on' : ''}" data-act="simn" data-id="2">2元1次</button><button class="tchip ${N === 3 ? 'on' : ''}" data-act="simn" data-id="3">3元1次</button></div>${[...Array(N).keys()].map(row).join('')}<p class="muted" style="font-size:.85rem">係数を入力します（負の数は − をつけます）。</p></div><div class="card"><h3 class="mh">解</h3><div class="mres" id="simres"></div></div>`;
+  const N = SM.n, vs = ['x', 'y', 'z'].slice(0, N), row = r => `<div class="eqr n${N}">${vs.map((v, c) => `${numIn(`s${r}${c}`, 'sim')}<span>${v}</span>${c < N - 1 ? '<span>＋</span>' : ''}`).join('')}<span>＝</span>${numIn(`s${r}k`, 'sim')}</div>`;
+  const pre = N === 2
+    ? `<button type="button" class="tpre" data-act="tpre" data-id="s00:2,s01:1,s0k:5,s10:1,s11:-1,s1k:1|sim">例題：2x＋y＝5, x−y＝1</button>`
+    : `<button type="button" class="tpre" data-act="tpre" data-id="s00:1,s01:1,s02:1,s0k:6,s10:2,s11:-1,s12:1,s1k:3,s20:1,s21:2,s22:-1,s2k:2|sim">例題を入れる</button>`;
+  return `<div class="card"><div class="tseg" style="margin-bottom:12px"><button class="tchip ${N === 2 ? 'on' : ''}" data-act="simn" data-id="2">2元1次</button><button class="tchip ${N === 3 ? 'on' : ''}" data-act="simn" data-id="3">3元1次</button></div>${[...Array(N).keys()].map(row).join('')}<div class="tpre-row">${pre}</div><p class="muted" style="font-size:.85rem;margin-top:8px">係数を入力します（負の数は − をつけます）。</p></div><div class="card"><h3 class="mh">解</h3><div class="mres" id="simres"></div><div class="sim-empty" id="simemp">係数をすべて入力すると、ここに解が表示されます。</div></div>`;
 }
 TPAINT.sim = () => {
   const N = SM.n, M = [...Array(N).keys()].map(r => [...Array(N).keys()].map(c => nv(`s${r}${c}`)).concat(nv(`s${r}k`)));
-  if (M.flat().some(isNaN)) return put('simres', '');
+  const emp = $('#simemp');
+  if (M.flat().some(isNaN)) { if (emp) emp.hidden = false; return put('simres', ''); }
+  if (emp) emp.hidden = true;
   const x = gauss(M); put('simres', x ? x.map((v, i) => `${['x', 'y', 'z'][i]} ＝ <b>${frS(v)}</b>${frS(v).includes('/') ? `（${pf(v)}）` : ''}`).join('<br>') : '解が1つに決まりません（解なし、または無数にあります）');
 };
 function polyStr(a, b, c) { let out = ''; [[a, 'x<sup>2</sup>'], [b, 'x'], [c, '']].forEach(([co, sy]) => { if (!co) return; const ab = Math.abs(co), body = ab === 1 && sy ? sy : `${ab}${sy}`; out += out ? ` ${co < 0 ? '−' : '＋'} ${body}` : `${co < 0 ? '−' : ''}${body}`; }); return out || '0'; }
@@ -13273,7 +13634,7 @@ TPAINT.poly = () => {
   put('pl2', [p, q, r].some(x => isNaN(x) || !Number.isInteger(x)) ? '' : `${polyStr(p, q, r)}<br>＝ <b>${factor2(p, q, r)}</b>`);
 };
 const linF2 = (a, b) => { const ax = a === 0 ? '' : a === 1 ? 'x' : a === -1 ? '−x' : `${a}x`; return ax ? (b === 0 ? ax : `${ax} ${b < 0 ? '−' : '＋'} ${Math.abs(b)}`) : `${b}`; };
-function statHtml() { return `<div class="card"><h3 class="mh">データの分析</h3><div class="fld"><label for="stl">データ（スペースやカンマで区切る）</label><input id="stl" data-tp="stat" inputmode="decimal" placeholder="例：62 75 80 75 90 68" value="${esc(TV.stl || '')}"></div></div><div class="card"><div class="chist" id="stres"></div></div>`; }
+function statHtml() { return `<div class="card"><h3 class="mh">データの分析</h3><div class="fld"><label for="stl">データ（スペースやカンマで区切る）</label><input id="stl" data-tp="stat" inputmode="decimal" placeholder="例：62 75 80 75 90 68" value="${esc(TV.stl || '')}"></div><div class="tpre-row"><button type="button" class="tpre" data-act="tpre" data-id="stl:62 75 80 75 90 68|stat">テスト点の例を入れる</button></div></div><div class="card"><div class="chist" id="stres"></div></div>`; }
 TPAINT.stat = () => {
   const d = (($('#stl') || {}).value || '').split(/[\s,、，]+/).filter(Boolean).map(Number);
   if (!d.length || d.some(isNaN)) return put('stres', '<div><span>データを入力してください</span></div>');
@@ -13303,7 +13664,7 @@ TPAINT.line = () => {
   const px = nv('lpx'), py = nv('lpy'); put('ln2', isNaN(px) || isNaN(py) ? '' : `距離：<b>${pf(Math.abs(A * px + B * py + C) / Math.sqrt(s2))}</b>`);
 };
 const TRX = { 0: ['0', '1', '0'], 30: ['1/2', '√3/2', '√3/3'], 45: ['√2/2', '√2/2', '1'], 60: ['√3/2', '1/2', '√3'], 90: ['1', '0', '定義されません'] };
-function trigHtml() { return mc('角度から三角比', mqr(fld1('ta', '角度（度）', 'trig', '例：30')), 'tr1') + mc('直角三角形の解き方（∠C ＝ 90°）', mqr(fld1('tsa', '辺 a（∠Aの向かい）', 'trig'), fld1('tsb', '辺 b', 'trig'), fld1('tsc', '辺 c（斜辺）', 'trig'), fld1('tsA', '∠A（度）', 'trig')) + '<p class="muted" style="font-size:.85rem;margin:0">わかっている2つの値を入力すると、残りを計算します。</p>', 'tr2'); }
+function trigHtml() { return mc('角度から三角比', mqr(fld1('ta', '角度（度）', 'trig', '例：30')) + `<div class="tpre-row">${[0, 30, 45, 60, 90].map(d => `<button type="button" class="tpre" data-act="tpre" data-id="ta:${d}|trig">${d}°</button>`).join('')}</div>`, 'tr1') + mc('直角三角形の解き方（∠C ＝ 90°）', mqr(fld1('tsa', '辺 a（∠Aの向かい）', 'trig'), fld1('tsb', '辺 b', 'trig'), fld1('tsc', '辺 c（斜辺）', 'trig'), fld1('tsA', '∠A（度）', 'trig')) + `<div class="tpre-row"><button type="button" class="tpre" data-act="tpre" data-id="tsa:3,tsb:4,tsc:,tsA:|trig">3 : 4 : 5</button></div><p class="muted" style="font-size:.85rem;margin:8px 0 0">わかっている2つの値を入力すると、残りを計算します。</p>`, 'tr2'); }
 TPAINT.trig = () => {
   const A0 = nv('ta'), RAD = Math.PI / 180;
   put('tr1', isNaN(A0) ? '' : (() => { const x = TRX[A0], f = v => pf(Math.round(v * 1e12) / 1e12); return `sin ${A0}° ＝ <b>${x ? x[0] : f(Math.sin(A0 * RAD))}</b><br>cos ${A0}° ＝ <b>${x ? x[1] : f(Math.cos(A0 * RAD))}</b><br>tan ${A0}° ＝ <b>${x ? x[2] : (Math.abs(Math.cos(A0 * RAD)) < 1e-12 ? '定義されません' : f(Math.tan(A0 * RAD)))}</b>${x && A0 > 0 && A0 < 90 ? `<br><span class="muted">小数では sin ${f(Math.sin(A0 * RAD))}、cos ${f(Math.cos(A0 * RAD))}、tan ${f(Math.tan(A0 * RAD))}</span>` : ''}`; })());
@@ -13576,7 +13937,7 @@ function aqNorm(arr) {
 }
 function aqHtml() {
   const seg = (arr, cur, act) => `<div class="wx-seg" role="group">${arr.map(([k, t]) => `<button type="button" class="wx-sg ${String(cur) === String(k) ? 'on' : ''}" data-act="${act}" data-id="${k}">${t}</button>`).join('')}</div>`;
-  if (AQ.phase === 'setup') return `<div class="card aq-set"><div class="fld"><div class="lbl">教科</div>${seg(AQ_SUBS.map(s => [s, s]), AQ.sub, 'aqsub')}</div><div class="fld"><label for="aqt">テーマ・単元</label><input id="aqt" type="text" maxlength="40" value="${esc(AQ.theme)}" placeholder="例：二次方程式 ／ 関係代名詞 ／ 光合成 ／ 鎌倉時代"></div><div class="fld"><div class="lbl">問題数</div>${seg([[5, '5問'], [10, '10問']], AQ.n, 'aqn')}</div><div class="fld"><div class="lbl">むずかしさ</div>${seg(['やさしい', 'ふつう', 'むずかしい'].map(x => [x, x]), AQ.lv, 'aqlv')}</div><button type="button" class="btn aq-go" data-act="aqgo">${gem(20)}AIで問題をつくる</button><p class="muted" style="font-size:.82rem;margin:12px 4px 0">${CLOUD.user ? 'テーマは空でも作れます。' : 'AI小テストは、Googleログイン後に使えます。'}AIの問題や解説は、間違うことがあります。気になるときは、教科書で確かめましょう。</p></div>`;
+  if (AQ.phase === 'setup') return `<div class="card aq-set"><div class="fld"><div class="lbl">教科</div>${seg(AQ_SUBS.map(s => [s, s]), AQ.sub, 'aqsub')}</div><div class="fld"><label for="aqt">テーマ・単元</label><input id="aqt" type="text" maxlength="40" value="${esc(AQ.theme)}" placeholder="例：二次方程式 ／ 関係代名詞 ／ 光合成 ／ 鎌倉時代"></div><div class="aq-row2"><div class="fld"><div class="lbl">問題数</div>${seg([[5, '5問'], [10, '10問']], AQ.n, 'aqn')}</div><div class="fld"><div class="lbl">むずかしさ</div>${seg(['やさしい', 'ふつう', 'むずかしい'].map(x => [x, x]), AQ.lv, 'aqlv')}</div></div><button type="button" class="btn aq-go" data-act="aqgo">${gem(20)}AIで問題をつくる</button><p class="muted" style="font-size:.82rem;margin:12px 4px 0">${CLOUD.user ? 'テーマは空でも作れます。' : 'AI小テストは、Googleログイン後に使えます。'}AIの問題や解説は、間違うことがあります。気になるときは、教科書で確かめましょう。</p></div>`;
   if (AQ.phase === 'load') return `<div class="card aq-load">${gspin(44)}<b>AIが問題をつくっています…</b><small class="muted">${esc(AQ.sub)}${AQ.theme ? '「' + esc(AQ.theme) + '」' : ''}　${AQ.n}問</small></div>`;
   const n = AQ.q.length;
   if (AQ.phase === 'play') {
@@ -14938,12 +15299,15 @@ function grStart(scope) {
 }
 function grHomeHtml() {
   const wrong = Object.keys(GR.prog.wrong).length;
+  let totalOk = 0, totalAll = 0;
   const cards = GR_TOPICS.map(t => {
     const keys = GR_QZ.filter(x => x[0] === t.id).map(GR_QID);
     const okN = keys.filter(k => GR.prog.ok[k] && !GR.prog.wrong[k]).length;
-    return `<button type="button" class="gr-card" data-act="grtopic" data-id="${t.id}"><span class="gi">${ms(t.icon)}</span><span><b>${t.name}</b><small>${t.sum}</small></span><span class="gr-pg">${okN}/${keys.length}</span></button>`;
+    totalOk += okN; totalAll += keys.length;
+    return `<button type="button" class="gr-card" data-act="grtopic" data-id="${t.id}"><span class="gi">${ms(t.icon)}</span><span><b>${t.name}</b><small>${t.sum}</small></span><span class="gr-pg${okN === keys.length && keys.length ? ' ok' : ''}">${okN}/${keys.length}</span></button>`;
   }).join('');
-  return `<div class="gr-hero"><h3>国語文法を暗記</h3><p>表を隠して覚えてから、テストで確かめよう。まちがえた問題は、あとで復習できます。</p></div>`
+  const pct = totalAll ? Math.round(totalOk / totalAll * 100) : 0;
+  return `<div class="gr-hero"><h3>国語文法を暗記</h3><p>表を隠して覚えてから、テストで確かめよう。まちがえた問題は、あとで復習できます。</p><div class="gr-hpg"><div class="gr-hpg-t"><span>全体の習得度</span><span>${totalOk} / ${totalAll}問（${pct}%）</span></div><div class="wx-prog" style="margin:0"><i style="width:${pct}%"></i></div></div></div>`
     + `<div class="gr-acts"><button type="button" class="btn filled" data-act="grstart" data-id="all">${ms('quiz')}全部をテスト</button><button type="button" class="btn tonal" data-act="grstart" data-id="wrong" ${wrong ? '' : 'disabled'}>${ms('replay')}まちがえた問題（${wrong}）</button></div>`
     + `<div class="gr-grid">${cards}</div>`;
 }
@@ -15328,7 +15692,7 @@ Object.assign(ACT, {
 const SET_IC = { wx: 'partly_cloudy_day', autoUpd: 'system_update', anim: 'animation', confetti: 'celebration', sound: 'volume_up', timerAnim: 'timer', natStop: 'nature', focus: 'timer', brk: 'coffee', lbrk: 'self_improvement', cycles: 'repeat', goal: 'flag', navPos: 'dock_to_bottom', theme: 'palette' };
 function focusToolHtml() {
   const m = (dayLog() || {}).m || 0, f = S.set.focus, b = S.set.brk, lb = S.set.lbrk, c = S.set.cycles;
-  return `<div class="card ft"><div class="ft-ring"><b>${f}</b><span>分</span></div><div class="ft-txt"><b>集中 ${f}分 → 休憩 ${b}分</b><small>${c}回ごとに、長い休憩（${lb}分）</small></div><button type="button" class="btn ft-go" data-act="focus">${ms('play_arrow')}はじめる</button></div>
+  return `<div class="card ft"><div class="ft-ring"><b>${f}</b><span>分</span></div><div class="ft-txt"><b>集中 ${f}分 → 休憩 ${b}分</b><small>${c}回ごとに、長い休憩（${lb}分）</small><div class="ft-pills"><span>集中 ${f}分</span><span>休憩 ${b}分</span><span>長い休憩 ${lb}分</span></div></div><button type="button" class="btn ft-go" data-act="focus">${ms('play_arrow')}はじめる</button></div>
   <div class="card ft-st"><div><b>${m}</b><small>分　今日の集中</small></div><div><b>${f}</b><small>分　1回の長さ</small></div></div>
   <p class="muted ft-h">画面いっぱいのタイマーで、時間を区切って勉強できます。時間は、設定の「集中タイマー・目標」で変えられます。</p>`;
 }
@@ -15483,8 +15847,11 @@ setTimeout(() => wxRefresh(false), 4000);
 /* ====================== 勉強系ツール（17.13）：年表・英語の時制と品詞・中学高校の計算ツール ====================== */
 const T3 = {};   // ツールごとの入力と結果（計算のあとも、入力を残す）
 const t3st = id => T3[id] || (T3[id] = { v: {}, m: '', res: '' });
-const t3in = (id, k, label, ph) => `<label class="t3-l" for="t3${id}${k}">${label}</label><input id="t3${id}${k}" data-t3="${id}" data-k="${k}" type="text" inputmode="decimal" placeholder="${esc(ph || '')}" value="${esc(t3st(id).v[k] || '')}">`;
-const t3card = (id, inner, btn) => `<div class="card t3"><div class="t3-g">${inner}</div><div class="dact t3-a"><span class="sp"></span><button type="button" class="btn" data-act="t3calc" data-id="${id}">${ms('calculate')}計算</button></div>${t3st(id).res ? `<div class="t3-res" role="status">${t3st(id).res}</div>` : ''}</div>`;
+const t3in = (id, k, label, ph, mode = 'decimal') => `<div class="t3-fld"><label class="t3-l" for="t3${id}${k}">${label}</label><input id="t3${id}${k}" data-t3="${id}" data-k="${k}" type="text" inputmode="${mode}" placeholder="${esc(ph || '')}" value="${esc(t3st(id).v[k] || '')}"></div>`;
+const t3card = (id, inner, pre = '') => {
+  const res = t3st(id).res;
+  return `<div class="t3-split"><div class="card t3"><div class="t3-g">${inner}</div>${pre ? `<div class="tpre-row">${pre}</div>` : ''}<div class="dact t3-a"><button type="button" class="btn text" data-act="t3clr" data-id="${id}">${ms('close')}クリア</button><span class="sp"></span><button type="button" class="btn" data-act="t3calc" data-id="${id}">${ms('calculate')}計算</button></div></div><div class="card t3-out${res ? ' has-res' : ''}">${res ? `<div class="t3-res" role="status">${res}</div>` : `<div class="t3-out-empty">${ms('calculate')}<span>値を入れて「計算」を押すと、ここに結果が出ます。</span></div>`}</div></div>`;
+};
 const t3tabs = (id, opts) => `<div class="t3-tabs">${opts.map(([k, t]) => `<button type="button" class="sn-sc ${t3st(id).m === k || (!t3st(id).m && k === opts[0][0]) ? 'on' : ''}" data-act="t3mode" data-id="${id}|${k}">${t}</button>`).join('')}</div>`;
 const t3mode = (id, def) => t3st(id).m || def;
 const t3num = s => { const t = String(s == null ? '' : s).trim(); return t === '' ? null : Number(t); };
@@ -15494,27 +15861,27 @@ function t3read(id) { const st = t3st(id); document.querySelectorAll(`[data-t3="
 /* 年表（社会）：自分で出来事を並べる */
 function nenpyoHtml() {
   const list = (S.nenpyo || []).slice().sort((a, b) => (parseInt(a.y, 10) || 0) - (parseInt(b.y, 10) || 0));
-  return `<div class="card ny-add"><div class="fld2"><div class="fld"><label for="nyy">年（西暦・年号など）</label><input id="nyy" type="text" maxlength="12" placeholder="例：794"></div><div class="fld"><label for="nyt">出来事</label><input id="nyt" type="text" maxlength="60" placeholder="例：平安京に都が移る"></div></div><div class="dact" style="margin:4px 0 0"><span class="sp"></span><button type="button" class="btn" data-act="nyadd">${ms('add')}追加</button></div></div>
-  <div class="ny-l stg">${list.length ? list.map(x => `<div class="ny-r"><b>${esc(x.y)}</b><span>${esc(x.t)}</span><button type="button" class="ibtn" data-act="nydel" data-id="${x.id}" aria-label="削除">${ms('delete')}</button></div>`).join('') : '<p class="muted" style="text-align:center;padding:14px 0">出来事を追加すると、年の順に並びます</p>'}</div>`;
+  return `<div class="ny-wrap"><div class="card ny-add"><div class="fld2"><div class="fld"><label for="nyy">年（西暦・年号など）</label><input id="nyy" type="text" maxlength="12" placeholder="例：794"></div><div class="fld"><label for="nyt">出来事</label><input id="nyt" type="text" maxlength="60" placeholder="例：平安京に都が移る"></div></div><div class="dact" style="margin:4px 0 0"><span class="sp"></span><button type="button" class="btn" data-act="nyadd">${ms('add')}追加</button></div></div>
+  <div class="ny-l stg">${list.length ? list.map(x => `<div class="ny-r"><b>${esc(x.y)}</b><span>${esc(x.t)}</span><button type="button" class="ibtn" data-act="nydel" data-id="${x.id}" aria-label="削除">${ms('delete')}</button></div>`).join('') : '<div class="card muted" style="text-align:center;padding:24px 16px">出来事を追加すると、年の順に並びます</div>'}</div></div>`;
 }
 /* 英語の時制・品詞（参照） */
 function engHtml() {
   const tenses = [['現在形','I play.','ふつうの動作・習慣','動詞の原形（主語が三人称単数なら s）'],['過去形','I played.','終わった動作','動詞の過去形（規則は ed）'],['未来形','I will play.','これからのこと','will ＋ 動詞の原形'],['現在進行形','I am playing.','いま進行中','am/is/are ＋ ing形'],['現在完了形','I have played.','過去からの経験・完了・継続','have/has ＋ 過去分詞']];
   const pos = [['名詞','noun','book, Tokyo','ものや人の名前'],['動詞','verb','run, eat','動作や状態'],['形容詞','adjective','big, happy','名詞の様子を説明'],['副詞','adverb','quickly, here','動詞などの様子・場所・時を説明'],['代名詞','pronoun','I, it, they','名詞の代わり'],['前置詞','preposition','in, on, at','名詞の前にあり、場所や時を表す']];
-  return `<div class="card en"><div class="lbl">時制（「する」の例）</div><div class="en-t">${tenses.map(([n, ex, use, form]) => `<div class="en-r"><b>${n}</b><span class="en-ex">${ex}</span><small>${use}</small><small class="en-f">${form}</small></div>`).join('')}</div></div>
-  <div class="card en"><div class="lbl">品詞</div><div class="en-t">${pos.map(([j, e, ex, role]) => `<div class="en-r"><b>${j}<em>${e}</em></b><span class="en-ex">${ex}</span><small>${role}</small></div>`).join('')}</div></div>`;
+  return `<div class="en-grid"><div class="card en"><div class="lbl">時制（「する」の例）</div><div class="en-t">${tenses.map(([n, ex, use, form]) => `<div class="en-r tense"><div class="en-t-top"><b>${n}</b><span class="en-ex">${ex}</span><button type="button" class="ibtn en-spk" data-act="say" data-id="${esc(ex)}" aria-label="${esc(ex)}を発音">${ms('volume_up')}</button></div><div class="en-t-bot"><small>${use}</small><span class="en-fpill">${form}</span></div></div>`).join('')}</div></div>
+  <div class="card en"><div class="lbl">品詞</div><div class="en-t">${pos.map(([j, e, ex, role]) => `<div class="en-r pos"><b>${j}<em>${e}</em></b><span class="en-exw"><span class="en-ex">${ex}</span><button type="button" class="ibtn en-spk" data-act="say" data-id="${esc(ex)}" aria-label="${esc(ex)}を発音">${ms('volume_up')}</button></span><small>${role}</small></div>`).join('')}</div></div></div>`;
 }
 /* 理科の計算：速さ・密度・濃度・オームの法則（空欄の一つを計算） */
 const RK_DEF = { speed: ['速さ', ['距離（m）', '時間（秒）', '速さ（m/秒）'], '速さ＝距離÷時間'], density: ['密度', ['質量（g）', '体積（cm³）', '密度（g/cm³）'], '密度＝質量÷体積'], conc: ['濃度', ['溶質（g）', '溶液（g）', '濃度（％）'], '濃度（％）＝溶質÷溶液×100'], ohm: ['オームの法則', ['電圧（V）', '電流（A）', '抵抗（Ω）'], '電圧＝電流×抵抗'] };
 function rikaHtml() {
   const id = 'rika', m = t3mode(id, 'speed'), d = RK_DEF[m];
-  return t3card(id, `${t3tabs(id, Object.entries(RK_DEF).map(([k, v]) => [k, v[0]]))}<p class="muted t3-f">${d[2]}。空欄を1つだけ残すと、その値を計算します。</p><div class="t3-row">${d[1].map((l, i) => t3in(id, 'k' + i, l, '空欄にする値は空けます')).join('')}</div>`);
+  return t3card(id, `${t3tabs(id, Object.entries(RK_DEF).map(([k, v]) => [k, v[0]]))}<p class="muted t3-f">${d[2]}。空欄を1つだけ残すと、その値を計算します。</p><div class="t3-row">${d[1].map((l, i) => t3in(id, 'k' + i, l, '空欄可')).join('')}</div>`);
 }
 /* 年号・西暦（社会）：明治以降 */
 const NENGO = [['明治', 1868], ['大正', 1912], ['昭和', 1926], ['平成', 1989], ['令和', 2019]];
 function nengoHtml() {
   const id = 'nengo', m = t3mode(id, 'w2j'), era = t3st(id).v.era || '令和';
-  return t3card(id, `${t3tabs(id, [['w2j', '西暦 → 和暦'], ['j2w', '和暦 → 西暦']])}${m === 'w2j' ? t3in(id, 'y', '西暦（年）', '例：1945') : `<div class="t3-eras">${NENGO.map(([n]) => `<button type="button" class="sn-sc ${era === n ? 'on' : ''}" data-act="t3era" data-id="${id}|${n}">${n}</button>`).join('')}</div>${t3in(id, 'n', `${era}の年（元年＝1）`, '例：3')}`}<p class="muted t3-f">1868年より前は対象外です。年単位で計算します（年の途中で元号が変わった年は、月日を確かめてください）。</p>`);
+  return t3card(id, `${t3tabs(id, [['w2j', '西暦 → 和暦'], ['j2w', '和暦 → 西暦']])}${m === 'w2j' ? t3in(id, 'y', '西暦（年）', '例：1945', 'numeric') : `<div class="t3-eras">${NENGO.map(([n]) => `<button type="button" class="sn-sc ${era === n ? 'on' : ''}" data-act="t3era" data-id="${id}|${n}">${n}</button>`).join('')}</div>${t3in(id, 'n', `${era}の年（元年＝1）`, '例：3', 'numeric')}`}<p class="muted t3-f">1868年より前は対象外です。年単位で計算します（年の途中で元号が変わった年は、月日を確かめてください）。</p>`);
 }
 function nengoCalc(st) {
   if (st.m === 'j2w') { const era = st.v.era || '令和', n = t3num(st.v.n), base = (NENGO.find(x => x[0] === era) || [])[1]; if (!base || !n || n < 1) return '元号と、年（1以上）を入れてください'; return `${era}${n === 1 ? '元' : n}年 ＝ 西暦 ${base + n - 1}年`; }
@@ -15525,7 +15892,8 @@ function nengoCalc(st) {
 /* 時差（地理）：経度から、日本（東経135度）との差 */
 function jisaHtml() {
   const id = 'jisa';
-  return t3card(id, `${t3in(id, 'lon', '経度（東経は＋、西経は−）', '例：-74（ニューヨーク）')}<p class="muted t3-f">日本（東経135度）との時差は、経度の差÷15で求めます。国ごとに時間の決め方が違うこともあります。</p>`);
+  const pre = [['ロンドン (0°)', 'lon=0'], ['ニューヨーク (-74°)', 'lon=-74'], ['シドニー (+150°)', 'lon=150']].map(([l, s]) => `<button type="button" class="tpre" data-act="t3pre" data-id="jisa|${s}">${l}</button>`).join('');
+  return t3card(id, `${t3in(id, 'lon', '経度（東経は＋、西経は−）', '例：-74（ニューヨーク）', 'text')}<p class="muted t3-f">日本（東経135度）との時差は、経度の差÷15で求めます。国ごとに時間の決め方が違うこともあります。</p>`, pre);
 }
 function jisaCalc(st) {
   const lon = t3num(st.v.lon); if (lon === null || !isFinite(lon) || Math.abs(lon) > 180) return '−180〜180の経度を入れてください';
@@ -15538,7 +15906,8 @@ const t3gcdN = (a, b) => b ? t3gcdN(b, a % b) : a;
 function primeFac(n) { const f = []; for (let p = 2; p * p <= n; p++) while (n % p === 0) { f.push(p); n /= p; } if (n > 1) f.push(n); return f; }
 function gcdHtml() {
   const id = 'gcd';
-  return t3card(id, `${t3in(id, 'a', '数１', '例：36')}${t3in(id, 'b', '数２', '例：48')}<p class="muted t3-f">2つの数の、いちばん大きい共通の約数と、いちばん小さい共通の倍数を求めます（自然数）。</p>`);
+  const pre = [['36 と 48', 'a=36;b=48'], ['120 と 84', 'a=120;b=84']].map(([l, s]) => `<button type="button" class="tpre" data-act="t3pre" data-id="gcd|${s}">${l}</button>`).join('');
+  return t3card(id, `<div class="t3-row">${t3in(id, 'a', '数１', '例：36', 'numeric')}${t3in(id, 'b', '数２', '例：48', 'numeric')}</div><p class="muted t3-f">2つの数の、いちばん大きい共通の約数と、いちばん小さい共通の倍数を求めます（自然数）。</p>`, pre);
 }
 function gcdCalc(st) {
   const a = t3num(st.v.a), b = t3num(st.v.b);
@@ -15550,7 +15919,8 @@ function gcdCalc(st) {
 /* 二次関数の頂点（数学・高校）：y = ax² + bx + c */
 function quadHtml() {
   const id = 'quad';
-  return t3card(id, `${t3in(id, 'a', 'a（0以外）', '例：1')}${t3in(id, 'b', 'b', '例：-4')}${t3in(id, 'c', 'c', '例：3')}<p class="muted t3-f">y ＝ ax² ＋ bx ＋ c の、頂点・軸・判別式を求めます。</p>`);
+  const pre = [['x²−4x+3', 'a=1;b=-4;c=3'], ['−x²+2x+3', 'a=-1;b=2;c=3']].map(([l, s]) => `<button type="button" class="tpre" data-act="t3pre" data-id="quad|${s}">${l}</button>`).join('');
+  return t3card(id, `<div class="mq3">${t3in(id, 'a', 'a（0以外）', '例：1', 'text')}${t3in(id, 'b', 'b', '例：-4', 'text')}${t3in(id, 'c', 'c', '例：3', 'text')}</div><p class="muted t3-f">y ＝ ax² ＋ bx ＋ c の、頂点・軸・判別式を求めます。</p>`, pre);
 }
 function quadCalc(st) {
   const a = t3num(st.v.a), b = t3num(st.v.b) ?? 0, c = t3num(st.v.c) ?? 0;
@@ -15573,7 +15943,8 @@ function molMass(f) {
 }
 function molHtml() {
   const id = 'mol';
-  return t3card(id, `${t3in(id, 'f', '化学式', '例：H2O、CO2、Ca(OH)2、C6H12O6')}${t3in(id, 'g', '質量（g）（なくてもOK）', '例：36')}<p class="muted t3-f">分子量（g/mol）と、物質の量（mol）＝質量÷分子量を求めます。原子量は、標準の値を使います（表にない元素は、元素ラボの値）。</p>`);
+  const pre = [['H₂O (36g)', 'f=H2O;g=36'], ['CO₂', 'f=CO2;g='], ['Ca(OH)₂', 'f=Ca(OH)2;g=']].map(([l, s]) => `<button type="button" class="tpre" data-act="t3pre" data-id="mol|${s}">${l}</button>`).join('');
+  return t3card(id, `<div class="t3-row">${t3in(id, 'f', '化学式', '例：H2O、Ca(OH)2', 'text')}${t3in(id, 'g', '質量（g）（なくてもOK）', '例：36')}</div><p class="muted t3-f">分子量（g/mol）と、物質の量（mol）＝質量÷分子量を求めます。原子量は、標準の値を使います（表にない元素は、元素ラボの値）。</p>`, pre);
 }
 function molCalc(st) {
   let M; try { M = molMass(st.v.f || ''); } catch (e) { return String(e.message).startsWith('元素:') ? `元素記号「${e.message.slice(3)}」が、見つかりません` : '化学式を正しく入れてください（例：H2O、Ca(OH)2）'; }
@@ -15584,7 +15955,8 @@ function molCalc(st) {
 /* 合成抵抗（理科）：直列と並列 */
 function resHtml() {
   const id = 'res', m = t3mode(id, 'ser');
-  return t3card(id, `${t3tabs(id, [['ser', '直列'], ['par', '並列']])}${t3in(id, 'r', '抵抗（Ω）をコンマで区切る', '例：2, 3, 6')}<p class="muted t3-f">直列は抵抗の和、並列は「1÷（1/R1＋1/R2＋…）」です。</p>`);
+  const pre = [['2, 3, 6 Ω', 'r=2, 3, 6'], ['10, 10 Ω', 'r=10, 10']].map(([l, s]) => `<button type="button" class="tpre" data-act="t3pre" data-id="res|${s}">${l}</button>`).join('');
+  return t3card(id, `${t3tabs(id, [['ser', '直列'], ['par', '並列']])}${t3in(id, 'r', '抵抗（Ω）をコンマで区切る', '例：2, 3, 6', 'text')}<p class="muted t3-f">直列は抵抗の和、並列は「1÷（1/R1＋1/R2＋…）」です。</p>`, pre);
 }
 function resCalc(st) {
   const list = String(st.v.r || '').split(/[,、\s]+/).filter(Boolean).map(Number);
@@ -15595,7 +15967,8 @@ function resCalc(st) {
 /* 遺伝の確率（理科）：一対の遺伝子のかけ合わせ */
 function idenHtml() {
   const id = 'iden';
-  return t3card(id, `${t3in(id, 'p', '親1の遺伝子（例：Aa）', 'Aa')}${t3in(id, 'q', '親2の遺伝子（例：aa）', 'aa')}<p class="muted t3-f">大文字は顕性（優性）、小文字は潜性（劣性）です。2文字で、同じ文字の組み（Aa・aa など）を入れます。</p>`);
+  const pre = [['Aa × Aa', 'p=Aa;q=Aa'], ['Aa × aa', 'p=Aa;q=aa'], ['AA × aa', 'p=AA;q=aa']].map(([l, s]) => `<button type="button" class="tpre" data-act="t3pre" data-id="iden|${s}">${l}</button>`).join('');
+  return t3card(id, `<div class="t3-row">${t3in(id, 'p', '親1の遺伝子（例：Aa）', 'Aa', 'text')}${t3in(id, 'q', '親2の遺伝子（例：aa）', 'aa', 'text')}</div><p class="muted t3-f">大文字は顕性（優性）、小文字は潜性（劣性）です。2文字で、同じ文字の組み（Aa・aa など）を入れます。</p>`, pre);
 }
 function idenCalc(st) {
   const p = String(st.v.p || '').trim(), q = String(st.v.q || '').trim();
@@ -15607,10 +15980,408 @@ function idenCalc(st) {
   const cnt = {}; kids.forEach(k => { cnt[k] = (cnt[k] || 0) + 1; });
   const pheno = k => /[A-Z]/.test(k) ? '顕性' : '潜性';
   const pc = {}; kids.forEach(k => { pc[pheno(k)] = (pc[pheno(k)] || 0) + 1; });
-  const cells = `<div class="t3-pun"><span></span>${[q[0], q[1]].map(c => `<b>${c}</b>`).join('')}${[p[0], p[1]].map((a, i) => `<b>${a}</b>${[q[0], q[1]].map(b => `<span class="t3-c">${gen(a, b)}</span>`).join('')}`).join('')}</div>`;
+  const cells = `<div class="t3-pun"><span></span>${[q[0], q[1]].map(c => `<b>${c}</b>`).join('')}${[p[0], p[1]].map(a => `<b>${a}</b>${[q[0], q[1]].map(b => { const g = gen(a, b); return `<span class="t3-c ${/[A-Z]/.test(g) ? 'dom' : 'rec'}">${g}</span>`; }).join('')}`).join('')}</div>`;
   const ratio = o => Object.entries(o).map(([k, v]) => `${k}：${v}`).join('　');
   return `${cells}<div class="t3-s">遺伝子型の割合　${ratio(Object.fromEntries(Object.entries(cnt).map(([k, v]) => [k, v + '/4'])))}</div><div class="t3-s">表現型の割合　${ratio(Object.fromEntries(Object.entries(pc).map(([k, v]) => [k, v + '/4'])))}</div>`;
 }
+/* ===== 18.9.x 追加ツール（9種）：図形と証明・関数の変域・敬語辞典・作文カウンター・地理ナビ・三権分立・憲法/資料・電気回路・水溶液/気体 ===== */
+var NT_BODY = {};
+const NT = { proof: { tab: 'cong', on: {}, right: false, ang: 'doui' }, func: { tab: 'lin', v: { a: '2', b: '1', p: '-1', q: '3', c: '', d: '' } }, keigo: { tab: 'kg', q: '', hide: false, rev: {} }, sakubun: { goal: 400, view: false, txt: null }, chiri: { tab: 'jp', reg: 'all', q: '', sel: '', hide: false, rev: {}, cz: 0, quiz: '' }, komin: { tab: 'san', arrow: -1, hide: false, rev: {}, step: 0, dh: { seats: '6', p: [['A党', '12000'], ['B党', '7500'], ['C党', '4800'], ['D党', '2400']] } }, kenpo: { g: 'all', q: '', hide: true, rev: {} }, circuit: { tab: 'ser', v: { V: '6', R1: '2', R2: '4', t: '60', m: '100' } }, bunseki: { tab: 'aq', f: {} } };
+const ntNum = s => { let t = String(s ?? '').trim().replace(/[０-９．／]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[－−ー‐]/g, '-'); if (!t) return NaN; const m = t.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if (m) return +m[2] === 0 ? NaN : +m[1] / +m[2]; return /^-?\d+(\.\d+)?$/.test(t) ? +t : NaN; };
+const ntFmt = x => { if (!isFinite(x)) return '—'; const r = Math.round(x * 1e6) / 1e6; if (Number.isInteger(r)) return String(r).replace('-', '−'); for (let d = 2; d <= 12; d++) { const n = Math.round(r * d); if (Math.abs(n / d - r) < 1e-9) return `${n < 0 ? '−' : ''}${Math.abs(n)}/${d}`; } return String(Math.round(r * 1000) / 1000).replace('-', '−'); };
+const ntDec = x => isFinite(x) ? String(Math.round(x * 1000) / 1000) : '—';
+const ntTabs = (id, cur, list) => `<div class="nt-tabs" role="tablist">${list.map(([k, l, ic]) => `<button type="button" role="tab" aria-selected="${cur === k}" class="nt-tab${cur === k ? ' on' : ''}" data-nt="tab" data-t="${id}" data-v="${k}">${ic ? ms(ic) : ''}${l}</button>`).join('')}</div>`;
+const ntPill = (act, t, v, on, label, extra = '') => `<button type="button" class="nt-pill${on ? ' on' : ''}" aria-pressed="${!!on}" data-nt="${act}" data-t="${t}" data-v="${esc(v)}" ${extra}>${label}</button>`;
+const ntHid = (id, key, txt, hide) => hide ? `<span class="nt-hide${NT[id].rev[key] ? ' rev' : ''}" role="button" tabindex="0" data-nt="rev" data-t="${id}" data-v="${esc(key)}">${esc(txt)}</span>` : `<b class="nt-key">${esc(txt)}</b>`;
+const ntSw = (id, on, label) => `<button type="button" class="nt-sw${on ? ' on' : ''}" aria-pressed="${!!on}" data-nt="hide" data-t="${id}">${ms(on ? 'visibility_off' : 'visibility')}${label}</button>`;
+function ntRe(id) { const w = document.querySelector('.tool-' + id); if (w && NT_BODY[id]) w.innerHTML = NT_BODY[id](); }
+
+/* ---------- 1. 図形と証明 ---------- */
+const PF_SIDES = [['AB', 'c'], ['BC', 'a'], ['CA', 'b']], PF_ANG = ['A', 'B', 'C'];
+function pfJudge(on, sim, right) {
+  const s = PF_SIDES.filter(([k]) => on[k]).map(([k]) => k), a = PF_ANG.filter(k => on[k]);
+  const incl = { 'AB,BC': 'B', 'BC,CA': 'C', 'AB,CA': 'A' };
+  if (sim) {
+    if (s.length === 3) return [true, '3組の辺の比がすべて等しい'];
+    if (s.length === 2 && on[incl[s.slice().sort().join(',')]]) return [true, '2組の辺の比とその間の角がそれぞれ等しい'];
+    if (a.length >= 2 || (right && a.length >= 1 && !on.C)) return [true, '2組の角がそれぞれ等しい'];
+    return [false, s.length === 2 ? '辺の比が2組だけでは、間の角が必要です（はさまれた角を選んでください）' : '条件が足りません。「角2組」か「辺の比3組」などが必要です'];
+  }
+  if (right) {
+    if (on.AB && (on.A || on.B)) return [true, '直角三角形の斜辺と1つの鋭角がそれぞれ等しい'];
+    if (on.AB && (on.BC || on.CA)) return [true, '直角三角形の斜辺と他の1辺がそれぞれ等しい'];
+  }
+  if (s.length === 3) return [true, '3組の辺がそれぞれ等しい'];
+  if (s.length === 2 && on[incl[s.slice().sort().join(',')]]) return [true, '2組の辺とその間の角がそれぞれ等しい'];
+  if (s.length >= 1 && (a.length >= 2 || (right && a.length >= 1 && !on.C))) return [true, '1組の辺とその両端の角がそれぞれ等しい（2つの角が等しければ、残りの角も等しい）'];
+  if (s.length === 2 && a.length === 1) return [false, '2組の辺と「間ではない角」では合同とはいえません（形が2通りできることがあります）'];
+  if (!s.length && a.length) return [false, '角だけでは、形は同じでも大きさが決まりません（相似にはなります）'];
+  return [false, '条件が足りません。等しいとわかっている辺や角を選んでください'];
+}
+function pfTri(on, right, sim) {
+  const P = [[[20, 150], [150, 150], [70, 40]], [[200, 150], [330, 150], [250, 40]]];
+  if (right) { P[0][2] = [20, 40]; P[1][2] = [200, 40]; }
+  const sc = sim ? 0.72 : 1;
+  const T2 = P[1].map(([x, y]) => [200 + (x - 200) * sc, 150 - (150 - y) * sc]);
+  const tri = [P[0], T2], names = [['A', 'B', 'C'], ['D', 'E', 'F']];
+  const hl = 'var(--primary)', base = 'var(--on-v)';
+  // 頂点の並び：A(左下) B(右下) C(上)… ただし right のとき C が直角 → C を左下に置く
+  const order = right ? [2, 1, 0] : [0, 1, 2];
+  let g = '';
+  tri.forEach((pt, ti) => {
+    const V = {}; ['A', 'B', 'C'].forEach((k, i) => { V[k] = pt[order[i]]; });
+    if (right) { V.C = pt[0]; V.A = pt[2]; V.B = pt[1]; }
+    const side = (k, p1, p2) => `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="${on[k] ? hl : base}" stroke-width="${on[k] ? 5 : 2}" stroke-linecap="round"/>`;
+    g += side('AB', V.A, V.B) + side('BC', V.B, V.C) + side('CA', V.C, V.A);
+    ['A', 'B', 'C'].forEach((k, i) => {
+      const p = V[k], o = ['A', 'B', 'C'].filter(x => x !== k).map(x => V[x]);
+      const u = o.map(q => { const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy); return [dx / L, dy / L]; });
+      const r = 20, p1 = [p[0] + u[0][0] * r, p[1] + u[0][1] * r], p2 = [p[0] + u[1][0] * r, p[1] + u[1][1] * r];
+      const cr = u[0][0] * u[1][1] - u[0][1] * u[1][0];
+      if (on[k]) g += `<path d="M${p[0]} ${p[1]} L${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A${r} ${r} 0 0 ${cr > 0 ? 1 : 0} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)} Z" style="fill:var(--ter-c);stroke:var(--on-ter-c)" stroke-width="1.5"/>`;
+      if (right && k === 'C') g += `<rect x="${p[0]}" y="${p[1] - 12}" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+      const cx = (o[0][0] + o[1][0] + p[0]) / 3, cy = (o[0][1] + o[1][1] + p[1]) / 3, dx = p[0] - cx, dy = p[1] - cy, L = Math.hypot(dx, dy) || 1;
+      g += `<text x="${(p[0] + dx / L * 14).toFixed(1)}" y="${(p[1] + dy / L * 14 + 5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">${names[ti][i]}</text>`;
+    });
+  });
+  return `<svg class="nt-svg" viewBox="0 0 350 175" role="img" aria-label="三角形ABCと三角形DEF">${g}</svg>`;
+}
+function pfChecker(sim) {
+  const S = NT.proof, [ok, msg] = pfJudge(S.on, sim, S.right);
+  const corr = { AB: 'DE', BC: 'EF', CA: 'FD', A: 'D', B: 'E', C: 'F' };
+  const pills = PF_SIDES.map(([k]) => ntPill('pfon', 'proof', k, S.on[k], sim ? `${k}：${corr[k]}` : `${k}＝${corr[k]}`)).join('') + PF_ANG.map(k => ntPill('pfon', 'proof', k, S.on[k], `∠${k}＝∠${corr[k]}`)).join('');
+  return `<div class="nt-split"><div class="nt-card">${pfTri(S.on, S.right, sim)}<p class="nt-mut">${sim ? '△ABC と △DEF で、比が等しい辺・等しい角を選びます。' : '△ABC と △DEF で、等しいとわかっている辺・角を選びます。'}</p></div><div class="nt-card nt-res"><div class="nt-pills">${pills}</div><div class="nt-pills">${ntPill('pfright', 'proof', '1', S.right, `${ms('square_foot')}∠C＝∠F＝90°（直角三角形）`)}${ntPill('pfclr', 'proof', '0', false, `${ms('restart_alt')}選択を消す`)}</div><div class="nt-verdict ${ok ? 'ok' : 'ng'}">${ms(ok ? 'check_circle' : 'help')}<div><b>${ok ? (sim ? '相似といえる！ △ABC∽△DEF' : '合同といえる！ △ABC≡△DEF') : (sim ? 'まだ相似とはいえません' : 'まだ合同とはいえません')}</b><span>${esc(msg)}</span></div></div></div></div>`;
+}
+const PF_COND = { cong: [['3組の辺がそれぞれ等しい', { AB: 1, BC: 1, CA: 1 }], ['2組の辺とその間の角がそれぞれ等しい', { AB: 1, BC: 1, B: 1 }], ['1組の辺とその両端の角がそれぞれ等しい', { BC: 1, B: 1, C: 1 }]], sim: [['3組の辺の比がすべて等しい', { AB: 1, BC: 1, CA: 1 }], ['2組の辺の比とその間の角がそれぞれ等しい', { AB: 1, BC: 1, B: 1 }], ['2組の角がそれぞれ等しい', { B: 1, C: 1 }]] };
+function pfAngles() {
+  const S = NT.proof, k = S.ang;
+  const pairs = { taicho: [[1, 3], '対頂角は等しい（∠a＝∠c）'], doui: [[1, 5], '平行線の同位角は等しい（∠a＝∠e）'], sakkaku: [[3, 5], '平行線の錯角は等しい（∠c＝∠e）'], dousoku: [[4, 5], '平行線の同側内角の和は180°（∠d＋∠e＝180°）'] };
+  const P = pairs[k][0];
+  const L1 = 60, L2 = 140, X1 = 150, X2 = 210;
+  const ang = (cx, cy, a0, a1, i, lb) => { const r = 22, s = [cx + r * Math.cos(a0), cy + r * Math.sin(a0)], e = [cx + r * Math.cos(a1), cy + r * Math.sin(a1)], on = P.includes(i); const m = (a0 + a1) / 2; return `<path d="M${cx} ${cy} L${s[0].toFixed(1)} ${s[1].toFixed(1)} A${r} ${r} 0 0 1 ${e[0].toFixed(1)} ${e[1].toFixed(1)} Z" style="fill:${on ? 'var(--ter-c)' : 'transparent'};stroke:${on ? 'var(--on-ter-c)' : 'none'}"/><text x="${(cx + 34 * Math.cos(m)).toFixed(1)}" y="${(cy + 34 * Math.sin(m) + 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">${lb}</text>`; };
+  const th = Math.atan2(L2 - L1, X2 - X1), up = th + Math.PI;
+  const svg = `<svg class="nt-svg" viewBox="0 0 360 200" role="img" aria-label="平行線と角"><line x1="10" y1="${L1}" x2="350" y2="${L1}" stroke="currentColor" stroke-width="2"/><line x1="10" y1="${L2}" x2="350" y2="${L2}" stroke="currentColor" stroke-width="2"/><text x="340" y="${L1 - 8}" font-size="13" fill="currentColor">ℓ</text><text x="340" y="${L2 - 8}" font-size="13" fill="currentColor">m</text><line x1="${X1 - 50}" y1="${L1 - 50 * Math.tan(th)}" x2="${X2 + 50}" y2="${L2 + 50 * Math.tan(th)}" style="stroke:var(--primary)" stroke-width="2.5"/>${ang(X1, L1, up, 2 * Math.PI, 1, 'a')}${ang(X1, L1, 0, th, 2, 'b')}${ang(X1, L1, th, Math.PI, 3, 'c')}${ang(X1, L1, Math.PI, up, 4, 'd')}${ang(X2, L2, up, 2 * Math.PI, 5, 'e')}${ang(X2, L2, 0, th, 6, 'f')}${ang(X2, L2, th, Math.PI, 7, 'g')}${ang(X2, L2, Math.PI, up, 8, 'h')}</svg>`;
+  const n = Math.max(3, Math.min(30, Math.round(ntNum(S.n ?? '6')) || 3));
+  return `<div class="nt-split"><div class="nt-card">${svg}<div class="nt-pills">${[['taicho', '対頂角'], ['doui', '同位角'], ['sakkaku', '錯角'], ['dousoku', '同側内角']].map(([v, l]) => ntPill('pfang', 'proof', v, k === v, l)).join('')}</div><div class="nt-verdict ok">${ms('lightbulb')}<div><b>${pairs[k][1]}</b><span>ℓ∥m のとき。逆に、同位角や錯角が等しければ ℓ∥m といえます。</span></div></div></div><div class="nt-card nt-res"><h4 class="nt-h">三角形・多角形の角</h4><div class="nt-kv"><span>三角形の内角の和</span><b>180°</b></div><div class="nt-kv"><span>三角形の外角</span><b>となりにない2つの内角の和</b></div><label class="nt-lab">多角形の頂点の数 n<input class="nt-in" data-nti="pfn" inputmode="numeric" value="${n}"></label><div id="nt-pf-poly" class="nt-res">${pfPoly(n)}</div></div></div>`;
+}
+function pfPoly(n) { return `<div class="nt-kv"><span>${n}角形の内角の和 (n−2)×180°</span><b>${(n - 2) * 180}°</b></div><div class="nt-kv"><span>正${n}角形の1つの内角</span><b>${ntFmt((n - 2) * 180 / n)}°</b></div><div class="nt-kv"><span>外角の和（いつも）</span><b>360°</b></div><div class="nt-kv"><span>正${n}角形の1つの外角</span><b>${ntFmt(360 / n)}°</b></div>`; }
+NT_BODY.proof = () => {
+  const S = NT.proof;
+  let body = '';
+  if (S.tab === 'cong' || S.tab === 'sim') {
+    const sim = S.tab === 'sim';
+    body = pfChecker(sim) + `<div class="nt-card"><h4 class="nt-h">${sim ? '三角形の相似条件' : '三角形の合同条件'}</h4><div class="nt-conds">${PF_COND[S.tab].map(([l, o], i) => `<button type="button" class="nt-cond" data-nt="pfset" data-t="proof" data-v="${i}"><b>${i + 1}</b>${pfTri(o, false, sim)}<span>${l}</span></button>`).join('')}${sim ? '' : `<button type="button" class="nt-cond" data-nt="pfset" data-t="proof" data-v="r1"><b>直</b>${pfTri({ AB: 1, A: 1 }, true, false)}<span>直角三角形：斜辺と1つの鋭角</span></button><button type="button" class="nt-cond" data-nt="pfset" data-t="proof" data-v="r2"><b>直</b>${pfTri({ AB: 1, BC: 1 }, true, false)}<span>直角三角形：斜辺と他の1辺</span></button>`}</div><p class="nt-mut">カードをタップすると、上のチェッカーにその条件が入ります。</p></div>`;
+  } else if (S.tab === 'ang') body = pfAngles();
+  else body = `<div class="nt-split"><div class="nt-card"><h4 class="nt-h">証明の書き方（型）</h4><ol class="nt-proof"><li><b>△ABC と △DEF において</b><span>どの三角形を比べるかを最初に書く</span></li><li><b>仮定より　AB＝DE …①</b><span>根拠（仮定・共通・対頂角・平行線の錯角など）を必ず書く</span></li><li><b>仮定より　BC＝EF …②</b></li><li><b>対頂角は等しいから　∠ABC＝∠DEF …③</b></li><li><b>①②③より、2組の辺とその間の角がそれぞれ等しいから</b><span>合同条件は一字一句正確に</span></li><li><b>△ABC≡△DEF</b><span>頂点は対応する順に書く</span></li><li><b>合同な図形の対応する辺は等しいから　AC＝DF</b><span>結論（証明したいこと）で終える</span></li></ol></div><div class="nt-card"><h4 class="nt-h">よく使う根拠</h4><ul class="nt-ul"><li>共通な辺（例：辺BCは共通）</li><li>対頂角は等しい</li><li>平行線の同位角・錯角は等しい</li><li>二等辺三角形の底角は等しい</li><li>平行四辺形の対辺・対角はそれぞれ等しい</li><li>半円の弧に対する円周角は90°</li><li>同じ弧に対する円周角は等しい</li><li>円周角は、同じ弧に対する中心角の半分</li></ul><h4 class="nt-h">減点されやすいミス</h4><ul class="nt-ul warn"><li>頂点の順番が対応していない（△ABC≡△EDF など）</li><li>根拠を書かずに「AB＝DE」とだけ書く</li><li>合同条件の「それぞれ」「間の」がぬけている</li><li>相似の記号「∽」と合同の記号「≡」の書きまちがい</li></ul></div></div>`;
+  return `<div class="nt">${ntTabs('proof', S.tab, [['cong', '合同', 'join_inner'], ['sim', '相似', 'zoom_out_map'], ['ang', '平行線と角', 'architecture'], ['how', '証明の書き方', 'edit_note']])}${body}</div>`;
+};
+
+/* ---------- 3. 関数 変化の割合・変域 ---------- */
+function fnCalc() {
+  const S = NT.func, V = S.v, quad = S.tab === 'quad';
+  const a = ntNum(V.a), b = quad ? 0 : ntNum(V.b), p0 = ntNum(V.p), q0 = ntNum(V.q), c = ntNum(V.c), d = ntNum(V.d);
+  if (!isFinite(a) || (!quad && !isFinite(b))) return { err: quad ? 'a を入れてください（例：2、−1/2）' : 'a と b を入れてください（例：a＝2、b＝−3）' };
+  if (quad && a === 0) return { err: '二次関数 y＝ax² では、a は 0 以外にします' };
+  const f = x => quad ? a * x * x : a * x + b;
+  const out = { a, b, f, quad, rows: [] };
+  const hasD = isFinite(p0) && isFinite(q0);
+  if (hasD) {
+    const p = Math.min(p0, q0), q = Math.max(p0, q0);
+    out.p = p; out.q = q;
+    let ymin, ymax, cross = false;
+    if (quad && p < 0 && q > 0) { cross = true; ymin = a > 0 ? 0 : Math.min(f(p), f(q)); ymax = a > 0 ? Math.max(f(p), f(q)) : 0; }
+    else { ymin = Math.min(f(p), f(q)); ymax = Math.max(f(p), f(q)); }
+    out.ymin = ymin; out.ymax = ymax; out.cross = cross;
+    out.rows.push(['x の変域', `${ntFmt(p)} ≦ x ≦ ${ntFmt(q)}`]);
+    out.rows.push(['y の変域', `${ntFmt(ymin)} ≦ y ≦ ${ntFmt(ymax)}`]);
+    if (p !== q) out.rows.push(['変化の割合', quad ? `${ntFmt(a * (p + q))}　（＝a(p＋q)＝${ntFmt(a)}×(${ntFmt(p)}＋${ntFmt(q)})）` : `${ntFmt(a)}　（一次関数は、いつも a）`]);
+    out.rows.push([`x＝${ntFmt(p)} のとき`, `y＝${ntFmt(f(p))}`], [`x＝${ntFmt(q)} のとき`, `y＝${ntFmt(f(q))}`]);
+  }
+  if (!quad) out.rows.push(['傾き・切片', `傾き ${ntFmt(a)}、切片 ${ntFmt(b)}`], ['x 軸との交点', a === 0 ? (b === 0 ? 'x 軸と重なる' : 'なし') : `(${ntFmt(-b / a)}, 0)`]);
+  else out.rows.push(['頂点・軸', '頂点 (0, 0)、軸は y 軸'], ['グラフの形', a > 0 ? '上に開く（下に凸）' : '下に開く（上に凸）']);
+  if (isFinite(c) && isFinite(d)) {
+    const g = x => c * x + d; out.g = g;
+    if (!quad) {
+      if (a === c) out.rows.push(['2直線の交点', b === d ? '同じ直線（交点は無数）' : '平行なので交わらない']);
+      else { const x = (d - b) / (a - c); out.ix = [[x, f(x)]]; out.rows.push(['2直線の交点', `(${ntFmt(x)}, ${ntFmt(f(x))})`]); }
+    } else {
+      const D = c * c + 4 * a * d;
+      if (D < 0) out.rows.push(['放物線と直線の交点', 'なし']);
+      else { const xs = D === 0 ? [c / (2 * a)] : [(c - Math.sqrt(D)) / (2 * a), (c + Math.sqrt(D)) / (2 * a)]; out.ix = xs.map(x => [x, f(x)]); out.rows.push(['放物線と直線の交点', out.ix.map(([x, y]) => `(${ntFmt(x)}, ${ntFmt(y)})`).join('、')]); }
+    }
+  }
+  return out;
+}
+function fnSvg(o) {
+  const W = 340, H = 260;
+  const xs = [0, -1, 1]; if (o.p != null) xs.push(o.p, o.q); (o.ix || []).forEach(([x]) => xs.push(x));
+  let x0 = Math.min(...xs) - 1, x1 = Math.max(...xs) + 1; if (x1 - x0 > 40) { x0 = Math.max(x0, -20); x1 = Math.min(x1, 20); }
+  const N = 120, pts = []; for (let i = 0; i <= N; i++) { const x = x0 + (x1 - x0) * i / N; pts.push([x, o.f(x)]); }
+  const ys = [0, ...(o.p != null ? [o.ymin, o.ymax] : pts.map(p => p[1])), ...(o.ix || []).map(p => p[1])];
+  let y0 = Math.min(...ys), y1 = Math.max(...ys); if (y1 - y0 < 2) { y0 -= 1; y1 += 1; } const pad = (y1 - y0) * 0.15; y0 -= pad; y1 += pad;
+  const X = x => 28 + (x - x0) / (x1 - x0) * (W - 40), Y = y => H - 22 - (y - y0) / (y1 - y0) * (H - 34);
+  const clip = `<clipPath id="ntfnc"><rect x="20" y="4" width="${W - 24}" height="${H - 20}"/></clipPath>`;
+  const path = arr => arr.map(([x, y], i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join('');
+  let g = `<line x1="20" y1="${Y(0)}" x2="${W - 4}" y2="${Y(0)}" stroke="var(--on-v)" stroke-width="1"/><line x1="${X(0)}" y1="4" x2="${X(0)}" y2="${H - 16}" stroke="var(--on-v)" stroke-width="1"/><text x="${W - 12}" y="${Y(0) - 6}" font-size="12" fill="currentColor">x</text><text x="${X(0) + 6}" y="14" font-size="12" fill="currentColor">y</text><text x="${X(0) - 10}" y="${Y(0) + 14}" font-size="11" fill="currentColor">O</text>`;
+  if (o.p != null) g += `<rect x="${X(0) - 5}" y="${Y(o.ymax)}" width="10" height="${Math.max(2, Y(o.ymin) - Y(o.ymax))}" rx="4" style="fill:var(--ter-c);opacity:.9"/><rect x="${X(o.p)}" y="${Y(0) - 5}" width="${Math.max(2, X(o.q) - X(o.p))}" height="10" rx="4" style="fill:var(--pc);opacity:.9"/>`;
+  g += `<g clip-path="url(#ntfnc)"><path d="${path(pts)}" fill="none" stroke="var(--on-v)" stroke-width="2" stroke-dasharray="${o.p != null ? '5 4' : '0'}"/>`;
+  if (o.g) { const gp = []; for (let i = 0; i <= 2; i++) { const x = x0 + (x1 - x0) * i / 2; gp.push([x, o.g(x)]); } g += `<path d="${path(gp)}" fill="none" stroke="#e11d48" stroke-width="2"/>`; }
+  if (o.p != null) { const seg = []; for (let i = 0; i <= 60; i++) { const x = o.p + (o.q - o.p) * i / 60; seg.push([x, o.f(x)]); } g += `<path d="${path(seg)}" fill="none" style="stroke:var(--primary)" stroke-width="4" stroke-linecap="round"/>`; [o.p, o.q].forEach(x => { g += `<circle cx="${X(x).toFixed(1)}" cy="${Y(o.f(x)).toFixed(1)}" r="5" style="fill:var(--primary)"/><text x="${X(x).toFixed(1)}" y="${(Y(o.f(x)) - 10).toFixed(1)}" text-anchor="middle" font-size="11" fill="currentColor">(${ntFmt(x)}, ${ntFmt(o.f(x))})</text>`; }); }
+  (o.ix || []).forEach(([x, y]) => { g += `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="5" fill="#e11d48"/>`; });
+  g += '</g>';
+  return `<svg class="nt-svg nt-graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="関数のグラフ">${clip}${g}</svg>`;
+}
+function fnOut() {
+  const o = fnCalc();
+  if (o.err) return `<div class="nt-verdict ng">${ms('info')}<div><b>${esc(o.err)}</b></div></div>`;
+  return `${o.cross ? `<div class="nt-verdict warn">${ms('warning')}<div><b>x の変域が 0 をまたいでいます</b><span>y＝ax² では、x＝0 のとき y＝0 が${o.a > 0 ? '最小値' : '最大値'}になります。両はしの値だけで y の変域を決めないように注意！</span></div></div>` : ''}<div class="nt-split"><div class="nt-card">${fnSvg(o)}<p class="nt-mut">太線：x の変域のグラフ／横の帯：x の変域／縦の帯：y の変域${o.g ? '／赤：もう1本の直線' : ''}</p></div><div class="nt-card nt-res">${o.rows.map(([k, v]) => `<div class="nt-kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></div>`;
+}
+NT_BODY.func = () => {
+  const S = NT.func, V = S.v, quad = S.tab === 'quad';
+  const inp = (k, l, ph) => `<label class="nt-lab">${l}<input class="nt-in" data-nti="fn" data-k="${k}" inputmode="text" autocomplete="off" value="${esc(V[k])}" placeholder="${ph}"></label>`;
+  const pre = (quad ? [['y＝x²（−2〜3）', '1,,-2,3,,'], ['y＝−2x²（1〜3）', '-2,,1,3,,'], ['y＝1/2x²（−4〜2）', '1/2,,-4,2,,'], ['y＝x² と y＝x＋2', '1,,-1,2,1,2']] : [['y＝2x＋1', '2,1,-1,3,,'], ['y＝−3x＋6', '-3,6,0,2,,'], ['y＝1/2x−2', '1/2,-2,-4,4,,'], ['2直線の交点', '2,1,-2,3,-1,4']]).map(([l, s]) => `<button type="button" class="nt-pill" data-nt="fnpre" data-t="func" data-v="${s}">${l}</button>`).join('');
+  return `<div class="nt">${ntTabs('func', S.tab, [['lin', '一次関数 y＝ax＋b', 'trending_up'], ['quad', '二次関数 y＝ax²', 'ssid_chart']])}<div class="nt-card"><div class="nt-grid">${inp('a', 'a（傾き・比例定数）', '例：2')}${quad ? '' : inp('b', 'b（切片）', '例：−3')}${inp('p', 'x の変域（小さい方）', '例：−1')}${inp('q', 'x の変域（大きい方）', '例：3')}${inp('c', quad ? '直線 y＝cx＋d の c（任意）' : 'もう1本 y＝cx＋d の c（任意）', '空欄可')}${inp('d', 'd（任意）', '空欄可')}</div><div class="nt-pills nt-pre">${pre}</div><p class="nt-mut">分数は 1/2、マイナスは − か - で入れられます。</p></div><div id="nt-fn-out">${fnOut()}</div></div>`;
+};
+
+/* ---------- 5. 敬語・同音異義語・四字熟語 ---------- */
+const KG_VERB = [['いる', 'いらっしゃる・おいでになる', 'おる', 'います'], ['行く', 'いらっしゃる・おいでになる', '参る・伺う', '行きます'], ['来る', 'いらっしゃる・お見えになる・お越しになる', '参る・伺う', '来ます'], ['言う', 'おっしゃる', '申す・申し上げる', '言います'], ['する', 'なさる・される', 'いたす', 'します'], ['見る', 'ご覧になる', '拝見する', '見ます'], ['食べる・飲む', '召し上がる', 'いただく', '食べます・飲みます'], ['聞く', 'お聞きになる', '伺う・拝聴する', '聞きます'], ['知る', 'ご存じだ', '存じる・存じ上げる', '知っています'], ['会う', 'お会いになる', 'お目にかかる', '会います'], ['あげる', '—', '差し上げる', 'あげます'], ['くれる', 'くださる', '—', 'くれます'], ['もらう', 'お受け取りになる', 'いただく・頂戴する', 'もらいます'], ['思う', 'お思いになる', '存じる', '思います'], ['わかる', 'おわかりになる', '承知する・かしこまる', 'わかります'], ['借りる', 'お借りになる', '拝借する', '借ります'], ['読む', 'お読みになる', '拝読する', '読みます'], ['訪ねる', 'お訪ねになる', '伺う・お邪魔する', '訪ねます'], ['着る', 'お召しになる', '—', '着ます'], ['寝る', 'お休みになる', '—', '寝ます']];
+const KG_NG = [['先生が申された。', '先生がおっしゃった。', '「申す」は謙譲語。相手（先生）の動作には尊敬語を使う'], ['先生がご覧になられた。', '先生がご覧になった。', '「ご覧になる」＋「れる」の二重敬語'], ['こちらの資料を拝見してください。', 'こちらの資料をご覧ください。', '相手の動作に謙譲語「拝見」は使わない'], ['受付で伺ってください。', '受付でお尋ねください。', '「伺う」は謙譲語'], ['（外の人に）母がいらっしゃいます。', '母がおります。', '身内の動作には謙譲語・丁寧語を使う'], ['校長先生が参られました。', '校長先生がいらっしゃいました。', '「参る」は謙譲語']];
+const KG_HOMO = [['ほしょう', [['保証', 'まちがいないと請け合う（品質を保証する）'], ['保障', '地位や権利を守る（安全保障・社会保障）'], ['補償', '損害をつぐなう（損害を補償する）']]], ['せいさく', [['制作', '芸術作品をつくる（映画を制作する）'], ['製作', '道具・機械などをつくる（家具を製作する）']]], ['いがい', [['意外', '思いがけない（意外な結果）'], ['以外', 'それをのぞく（関係者以外）']]], ['たいしょう', [['対象', '目標・相手（中学生を対象にする）'], ['対照', '比べる・ちがいがきわ立つ（対照的な性格）'], ['対称', 'つり合う（左右対称）']]], ['かいほう', [['開放', 'あけはなす（校庭を開放する）'], ['解放', '束縛からときはなつ（人質を解放する）'], ['快方', '病気がよくなる（快方に向かう）'], ['介抱', '世話をする（病人を介抱する）']]], ['ついきゅう', [['追求', 'どこまでも追い求める（利益を追求する）'], ['追究', '学問・真理を深くきわめる（真理を追究する）'], ['追及', '責任などを追いつめる（責任を追及する）']]], ['いどう', [['移動', '位置が移る（教室を移動する）'], ['異動', '地位・勤務が変わる（人事異動）'], ['異同', 'ちがい（両者の異同）']]], ['かんしん', [['関心', '興味をもつ（政治に関心がある）'], ['感心', '心を動かされる（努力に感心する）'], ['歓心', '喜ぶ気持ち（歓心を買う）']]], ['きかい', [['機会', 'ちょうどよいとき（機会をのがす）'], ['機械', '動力で動く装置（工作機械）'], ['器械', '道具・簡単な装置（器械体操）']]], ['こうせい', [['構成', '組み立て（文章の構成）'], ['公正', 'かたよらず正しい（公正な判断）'], ['校正', '文字のまちがいを直す（原稿を校正する）'], ['厚生', '生活を豊かにする（福利厚生）'], ['更生', '立ち直る（更生する）']]], ['みる（同訓）', [['見る', '一般に目でみる'], ['観る', '見物する（映画を観る）'], ['診る', '診察する（患者を診る）'], ['看る', '世話をする（病人を看る）']]], ['はかる（同訓）', [['図る', '計画・くふうする（解決を図る）'], ['計る', '時間・数（時間を計る）'], ['測る', '長さ・面積・深さ（距離を測る）'], ['量る', '重さ・容積（体重を量る）'], ['諮る', '意見を聞く（会議に諮る）']]], ['あう（同訓）', [['会う', '人と出会う（友人に会う）'], ['合う', '一致する（意見が合う）'], ['遭う', 'よくないことに出あう（事故に遭う）']]], ['つとめる（同訓）', [['努める', '努力する（解決に努める）'], ['勤める', '勤務する（会社に勤める）'], ['務める', '役目を果たす（議長を務める）']]], ['おさめる（同訓）', [['収める', '手に入れる（成果を収める）'], ['納める', '税金・品物をわたす（税を納める）'], ['治める', '統治する（国を治める）'], ['修める', '学問を身につける（学業を修める）']]], ['あつい（同訓）', [['暑い', '気温が高い（夏は暑い）'], ['熱い', '物の温度が高い・情熱（熱いお茶）'], ['厚い', '厚みがある・心がこもる（厚い本・人情に厚い）']]], ['かえる（同訓）', [['変える', '変化させる（形を変える）'], ['代える', '代わりにする（命に代える）'], ['替える', '新しいものと取りかえる（電池を替える）'], ['換える', '交換する（お金に換える）']]], ['とる（同訓）', [['取る', '手に持つ・一般（メモを取る）'], ['採る', '採用・採集（虫を採る）'], ['捕る', 'つかまえる（魚を捕る）'], ['撮る', '撮影する（写真を撮る）'], ['執る', '仕事をする（事務を執る）']]]];
+const KG_YOJI = [['一石二鳥', 'いっせきにちょう', '一つの行いで二つの利益を得ること'], ['異口同音', 'いくどうおん', '多くの人が口をそろえて同じことを言うこと'], ['以心伝心', 'いしんでんしん', '言葉にしなくても気持ちが通じ合うこと'], ['一期一会', 'いちごいちえ', '一生に一度の出会いを大切にすること'], ['一喜一憂', 'いっきいちゆう', '状況が変わるたびに喜んだり心配したりすること'], ['一朝一夕', 'いっちょういっせき', 'わずかな期間'], ['一心不乱', 'いっしんふらん', '一つのことに集中して、ほかに心を乱されないこと'], ['温故知新', 'おんこちしん', '昔のことを学び、新しい知識や考えを得ること'], ['花鳥風月', 'かちょうふうげつ', '自然の美しい景色'], ['危機一髪', 'ききいっぱつ', '非常に危ないせとぎわ'], ['起承転結', 'きしょうてんけつ', '文章や物事の組み立ての順序'], ['疑心暗鬼', 'ぎしんあんき', '疑う心があると、何でもないことまで怪しく思えること'], ['空前絶後', 'くうぜんぜつご', '過去にも将来にもないような、非常に珍しいこと'], ['五里霧中', 'ごりむちゅう', '手がかりがなく、どうしてよいかわからないこと'], ['言語道断', 'ごんごどうだん', '言葉で言い表せないほどひどいこと'], ['自画自賛', 'じがじさん', '自分で自分をほめること'], ['試行錯誤', 'しこうさくご', '試みと失敗をくり返して、解決に近づくこと'], ['自業自得', 'じごうじとく', '自分の行いの報いを自分が受けること'], ['四苦八苦', 'しくはっく', '非常に苦労すること'], ['弱肉強食', 'じゃくにくきょうしょく', '強い者が弱い者を犠牲にして栄えること'], ['十人十色', 'じゅうにんといろ', '好みや考えは人によってちがうこと'], ['取捨選択', 'しゅしゃせんたく', '必要なものを選び、不要なものを捨てること'], ['千差万別', 'せんさばんべつ', 'さまざまなちがいがあること'], ['大器晩成', 'たいきばんせい', '大人物はゆっくり成長し、おくれて大成すること'], ['単刀直入', 'たんとうちょくにゅう', '前置きなしに、いきなり本題に入ること'], ['電光石火', 'でんこうせっか', '動きが非常にすばやいこと'], ['東奔西走', 'とうほんせいそう', 'あちこち忙しく走り回ること'], ['半信半疑', 'はんしんはんぎ', '半分信じ、半分疑うこと'], ['付和雷同', 'ふわらいどう', '自分の考えがなく、他人の意見にすぐ従うこと'], ['本末転倒', 'ほんまつてんとう', '大切なこととそうでないことを取りちがえること'], ['油断大敵', 'ゆだんたいてき', '油断は失敗のもとなので、大敵である'], ['用意周到', 'よういしゅうとう', '準備が十分に行き届いていること'], ['臨機応変', 'りんきおうへん', 'その場の状況に応じて、適切に対応すること']];
+function kgList() {
+  const S = NT.keigo, q = tqNorm(S.q), hit = s => !q || tqNorm(s).includes(q), H = S.hide;
+  if (S.tab === 'kg') {
+    const rows = KG_VERB.filter(r => hit(r.join(' ')));
+    return `<div class="nt-tblw"><table class="nt-tbl"><thead><tr><th>ふつうの言い方</th><th>尊敬語<small>（相手を高める）</small></th><th>謙譲語<small>（自分がへりくだる）</small></th><th>丁寧語</th></tr></thead><tbody>${rows.map((r, i) => `<tr><th>${esc(r[0])}</th><td>${r[1] === '—' ? '—' : ntHid('keigo', 's' + r[0], r[1], H)}</td><td>${r[2] === '—' ? '—' : ntHid('keigo', 'k' + r[0], r[2], H)}</td><td>${esc(r[3])}</td></tr>`).join('') || '<tr><td colspan="4">見つかりません</td></tr>'}</tbody></table></div><div class="nt-card"><h4 class="nt-h">${ms('error')}まちがいやすい敬語</h4><div class="nt-list">${KG_NG.filter(r => hit(r.join(' '))).map(r => `<div class="nt-item"><div class="nt-ng">× ${esc(r[0])}</div><div class="nt-okl">○ ${ntHid('keigo', 'n' + r[0], r[1], H)}</div><small class="nt-mut">${esc(r[2])}</small></div>`).join('')}</div></div>`;
+  }
+  if (S.tab === 'homo') { const L = KG_HOMO.filter(([y, l]) => hit(y + ' ' + l.flat().join(' '))); return `<div class="nt-cards2">${L.map(([y, l]) => `<div class="nt-item"><h4 class="nt-h">${esc(y)}</h4>${l.map(([k, m]) => `<div class="nt-kv sm"><b>${esc(k)}</b><span>${H ? ntHid('keigo', 'h' + k, m, true) : esc(m)}</span></div>`).join('')}</div>`).join('') || '<p class="nt-mut">見つかりません</p>'}</div>`; }
+  const L = KG_YOJI.filter(r => hit(r.join(' '))); return `<div class="nt-cards2">${L.map(([k, y, m]) => `<div class="nt-item"><div class="nt-yoji"><b>${esc(k)}</b><small>${esc(y)}</small></div><div>${H ? ntHid('keigo', 'y' + k, m, true) : esc(m)}</div></div>`).join('') || '<p class="nt-mut">見つかりません</p>'}</div>`;
+}
+NT_BODY.keigo = () => { const S = NT.keigo; return `<div class="nt">${ntTabs('keigo', S.tab, [['kg', '敬語', 'record_voice_over'], ['homo', '同音異義語・同訓異字', 'compare_arrows'], ['yoji', '四字熟語', 'font_download']])}<div class="nt-bar"><div class="nt-q">${ms('search')}<input class="nt-in" type="search" data-nti="kgq" value="${esc(S.q)}" placeholder="${S.tab === 'kg' ? '例：見る・おっしゃる' : S.tab === 'homo' ? '例：ほしょう・はかる' : '例：いっせき・集中'}" aria-label="検索"></div>${ntSw('keigo', S.hide, S.tab === 'kg' ? '敬語をかくす' : '意味をかくす')}</div><div id="nt-kg-out" class="nt">${kgList()}</div></div>`; };
+
+/* ---------- 6. 作文カウンター＆原稿用紙 ---------- */
+const SK_KEY = 'kosa-sakubun';
+function skLoad() { const S = NT.sakubun; if (S.txt !== null) return; try { const j = JSON.parse(localStorage.getItem(SK_KEY) || '{}'); S.txt = typeof j.txt === 'string' ? j.txt : ''; if (j.goal > 0) S.goal = j.goal; } catch (e) { S.txt = ''; } }
+let SK_T = 0;
+function skSave() { clearTimeout(SK_T); SK_T = setTimeout(() => { try { localStorage.setItem(SK_KEY, JSON.stringify({ txt: NT.sakubun.txt, goal: NT.sakubun.goal })); } catch (e) { } }, 400); }
+function skStyle(t) {
+  const ss = t.split(/(?<=[。！？!?])/).map(s => s.replace(/[」』）)\s]+$/, '').trim()).filter(s => s.length > 1);
+  const des = [], da = [];
+  ss.forEach(s => { const e = s.replace(/[。！？!?]$/, ''); if (/(です|ます|でした|ました|ません|でしょう|ましょう)(か|ね|よ)?$/.test(e)) des.push(s); else if (/(だ|である|であった|だった|だろう|ではない|のだ)$/.test(e)) da.push(s); });
+  return { n: ss.length, des, da };
+}
+function skGenkou(t) {
+  const R = 20, cols = []; let col = [];
+  const push = ch => { if (col.length === R) { cols.push(col); col = []; } col.push(ch); };
+  const KIN = '、。」』）！？'.split('');
+  t.replace(/\r/g, '').split('\n').forEach(par => {
+    if (col.length) { cols.push(col); col = []; }
+    if (!par.trim()) { cols.push([]); return; }
+    if (!/^[「『（　]/.test(par)) push('');
+    for (const ch of par.replace(/^　/, '')) {
+      if (KIN.includes(ch) && col.length === R) { col[R - 1] += ch; continue; }
+      push(ch === ' ' ? '' : ch);
+    }
+  });
+  if (col.length) cols.push(col);
+  if (!cols.length) cols.push([]);
+  return cols;
+}
+function skOut() {
+  const S = NT.sakubun, t = S.txt || '', noSp = t.replace(/\s/g, '').length, all = t.replace(/\n/g, '').length;
+  const pars = t.split(/\n/).filter(x => x.trim()).length, st = skStyle(t), cols = skGenkou(t), maisu = Math.ceil(cols.length / 20) || 1;
+  const g = S.goal, pct = Math.min(100, Math.round(noSp / g * 100)), lo = Math.ceil(g * 0.8);
+  const state = noSp > g ? ['ng', `${noSp - g}字オーバー`] : noSp >= lo ? ['ok', '目安クリア（8割以上）'] : ['warn', `あと${lo - noSp}字で8割`];
+  const mix = st.des.length && st.da.length, minor = st.des.length >= st.da.length ? st.da : st.des;
+  return `<div class="nt-prog"><div class="nt-prog-h"><b>${noSp}</b><span>／ ${g}字（空白・改行を除く）</span><em class="${state[0]}">${state[1]}</em></div><div class="nt-bar-o" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%" class="${state[0]}"></i><s style="left:80%"></s></div></div><div class="nt-stats"><div><b>${all}</b><span>文字（空白こみ）</span></div><div><b>${pars}</b><span>段落</span></div><div><b>${st.n}</b><span>文</span></div><div><b>${cols.length}</b><span>行（20字）</span></div><div><b>${maisu}</b><span>枚（400字）</span></div></div>${mix ? `<div class="nt-verdict warn">${ms('rule')}<div><b>文体がまざっています（です・ます ${st.des.length}文／だ・である ${st.da.length}文）</b><span>どちらかにそろえましょう。少ない方：${minor.slice(0, 3).map(s => '「' + esc(s.slice(-24)) + '」').join(' ')}</span></div></div>` : st.n ? `<div class="nt-verdict ok">${ms('check_circle')}<div><b>文体はそろっています（${st.des.length ? 'です・ます調' : st.da.length ? 'だ・である調' : '判定できる文なし'}）</b></div></div>` : ''}${S.view ? `<div class="nt-card"><div class="nt-gk" aria-label="原稿用紙プレビュー">${cols.map(c => `<div class="nt-gk-col">${Array.from({ length: 20 }, (_, i) => `<span>${esc(c[i] || '')}</span>`).join('')}</div>`).join('')}</div><p class="nt-mut">段落の初めは1マス下げ、行頭に来る「、。」」は前の行の最後のマスに入れています（ぶら下げ）。</p></div>` : ''}`;
+}
+NT_BODY.sakubun = () => {
+  skLoad(); const S = NT.sakubun;
+  return `<div class="nt"><div class="nt-split sk"><div class="nt-card"><label class="nt-lab" for="nt-sk-ta">本文（この端末に自動で保存）</label><textarea id="nt-sk-ta" class="nt-in nt-ta" data-nti="sk" rows="10" placeholder="ここに作文や記述の答えを書きます。改行すると新しい段落になります。">${esc(S.txt)}</textarea><div class="nt-pills">${[100, 200, 300, 400, 600, 800, 1200].map(n => ntPill('skgoal', 'sakubun', n, S.goal === n, n + '字')).join('')}<label class="nt-lab inl">目標<input class="nt-in sm" data-nti="skg" inputmode="numeric" value="${S.goal}" aria-label="目標字数"></label></div><div class="nt-pills">${ntPill('skview', 'sakubun', '1', S.view, `${ms('grid_on')}原稿用紙で見る`)}${ntPill('skclr', 'sakubun', '0', false, `${ms('delete')}全部消す`)}</div></div><div id="nt-sk-out" class="nt">${skOut()}</div></div></div>`;
+};
+
+/* ---------- 7. 地理ナビ ---------- */
+const CR_PREF = [['北海道', '札幌市', '北海道', '十勝平野の畑作・根釧台地の酪農・石狩平野の稲作', 12, 0], ['青森', '青森市', '東北', 'りんご生産日本一・ねぶた祭・白神山地', 12, 2], ['岩手', '盛岡市', '東北', '三陸海岸（リアス海岸）・南部鉄器・北上川', 12, 3], ['宮城', '仙台市', '東北', '仙台平野の稲作・七夕まつり・三陸沖の潮目', 12, 4], ['秋田', '秋田市', '東北', '秋田平野の稲作・竿燈まつり・白神山地', 11, 3], ['山形', '山形市', '東北', 'さくらんぼ生産日本一・最上川・庄内平野', 11, 4], ['福島', '福島市', '東北', 'もも・会津塗・猪苗代湖', 12, 5], ['茨城', '水戸市', '関東', '近郊農業・鹿島臨海工業地域・筑波研究学園都市', 11, 6], ['栃木', '宇都宮市', '関東', 'いちご・日光東照宮（世界遺産）・北関東工業地域', 11, 5], ['群馬', '前橋市', '関東', '嬬恋村のキャベツ（高冷地農業）・富岡製糸場', 10, 5], ['埼玉', 'さいたま市', '関東', '近郊農業・ねぎ・東京のベッドタウン', 10, 6], ['千葉', '千葉市', '関東', '京葉工業地域・成田国際空港・近郊農業', 11, 7], ['東京', '東京（新宿区）', '関東', '日本の首都・出版／印刷業・昼間人口が多い', 10, 7], ['神奈川', '横浜市', '関東', '京浜工業地帯・横浜港', 9, 7], ['新潟', '新潟市', '中部', '越後平野の米（コシヒカリ）・信濃川・燕市の金属洋食器', 10, 4], ['富山', '富山市', '中部', 'チューリップ・神通川（イタイイタイ病）・北陸工業地域', 9, 4], ['石川', '金沢市', '中部', '輪島塗・九谷焼・加賀友禅', 8, 4], ['福井', '福井市', '中部', '鯖江市のめがねフレーム・若狭湾の原子力発電所', 7, 5], ['山梨', '甲府市', '中部', '甲府盆地（扇状地）のぶどう・もも', 9, 6], ['長野', '長野市', '中部', 'レタス（高冷地農業）・精密機械・日本アルプス', 9, 5], ['岐阜', '岐阜市', '中部', '輪中・白川郷（世界遺産）・関市の刃物', 8, 5], ['静岡', '静岡市', '中部', '茶・みかん・焼津港・東海工業地域', 8, 7], ['愛知', '名古屋市', '中部', '中京工業地帯・豊田市の自動車・渥美半島の電照菊', 8, 6], ['三重', '津市', '近畿', '四日市ぜんそく（石油化学）・伊勢神宮・英虞湾の真珠', 7, 7], ['滋賀', '大津市', '近畿', '琵琶湖（日本最大の湖）', 7, 6], ['京都', '京都市', '近畿', '古都（世界遺産）・西陣織・清水焼', 6, 6], ['大阪', '大阪市', '近畿', '阪神工業地帯・中小工場が多い・「天下の台所」', 5, 7], ['兵庫', '神戸市', '近畿', '神戸港・阪神・淡路大震災・明石市の標準時子午線', 5, 6], ['奈良', '奈良市', '近畿', '平城京・法隆寺（世界遺産）・吉野すぎ', 6, 7], ['和歌山', '和歌山市', '近畿', 'みかん・梅・紀伊山地', 6, 8], ['鳥取', '鳥取市', '中国', '鳥取砂丘・なし', 4, 5], ['島根', '松江市', '中国', '石見銀山（世界遺産）・宍道湖のしじみ', 3, 5], ['岡山', '岡山市', '中国', '水島地区（瀬戸内工業地域）・もも・ぶどう', 4, 6], ['広島', '広島市', '中国', '原爆ドーム（世界遺産）・かきの養殖・自動車', 3, 6], ['山口', '山口市', '中国', '秋吉台（カルスト地形）・ふぐ・石油化学', 2, 6], ['徳島', '徳島市', '四国', 'すだち・阿波踊り・鳴門海峡のうず潮', 5, 9], ['香川', '高松市', '四国', '讃岐うどん・ため池・瀬戸大橋', 4, 8], ['愛媛', '松山市', '四国', 'みかん・いよかん・今治タオル・真珠の養殖', 3, 8], ['高知', '高知市', '四国', '促成栽培（なす・ピーマン）・四万十川・かつお', 4, 9], ['福岡', '福岡市', '九州', '北九州工業地帯（八幡製鉄所）・筑紫平野', 1, 7], ['佐賀', '佐賀市', '九州', '有田焼・有明海ののり養殖', 0, 7], ['長崎', '長崎市', '九州', '島の数が多い・造船・原爆', 0, 8], ['熊本', '熊本市', '九州', '阿蘇山のカルデラ・水俣病・トマト・い草', 1, 8], ['大分', '大分市', '九州', '温泉（別府・湯布院）・地熱発電（八丁原）', 2, 8], ['宮崎', '宮崎市', '九州', '促成栽培（ピーマン）・肉用にわとり', 2, 9], ['鹿児島', '鹿児島市', '九州', 'シラス台地・豚の飼育・桜島・種子島宇宙センター', 1, 9], ['沖縄', '那覇市', '九州', 'さとうきび・さんご礁と観光・アメリカ軍基地', 0, 11]];
+const CR_REG = { '北海道': '#3b82f6', '東北': '#06b6d4', '関東': '#10b981', '中部': '#84cc16', '近畿': '#f59e0b', '中国': '#f97316', '四国': '#ef4444', '九州': '#a855f7' };
+const CR_CLIM = [['熱帯雨林気候', 'Af', '熱帯', 'シンガポール', [27, 27, 28, 28, 28, 28, 28, 28, 28, 28, 27, 27], [240, 160, 180, 170, 170, 160, 160, 170, 170, 190, 250, 310], '1年中高温で雨が多い。熱帯雨林（ジャングル）・スコール。'], ['サバナ気候', 'Aw', '熱帯', 'バンコク', [27, 28, 29, 30, 30, 29, 29, 29, 28, 28, 27, 26], [10, 20, 40, 80, 200, 150, 160, 190, 320, 240, 50, 10], '1年中高温で、雨季と乾季がはっきり。まばらな木と草原。'], ['砂漠気候', 'BW', '乾燥帯', 'カイロ', [14, 15, 18, 22, 25, 27, 28, 28, 26, 24, 19, 15], [5, 4, 4, 1, 1, 0, 0, 0, 0, 1, 3, 5], '雨がほとんど降らない。オアシス・日干しれんがの家。'], ['ステップ気候', 'BS', '乾燥帯', 'テヘラン', [4, 6, 11, 17, 22, 28, 31, 30, 25, 19, 11, 6], [35, 35, 40, 30, 15, 3, 2, 1, 1, 10, 25, 35], '少しだけ雨が降り、たけの短い草原が広がる。遊牧。'], ['温暖湿潤気候', 'Cfa', '温帯', '東京', [5, 6, 9, 14, 19, 22, 26, 27, 23, 18, 13, 8], [52, 56, 118, 125, 138, 168, 154, 168, 210, 198, 93, 51], '四季がはっきりし、夏は高温で雨が多い。'], ['西岸海洋性気候', 'Cfb', '温帯', 'ロンドン', [6, 6, 8, 10, 13, 16, 18, 18, 16, 12, 9, 6], [55, 40, 42, 44, 49, 45, 45, 50, 49, 69, 59, 55], '偏西風と暖流（北大西洋海流）で、緯度が高いわりに冬も温暖。降水は1年中平均的。'], ['地中海性気候', 'Cs', '温帯', 'ローマ', [8, 9, 11, 14, 18, 22, 25, 25, 22, 17, 12, 9], [70, 70, 60, 60, 35, 20, 15, 25, 70, 110, 110, 85], '夏は乾燥し、冬に雨が多い。オリーブ・ぶどう・オレンジ。'], ['冷帯（亜寒帯）', 'Df', '冷帯', 'モスクワ', [-7, -6, -1, 6, 13, 17, 19, 17, 11, 5, -1, -5], [50, 40, 35, 40, 50, 80, 85, 80, 65, 65, 55, 50], '冬は寒さが厳しく、夏は比較的高温。針葉樹林（タイガ）。'], ['ツンドラ気候', 'ET', '寒帯', 'ウトキアグヴィク（バロー）', [-25, -27, -26, -18, -6, 2, 5, 4, -1, -9, -18, -23], [4, 4, 3, 4, 4, 8, 25, 25, 15, 10, 5, 4], '短い夏だけ氷がとけ、こけ類が育つ。永久凍土。'], ['氷雪気候', 'EF', '寒帯', '昭和基地（南極）', [-1, -3, -7, -11, -14, -16, -19, -19, -17, -13, -7, -2], [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], '1年中氷と雪におおわれ、平均気温が0℃未満。'], ['北海道の気候', '日本', '日本', '札幌', [-4, -3, 1, 7, 13, 17, 21, 22, 18, 12, 5, -1], [108, 92, 78, 55, 56, 52, 91, 127, 142, 110, 114, 115], '冬の寒さが厳しく、梅雨がはっきりしない。'], ['日本海側の気候', '日本', '日本', '金沢', [4, 4, 7, 13, 17, 21, 26, 27, 23, 17, 12, 7], [256, 163, 157, 144, 138, 170, 233, 179, 232, 177, 250, 301], '冬に北西の季節風で雪が多い。'], ['太平洋側の気候', '日本', '日本', '東京', [5, 6, 9, 14, 19, 22, 26, 27, 23, 18, 13, 8], [52, 56, 118, 125, 138, 168, 154, 168, 210, 198, 93, 51], '夏に南東の季節風で雨が多く、冬は乾燥して晴れる。'], ['中央高地の気候', '日本', '日本', '松本', [0, 0, 4, 10, 16, 20, 24, 25, 21, 14, 8, 2], [36, 44, 80, 75, 100, 126, 138, 92, 156, 102, 55, 28], '降水が少なく、夏と冬・昼と夜の気温差が大きい。'], ['瀬戸内の気候', '日本', '日本', '高松', [6, 6, 9, 15, 19, 23, 27, 28, 24, 19, 13, 8], [39, 46, 82, 77, 104, 153, 145, 86, 152, 104, 61, 39], '山地に季節風がさえぎられ、1年中降水が少ない。ため池。'], ['南西諸島の気候', '日本', '日本', '那覇', [17, 17, 19, 21, 24, 27, 29, 29, 27, 25, 22, 19], [101, 115, 142, 161, 232, 247, 141, 241, 261, 153, 110, 103], '1年中温暖で雨が多い。台風の通り道。']];
+function crUon(c) {
+  const [, , , city, T, P] = c, W = 320, H = 210, L = 34, R = 34, top = 14, bot = 30, ih = H - top - bot, bw = (W - L - R) / 12;
+  const pMax = Math.max(300, Math.ceil(Math.max(...P) / 100) * 100), tMin = Math.min(-30, Math.floor(Math.min(...T) / 10) * 10), tMax = 40;
+  const yT = t => top + (tMax - t) / (tMax - tMin) * ih, yP = p => top + ih - p / pMax * ih;
+  let g = '';
+  for (let t = tMin; t <= tMax; t += 10) g += `<line x1="${L}" x2="${W - R}" y1="${yT(t)}" y2="${yT(t)}" stroke="var(--out-v)" stroke-width=".6"/><text x="${L - 4}" y="${yT(t) + 4}" text-anchor="end" font-size="9" fill="#e11d48">${t}</text>`;
+  for (let i = 0; i <= 3; i++) { const p = pMax * i / 3; g += `<text x="${W - R + 4}" y="${yP(p) + 4}" font-size="9" fill="#2563eb">${Math.round(p)}</text>`; }
+  P.forEach((p, i) => { g += `<rect x="${(L + i * bw + 2).toFixed(1)}" y="${yP(p).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${(top + ih - yP(p)).toFixed(1)}" fill="#3b82f6" opacity=".75"/><text x="${(L + i * bw + bw / 2).toFixed(1)}" y="${H - bot + 13}" text-anchor="middle" font-size="9" fill="currentColor">${i + 1}</text>`; });
+  g += `<polyline points="${T.map((t, i) => `${(L + i * bw + bw / 2).toFixed(1)},${yT(t).toFixed(1)}`).join(' ')}" fill="none" stroke="#e11d48" stroke-width="2.5"/>` + T.map((t, i) => `<circle cx="${(L + i * bw + bw / 2).toFixed(1)}" cy="${yT(t).toFixed(1)}" r="2.5" fill="#e11d48"/>`).join('');
+  g += `<text x="${L - 4}" y="${H - 4}" text-anchor="end" font-size="9" fill="#e11d48">℃</text><text x="${W - R + 4}" y="${H - 4}" font-size="9" fill="#2563eb">mm</text><text x="${W / 2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="currentColor">${esc(city)}（月）</text>`;
+  return `<svg class="nt-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(city)}の雨温図">${g}</svg>`;
+}
+function crJp() {
+  const S = NT.chiri, q = tqNorm(S.q), list = CR_PREF.filter(p => (S.reg === 'all' || p[2] === S.reg) && (!q || tqNorm(p.slice(0, 4).join(' ')).includes(q)));
+  const ids = new Set(list.map(p => p[0])), sel = CR_PREF.find(p => p[0] === S.sel), cs = 26;
+  const map = `<svg class="nt-svg nt-map" viewBox="-2 -2 ${13 * cs + 4} ${12 * cs + 4}" role="img" aria-label="日本のタイルマップ">${CR_PREF.map(p => `<g class="nt-tile${ids.has(p[0]) ? '' : ' dim'}${S.sel === p[0] ? ' sel' : ''}" data-nt="crsel" data-t="chiri" data-v="${p[0]}" role="button" tabindex="0" aria-label="${p[0]}"><rect x="${p[4] * cs + 1}" y="${p[5] * cs + 1}" width="${cs - 2}" height="${cs - 2}" rx="5" fill="${CR_REG[p[2]]}"/><text x="${p[4] * cs + cs / 2}" y="${p[5] * cs + cs / 2 + 4}" text-anchor="middle" font-size="${p[0].length > 2 ? 7.5 : 10}" font-weight="800" fill="#fff">${p[0].slice(0, 3)}</text></g>`).join('')}</svg>`;
+  const card = p => `<div class="nt-item nt-pref${S.sel === p[0] ? ' sel' : ''}" style="--rc:${CR_REG[p[2]]}"><div class="nt-pref-h"><b>${p[0]}${p[0] === '北海道' || p[0] === '東京' ? '' : p[0] === '京都' || p[0] === '大阪' ? '府' : '県'}</b><small>${p[2]}</small></div><div class="nt-kv sm"><span>県庁所在地</span>${ntHid('chiri', 'c' + p[0], p[1], S.hide)}</div><small>${esc(p[3])}</small></div>`;
+  const quiz = S.quiz ? CR_PREF.find(p => p[0] === S.quiz) : null;
+  return `<div class="nt-pills">${ntPill('crreg', 'chiri', 'all', S.reg === 'all', 'すべて')}${Object.keys(CR_REG).map(r => ntPill('crreg', 'chiri', r, S.reg === r, `<i class="nt-dot" style="background:${CR_REG[r]}"></i>${r}`)).join('')}</div><div class="nt-bar"><div class="nt-q">${ms('search')}<input class="nt-in" type="search" data-nti="crq" value="${esc(S.q)}" placeholder="例：みかん・工業地帯・松江" aria-label="都道府県を検索"></div>${ntSw('chiri', S.hide, '県庁所在地をかくす')}</div><div class="nt-split"><div class="nt-card">${map}${sel ? card(sel) : '<p class="nt-mut">地図のマスをタップすると、くわしく表示します。</p>'}<div class="nt-quiz"><button type="button" class="btn tonal" data-nt="crquiz" data-t="chiri">${ms('quiz')}県庁所在地クイズ</button>${quiz ? `<div class="nt-kv"><span>${quiz[0]}の県庁所在地は？</span>${ntHid('chiri', 'qz' + quiz[0] + S.qn, quiz[1], true)}</div>` : ''}</div></div><div class="nt-card"><p class="nt-mut">${list.length}件　<span class="nt-badge">県名と県庁所在地名がちがう：${list.filter(p => !p[1].startsWith(p[0])).length}</span></p><div class="nt-list nt-scroll">${list.map(card).join('')}</div></div></div>`;
+}
+function crCl() {
+  const S = NT.chiri, c = CR_CLIM[S.cz] || CR_CLIM[0], T = c[4], P = c[5];
+  const avg = T.reduce((a, b) => a + b, 0) / 12, sum = P.reduce((a, b) => a + b, 0);
+  const grp = [['world', '世界の気候'], ['jp', '日本の気候']];
+  return grp.map(([k, l]) => `<div><h4 class="nt-h">${l}</h4><div class="nt-pills">${CR_CLIM.map((x, i) => [x, i]).filter(([x]) => (x[1] === '日本') === (k === 'jp')).map(([x, i]) => ntPill('crcz', 'chiri', i, S.cz === i, `${esc(x[0])}${x[1] !== '日本' ? `<small>${x[1]}</small>` : ''}`)).join('')}</div></div>`).join('') + `<div class="nt-split"><div class="nt-card">${crUon(c)}</div><div class="nt-card nt-res"><h4 class="nt-h">${esc(c[0])}${c[1] !== '日本' ? `（${c[2]}・${c[1]}）` : ''}</h4><p>${esc(c[7])}</p><div class="nt-kv"><span>代表都市</span><b>${esc(c[3])}</b></div><div class="nt-kv"><span>年平均気温（目安）</span><b>${avg.toFixed(1)}℃</b></div><div class="nt-kv"><span>年降水量（目安）</span><b>${Math.round(sum)}mm</b></div><div class="nt-kv"><span>最暖月−最寒月の差</span><b>${(Math.max(...T) - Math.min(...T)).toFixed(0)}℃</b></div><p class="nt-mut">${ms('tips_and_updates')}見分け方：気温の折れ線が「山なり」なら北半球、「谷なり」なら南半球。棒が夏に高いか冬に高いかで、季節風・地中海性などを判断します。数値は学習用の目安です。</p></div></div>`;
+}
+NT_BODY.chiri = () => { const S = NT.chiri; return `<div class="nt">${ntTabs('chiri', S.tab, [['jp', '都道府県', 'map'], ['cl', '気候区分・雨温図', 'thermostat']])}${S.tab === 'jp' ? crJp() : crCl()}</div>`; };
+
+/* ---------- 8. 三権分立・選挙 ---------- */
+const KM_AR = [['国会', '内閣', '内閣総理大臣の指名・内閣不信任の決議'], ['内閣', '国会', '衆議院の解散・国会の召集'], ['国会', '裁判所', '弾劾裁判所の設置（裁判官をやめさせるかの裁判）'], ['裁判所', '国会', '法律の違憲審査（法律が憲法に反していないか）'], ['内閣', '裁判所', '最高裁判所長官の指名・その他の裁判官の任命'], ['裁判所', '内閣', '命令・規則・処分の違憲・違法審査（行政裁判）'], ['国民', '国会', '選挙'], ['国民', '内閣', '世論'], ['国民', '裁判所', '最高裁判所裁判官の国民審査']];
+const KM_NODE = { '国会': [180, 40, '立法権'], '内閣': [60, 210, '行政権'], '裁判所': [300, 210, '司法権'], '国民': [180, 150, '主権者'] };
+function kmSan() {
+  const S = NT.komin;
+  const arrow = (i) => { const [f, t] = KM_AR[i], A = KM_NODE[f], B = KM_NODE[t]; const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, off = f === '国民' ? 0 : 9, nx = -uy * off, ny = ux * off, r0 = f === '国民' ? 26 : 34, r1 = 36; const x1 = A[0] + ux * r0 + nx, y1 = A[1] + uy * r0 + ny, x2 = B[0] - ux * r1 + nx, y2 = B[1] - uy * r1 + ny, on = S.arrow === i; return `<g class="nt-ar${on ? ' on' : ''}" data-nt="kmar" data-t="komin" data-v="${i}" role="button" tabindex="0" aria-label="${f}から${t}へ：${KM_AR[i][2]}"><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="transparent" stroke-width="18"/><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="nt-arl" stroke-width="${on ? 4 : 2.2}" marker-end="url(#ntarh${on ? 'o' : ''})" ${f === '国民' ? 'stroke-dasharray="4 3"' : ''}/><circle cx="${((x1 + x2) / 2).toFixed(1)}" cy="${((y1 + y2) / 2).toFixed(1)}" r="9" class="nt-arn"/><text x="${((x1 + x2) / 2).toFixed(1)}" y="${((y1 + y2) / 2 + 4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" class="nt-art">${i + 1}</text></g>`; };
+  const node = k => { const [x, y, s] = KM_NODE[k], big = k !== '国民'; return `<g><circle cx="${x}" cy="${y}" r="${big ? 32 : 24}" style="fill:${big ? 'var(--pc)' : 'var(--ter-c)'}"/><text x="${x}" y="${y + (big ? -1 : 2)}" text-anchor="middle" font-size="${big ? 15 : 13}" font-weight="800" style="fill:${big ? 'var(--on-pc)' : 'var(--on-ter-c)'}">${k}</text>${big ? `<text x="${x}" y="${y + 15}" text-anchor="middle" font-size="10" style="fill:var(--on-pc)">${s}</text>` : ''}</g>`; };
+  const svg = `<svg class="nt-svg nt-san" viewBox="0 0 360 255" role="img" aria-label="三権分立の図"><defs><marker id="ntarh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--on-v)"/></marker><marker id="ntarho" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--primary)"/></marker></defs>${KM_AR.map((_, i) => arrow(i)).join('')}${Object.keys(KM_NODE).map(node).join('')}</svg>`;
+  const cur = KM_AR[S.arrow];
+  return `<div class="nt-split"><div class="nt-card">${svg}${cur ? `<div class="nt-verdict ok">${ms('arrow_forward')}<div><b>${S.arrow + 1}．${cur[0]} → ${cur[1]}</b><span>${esc(cur[2])}</span></div></div>` : '<p class="nt-mut">矢印（番号）をタップすると説明が出ます。</p>'}</div><div class="nt-card"><div class="nt-bar">${ntSw('komin', S.hide, '答えをかくす')}</div><div class="nt-list">${KM_AR.map(([f, t, d], i) => `<button type="button" class="nt-row${S.arrow === i ? ' on' : ''}" data-nt="kmar" data-t="komin" data-v="${i}"><b>${i + 1}</b><span>${f} → ${t}</span></button><div class="nt-rowd">${ntHid('komin', 'a' + i, d, S.hide)}</div>`).join('')}</div></div></div>`;
+}
+const KM_YU = [['法律案の議決', '衆議院で可決し参議院で異なる議決 → 衆議院で出席議員の3分の2以上で再可決すれば成立', '参議院が受け取って60日以内に議決しないとき、否決したとみなせる'], ['予算の議決', '衆議院に先議権。両院協議会でも不一致 → 衆議院の議決が国会の議決', '参議院が受け取って30日以内に議決しないとき'], ['条約の承認', '両院協議会でも不一致 → 衆議院の議決が国会の議決', '参議院が受け取って30日以内に議決しないとき'], ['内閣総理大臣の指名', '両院協議会でも不一致 → 衆議院の議決が国会の議決', '衆議院の議決後10日以内に参議院が指名しないとき'], ['内閣不信任の決議', '衆議院だけができる', '可決されたら、内閣は10日以内に衆議院を解散するか総辞職']];
+const KM_FLOW = [['衆議院の解散', '内閣不信任決議の可決（10日以内）や、内閣の判断（第7条）による'], ['総選挙', '解散の日から40日以内に行う'], ['特別国会（特別会）', '総選挙の日から30日以内に召集'], ['内閣の総辞職', '特別国会の召集とともに、内閣は総辞職する'], ['内閣総理大臣の指名', '国会議員の中から国会が指名し、天皇が任命する'], ['新しい内閣の成立', '内閣総理大臣が国務大臣を任命（過半数は国会議員）']];
+function kmDh() {
+  const D = NT.komin.dh, N = Math.max(1, Math.min(20, Math.round(ntNum(D.seats)) || 1)), ps = D.p.map(([n, v]) => [n, Math.max(0, ntNum(v) || 0)]);
+  const q = []; ps.forEach(([n, v], i) => { for (let d = 1; d <= N; d++) q.push({ i, d, v: v / d }); });
+  q.sort((a, b) => b.v - a.v); const win = new Set(q.slice(0, N).filter(x => x.v > 0).map(x => x.i + ':' + x.d)); const seat = ps.map((_, i) => [...win].filter(k => k.startsWith(i + ':')).length);
+  return `<div class="nt-tblw"><table class="nt-tbl nt-dh"><thead><tr><th>÷</th>${ps.map(([n], i) => `<th>${esc(n)}<small>${seat[i]}議席</small></th>`).join('')}</tr></thead><tbody>${Array.from({ length: Math.min(N, 8) }, (_, k) => `<tr><th>${k + 1}</th>${ps.map(([, v], i) => `<td class="${win.has(i + ':' + (k + 1)) ? 'win' : ''}">${v ? (Math.round(v / (k + 1) * 10) / 10).toLocaleString() : '0'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="nt-mut">得票数を 1, 2, 3… で割り、商の大きい順に${N}議席を配分（色つきが当選）。</p>`;
+}
+function kmBody() {
+  const S = NT.komin;
+  if (S.tab === 'san') return kmSan();
+  if (S.tab === 'yu') return `<div class="nt-card"><div class="nt-bar"><p class="nt-mut">衆議院は任期が短く（4年）解散もあるので、国民の意見をより反映するとされ、強い権限をもちます。</p>${ntSw('komin', S.hide, '答えをかくす')}</div><div class="nt-tblw"><table class="nt-tbl"><thead><tr><th>項目</th><th>衆議院の優越の内容</th><th>参議院が議決しないとき</th></tr></thead><tbody>${KM_YU.map((r, i) => `<tr><th>${r[0]}</th><td>${ntHid('komin', 'y' + i, r[1], S.hide)}</td><td>${ntHid('komin', 'z' + i, r[2], S.hide)}</td></tr>`).join('')}</tbody></table></div></div><div class="nt-split"><div class="nt-card nt-res"><h4 class="nt-h">衆議院と参議院</h4><div class="nt-kv"><span>議員定数</span><b>衆 465／参 248</b></div><div class="nt-kv"><span>任期</span><b>衆 4年（解散あり）／参 6年（3年ごとに半数改選）</b></div><div class="nt-kv"><span>被選挙権</span><b>衆 満25歳以上／参 満30歳以上</b></div><div class="nt-kv"><span>選挙権</span><b>満18歳以上</b></div></div><div class="nt-card nt-res"><h4 class="nt-h">国会の種類</h4><div class="nt-kv"><span>常会（通常国会）</span><b>毎年1月に召集・150日間</b></div><div class="nt-kv"><span>臨時会</span><b>内閣が必要と認めたときなど</b></div><div class="nt-kv"><span>特別会</span><b>総選挙後30日以内</b></div><div class="nt-kv"><span>参議院の緊急集会</span><b>衆議院の解散中に緊急の必要があるとき</b></div></div></div>`;
+  if (S.tab === 'flow') { const st = Math.max(0, Math.min(KM_FLOW.length - 1, S.step)); return `<div class="nt-card"><ol class="nt-flow">${KM_FLOW.map(([t, d], i) => `<li class="${i < st ? 'done' : i === st ? 'cur' : ''}"><button type="button" data-nt="kmstep" data-t="komin" data-v="${i}"><b>${i + 1}</b><span>${t}</span></button>${i === st ? `<p>${d}</p>` : ''}</li>`).join('')}</ol><div class="nt-pills"><button type="button" class="btn tonal" data-nt="kmstep" data-t="komin" data-v="${st - 1}" ${st ? '' : 'disabled'}>${ms('chevron_left')}前へ</button><button type="button" class="btn filled" data-nt="kmstep" data-t="komin" data-v="${st + 1}" ${st < KM_FLOW.length - 1 ? '' : 'disabled'}>次へ${ms('chevron_right')}</button></div></div>`; }
+  const D = S.dh;
+  return `<div class="nt-split"><div class="nt-card nt-res"><h4 class="nt-h">選挙制度のちがい</h4><div class="nt-item"><b>小選挙区制</b><small>1つの選挙区から1人を選ぶ。大きな政党に有利・死票が多い。</small></div><div class="nt-item"><b>比例代表制</b><small>政党の得票に応じて議席を配分（ドント式）。死票が少ないが、小党が乱立しやすい。</small></div><div class="nt-item"><b>衆議院</b><small>小選挙区比例代表並立制（小選挙区289＋比例176）</small></div><div class="nt-item"><b>参議院</b><small>選挙区（原則都道府県単位）＋全国1区の比例代表</small></div><div class="nt-item"><b>選挙の4原則</b><small>普通選挙・平等選挙・直接選挙・秘密選挙</small></div></div><div class="nt-card"><h4 class="nt-h">ドント式シミュレーター</h4><div class="nt-grid">${D.p.map(([n, v], i) => `<label class="nt-lab">${esc(n)}の得票<input class="nt-in" data-nti="kmv" data-k="${i}" inputmode="numeric" value="${esc(v)}"></label>`).join('')}<label class="nt-lab">議席数<input class="nt-in" data-nti="kms" inputmode="numeric" value="${esc(D.seats)}"></label></div><div id="nt-km-dh">${kmDh()}</div></div></div>`;
+}
+NT_BODY.komin = () => `<div class="nt">${ntTabs('komin', NT.komin.tab, [['san', '三権分立', 'account_tree'], ['yu', '衆議院の優越', 'gavel'], ['flow', '解散から内閣成立', 'linear_scale'], ['sen', '選挙のしくみ', 'how_to_vote']])}${kmBody()}</div>`;
+
+/* ---------- 9. 憲法・歴史資料 ---------- */
+const KP_DATA = [['憲法', '前文（一部）', '日本国憲法', '日本国民は、正当に選挙された国会における代表者を通じて行動し、…ここに{主権}が{国民}に存することを宣言し、この憲法を確定する。'], ['憲法', '第1条（天皇）', '日本国憲法', '天皇は、日本国の{象徴}であり日本国民統合の象徴であつて、この地位は、主権の存する日本国民の{総意}に基く。'], ['憲法', '第9条（平和主義）', '日本国憲法', '① 日本国民は、正義と秩序を基調とする国際平和を誠実に希求し、国権の発動たる戦争と、武力による威嚇又は武力の行使は、国際紛争を解決する手段としては、永久にこれを{放棄}する。② 前項の目的を達するため、陸海空軍その他の{戦力}は、これを保持しない。国の{交戦権}は、これを認めない。'], ['憲法', '第11条（基本的人権）', '日本国憲法', '国民は、すべての{基本的人権}の享有を妨げられない。この憲法が国民に保障する基本的人権は、{侵すことのできない永久の権利}として、現在及び将来の国民に与へられる。'], ['憲法', '第12条（公共の福祉）', '日本国憲法', 'この憲法が国民に保障する自由及び権利は、国民の不断の努力によつて、これを保持しなければならない。又、国民は、これを濫用してはならないのであつて、常に{公共の福祉}のためにこれを利用する責任を負ふ。'], ['憲法', '第13条（個人の尊重）', '日本国憲法', 'すべて国民は、{個人}として尊重される。生命、自由及び{幸福追求}に対する国民の権利については、公共の福祉に反しない限り、立法その他の国政の上で、最大の尊重を必要とする。'], ['憲法', '第14条（法の下の平等）', '日本国憲法', 'すべて国民は、{法の下}に平等であつて、人種、信条、性別、社会的身分又は門地により、政治的、経済的又は社会的関係において、差別されない。'], ['憲法', '第25条（生存権）', '日本国憲法', '① すべて国民は、{健康で文化的な最低限度}の生活を営む権利を有する。② 国は、すべての生活部面について、社会福祉、{社会保障}及び公衆衛生の向上及び増進に努めなければならない。'], ['憲法', '第26条（教育）', '日本国憲法', '① すべて国民は、法律の定めるところにより、その能力に応じて、ひとしく{教育を受ける権利}を有する。② …義務教育は、これを{無償}とする。'], ['憲法', '第27条（勤労）', '日本国憲法', 'すべて国民は、{勤労}の権利を有し、義務を負ふ。'], ['憲法', '第28条（労働基本権）', '日本国憲法', '勤労者の{団結}する権利及び{団体交渉}その他の{団体行動}をする権利は、これを保障する。'], ['憲法', '第41条（国会）', '日本国憲法', '国会は、{国権の最高機関}であつて、国の唯一の{立法機関}である。'], ['憲法', '第65条（内閣）', '日本国憲法', '{行政権}は、{内閣}に属する。'], ['憲法', '第76条（司法権）', '日本国憲法', 'すべて{司法権}は、{最高裁判所}及び法律の定めるところにより設置する{下級裁判所}に属する。'], ['憲法', '第96条（改正）', '日本国憲法', 'この憲法の改正は、各議院の{総議員の三分の二以上}の賛成で、国会が、これを{発議}し、国民に提案してその承認を経なければならない。この承認には、特別の{国民投票}又は国会の定める選挙の際行はれる投票において、その{過半数}の賛成を必要とする。'], ['憲法', '第98条（最高法規）', '日本国憲法', 'この憲法は、国の{最高法規}であつて、その条規に反する法律、命令、詔勅及び国務に関するその他の行為の全部又は一部は、その効力を有しない。'], ['資料', '十七条の憲法（604年）', '聖徳太子（厩戸皇子）', '一に曰く、{和}をもって貴しとなし、さからうことなきを宗とせよ。二に曰く、あつく{三宝}を敬え。三宝とは仏・法・僧なり。三に曰く、{詔}をうけたまわりては必ずつつしめ。'], ['資料', '墾田永年私財法（743年）', '聖武天皇のころ', '（新しく開墾した土地は）今後は、任せて{私財}とし、三世一身にかかわらず、すべて{永久}に取り上げることはしない。'], ['資料', '御成敗式目（1232年）', '北条泰時', '一　諸国の{守護}の職務は、頼朝公の時代に定められたように、京都の御所の警備と、謀反や殺人などの犯罪人の取りしまりに限る。一　武士が{20年}の間、実際に土地を支配しているならば、その権利を認める。'], ['資料', '永仁の徳政令（1297年）', '鎌倉幕府', '質入れしたり売ったりした{御家人}の領地は、元の持ち主に返させる。'], ['資料', '楽市令（1577年）', '織田信長', '一　この安土の町は{楽市}としたので、いろいろな{座}は廃止し、さまざまな税や労役は免除する。'], ['資料', '刀狩令（1588年）', '豊臣秀吉', '一　諸国の{百姓}が刀・弓・やり・鉄砲などの武具を持つことは、かたく禁止する。…取り上げた刀などは、京都に建てる{大仏}のくぎやかすがいにする。'], ['資料', '武家諸法度（1615年・元和令）', '徳川家康（2代秀忠の名で）', '一　諸国の{城}は、修理する場合であっても必ず幕府に申し出ること。新しい城をつくることはかたく禁止する。一　幕府の許可なく{結婚}してはならない。'], ['資料', '武家諸法度（1635年・寛永令）', '徳川家光', '一　大名が領地と江戸に交代で住むように定める。毎年{4月}に江戸へ{参勤}すること。（参勤交代）'], ['資料', '五箇条の御誓文（1868年）', '明治政府', '一　広く{会議}を興し、{万機公論}に決すべし。一　上下心を一にして、さかんに経綸を行ふべし。'], ['資料', '大日本帝国憲法（1889年）', '伊藤博文らが起草', '第1条　大日本帝国ハ万世一系ノ{天皇}之ヲ統治ス　第3条　天皇ハ{神聖}ニシテ侵スヘカラス　第11条　天皇ハ陸海軍ヲ{統帥}ス　第29条　日本臣民ハ{法律ノ範囲内}ニ於テ言論著作印行集会及結社ノ自由ヲ有ス'], ['資料', '青鞜（1911年）', '平塚らいてう', '元始、{女性}は実に{太陽}であった。真正の人であった。'], ['資料', '普通選挙法（1925年）', '加藤高明内閣', '満{25}歳以上のすべての{男子}に選挙権をあたえる。'], ['資料', '治安維持法（1925年）', '加藤高明内閣', '{国体}を変革し、または{私有財産制度}を否認することを目的として結社を組織した者…は、懲役または禁錮に処する。'], ['資料', 'ポツダム宣言（1945年）', '米・英・中（のちソ連も参加）', '日本国政府は、言論、宗教および思想の自由ならびに{基本的人権}の尊重を確立すべきである。…日本国政府が、ただちに日本国軍隊の{無条件降伏}を宣言することを要求する。']];
+function kpOut() {
+  const S = NT.kenpo, q = tqNorm(S.q), L = KP_DATA.filter(r => (S.g === 'all' || r[0] === S.g) && (!q || tqNorm(r.join(' ').replace(/[{}]/g, '')).includes(q)));
+  if (!L.length) return '<p class="nt-mut">見つかりません</p>';
+  return `<div class="nt-cards2">${L.map(r => { let n = 0; const body = esc(r[3]).replace(/\{([^}]+)\}/g, (_, w) => { const k = r[1] + '#' + (n++); return S.hide ? `<span class="nt-hide${S.rev[k] ? ' rev' : ''}" role="button" tabindex="0" data-nt="rev" data-t="kenpo" data-v="${esc(k)}">${w}</span>` : `<b class="nt-key">${w}</b>`; }); return `<article class="nt-item nt-art ${r[0] === '憲法' ? 'k' : 'r'}"><header><b>${esc(r[1])}</b><small>${esc(r[2])}</small></header><p>${body}</p></article>`; }).join('')}</div>`;
+}
+NT_BODY.kenpo = () => { const S = NT.kenpo; return `<div class="nt"><div class="nt-pills">${[['all', 'すべて'], ['憲法', '日本国憲法'], ['資料', '歴史資料']].map(([k, l]) => ntPill('kpg', 'kenpo', k, S.g === k, l)).join('')}</div><div class="nt-bar"><div class="nt-q">${ms('search')}<input class="nt-in" type="search" data-nti="kpq" value="${esc(S.q)}" placeholder="例：生存権・25条・参勤交代・1925" aria-label="条文・資料を検索"></div>${ntSw('kenpo', S.hide, '重要語をかくす')}${S.hide ? `<button type="button" class="nt-sw" data-nt="kpall" data-t="kenpo">${ms('done_all')}全部めくる</button>` : ''}</div><div id="nt-kp-out">${kpOut()}</div></div>`; };
+
+/* ---------- 10. 電気回路 ---------- */
+function ccCalc() {
+  const S = NT.circuit, V = S.v, v = ntNum(V.V), r1 = ntNum(V.R1), r2 = ntNum(V.R2), t = ntNum(V.t), m = ntNum(V.m);
+  if (!(v >= 0) || !(r1 > 0) || !(r2 > 0)) return { err: '電圧は0以上、抵抗は0より大きい数を入れてください' };
+  const ser = S.tab === 'heat' ? S.heatSer !== false : S.tab !== 'par', R = ser ? r1 + r2 : r1 * r2 / (r1 + r2), I = v / R;
+  const I1 = ser ? I : v / r1, I2 = ser ? I : v / r2, V1 = ser ? I * r1 : v, V2 = ser ? I * r2 : v, P = v * I;
+  return { ser, v, r1, r2, R, I, I1, I2, V1, V2, P, P1: V1 * I1, P2: V2 * I2, t: t >= 0 ? t : NaN, m: m > 0 ? m : NaN };
+}
+function ccSvg(o) {
+  const lab = (x, y, s, c = 'currentColor', a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="12" font-weight="700" fill="${c}">${s}</text>`;
+  const res = (x, y, vert, name) => vert ? `<rect x="${x - 9}" y="${y - 22}" width="18" height="44" rx="3" style="fill:var(--s2);stroke:var(--primary)" stroke-width="2.5"/>${lab(x, y + 4, name)}` : `<rect x="${x - 24}" y="${y - 9}" width="48" height="18" rx="3" style="fill:var(--s2);stroke:var(--primary)" stroke-width="2.5"/>${lab(x, y + 4, name)}`;
+  const bat = `<line x1="30" y1="96" x2="30" y2="114" stroke="currentColor" stroke-width="2"/><line x1="18" y1="96" x2="42" y2="96" stroke="currentColor" stroke-width="3"/><line x1="24" y1="104" x2="36" y2="104" stroke="currentColor" stroke-width="5"/>${lab(30, 88, '＋', '#e11d48')}`;
+  const n = ntDec;
+  let g = `<g fill="none" stroke="currentColor" stroke-width="2">`;
+  if (o.ser) {
+    g += `<path d="M30 96 V30 H330 V180 H30 V104"/></g>${bat}${res(120, 30, false, 'R₁')}${res(240, 30, false, 'R₂')}${lab(120, 58, `${n(o.V1)}V / ${n(o.I1)}A`)}${lab(240, 58, `${n(o.V2)}V / ${n(o.I2)}A`)}${lab(60, 106, `${n(o.v)}V`, 'var(--primary)', 'start')}<circle cx="330" cy="105" r="14" style="fill:var(--s1);stroke:currentColor" stroke-width="2"/>${lab(330, 110, 'A')}${lab(320, 140, `${n(o.I)}A`, 'var(--primary)', 'end')}${lab(180, 200, `全体の抵抗 ${n(o.R)}Ω（直列：R₁＋R₂）`, 'var(--on-v)')}`;
+  } else {
+    g += `<path d="M30 96 V30 H330 V180 H30 V104"/><path d="M150 30 V180 M270 30 V180"/></g>${bat}${res(150, 105, true, 'R₁')}${res(270, 105, true, 'R₂')}${lab(166, 82, `${n(o.I1)}A`, 'var(--primary)', 'start')}${lab(286, 82, `${n(o.I2)}A`, 'var(--primary)', 'start')}${lab(166, 140, `${n(o.V1)}V`, 'currentColor', 'start')}${lab(286, 140, `${n(o.V2)}V`, 'currentColor', 'start')}<circle cx="90" cy="180" r="14" style="fill:var(--s1);stroke:currentColor" stroke-width="2"/>${lab(90, 185, 'A')}${lab(90, 166, `${n(o.I)}A`, 'var(--primary)')}${lab(60, 110, `${n(o.v)}V`, 'var(--primary)', 'start')}${lab(210, 206, `全体の抵抗 ${n(o.R)}Ω（並列：1/R＝1/R₁＋1/R₂）`, 'var(--on-v)')}`;
+  }
+  return `<svg class="nt-svg" viewBox="0 0 360 215" role="img" aria-label="${o.ser ? '直列' : '並列'}回路">${g}</svg>`;
+}
+function ccOut() {
+  const o = ccCalc(); if (o.err) return `<div class="nt-verdict ng">${ms('info')}<div><b>${o.err}</b></div></div>`;
+  const kv = (k, v) => `<div class="nt-kv"><span>${k}</span><b>${v}</b></div>`, f = ntDec;
+  const t = o.t, Q = o.P * t, dT = Q / (4.2 * o.m);
+  const heat = NT.circuit.tab === 'heat';
+  return `<div class="nt-split"><div class="nt-card">${ccSvg(o)}</div><div class="nt-card nt-res">${heat ? `${kv('電力 P＝V×I', `${f(o.P)} W`)}${kv(`電力量（熱量）Q＝P×t（${isFinite(t) ? f(t) : '—'}秒）`, isFinite(Q) ? `${f(Q)} J` : '—')}${isFinite(Q) ? kv('kJ・Wh で', `${f(Q / 1000)} kJ／${f(o.P * t / 3600)} Wh`) : ''}${isFinite(dT) ? kv(`水 ${f(o.m)} g の上昇温度（目安）`, `約 ${f(dT)} ℃`) : ''}<p class="nt-mut">水1gを1℃上げるのに約4.2J。実験では熱が逃げるので、計算より小さくなります。</p>` : `${kv('全体の抵抗 R', `${f(o.R)} Ω`)}${kv('全体の電流 I＝V÷R', `${f(o.I)} A（${f(o.I * 1000)} mA）`)}${kv('R₁ の電圧・電流', `${f(o.V1)} V・${f(o.I1)} A`)}${kv('R₂ の電圧・電流', `${f(o.V2)} V・${f(o.I2)} A`)}${kv('R₁・R₂ の電力', `${f(o.P1)} W・${f(o.P2)} W`)}${kv('全体の電力', `${f(o.P)} W`)}<p class="nt-mut">${o.ser ? '直列：電流はどこも同じ。電圧は抵抗の大きさに比例して分かれる（V＝V₁＋V₂）。' : '並列：電圧はどこも同じ。電流は枝分かれして合計になる（I＝I₁＋I₂）。'}</p>`}</div></div>`;
+}
+NT_BODY.circuit = () => {
+  const S = NT.circuit, V = S.v, heat = S.tab === 'heat';
+  const inp = (k, l) => `<label class="nt-lab">${l}<input class="nt-in" data-nti="cc" data-k="${k}" inputmode="decimal" value="${esc(V[k])}"></label>`;
+  const pre = [['6V・2Ω・4Ω', '6,2,4'], ['12V・3Ω・6Ω', '12,3,6'], ['3V・10Ω・20Ω', '3,10,20'], ['100V・50Ω・50Ω', '100,50,50']].map(([l, s]) => `<button type="button" class="nt-pill" data-nt="ccpre" data-t="circuit" data-v="${s}">${l}</button>`).join('');
+  return `<div class="nt">${ntTabs('circuit', S.tab, [['ser', '直列回路', 'more_horiz'], ['par', '並列回路', 'view_column'], ['heat', '電力・熱量', 'local_fire_department']])}<div class="nt-card"><div class="nt-grid">${inp('V', '電源の電圧 V（V）')}${inp('R1', '抵抗 R₁（Ω）')}${inp('R2', '抵抗 R₂（Ω）')}${heat ? inp('t', '時間 t（秒）') + inp('m', '水の質量（g）') : ''}</div>${heat ? `<div class="nt-pills">${ntPill('ccser', 'circuit', 'ser', S.heatSer !== false, '直列で計算')}${ntPill('ccser', 'circuit', 'par', S.heatSer === false, '並列で計算')}</div>` : ''}<div class="nt-pills nt-pre">${pre}</div><p class="nt-mut">オームの法則：V＝R×I　／　I＝V÷R　／　R＝V÷I</p></div><div id="nt-cc-out">${ccOut()}</div></div>`;
+};
+
+/* ---------- 12. 水溶液・気体 判定 ---------- */
+const BS_AQ = [['塩酸', '塩化水素（気体）', '酸性', ['刺激臭あり'], '残らない', '流れる', 'マグネシウム・亜鉛・鉄をとかして水素が発生する'], ['炭酸水', '二酸化炭素（気体）', '酸性', ['においなし'], '残らない', '流れる', '加熱すると二酸化炭素が出る（石灰水が白くにごる）'], ['酢酸水溶液（食酢）', '酢酸（液体）', '酸性', ['においあり'], '残らない', '流れる', 'すっぱいにおい'], ['ホウ酸水', 'ホウ酸（固体）', '酸性', ['においなし'], '残る', '流れる', '弱い酸性。蒸発させると白い固体が残る'], ['食塩水', '塩化ナトリウム（固体）', '中性', ['においなし'], '残る', '流れる', '蒸発させると白い結晶（立方体）が残る'], ['砂糖水', '砂糖（固体）', '中性', ['においなし'], '残る', '流れない', '加熱を続けるとこげて黒い物（炭素）が残る＝有機物'], ['エタノール水溶液', 'エタノール（液体）', '中性', ['においあり'], '残らない', '流れない', '火をつけると燃える。特有のにおい'], ['水酸化ナトリウム水溶液', '水酸化ナトリウム（固体）', 'アルカリ性', ['においなし'], '残る', '流れる', 'アルミニウムをとかして水素が発生。皮膚をいためるので注意'], ['アンモニア水', 'アンモニア（気体）', 'アルカリ性', ['刺激臭あり'], '残らない', '流れる', '鼻をさすにおい。フェノールフタレイン液が赤くなる'], ['石灰水', '水酸化カルシウム（固体）', 'アルカリ性', ['においなし'], '残る', '流れる', '二酸化炭素を通すと白くにごる']];
+const BS_LIQ = { '酸性': ['黄色', '無色のまま', '青色→赤色'], '中性': ['緑色', '無色のまま', '変化なし'], 'アルカリ性': ['青色', '赤色', '赤色→青色'] };
+const BS_GAS = [['酸素', 'O₂', '二酸化マンガン＋うすい過酸化水素水（オキシドール）', ['水上置換'], '少し重い', '溶けにくい', 'なし', '無色', 'ものを燃やすはたらき（火のついた線香が激しく燃える）'], ['二酸化炭素', 'CO₂', '石灰石（貝殻）＋うすい塩酸', ['水上置換', '下方置換'], '重い', '少し溶ける', 'なし', '無色', '石灰水を白くにごらせる。水溶液は酸性'], ['水素', 'H₂', '亜鉛やマグネシウム＋うすい塩酸', ['水上置換'], '軽い', '溶けにくい', 'なし', '無色', '最も軽い気体。火を近づけると音を立てて燃え、水ができる'], ['アンモニア', 'NH₃', '塩化アンモニウム＋水酸化カルシウムを加熱', ['上方置換'], '軽い', '非常に溶けやすい', 'あり', '無色', '水溶液はアルカリ性（噴水実験）。刺激臭'], ['窒素', 'N₂', '（空気の約78％）', ['水上置換'], '少し軽い', '溶けにくい', 'なし', '無色', 'ほかの物質と反応しにくい'], ['塩素', 'Cl₂', '塩酸の電気分解（陽極）など', ['下方置換'], '重い', '溶けやすい', 'あり', '黄緑色', '漂白作用・殺菌作用。有毒'], ['塩化水素', 'HCl', '（水溶液が塩酸）', ['下方置換'], '重い', '非常に溶けやすい', 'あり', '無色', '水溶液は酸性。刺激臭']];
+const BS_FAQ = [['液性', [['酸性', 'BTB黄・青リトマス→赤'], ['中性', 'BTB緑'], ['アルカリ性', 'BTB青・フェノール赤']]], ['におい', [['あり', 'においがある'], ['なし', 'においなし']]], ['蒸発', [['残る', '蒸発させると固体が残る'], ['残らない', '何も残らない']]], ['電流', [['流れる', '電流が流れる（電解質）'], ['流れない', '電流が流れない']]], ['溶質', [['気体', '気体がとけている'], ['固体', '固体がとけている'], ['液体', '液体がとけている']]]];
+const BS_FGS = [['集め方', [['水上置換', '水上置換'], ['上方置換', '上方置換'], ['下方置換', '下方置換']]], ['空気と比べて', [['重い', '重い'], ['軽い', '軽い']]], ['水へのとけ方', [['溶けにくい', '溶けにくい'], ['溶ける', '溶ける・溶けやすい']]], ['におい', [['あり', 'においあり'], ['なし', 'においなし']]], ['色', [['無色', '無色'], ['色あり', '色がある']]]];
+function bsAqMatch(r, f) {
+  const [, so, liq, sm, ev, el] = r;
+  return (!f['液性'] || liq === f['液性']) && (!f['におい'] || (f['におい'] === 'なし' ? sm.includes('においなし') : !sm.includes('においなし'))) && (!f['蒸発'] || ev === f['蒸発']) && (!f['電流'] || el === f['電流']) && (!f['溶質'] || so.includes('（' + f['溶質'] + '）'));
+}
+function bsGsMatch(r, f) {
+  const [, , , col, air, sol, sm, color] = r;
+  return (!f['集め方'] || col.includes(f['集め方'])) && (!f['空気と比べて'] || air.endsWith(f['空気と比べて'])) && (!f['水へのとけ方'] || (f['水へのとけ方'] === '溶けにくい' ? sol === '溶けにくい' : sol !== '溶けにくい')) && (!f['におい'] || sm === f['におい']) && (!f['色'] || (f['色'] === '無色' ? color === '無色' : color !== '無色'));
+}
+function bsOut() {
+  const S = NT.bunseki, f = S.f, aq = S.tab === 'aq';
+  const list = aq ? BS_AQ.filter(r => bsAqMatch(r, f)) : BS_GAS.filter(r => bsGsMatch(r, f));
+  const cards = aq ? list.map(r => { const c = BS_LIQ[r[2]]; return `<div class="nt-item nt-chem"><div class="nt-pref-h"><b>${r[0]}</b><span class="nt-liq ${r[2] === '酸性' ? 'a' : r[2] === '中性' ? 'n' : 'b'}">${r[2]}</span></div><div class="nt-chips"><span>BTB：${c[0]}</span><span>フェノールフタレイン：${c[1]}</span><span>リトマス：${c[2]}</span><span>溶質：${r[1]}</span><span>${r[3][0]}</span><span>蒸発：${r[4]}</span><span>電流：${r[5]}</span></div><small>${r[6]}</small></div>`; }) : list.map(r => `<div class="nt-item nt-chem"><div class="nt-pref-h"><b>${r[0]} <small>${r[1]}</small></b><span class="nt-liq n">${r[3].join('・')}</span></div><div class="nt-chips"><span>空気より${r[4]}</span><span>水に${r[5]}</span><span>におい${r[6]}</span><span>${r[7]}</span></div><small><b>発生：</b>${r[2]}</small><small><b>性質：</b>${r[8]}</small></div>`);
+  return `<p class="nt-mut">${list.length}件あてはまります</p><div class="nt-cards2">${cards.join('') || '<p class="nt-mut">あてはまるものがありません。条件をへらしてください。</p>'}</div>`;
+}
+NT_BODY.bunseki = () => {
+  const S = NT.bunseki, aq = S.tab === 'aq', groups = aq ? BS_FAQ : BS_FGS;
+  const gr = groups.map(([g, opts]) => `<div class="nt-fg"><b>${g}</b><div class="nt-pills">${opts.map(([v, l]) => ntPill('bsf', 'bunseki', g + '|' + v, S.f[g] === v, l)).join('')}</div></div>`).join('');
+  const help = aq ? `<div class="nt-tblw"><table class="nt-tbl"><thead><tr><th>液性</th><th>BTB液</th><th>フェノールフタレイン液</th><th>リトマス紙</th></tr></thead><tbody>${Object.entries(BS_LIQ).map(([k, v]) => `<tr><th>${k}</th><td>${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td></tr>`).join('')}</tbody></table></div>` : `<div class="nt-res"><div class="nt-kv sm"><span>水上置換</span><b>水に溶けにくい気体（純粋な気体が集まる）</b></div><div class="nt-kv sm"><span>上方置換</span><b>水に溶けやすく、空気より軽い気体</b></div><div class="nt-kv sm"><span>下方置換</span><b>水に溶けやすく、空気より重い気体</b></div></div>`;
+  return `<div class="nt">${ntTabs('bunseki', S.tab, [['aq', '水溶液の判定', 'water_drop'], ['gas', '気体の判定・集め方', 'air']])}<div class="nt-split"><div class="nt-card nt-res">${gr}<div class="nt-pills">${ntPill('bsclr', 'bunseki', '0', false, `${ms('restart_alt')}条件をリセット`)}</div>${help}</div><div class="nt-card" id="nt-bs-out">${bsOut()}</div></div></div>`;
+};
+
+/* ---------- 共通：クリック・入力 ---------- */
+const NT_ACT = {
+  tab(id, v) { NT[id].tab = v; if (id === 'bunseki') NT.bunseki.f = {}; if (id === 'circuit' && v === 'heat' && NT.circuit.heatSer === undefined) NT.circuit.heatSer = true; },
+  rev(id, v, el) { NT[id].rev[v] = !NT[id].rev[v]; el.classList.toggle('rev', NT[id].rev[v]); return true; },
+  hide(id) { NT[id].hide = !NT[id].hide; NT[id].rev = {}; },
+  pfon(id, v) { NT.proof.on[v] = !NT.proof.on[v]; },
+  pfright() { NT.proof.right = !NT.proof.right; },
+  pfclr() { NT.proof.on = {}; NT.proof.right = false; },
+  pfset(id, v) { const S = NT.proof; if (v === 'r1') { S.on = { AB: 1, A: 1 }; S.right = true; } else if (v === 'r2') { S.on = { AB: 1, BC: 1 }; S.right = true; } else { S.on = { ...PF_COND[S.tab][+v][1] }; S.right = false; } },
+  pfang(id, v) { NT.proof.ang = v; },
+  fnpre(id, v) { const [a, b, p, q, c, d] = v.split(','); Object.assign(NT.func.v, { a, b, p, q, c, d }); },
+  skgoal(id, v) { NT.sakubun.goal = +v; skSave(); },
+  skview() { NT.sakubun.view = !NT.sakubun.view; },
+  skclr() { if (!NT.sakubun.txt || confirm('本文を全部消しますか？')) { NT.sakubun.txt = ''; skSave(); } },
+  crreg(id, v) { NT.chiri.reg = v; },
+  crsel(id, v) { NT.chiri.sel = NT.chiri.sel === v ? '' : v; },
+  crquiz() { const S = NT.chiri, L = CR_PREF.filter(p => S.reg === 'all' || p[2] === S.reg); S.quiz = L[Math.floor(Math.random() * L.length)][0]; S.qn = (S.qn || 0) + 1; },
+  crcz(id, v) { NT.chiri.cz = +v; },
+  kmar(id, v) { NT.komin.arrow = NT.komin.arrow === +v ? -1 : +v; },
+  kmstep(id, v) { NT.komin.step = Math.max(0, Math.min(KM_FLOW.length - 1, +v)); },
+  kpg(id, v) { NT.kenpo.g = v; },
+  kpall() { KP_DATA.forEach(r => { const n = (r[3].match(/\{/g) || []).length; for (let i = 0; i < n; i++) NT.kenpo.rev[r[1] + '#' + i] = true; }); },
+  ccpre(id, v) { const [V, R1, R2] = v.split(','); Object.assign(NT.circuit.v, { V, R1, R2 }); },
+  ccser(id, v) { NT.circuit.heatSer = v === 'ser'; },
+  bsf(id, v) { const [g, x] = v.split('|'), f = NT.bunseki.f; if (f[g] === x) delete f[g]; else f[g] = x; },
+  bsclr() { NT.bunseki.f = {}; }
+};
+const NT_INP = {
+  pfn(t) { NT.proof.n = t.value; const n = Math.max(3, Math.min(30, Math.round(ntNum(t.value)) || 3)); put('nt-pf-poly', pfPoly(n)); },
+  fn(t) { NT.func.v[t.dataset.k] = t.value; put('nt-fn-out', fnOut()); },
+  kgq(t) { NT.keigo.q = t.value; put('nt-kg-out', kgList()); },
+  sk(t) { NT.sakubun.txt = t.value; skSave(); put('nt-sk-out', skOut()); },
+  skg(t) { const n = Math.round(ntNum(t.value)); if (n > 0 && n <= 20000) { NT.sakubun.goal = n; skSave(); put('nt-sk-out', skOut()); document.querySelectorAll('.tool-sakubun [data-nt="skgoal"]').forEach(b => { const on = +b.dataset.v === n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); } },
+  crq(t) { NT.chiri.q = t.value; const w = document.querySelector('.tool-chiri'); if (!w) return; const pos = t.selectionStart; w.innerHTML = NT_BODY.chiri(); const n = w.querySelector('[data-nti="crq"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { } } },
+  kmv(t) { NT.komin.dh.p[+t.dataset.k][1] = t.value; put('nt-km-dh', kmDh()); },
+  kms(t) { NT.komin.dh.seats = t.value; put('nt-km-dh', kmDh()); },
+  kpq(t) { NT.kenpo.q = t.value; put('nt-kp-out', kpOut()); },
+  cc(t) { NT.circuit.v[t.dataset.k] = t.value; put('nt-cc-out', ccOut()); }
+};
+function ntClick(el) {
+  const a = el.dataset.nt, id = el.dataset.t, f = NT_ACT[a];
+  if (!f || !NT[id]) return;
+  if (f(id, el.dataset.v, el) === true) return;
+  const sc = window.scrollY; ntRe(id); window.scrollTo(0, sc);
+}
+document.addEventListener('click', e => { const el = e.target.closest && e.target.closest('[data-nt]'); if (el && el.closest('#view')) { e.preventDefault(); ntClick(el); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const el = e.target.closest && e.target.closest('[data-nt][role="button"]'); if (el) { e.preventDefault(); ntClick(el); } });
+document.addEventListener('input', e => { const t = e.target, k = t && t.dataset && t.dataset.nti; if (k && NT_INP[k]) NT_INP[k](t); });
+TOOLS.push(['proof', '図形と証明', 'change_history', '合同・相似の条件チェック、平行線と角、証明の書き方', 200, 'c'], ['func', '関数の変域', 'stacked_line_chart', '変化の割合・y の変域・交点をグラフで確認', 230, 'c'], ['keigo', '敬語・ことば辞典', 'record_voice_over', '敬語の表・同音異義語・四字熟語を、かくして暗記', 10, 'c'], ['sakubun', '作文カウンター', 'edit_note', '字数・文体のまざりチェック・原稿用紙で見る', 350, 'c'], ['chiri', '地理ナビ', 'map', '47都道府県の地図と特色・世界と日本の気候（雨温図）', 30, 'c'], ['komin', '三権分立・選挙', 'account_balance', '三権分立の図・衆議院の優越・ドント式', 45, 'c'], ['kenpo', '憲法・歴史資料', 'history_edu', '日本国憲法の条文と歴史資料を、穴うめで暗記', 25, 'c'], ['circuit', '電気回路', 'electrical_services', '直列・並列の電流・電圧・抵抗・電力・熱量', 55, 'c'], ['bunseki', '水溶液・気体の判定', 'science', '性質を選んで、水溶液や気体を見分ける', 165, 'c']);
+Object.assign(TOOL_SUBJ, { proof: '数学', func: '数学', keigo: '国語', sakubun: '国語', chiri: '社会', komin: '社会', kenpo: '社会', circuit: '理科', bunseki: '理科' });
 const T3F = { nengo: nengoCalc, jisa: jisaCalc, gcd: gcdCalc, quad: quadCalc, mol: molCalc, res: resCalc, iden: idenCalc, rika: null };
 Object.assign(ACT, {
   t3mode(arg) { const [id, k] = String(arg).split('|'); const st = t3st(id); st.m = k; st.res = ''; toolsRefresh(); },
@@ -15619,8 +16390,24 @@ Object.assign(ACT, {
     const st = t3read(id);
     if (id === 'rika') return rikaCalc(st);
     st.res = T3F[id] ? T3F[id](st) : ''; toolsRefresh();
-  }
+  },
+  t3clr(id) { const st = t3st(id); st.v = {}; st.res = ''; toolsRefresh(); },
+  t3pre(spec) {
+    const [id, kv = ''] = String(spec).split('|'), st = t3st(id);
+    kv.split(';').forEach(p => { const i = p.indexOf('='); if (i >= 0) st.v[p.slice(0, i)] = p.slice(i + 1); });
+    if (id === 'rika') return rikaCalc(st);
+    st.res = T3F[id] ? T3F[id](st) : ''; toolsRefresh();
+  },
+  tpre(spec) {
+    const [pairs = '', tp = ''] = String(spec).split('|');
+    pairs.split(',').forEach(p => { const i = p.indexOf(':'); if (i < 0) return; const id = p.slice(0, i), val = p.slice(i + 1), el = $('#' + id); if (el) el.value = val; TV[id] = val; });
+    if (tp && TPAINT[tp]) TPAINT[tp]();
+  },
+  shpick(id) { SH.id = id; SH.v = {}; toolsRefresh(); },
+  unswap() { const f = UN.from; UN.from = UN.to; UN.to = f; render(); },
+  say(t) { if (!wcSay(t)) toast('この端末では読み上げを使えません'); }
 });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.dataset && e.target.dataset.t3) { e.preventDefault(); ACT.t3calc(e.target.dataset.t3); } });
 function rikaCalc(st) {
   const m = t3mode('rika', 'speed'), d = RK_DEF[m], v = [0, 1, 2].map(i => t3num(st.v['k' + i]));
   const blank = v.map((x, i) => x === null ? i : -1).filter(i => i >= 0);
@@ -16482,7 +17269,7 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset && t.dataset.fi !== undefined) { FNG.f[+t.dataset.fi] = t.value; plotAll(); graphRead(); }
   else if (t.id === 'cramt') { CR.amt = t.value; crPaint(); }
-  else if (t.id === 'trtxt') TR.text = t.value;
+  else if (t.id === 'trtxt') { TR.text = t.value; const c = $('#trcnt'); if (c) c.textContent = `${t.value.length} / 2000`; }
   else if (t.id === 'unamt') { UN.amt = t.value; unPaint(); }
   else if (t.dataset && t.dataset.mt !== undefined) mathPaint();
 });
