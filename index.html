@@ -4597,14 +4597,14 @@ html.bg-idle:not(.tab-hidden) #view .fsh-fw,html.bg-idle:not(.tab-hidden) #view 
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.9.3.1'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.9.3.1';
+const RELEASE_VER = '18.9.4'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.9.4';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
 const APP_VERSION = IS_BETA ? BETA_VER : STABLE_VER;
 // この版より古いアプリを開いた端末は、設定でアップデートをオフにしていても、新しい版が見つかり次第かならず更新する
-const FORCE_UPD_VER = '18.9.3.1';
+const FORCE_UPD_VER = '18.9.4';
 const verLess = (a, b) => { const x = String(a).split(/[^0-9]+/).filter(Boolean).map(Number), y = String(b).split(/[^0-9]+/).filter(Boolean).map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const p = x[i] || 0, q = y[i] || 0; if (p !== q) return p < q; } return false; };
 const MUST_UPD = verLess(APP_VERSION, FORCE_UPD_VER);
 if (IS_BETA) document.documentElement.classList.add('is-beta');
@@ -5316,7 +5316,7 @@ function admOnShow() {
   if (tab === 'tool') admToolAllLoad();
   if (tab === 'stu') {
     if (ui.admStu) { if (!(ui.admDetUid === ui.admStu && ui.admDetHtml)) admDetLoad(ui.admStu); }
-    else if (!ui.admListHtml || ui.admListDirty || Date.now() - (ui.admListAt || 0) > 15000) { ui.admListDirty = false; admList(); }
+    else if (!ui.admListHtml || ui.admListDirty || Date.now() - (ui.admListAt || 0) > 180000) { ui.admListDirty = false; admList(); }
   }
 }
 // 届ける画面の入力を覚えておく（画面が描き直されても、書きかけの内容を失わないように）
@@ -5973,7 +5973,7 @@ function stuFixApply(sn) {
 async function stuFixFetchNow(force) {
   if (!CLOUD.user || !CLOUD.fb || CLOUD.first || CLOUD.hold) return 0;
   const now = Date.now();
-  if (!force && now - _stuFixLastFetch < 5000) return 0;
+  if (!force && now - _stuFixLastFetch < 600000) return 0;   // 18.9.4：戻るたびに読まない（10分に1回まで）
   _stuFixLastFetch = now;
   const { fs, db } = CLOUD.fb, me = CLOUD.user.uid;
   const getQ = async q => {
@@ -6522,6 +6522,11 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.9.4', d: '2026/12/04 10:30', t: '通信量を減らしました', n: [
+    '掲示やアンケートを、常に読み込むのをやめ、起動時と時々だけ読むようにしました',
+    '画面を切り替えたときの再接続を減らしました',
+    '端末に記録を保存して、アプリを開き直したときの通信を減らしました'
+  ] },
   { v: '18.9.3.1', d: '2026/12/04 08:20', t: 'ホームの背景が表示されない問題と、iPadの左のメニューが途中で切れる問題を直しました', n: [
     'ショップで選んだホームの背景が、表示されないことがある問題を直しました',
     'iPadで下にスクロールしたとき、左のメニューが途中で切れることがある問題を直しました'
@@ -9271,7 +9276,7 @@ function acctHtml() {
 }
 function acctDlg() { openDlg(acctHtml()); dlg.dataset.k = 'acct'; }
 dlg.addEventListener('close', () => { if (dlg.open) return; delete dlg.dataset.k; dlg.classList.remove('ty-full', 'fg-host'); document.documentElement.classList.toggle('bg-idle', document.hidden); if (_needRender) setTimeout(() => { if (_needRender) requestRedraw(true); }, 0); });
-const syncVisClass = () => { const h = document.hidden, r = document.documentElement.classList; r.toggle('tab-hidden', h); r.toggle('bg-idle', h || dlg.open); if (!h && CLOUD.user && CLOUD.fb && !CLOUD.first && !CLOUD.hold) stuFixFetchNow(false); };
+const syncVisClass = () => { const h = document.hidden, r = document.documentElement.classList; r.toggle('tab-hidden', h); r.toggle('bg-idle', h || dlg.open); if (!h && CLOUD.user && CLOUD.fb && !CLOUD.first && !CLOUD.hold) { stuFixFetchNow(false); annWatchStart(); svWatchStart(); } };
 document.addEventListener('visibilitychange', syncVisClass);
 window.addEventListener('online', () => { if (CLOUD.user && CLOUD.fb && !CLOUD.first && !CLOUD.hold) { stuFixFetchNow(false); if (CLOUD.dirty) cloudPush(); } });
 syncVisClass();
@@ -9291,7 +9296,7 @@ async function cloudInit() {
     const [app, auth, fs] = await Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-auth.js'), import(B + 'firebase-firestore.js')]);
     const a = app.initializeApp(cfg);
     if (window.APPCHECK_SITE_KEY) { try { const ac = await import(B + 'firebase-app-check.js'); CLOUD.ac = { mod: ac, inst: ac.initializeAppCheck(a, { provider: new ac.ReCaptchaEnterpriseProvider(window.APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true }) }; } catch (e) { if (window.__kosaLog) window.__kosaLog('App Checkの初期化に失敗: ' + ((e && e.message) || e)); } }
-    const authI = auth.getAuth(a), db = fs.getFirestore(a);
+    const authI = auth.getAuth(a); let db; try { db = fs.initializeFirestore(a, { localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() }) }); } catch (e) { db = fs.getFirestore(a); }   // 18.9.4：端末に保存して、起動のたびの読み直しを減らす
     CLOUD.fb = { auth, fs, authI, db, app: a }; CLOUD.status = 'out';
     auth.onAuthStateChanged(authI, u => { CLOUD.user = u; CLOUD.authed = true; betaCheck(u); if (u) inboxStart(); else { inboxStop(); srUnwatch(); svWatchStop(); } if (u) { cloudStart(); setTimeout(() => { fbWatchStart(); annWatchStart(); svWatchStart(); asgWatchStart(); }, 1500); } else { cloudStop(); fbWatchStop(); annWatchStop(); asgWatchStop(); } cloudRefresh(); frAuthRedraw(); });
     cloudResume();
@@ -19028,10 +19033,13 @@ Object.assign(ACT, {
 })();
 const ANN = { unsub: null, uid: '', rows: [], wait: [] };
 function annWatchStop() { try { ANN.unsub && ANN.unsub(); } catch (e) { } ANN.unsub = null; ANN.uid = ''; ANN.rows = []; }
-function annWatchStart() {
-  if (!CLOUD.user || !CLOUD.fb) return; const me = CLOUD.user.uid; if (ANN.uid === me && ANN.unsub) return;
-  annWatchStop(); ANN.uid = me; const { fs, db } = CLOUD.fb;
-  try { ANN.unsub = fs.onSnapshot(fs.query(fs.collection(db, 'announcements'), fs.orderBy('t', 'desc'), fs.limit(20)), annOn, () => { }); } catch (e) { }
+// 18.9.4：掲示は常時購読せず、起動時と60分に1回だけ読む（画面に戻ったときも、60分たっていれば読む）
+const PULL_GAP = 60 * 60 * 1000;
+function annWatchStart(force) {
+  if (!CLOUD.user || !CLOUD.fb) return; const me = CLOUD.user.uid;
+  if (!force && ANN.uid === me && Date.now() - (ANN.at || 0) < PULL_GAP) return;
+  ANN.uid = me; ANN.at = Date.now(); const { fs, db } = CLOUD.fb;
+  try { fs.getDocs(fs.query(fs.collection(db, 'announcements'), fs.orderBy('t', 'desc'), fs.limit(20))).then(annOn).catch(() => { }); } catch (e) { }
 }
 function annOn(sn) {
   const rows = sn.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => typeof r.text === 'string' && r.text);
@@ -19073,7 +19081,7 @@ Object.assign(ACT, {
     if (!CLOUD.fb || !CLOUD.user) return;
     confirmDlg('お知らせを送りますか？', 'このアプリを使っているすべての人の画面に、中央で表示されます。', '送る', async () => {
       const { fs, db } = CLOUD.fb;
-      try { await admSyncFirst(); await fs.setDoc(fs.doc(db, 'announcements', uid()), { text: v.slice(0, 500), t: Date.now(), uid: CLOUD.user.uid }); toast('お知らせを送りました'); }
+      try { await admSyncFirst(); await fs.setDoc(fs.doc(db, 'announcements', uid()), { text: v.slice(0, 500), t: Date.now(), uid: CLOUD.user.uid }); toast('お知らせを送りました'); annWatchStart(true); }
       catch (e) { toast('送れませんでした。接続を確認してください'); }
     });
   },
@@ -19090,17 +19098,20 @@ Object.assign(ACT, {
 const SV = { unsub: null, uid: '', rows: [], votes: {}, vu: {} };
 const SV_SEEN = 'kosa-sv-seen';
 function svWatchStop() { try { SV.unsub && SV.unsub(); } catch (e) { } Object.values(SV.vu).forEach(f => { try { f(); } catch (e) { } }); SV.unsub = null; SV.vu = {}; SV.votes = {}; SV.rows = []; SV.uid = ''; svRefresh(); }
-function svWatchStart() {
-  if (!CLOUD.user || !CLOUD.fb) return; const me = CLOUD.user.uid; if (SV.uid === me && SV.unsub) return;
-  svWatchStop(); SV.uid = me; const { fs, db } = CLOUD.fb;
-  try { SV.unsub = fs.onSnapshot(fs.query(fs.collection(db, 'surveys'), fs.orderBy('t', 'desc'), fs.limit(30)), svOn, () => { }); } catch (e) { }
+// 18.9.4：アンケートも常時購読せず、起動時と60分に1回だけ読む
+function svWatchStart(force) {
+  if (!CLOUD.user || !CLOUD.fb) return; const me = CLOUD.user.uid;
+  if (!force && SV.uid === me && Date.now() - (SV.at || 0) < PULL_GAP) return;
+  if (SV.uid !== me) svWatchStop();
+  SV.uid = me; SV.at = Date.now(); const { fs, db } = CLOUD.fb;
+  try { fs.getDocs(fs.query(fs.collection(db, 'surveys'), fs.orderBy('t', 'desc'), fs.limit(30))).then(svOn).catch(() => { }); } catch (e) { }
 }
-function svOn(sn) {
+async function svOn(sn) {
   const rows = sn.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => typeof r.q === 'string' && Array.isArray(r.opts) && (r.opts.length >= 2 || (r.free && r.opts.length === 0)));
   SV.rows = rows;
   const ids = new Set(rows.map(r => r.id));
-  Object.keys(SV.vu).forEach(id => { if (!ids.has(id)) { try { SV.vu[id](); } catch (e) { } delete SV.vu[id]; delete SV.votes[id]; } });
-  rows.forEach(r => { if (!SV.vu[r.id]) svVotesWatch(r.id); });
+  Object.keys(SV.votes).forEach(id => { if (!ids.has(id)) delete SV.votes[id]; });
+  await Promise.all(rows.filter(r => r.open && !SV.votes[r.id]).map(r => svVotesLoad(r.id, false)));
   const newest = rows.reduce((m, r) => Math.max(m, +r.t || 0), 0), seen = lsj(SV_SEEN, null);
   svRefresh();
   if (seen === null) { lss(SV_SEEN, newest); return; }   // 初めて開くときは、いまあるものは通知しない
@@ -19111,10 +19122,19 @@ function svOn(sn) {
 }
 // 新しく届いたアンケートを、まだ答えていなければ開く
 function svPop(id) { const s = SV.rows.find(x => x.id === id); if (!s || !s.open) return; const v = SV.votes[id]; if (v && v.answered) return; ACT.svopen(id); }
-function svVotesWatch(id) {
-  if (!CLOUD.fb || !CLOUD.user) return; const { fs, db } = CLOUD.fb;
+async function svVotesLoad(id, full) {
+  if (!CLOUD.fb || !CLOUD.user) return; const { fs, db } = CLOUD.fb, me = CLOUD.user.uid;
+  if (!full) {
+    try {
+      const d = await fs.getDoc(fs.doc(db, 'surveys', id, 'votes', me)), v = d.exists() ? (d.data() || {}) : {};
+      const mine = Number.isInteger(v.c) ? v.c : null, txt = typeof v.txt === 'string' ? v.txt : '', prev = SV.votes[id] || {};
+      SV.votes[id] = { ...prev, n: prev.n || [], total: prev.total || 0, texts: prev.texts || [], mine, txt, answered: mine !== null || !!txt.trim() };
+      svRefresh();
+    } catch (e) { }
+    return;
+  }
   try {
-    SV.vu[id] = fs.onSnapshot(fs.collection(db, 'surveys', id, 'votes'), sn => {
+    const sn = await fs.getDocs(fs.collection(db, 'surveys', id, 'votes')); {
       const s = SV.rows.find(x => x.id === id), n = s ? s.opts.length : 0, cnt = Array.from({ length: n }, () => 0);
       let mine = null, txt = '', total = 0; const texts = [];
       sn.docs.forEach(d => {
@@ -19125,7 +19145,7 @@ function svVotesWatch(id) {
       });
       SV.votes[id] = { n: cnt, total, mine, txt, texts, answered: (mine !== null) || !!txt.trim() };
       svRefresh();
-    }, () => { });
+    }
   } catch (e) { }
 }
 function svUnanswered() { return SV.rows.filter(r => r.open && !(SV.votes[r.id] && SV.votes[r.id].answered)).length; }
@@ -19163,7 +19183,7 @@ function svNewHtml() {
 Object.assign(ACT, {
   svlist() { openDlg(svListHtml()); dlg.dataset.k = 'surveys'; },
   svlistopen() { openDlg(svListHtml()); dlg.dataset.k = 'surveys'; },
-  svopen(id) { openDlg(svDlgHtml(id)); dlg.dataset.k = 'survey'; dlg.dataset.id = id; },
+  svopen(id) { openDlg(svDlgHtml(id)); dlg.dataset.k = 'survey'; dlg.dataset.id = id; svVotesLoad(id, true); },
   svvote(key) {
     const [id, n] = String(key).split('|'), i = Number(n);
     if (!CLOUD.fb || !CLOUD.user) { toast('投票には、Googleログインが必要です'); return; }
@@ -19171,7 +19191,7 @@ Object.assign(ACT, {
     if (!s || !s.open || !Number.isInteger(i) || i < 0 || i >= s.opts.length) { toast('このアンケートは締め切られています'); return; }
     const { fs, db } = CLOUD.fb;
     fs.setDoc(fs.doc(db, 'surveys', id, 'votes', CLOUD.user.uid), { c: i, t: Date.now() }, { merge: true })
-      .then(() => toast('投票しました。ありがとうございます'))
+      .then(() => { toast('投票しました。ありがとうございます'); svVotesLoad(id, true); })
       .catch(() => toast('投票できませんでした。接続を確認してください'));
   },
   svfree(id) {
@@ -19182,7 +19202,7 @@ Object.assign(ACT, {
     const v = SV.votes[id], c = v && v.mine !== null && v.mine !== undefined ? v.mine : -1;
     const { fs, db } = CLOUD.fb;
     fs.setDoc(fs.doc(db, 'surveys', id, 'votes', CLOUD.user.uid), { c, txt, t: Date.now() }, { merge: true })
-      .then(() => toast('送りました。ありがとうございます'))
+      .then(() => { toast('送りました。ありがとうございます'); svVotesLoad(id, true); })
       .catch(() => toast('送れませんでした。接続を確認してください'));
   },
   svnewdlg() { if (!FBL.isAdmin) { toast('管理者だけが使えます'); return; } openDlg(svNewHtml()); dlg.dataset.k = 'svnew'; },
@@ -19198,7 +19218,7 @@ Object.assign(ACT, {
     if (!CLOUD.fb || !CLOUD.user) return;
     confirmDlg('アンケートを送りますか？', 'すべての人の通知に届きます。', '送る', async () => {
       const { fs, db } = CLOUD.fb;
-      try { await fs.setDoc(fs.doc(db, 'surveys', uid()), { q: q.slice(0, 200), opts: opts.slice(0, 6).map(x => x.slice(0, 60)), free, t: Date.now(), uid: CLOUD.user.uid, open: true }); toast('アンケートを送りました'); closeDlg(); }
+      try { await fs.setDoc(fs.doc(db, 'surveys', uid()), { q: q.slice(0, 200), opts: opts.slice(0, 6).map(x => x.slice(0, 60)), free, t: Date.now(), uid: CLOUD.user.uid, open: true }); svWatchStart(true); toast('アンケートを送りました'); closeDlg(); }
       catch (e) { toast('送れませんでした。接続を確認してください'); }
     });
   },
@@ -19206,7 +19226,7 @@ Object.assign(ACT, {
     const [id, n] = String(key).split('|'), open = n === '1';
     if (!FBL.isAdmin || !CLOUD.fb) return;
     const { fs, db } = CLOUD.fb;
-    fs.setDoc(fs.doc(db, 'surveys', id), { open }, { merge: true }).then(() => toast(open ? 'アンケートを再開しました' : 'アンケートを締め切りました')).catch(() => toast('変えられませんでした'));
+    fs.setDoc(fs.doc(db, 'surveys', id), { open }, { merge: true }).then(() => { svWatchStart(true); toast(open ? 'アンケートを再開しました' : 'アンケートを締め切りました'); }).catch(() => toast('変えられませんでした'));
   },
   svdel(id) {
     if (!FBL.isAdmin || !CLOUD.fb) return;
@@ -20666,8 +20686,8 @@ function srAttach(code) {
 // 画面に戻ったとき・通信がつながったときに、部屋と受け取り箱をつなぎ直す（最新の状態が、すぐ届く）
 function srResume() {
   if (!CLOUD.fb || !CLOUD.user) return;
-  srInboxStart();
-  if (SR.code) srAttach(SR.code);
+  if (!SR_INBOX_UNSUB) srInboxStart();   // 18.9.4：購読中は張り直さない
+  if (SR.code && !SR.unsub) srAttach(SR.code);
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) srResume(); });
 window.addEventListener('online', srResume);
