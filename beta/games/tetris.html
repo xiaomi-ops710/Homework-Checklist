@@ -394,7 +394,7 @@ kbd {
 body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
 #app { transition: opacity .25s ease; }
 .title-screen { background: radial-gradient(ellipse at 50% 46%, rgba(4, 4, 22, 0.12), rgba(2, 2, 12, 0.52)); backdrop-filter: none; }
-.title-box { text-align: center; width: min(980px, 95vw); max-height: 97vh; overflow-y: auto; padding: 12px 10px 16px; position: relative; }
+.title-box { text-align: center; width: min(1180px, 96vw); max-height: 97vh; overflow-y: auto; padding: 12px 10px 16px; position: relative; }
 
 .tele-bar {
   display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px;
@@ -436,11 +436,11 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
 .tagline { color: #d5e4ff; margin-bottom: 18px; font-size: 14.5px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); }
 .tagline b { color: var(--magenta); text-shadow: 0 0 8px var(--magenta); }
 
-.stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
 .stage-card {
   --c: var(--cyan); position: relative; overflow: hidden;
   display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 6px;
-  padding: 16px 14px 12px; min-height: 178px;
+  padding: 15px 12px 12px; min-height: 174px;
   background: linear-gradient(160deg, rgba(12, 18, 52, 0.85), rgba(4, 6, 22, 0.94));
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.14); border-top: 3px solid var(--c); color: var(--text);
@@ -460,14 +460,14 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
 }
 .stage-card:hover::after { left: 135%; }
 
-.c-cyan { --c: var(--cyan); } .c-magenta { --c: var(--magenta); } .c-yellow { --c: var(--yellow); } .c-red { --c: var(--red); }
-.stage-label.c-magenta { color: var(--magenta); } .stage-label.c-yellow { color: var(--yellow); } .stage-label.c-red { color: var(--red); }
+.c-cyan { --c: var(--cyan); } .c-magenta { --c: var(--magenta); } .c-yellow { --c: var(--yellow); } .c-red { --c: var(--red); } .c-green { --c: var(--green); }
+.stage-label.c-magenta { color: var(--magenta); } .stage-label.c-yellow { color: var(--yellow); } .stage-label.c-red { color: var(--red); } .stage-label.c-green { color: var(--green); }
 
 .sc-top { width: 100%; display: flex; justify-content: space-between; align-items: center; }
 .sc-badge { font-family: var(--display); font-size: 12px; font-weight: 800; letter-spacing: 2.5px; color: var(--c); text-shadow: 0 0 10px var(--c); }
 .sc-stars { font-size: 11px; color: var(--yellow); letter-spacing: 1px; opacity: 0.9; padding-right: 20px; }
-.sc-key { position: absolute; right: 12px; top: 26px; font-family: var(--display); font-size: 40px; font-weight: 900; color: var(--c); opacity: .2; line-height: 1; }
-.sc-title { font-size: 17px; font-weight: 800; color: #fff; white-space: nowrap; text-shadow: 0 0 10px rgba(255, 255, 255, 0.25); }
+.sc-key { position: absolute; right: 10px; top: 24px; font-family: var(--display); font-size: 36px; font-weight: 900; color: var(--c); opacity: .2; line-height: 1; }
+.sc-title { font-size: clamp(14.5px, 1.42vw, 16.5px); font-weight: 800; color: #fff; white-space: nowrap; text-shadow: 0 0 10px rgba(255, 255, 255, 0.25); }
 .sc-desc { font-size: 12px; color: #9cb0d8; flex: 1; line-height: 1.45; }
 .sc-meta { width: 100%; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 11.5px; color: var(--c); border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 7px; white-space: nowrap; }
 .sc-cnt { background: rgba(255, 255, 255, 0.07); padding: 1px 6px; border-radius: 3px; }
@@ -574,9 +574,45 @@ body.on-title #app { opacity: 0; pointer-events: none; transition: opacity .25s 
 .rk-tabs button { padding: 5px 13px; font-family: var(--display); font-size: 12.5px; font-weight: 700; letter-spacing: 1px; color: var(--dim); background: rgba(255, 255, 255, .05); border: 1px solid rgba(0, 240, 255, .35); border-radius: 3px; }
 .rk-tabs button.active { color: var(--bg); background: var(--cyan); border-color: var(--cyan); font-weight: 900; box-shadow: 0 0 12px var(--cyan); }
 
-@media (max-width: 920px) {
+@media (max-width: 1080px) {
+  .stages { gap: 8px; margin-bottom: 12px; }
+  .stage-card { padding: 12px 9px 10px; min-height: 146px; gap: 4px; }
+  .sc-badge { font-size: 10px; letter-spacing: 1px; }
+  .sc-stars { font-size: 10px; padding-right: 12px; }
+  .sc-key { font-size: 28px; top: 20px; right: 8px; }
+  .sc-title { font-size: 13px; }
+  .sc-desc { font-size: 11px; line-height: 1.35; }
+  .sc-meta { font-size: 10.5px; padding-top: 5px; }
+}
+@media (max-height: 700px) {
+  .title-box { padding: 6px 8px 10px; }
+  .tele-bar { margin-bottom: 6px; padding: 3px 12px; font-size: 10px; }
+  .crest-svg { width: 48px; height: 34px; margin-bottom: 0; }
+  .hero-wrap { margin-bottom: 4px; }
+  .logo { font-size: clamp(30px, 5vw, 48px); }
+  .edition-row { margin: 2px 0 4px; }
+  .tagline { margin-bottom: 8px; font-size: 12.5px; }
+  .stage-card { min-height: 134px; padding: 10px 9px 8px; }
+  .title-btns { gap: 7px; margin-top: 4px; }
+  .title-btns .btn { padding: 7px 12px; font-size: 12px; }
+  .hint { margin-top: 7px; font-size: 11.5px; }
+  .result-box { padding: 12px 18px; max-height: 94vh; }
+  .neon-title { font-size: 26px; margin-bottom: 4px; }
+  .neon-title .ms { width: 26px; height: 26px; }
+  .r-stage { font-size: 12px; margin: 0 0 4px; }
+  .cfg-grid { gap: 7px; margin: 6px 0 10px; }
+  .cfg-row { padding: 7px 11px; gap: 4px; }
+  .cfg-note { font-size: 11px; }
+  .btns .btn { padding: 8px 14px; font-size: 12.5px; }
+}
+@media (max-width: 720px) {
+  .stages { grid-template-columns: repeat(3, 1fr); }
+  .stage-card { min-height: 142px; }
+}
+@media (max-width: 500px) {
   .stages { grid-template-columns: repeat(2, 1fr); }
-  .stage-card { min-height: 144px; }
+  .stage-card { min-height: 132px; }
+  .stages .stage-card:last-child { grid-column: span 2; }
 }
 ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, .45); border-radius: 4px; } ::-webkit-scrollbar-track { background: transparent; }
 
@@ -823,14 +859,13 @@ body.lite .fx-text { opacity: 0.95; }
       <div id="title-mode" class="title-mode hidden"></div>
       <div id="stages" class="stages"></div>
       <div class="title-btns">
-        <button id="btn-wb" class="btn btn-mag" type="button"><svg class="ms ms-sm"><use href="#ms-book"/></svg> 単語帳モード</button>
         <button id="btn-ranking" class="btn btn-gold"><svg class="ms ms-sm"><use href="#ms-trophy"/></svg> スコアランキング</button>
         <button id="btn-review" class="btn"><svg class="ms ms-sm"><use href="#ms-book"/></svg> 復習リスト (<span id="review-count">0</span>)</button>
         <button id="btn-lite" class="btn" type="button"><svg class="ms ms-sm"><use href="#ms-bolt"/></svg> 軽量モード OFF</button>
         <button id="btn-settings" class="btn"><svg class="ms ms-sm"><use href="#ms-settings"/></svg> 設定</button>
         <button id="btn-mute2" class="btn"><svg class="ms ms-sm"><use href="#ms-vol-on"/></svg> SOUND ON</button>
       </div>
-      <p class="hint">クリック または 数字キー <kbd>1</kbd>〜<kbd>4</kbd> でステージ開始 ／ 復習リストから「弱点特訓モード」もプレイ可能</p>
+      <p class="hint">クリック または 数字キー <kbd>1</kbd>〜<kbd>5</kbd> でステージ／単語帳モードを開始 ／ 復習リストから「弱点特訓モード」もプレイ可能</p>
     </div>
   </div>
 
@@ -942,17 +977,9 @@ body.lite .fx-text { opacity: 0.95; }
   <!-- ===== 単語帳の設定（単語帳・範囲・出題の向き） ===== -->
   <div id="wbcfg" class="overlay screen hidden">
     <div class="result-box" style="width:min(580px,94vw)">
-      <h2 class="neon-title"><svg class="ms"><use href="#ms-book"/></svg> 単語帳の設定</h2>
-      <p class="r-stage">アプリの単語帳から、4択クイズで出題します（範囲は最低10語）</p>
+      <h2 class="neon-title"><svg class="ms"><use href="#ms-book"/></svg> 単語帳モードの設定</h2>
+      <p class="r-stage">アプリの単語帳から、4択クイズで出題します（範囲は最低10語・単語帳ランキング対応）</p>
       <div class="cfg-grid">
-        <div class="cfg-row">
-          <label for="wb-mode"><span>出題</span></label>
-          <select id="wb-mode">
-            <option value="eng">英語クイズ（標準）</option>
-            <option value="word">単語帳の4択</option>
-          </select>
-          <p id="wb-mode-note" class="cfg-note"></p>
-        </div>
         <div class="cfg-row">
           <label for="wb-book"><span>単語帳</span></label>
           <select id="wb-book"></select>
@@ -974,9 +1001,11 @@ body.lite .fx-text { opacity: 0.95; }
             <option value="back">裏を出題（答えは表）</option>
           </select>
         </div>
+        <p id="wb-mode-note" class="cfg-note" style="text-align:center;color:#c7d9ff"></p>
       </div>
       <div class="btns">
-        <button id="btn-wb-close" class="btn btn-primary"><svg class="ms ms-sm"><use href="#ms-check"/></svg> OK / CLOSE [Esc]</button>
+        <button id="btn-wb-start" class="btn btn-mag" type="button"><svg class="ms ms-sm"><use href="#ms-play"/></svg> この設定でスタート [Enter]</button>
+        <button id="btn-wb-close" class="btn btn-primary" type="button"><svg class="ms ms-sm"><use href="#ms-back"/></svg> BACK [Esc]</button>
       </div>
     </div>
   </div>
@@ -990,6 +1019,7 @@ body.lite .fx-text { opacity: 0.95; }
         <button data-st="2">Stage 2</button>
         <button data-st="3">Stage 3</button>
         <button data-st="4">Stage 4</button>
+        <button data-st="6">単語帳</button>
       </div>
       <div id="rk-legend" class="rk-legend" title="全16段階ランク基準（最大1000万）"></div>
       <div class="review-wrap tall">
@@ -3318,8 +3348,43 @@ window.QUESTION_DATA = {
  * ========================================================================= */
 (function () {
   const COLS = 10, ROWS = 22, HIDDEN = 2, VIS = 20, CELL = 30;
-  const TSPIN_BONUS = 10000; // Tスピン成立時の追加得点（固定）
   const DAS = 0.14, ARR = 0.03, LOCK_DELAY = 1.0, CLEAR_TIME = 0.34;
+
+  // Skill/difficulty-based T-Spin bonus (scales by type, lines, wall-kick depth, 4-corner lock, 180° spin, B2B, combo, level)
+  function calcTSpinBonus(info, lines = 0, b2b = -1, combo = 0, level = 1, stageMult = 1, zeroStreak = 0) {
+    if (!info) return 0;
+    const kind = typeof info === 'string' ? info : (info.kind || 'full');
+    const kick = Math.max(0, Math.min(4, Number(info.kick) || 0));
+    const corners = Math.max(3, Math.min(4, Number(info.corners) || 3));
+    const rot180 = !!(typeof info === 'object' && info.rot180);
+    const ln = Math.max(0, Math.min(4, Math.floor(Number(lines) || 0)));
+
+    // Base strictly ordered: Mini0 < Full0 < Mini1 < Mini2 < Full1 < Full2 < Full3
+    const base = kind === 'mini'
+      ? ([600, 2200, 3800, 5200, 6800][ln] || 600)
+      : ([1400, 5000, 9500, 16000, 22000][ln] || 1400);
+
+    const kickMult = [1.0, 1.15, 1.28, 1.42, 1.75][kick] || 1.0;
+    const cornerMult = corners >= 4 ? 1.25 : 1.0;
+    const rot180Mult = rot180 ? 1.12 : 1.0;
+    const b2bMult = b2b > 0 ? (1 + Math.min(1.2, b2b * 0.25)) : 1.0;
+    const comboMult = (ln > 0 && combo > 0) ? (1 + Math.min(0.6, combo * 0.08)) : 1.0;
+    const lvMult = 1 + Math.min(0.8, Math.max(0, (level || 1) - 1) * 0.06);
+    const stMult = stageMult || 1;
+    const zeroDecay = ln === 0 ? Math.pow(0.55, Math.max(0, Number(zeroStreak) || 0)) : 1.0;
+
+    return Math.max(100, Math.round(base * kickMult * cornerMult * rot180Mult * b2bMult * comboMult * lvMult * stMult * zeroDecay));
+  }
+  function tspinDiffTags(info) {
+    if (!info || typeof info !== 'object') return '';
+    const tags = [];
+    if (info.kick === 4) tags.push('SUPER KICK!!');
+    else if (info.kick >= 1) tags.push('WALL KICK');
+    if (info.corners === 4) tags.push('4-CORNER');
+    if (info.rot180) tags.push('180°');
+    return tags.join(' / ');
+  }
+  window.ETCalcTSpinBonus = calcTSpinBonus;
 
   const SHAPES = {
     I: [[0, 0, 0, 0], [1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0]],
@@ -3515,6 +3580,10 @@ window.QUESTION_DATA = {
       this._lastLiteSig = '';
       this.tspinFlash = 0;
       this.tspinKind = null;
+      this.lastRotateDir = 1;
+      this.zeroTSpinStreak = 0;
+      this.pendingTSpinInfo = null;
+      this.pendingTSpinBonus = 0;
       this.garbageFlash = 0;
       this.garbageWarnRows = 0;
       this.bufferedRot = 0;
@@ -3588,6 +3657,10 @@ window.QUESTION_DATA = {
       this.lockFlashes = [];
       this.tspinFlash = 0;
       this.tspinKind = null;
+      this.lastRotateDir = 1;
+      this.zeroTSpinStreak = 0;
+      this.pendingTSpinInfo = null;
+      this.pendingTSpinBonus = 0;
       this.garbageFlash = 0;
       this.garbageWarnRows = 0;
       this.bufferedRot = 0;
@@ -3708,6 +3781,7 @@ window.QUESTION_DATA = {
       this.piece = p;
       this.lastMoveWasRotate = false;
       this.lastKickIndex = 0;
+      this.lastRotateDir = 1;
       this.tspinFlash = 0;
       this.tspinKind = null;
       this.lockT = 0;
@@ -3771,6 +3845,7 @@ window.QUESTION_DATA = {
           this.syncLowestY(p); // Downward kick into deeper pocket resets lockT cleanly; same/upward does NOT!
           this.lastMoveWasRotate = true;
           this.lastKickIndex = ki;
+          this.lastRotateDir = dir;
 
           const ts = this.detectTSpin(p);
           if (ts) {
@@ -3880,7 +3955,7 @@ window.QUESTION_DATA = {
       this.holdUsed = true;
     }
 
-    detectTSpin(p) {
+    detectTSpinInfo(p) {
       if (!p || p.type !== 'T' || !this.lastMoveWasRotate) return null;
       const cx = p.x + 1, cy = p.y + 1;
       const check = (dx, dy) => {
@@ -3888,11 +3963,17 @@ window.QUESTION_DATA = {
         return bx < 0 || bx >= COLS || by >= ROWS || (by >= 0 && !!this.board[by][bx]);
       };
       const tl = check(-1, -1), tr = check(1, -1), bl = check(-1, 1), br = check(1, 1);
-      const count = (tl ? 1 : 0) + (tr ? 1 : 0) + (bl ? 1 : 0) + (br ? 1 : 0);
-      if (count < 3) return null;
+      const corners = (tl ? 1 : 0) + (tr ? 1 : 0) + (bl ? 1 : 0) + (br ? 1 : 0);
+      if (corners < 3) return null;
       const fronts = [[tl, tr], [tr, br], [br, bl], [bl, tl]][p.rot];
       const frontCount = (fronts[0] ? 1 : 0) + (fronts[1] ? 1 : 0);
-      return (frontCount === 2 || this.lastKickIndex === 4) ? 'full' : 'mini';
+      const kick = Math.max(0, Math.min(4, Number(this.lastKickIndex) || 0));
+      const kind = (frontCount === 2 || kick === 4) ? 'full' : 'mini';
+      return { kind, corners, frontCount, kick, rot180: this.lastRotateDir === 2 };
+    }
+    detectTSpin(p) {
+      const info = this.detectTSpinInfo(p);
+      return info ? info.kind : null;
     }
 
     /* ==================== CYBER ZONE ==================== */
@@ -3956,6 +4037,8 @@ window.QUESTION_DATA = {
       this.pendingBase = base;
       this.pendingLines = n;
       this.pendingTSpin = null;
+      this.pendingTSpinInfo = null;
+      this.pendingTSpinBonus = 0;
       this.pendingB2B = n >= 4;
       this.clearRows = zRows;
       this.clearT = 0;
@@ -3981,7 +4064,7 @@ window.QUESTION_DATA = {
     lockPiece(silentLock = false) {
       const p = this.piece;
       if (!p) return;
-      const tspin = this.detectTSpin(p);
+      const tsInfo = this.detectTSpinInfo(p), tspin = tsInfo ? tsInfo.kind : null;
       let allHidden = true;
       const lite = LITE_ON();
       for (let r = 0; r < p.m.length; r++) {
@@ -4019,16 +4102,18 @@ window.QUESTION_DATA = {
 
       if (this.zoneActive) {
         if (rows.length) {
+          this.zeroTSpinStreak = 0;
           this.board = this.board.filter((_, r) => !rows.includes(r));
           for (let i = 0; i < rows.length; i++) this.board.push(Array(COLS).fill('ZONE'));
           this.zoneLines += rows.length;
           if (tspin) {
-            const tzPts = TSPIN_BONUS;
+            const tzPts = calcTSpinBonus(tsInfo, rows.length, this.b2b, this.combo, this.level, this.stageMult, 0);
+            const tzTag = tspinDiffTags(tsInfo);
             this.addScore(tzPts, 'line');
             this.emit('tspin');
             Sound.tspinZero(tspin);
             Sound.zoneLineBank(this.zoneLines);
-            this.hooks.text('T-SPIN ZONE +' + rows.length + '!', 'fx-tetris');
+            this.hooks.text('T-SPIN ZONE +' + rows.length + '! +' + tzPts.toLocaleString() + (tzTag ? ' (' + tzTag + ')' : ''), 'fx-tetris');
           } else {
             Sound.zoneLineBank(this.zoneLines);
             this.hooks.text('ZONE +' + rows.length + ' (' + this.zoneLines + ' LINES!)', 'fx-bonus');
@@ -4036,10 +4121,12 @@ window.QUESTION_DATA = {
           if (!lite) this.shake = Math.max(this.shake, 5);
         } else {
           if (tspin) {
-            const tPts = TSPIN_BONUS;
+            const tPts = calcTSpinBonus(tsInfo, 0, this.b2b, 0, this.level, this.stageMult, this.zeroTSpinStreak);
+            this.zeroTSpinStreak++;
+            const tTag = tspinDiffTags(tsInfo);
             this.addScore(tPts, 'line');
             Sound.tspinZero(tspin);
-            this.hooks.text((tspin === 'mini' ? 'T-SPIN MINI! +' : 'T-SPIN! +') + tPts, 'fx-combo');
+            this.hooks.text((tspin === 'mini' ? 'T-SPIN MINI! +' : 'T-SPIN! +') + tPts.toLocaleString() + (tTag ? ' (' + tTag + ')' : ''), 'fx-combo');
           } else if (!silentLock) {
             Sound.lock();
           }
@@ -4051,7 +4138,9 @@ window.QUESTION_DATA = {
       if (!rows.length) {
         this.combo = -1;
         if (tspin) {
-          const tPts = TSPIN_BONUS;
+          const tPts = calcTSpinBonus(tsInfo, 0, this.b2b, 0, this.level, this.stageMult, this.zeroTSpinStreak);
+          this.zeroTSpinStreak++;
+          const tTag = tspinDiffTags(tsInfo);
           this.addScore(tPts, 'line');
           Sound.tspinZero(tspin);
           if (!lite) {
@@ -4060,7 +4149,7 @@ window.QUESTION_DATA = {
               r: 10, maxR: 105, color: '#ff2bd6', life: 0.42, max: 0.42,
             });
           }
-          this.hooks.text((tspin === 'mini' ? 'T-SPIN MINI! +' : 'T-SPIN! +') + tPts, 'fx-combo');
+          this.hooks.text((tspin === 'mini' ? 'T-SPIN MINI! +' : 'T-SPIN! +') + tPts.toLocaleString() + (tTag ? ' (' + tTag + ')' : ''), 'fx-combo');
         } else if (!silentLock) {
           Sound.lock();
         }
@@ -4069,6 +4158,7 @@ window.QUESTION_DATA = {
       }
 
       const n = rows.length;
+      this.zeroTSpinStreak = 0;
       this.combo++;
       this.maxCombo = Math.max(this.maxCombo, this.combo);
 
@@ -4091,6 +4181,8 @@ window.QUESTION_DATA = {
       this.pendingBase = Math.round((base + comboPts) * this.stageMult);
       this.pendingLines = n;
       this.pendingTSpin = tspin;
+      this.pendingTSpinInfo = tsInfo;
+      this.pendingTSpinBonus = tsInfo ? calcTSpinBonus(tsInfo, n, this.b2b, this.combo, this.level, this.stageMult, 0) : 0;
       this.pendingB2B = b2bApplied;
 
       this.clearRows = rows;
@@ -4121,8 +4213,9 @@ window.QUESTION_DATA = {
         }
       }
 
+      const tsTags = tspin ? tspinDiffTags(tsInfo) : '';
       const label = tspin
-        ? (tspin === 'mini' ? 'T-SPIN MINI ' : 'T-SPIN ') + ['', 'SINGLE!', 'DOUBLE!!', 'TRIPLE!!!'][n]
+        ? (tspin === 'mini' ? 'T-SPIN MINI ' : 'T-SPIN ') + ['', 'SINGLE!', 'DOUBLE!!', 'TRIPLE!!!'][n] + (tsTags ? ' [' + tsTags + ']' : '')
         : ['', 'SINGLE', 'DOUBLE', 'TRIPLE', 'TETRIS!!'][n];
       this.hooks.text(label, n >= 4 || tspin ? 'fx-tetris' : 'fx-line');
       if (b2bApplied) setTimeout(() => this.hooks.text('BACK-TO-BACK ×1.5', 'fx-combo'), 120);
@@ -4172,7 +4265,9 @@ window.QUESTION_DATA = {
       const streak = (res && res.streak) || 1;
 
       this.addScore(this.pendingBase, 'line');
-      const tsBonus = this.pendingTSpin ? TSPIN_BONUS : 0;
+      const tsBonus = this.pendingTSpin ? (this.pendingTSpinBonus || calcTSpinBonus(this.pendingTSpinInfo || this.pendingTSpin, this.pendingLines, this.b2b, this.combo, this.level, this.stageMult, 0)) : 0;
+      this.pendingTSpinBonus = 0;
+      this.pendingTSpinInfo = null;
       this.addScore(tsBonus, 'line');
 
       if (ok) {
@@ -4903,6 +4998,7 @@ window.QUESTION_DATA = {
     3: { name: 'STAGE 03', icon: 'hub', stars: 2, title: '中2 重要熟語・文法', desc: '不定詞・動名詞・比較・助動詞・受け身', count: QUIZ_COUNTS.idiom + '問', level: 1, color: 'yellow' },
     4: { name: 'STAGE 04', icon: 'fire', stars: 3, title: '中2 総合ミックス', desc: '全ジャンルランダム出題 ＆ SCORE ×1.25', count: QUIZ_COUNTS.total + '問', level: 5, color: 'red' },
     5: { name: 'DRILL', icon: 'target', stars: 3, title: '弱点特訓モード', desc: '間違えた単語だけ集中出題＆克服！', count: '復習特訓', level: 2, color: 'magenta' },
+    6: { name: 'WORD BOOK', icon: 'book', stars: 2, title: '単語帳モード', desc: 'アプリの単語帳から4択出題', count: '単語帳', level: 1, color: 'green' },
   };
 
   /* ---------- Storage & Settings ---------- */
@@ -4929,7 +5025,7 @@ window.QUESTION_DATA = {
   const saveCfg = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) { } };
 
   /* ---------- 単語帳の4択（アプリの単語帳から、選んだ単語帳・範囲・向きで出題） ---------- */
-  const DEF_BOOK = '_default';
+  const DEF_BOOK = '__all';
   const WB_MIN = 10;
   let booksFromApp = null;
   const wordsByBook = {};
@@ -4986,11 +5082,11 @@ window.QUESTION_DATA = {
       new Set(words.map((w) => normKey(w.ja))).size >= 4 &&
       new Set(words.map((w) => normKey(w.en))).size >= 4;
   }
-  const wordModeOn = () => cfg.qsrc === 'word' && usableWords(activeWords());
+  const wordModeOn = () => usableWords(activeWords());
   function wbBlockReason() {
     if (!bookList().length) return 'アプリに単語帳がありません';
     if (!bookWords(curBookId())) return inFrame ? '単語帳を読み込み中です' : 'アプリの中で遊ぶと単語帳が使えます';
-    if (!usableWords(activeWords())) return '英語と日本語のカードが4語以上必要です';
+    if (!usableWords(activeWords())) return '表・裏が異なるカードが4語以上必要です';
     return '';
   }
 
@@ -5030,17 +5126,19 @@ window.QUESTION_DATA = {
       const correct = qEn ? w.ja : w.en;
       const opts = pick4(correct, others.map((x) => (qEn ? x.ja : x.en)), 4);
       if (!opts) return null;
+      const isEnCard = w.isEn !== false;
+      const speak = isEnCard ? w.en : '';
       return {
         options: opts,
         correctIndex: opts.indexOf(correct),
         tag: 'WORD BOOK',
         lv: 1,
         prompt: qEn
-          ? '<span class="q-big">' + esc(w.en) + '</span>'
+          ? '<span class="q-big' + (isEnCard ? '' : ' q-ja') + '">' + esc(w.en) + '</span>'
           : '<span class="q-big q-ja">' + esc(w.ja) + '</span>',
-        sub: qEn ? 'この英単語の意味は？' : '正しい英単語はどれ？',
-        enOpts: !qEn,
-        review: { en: w.en, ja: w.ja, speak: w.en, answer: w.en + ' ＝ ' + w.ja },
+        sub: qEn ? (isEnCard ? 'この英単語の意味は？' : '正しい意味・答えは？') : (isEnCard ? '正しい英単語はどれ？' : '当てはまる語句はどれ？'),
+        enOpts: !qEn && isEnCard,
+        review: { en: w.en, ja: w.ja, speak, answer: w.en + ' ＝ ' + w.ja },
       };
     }
   }
@@ -5057,7 +5155,7 @@ window.QUESTION_DATA = {
         n: Math.max(0, Math.floor(Number(b.n) || 0)),
       });
     });
-    booksFromApp = out.slice(0, 50);
+    booksFromApp = out.slice(0, 60);
     const id = curBookId();
     if (id !== cfg.wbBook) { cfg.wbBook = id; cfg.wbFrom = 1; cfg.wbTo = 0; saveCfg(); }
     if (id && !bookWords(id)) tellParent('kosa-tetris-want-words', { book: id });
@@ -5069,10 +5167,10 @@ window.QUESTION_DATA = {
     (Array.isArray(list) ? list : []).forEach((w) => {
       if (!w || typeof w.en !== 'string' || typeof w.ja !== 'string') return;
       const en = w.en.trim().slice(0, 60), ja = w.ja.trim().slice(0, 60);
-      const k = normKey(en);
-      if (!en || !ja || seen.has(k) || out.length >= 400) return;
+      const k = normKey(en) + '\u0001' + normKey(ja);
+      if (!en || !ja || seen.has(k) || out.length >= 5000) return;
       seen.add(k);
-      out.push({ en, ja, fe: w.fe !== false });
+      out.push({ en, ja, fe: w.fe !== false, isEn: w.isEn !== false });
     });
     const id = typeof bookId === 'string' && bookId ? bookId.slice(0, 80) : DEF_BOOK;
     wordsByBook[id] = out;
@@ -5119,18 +5217,19 @@ window.QUESTION_DATA = {
 
   /* ---------- 単語帳の設定 ---------- */
   function wbSummary() {
-    if (cfg.qsrc !== 'word') return '出題：英語クイズ（標準）';
     const reason = wbBlockReason();
     if (reason) return '単語帳モード：' + reason;
     const n = bookCount(curBookId());
     const r = rangeOf(n);
-    return curBookName() + ' ・ ' + r.from + '〜' + r.to + '番 ・ ' + (cfg.wbDir === 'back' ? '裏→表' : '表→裏');
+    return (curBookName() || '全範囲') + ' ・ ' + r.from + '〜' + r.to + '番 ・ ' + (cfg.wbDir === 'back' ? '裏→表' : '表→裏');
   }
   function openWb() {
     Sound.init(); Sound.select();
     screen = 'wbcfg';
     show('title', false);
     tellParent('kosa-tetris-want-books');
+    const id = curBookId() || DEF_BOOK;
+    if (!bookWords(id)) tellParent('kosa-tetris-want-words', { book: id });
     wbRender();
     show('wbcfg', true);
   }
@@ -5145,7 +5244,6 @@ window.QUESTION_DATA = {
     const id = curBookId();
     const n = bookCount(id);
     const loaded = !!bookWords(id);
-    $('wb-mode').value = cfg.qsrc === 'word' ? 'word' : 'eng';
     $('wb-book').innerHTML = books.length
       ? books.map((b) => '<option value="' + esc(b.id) + '">' + esc(b.name) + '（' + bookCount(b.id) + '語）</option>').join('')
       : '<option value="">単語帳がありません</option>';
@@ -5171,14 +5269,19 @@ window.QUESTION_DATA = {
     $('wb-range-note').textContent = rnote;
 
     const reason = wbBlockReason();
-    let mnote;
-    if (cfg.qsrc !== 'word') mnote = '英語クイズ（4択・3択）で出題します。';
-    else if (reason) mnote = '※ ' + reason + '。いまは英語クイズで出題します。';
-    else mnote = '単語帳の' + activeWords().length + '語から4択で出題します。この場合、ランキングには載りません。';
-    $('wb-mode-note').textContent = mnote;
+    const mnote = $('wb-mode-note');
+    if (mnote) {
+      if (reason) {
+        mnote.textContent = '※ ' + reason;
+        mnote.style.color = '#ff8c8c';
+      } else {
+        mnote.textContent = '選択中の' + activeWords().length + '語から4択で出題します（どの単語帳でも単語帳ランキング対象）。';
+        mnote.style.color = '#8fffaa';
+      }
+    }
+    if ($('btn-wb-start')) $('btn-wb-start').disabled = !!reason;
   }
   function wbChanged() {
-    cfg.qsrc = $('wb-mode').value === 'word' ? 'word' : 'eng';
     cfg.wbDir = $('wb-dir').value === 'back' ? 'back' : 'front';
     const bid = $('wb-book').value;
     if (bid && bid !== cfg.wbBook && bookList().some((b) => b.id === bid)) { selectBook(bid); return; }
@@ -5192,6 +5295,16 @@ window.QUESTION_DATA = {
     }
     saveCfg();
     wbRender();
+  }
+  function startWbGame() {
+    wbChanged();
+    const reason = wbBlockReason();
+    if (reason) {
+      Sound.wrong();
+      wbRender();
+      return;
+    }
+    startGame(6);
   }
 
   /* ---------- 実績（40種 + アプリ連携XP） ---------- */
@@ -5500,12 +5613,9 @@ window.QUESTION_DATA = {
 
   /* ---------- Title & Stage Cards ---------- */
   function buildTitle() {
-    const wm = wordModeOn();
-    $('btn-ranking').classList.toggle('hidden', wm);
+    $('btn-ranking').classList.remove('hidden');
     const tm = $('title-mode');
-    if (wm) { tm.className = 'title-mode'; tm.textContent = 'WORD BOOK MODE ・ 単語帳の4択 ／ ランキング対象外'; }
-    else if (cfg.qsrc === 'word') { tm.className = 'title-mode soft'; tm.textContent = '単語帳モード：' + wbBlockReason(); }
-    else tm.className = 'title-mode hidden';
+    if (tm) tm.className = 'title-mode hidden';
     const maxHi = Math.max(0, ...Object.values(highs));
     const bestRk = maxHi > 0 ? getRankInfo(maxHi) : null;
     $('tele-q').textContent = QUIZ_COUNTS.total + ' QUESTIONS';
@@ -5513,36 +5623,40 @@ window.QUESTION_DATA = {
       ? '<span style="color:' + bestRk.color + '">[' + esc(bestRk.name) + ']</span> ' + maxHi.toLocaleString()
       : 'NO RECORD';
 
-    $('stages').innerHTML = [1, 2, 3, 4].map((k) => {
+    $('stages').innerHTML = [1, 2, 3, 4, 6].map((k) => {
       const s = STAGES[k];
       const hi = highs[k] || 0;
       const rk = hi > 0 ? getRankInfo(hi) : null;
+      const keyNum = k === 6 ? 5 : k;
+      const wbTotal = k === 6 ? (bookCount(curBookId()) || bookCount(DEF_BOOK)) : 0;
+      const cntTxt = k === 6 ? (wbTotal > 0 ? wbTotal + '語' : '設定を開く') : (s.count + (k === 4 ? ' / LV5' : ''));
+      const descTxt = k === 6
+        ? (curBookName() ? '「' + esc(curBookName()) + '」など単語帳を選んで4択出題' : s.desc)
+        : s.desc;
       return (
-        '<button class="stage-card c-' + s.color + '" data-stage="' + k + '">' +
+        '<button class="stage-card c-' + s.color + '" data-stage="' + k + '" type="button">' +
         '<div class="sc-top">' +
           '<span class="sc-badge">' + ms(s.icon, 'ms-sm') + ' ' + s.name + '</span>' +
           '<span class="sc-stars">' + starRow(s.stars) + '</span>' +
         '</div>' +
-        '<span class="sc-key">' + k + '</span>' +
+        '<span class="sc-key">' + keyNum + '</span>' +
         '<span class="sc-title">' + s.title + '</span>' +
-        '<span class="sc-desc">' + s.desc + '</span>' +
+        '<span class="sc-desc">' + descTxt + '</span>' +
         '<span class="sc-meta">' +
-          '<span class="sc-cnt">' + s.count + (k === 4 ? ' / LV5' : '') + '</span>' +
+          '<span class="sc-cnt">' + cntTxt + '</span>' +
           '<span class="sc-hi">HI ' + hi.toLocaleString() + (rk ? ' <em style="color:' + rk.color + '">[' + esc(rk.name) + ']</em>' : '') + '</span>' +
         '</span>' +
         '</button>'
       );
     }).join('');
     $('stages').querySelectorAll('.stage-card').forEach((b) => {
-      b.addEventListener('click', () => startGame(+b.dataset.stage));
+      b.addEventListener('click', () => {
+        const st = +b.dataset.stage;
+        if (st === 6) openWb();
+        else startGame(st);
+      });
       b.addEventListener('mouseenter', () => { Sound.init(); Sound.select(); });
     });
-    const wbBtn = $('btn-wb');
-    if (wbBtn) {
-      wbBtn.innerHTML = ms('book', 'ms-sm') + (wm ? ' 単語帳モード ON' : ' 単語帳モード');
-      wbBtn.className = wm ? 'btn btn-mag playing' : 'btn btn-mag';
-      wbBtn.title = wbSummary();
-    }
     $('review-count').textContent = reviewAll.length;
     refreshLiteButton();
     refreshBgmButtons();
@@ -5575,8 +5689,8 @@ window.QUESTION_DATA = {
     Sound.init();
     document.body.classList.remove('on-title');
     stage = st;
-    runWord = wordModeOn();
-    deck = runWord ? new WordDeck(st, activeWords(), st === 5 ? reviewAll : null) : new QuizDeck(st, st === 5 ? reviewAll : null);
+    runWord = st === 6;
+    deck = runWord ? new WordDeck(st, activeWords(), null) : new QuizDeck(st, st === 5 ? reviewAll : null);
     if (st <= 4) achS.stages |= 1 << (st - 1);
     achS.runs++;
     if (runWord) achS.wordRuns++;
@@ -5627,6 +5741,8 @@ window.QUESTION_DATA = {
 
     quiz = { q, mult, info, t: QUIZ_TIME, answered: false, guard: 0.22, lastTick: QUIZ_TIME };
     $('quiz-tag').textContent = q.tag;
+    const spkAvail = ('speak' in q.review) ? !!q.review.speak : !!q.review.en;
+    if ($('btn-quiz-spk')) $('btn-quiz-spk').classList.toggle('hidden', !spkAvail);
     $('quiz-diff').innerHTML = starRow(lv) + ' ' + lvText;
     $('quiz-diff').className = 'quiz-diff lv-' + lv;
     $('quiz-mult').innerHTML = 'SCORE ×' + mult + ' <small>(' + info.base.toLocaleString() + ' → ' + (info.base * mult).toLocaleString() + ' + 即答点)</small>';
@@ -5693,7 +5809,8 @@ window.QUESTION_DATA = {
         '<span>SCORE ×' + curQuiz.mult + ' ＋ ' + fastIcon + '+' + timePts + (diffPts ? ' ＋ 難問 +' + diffPts : '') + '</span>' +
         '<span>次ツモ <em>I-MINO</em> 確定 ／ ' + ms('bolt', 'ms-sm') + ' ZONE <em>' + zoneAdd + '</em>' +
         (eng.streak >= 2 ? (' ' + ms('fire', 'ms-sm') + ' ' + eng.streak + '連勝') : '') + masteredNote + '</span>';
-      if (cfg.speech) speakEn(q.review.speak || q.review.en);
+      const spkText = ('speak' in q.review) ? q.review.speak : q.review.en;
+      if (cfg.speech && spkText) speakEn(spkText);
     } else {
       eng.streak = 0;
       achS.quizNg++;
@@ -5705,7 +5822,8 @@ window.QUESTION_DATA = {
         '<span>正解: <em>' + esc(q.options[q.correctIndex]) + '</em></span>' +
         '<span class="small">' + esc(q.review.en) + ' ＝ ' + esc(q.review.ja) + '</span>';
 
-      if (cfg.speech) speakEn(q.review.speak || q.review.en);
+      const spkText = ('speak' in q.review) ? q.review.speak : q.review.en;
+      if (cfg.speech && spkText) speakEn(spkText);
 
       if (!missed.some((m) => m.en === q.review.en)) {
         missed.push(Object.assign({ tag: q.tag }, q.review));
@@ -5715,10 +5833,10 @@ window.QUESTION_DATA = {
       if (ex) {
         ex.count++;
         ex.answer = q.review.answer;
-        ex.speak = q.review.speak || q.review.en;
+        ex.speak = spkText;
         reviewAll = [ex].concat(reviewAll.filter((r) => r !== ex));
       } else {
-        reviewAll.unshift({ key, tag: q.tag, en: q.review.en, ja: q.review.ja, speak: q.review.speak || q.review.en, answer: q.review.answer, count: 1 });
+        reviewAll.unshift({ key, tag: q.tag, en: q.review.en, ja: q.review.ja, speak: spkText, answer: q.review.answer, count: 1 });
       }
       saveReview();
       if (q.entry && deck && deck.requeue) deck.requeue(q.entry);
@@ -5806,7 +5924,8 @@ window.QUESTION_DATA = {
 
   /* ---------- Result & Score Leaderboard ---------- */
   function recordScoreEntry(name) {
-    if (runWord) return;
+    const canRank = stage <= 4 || stage === 6;
+    if (!canRank) return;
     const cleanName = (name || 'CYBER').trim().slice(0, 10) || 'CYBER';
     playerName = cleanName;
     try { localStorage.setItem(NAME_KEY, cleanName); } catch (e) { }
@@ -5820,7 +5939,7 @@ window.QUESTION_DATA = {
     if (currentRunId) {
       const found = leaderboard.find((e) => e.id === currentRunId);
       if (found) found.name = cleanName;
-    } else if (game.score > 0 && stage <= 4) {
+    } else if (game.score > 0 && canRank) {
       currentRunId = Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       leaderboard.push({
         id: currentRunId,
@@ -5844,7 +5963,8 @@ window.QUESTION_DATA = {
   function showResult() {
     clearQuizState();
     screen = 'result';
-    const isNew = !runWord && stage <= 4 && game.score > (highs[stage] || 0);
+    const canRank = stage <= 4 || stage === 6;
+    const isNew = canRank && game.score > (highs[stage] || 0);
     if (isNew) {
       highs[stage] = game.score;
       try { localStorage.setItem(HS_KEY, JSON.stringify(highs)); } catch (e) { }
@@ -5853,13 +5973,15 @@ window.QUESTION_DATA = {
     achS.longRun = Math.max(achS.longRun, Math.round(game.playTime || 0));
     achS.rankIdx = Math.max(achS.rankIdx, game.getRank().idx);
     achCheck();
-    if (!runWord) recordScoreEntry(playerName);
-    if (!runWord && stage <= 4 && game.score > 0) tellParent('kosa-tetris', { score: game.score, stage, lines: game.lines });
-    $('r-name-bar').classList.toggle('hidden', runWord);
-    $('btn-r-ranking').classList.toggle('hidden', runWord);
+    if (canRank) recordScoreEntry(playerName);
+    if (canRank && game.score > 0) tellParent('kosa-tetris', { score: game.score, stage, lines: game.lines });
+    $('r-name-bar').classList.toggle('hidden', !canRank);
+    $('btn-r-ranking').classList.toggle('hidden', !canRank);
 
     const rk = game.getRank();
-    $('r-stage').textContent = STAGES[stage].name + ' — ' + STAGES[stage].title + (runWord ? '（単語帳モード・ランキング対象外）' : '');
+    $('r-stage').textContent = stage === 6
+      ? (STAGES[6].name + ' — ' + STAGES[6].title + (curBookName() ? '（' + curBookName() + '）' : ''))
+      : (STAGES[stage].name + ' — ' + STAGES[stage].title);
     $('r-rank').textContent = rk.name;
     $('r-rank').className = rankTierClass(rk.tier).trim();
     $('r-rank').style.color = rk.color;
@@ -5871,7 +5993,7 @@ window.QUESTION_DATA = {
     $('r-rate-sub').textContent = eng.correct + ' / ' + eng.total + ' 正解 (最大' + eng.maxStreak + '連続)';
     $('r-level').textContent = game.level;
     $('r-combo').textContent = Math.max(0, game.maxCombo);
-    $('r-high').textContent = runWord ? '--' : (highs[stage] || game.score).toLocaleString();
+    $('r-high').textContent = canRank ? (highs[stage] || game.score).toLocaleString() : '--';
     show('new-record', isNew);
 
     const bd = game.breakdown;
@@ -5887,15 +6009,16 @@ window.QUESTION_DATA = {
 
     $('r-name').value = playerName;
     const stageRankIdx = leaderboard.filter((e) => e.stage === stage).findIndex((e) => e.id === currentRunId);
+    const stLabel = stage === 6 ? '単語帳モード' : STAGES[stage].name;
     $('r-rank-pos').innerHTML = stageRankIdx >= 0
-      ? (ms('trophy', 'ms-sm') + ' ' + STAGES[stage].name + ' 第' + (stageRankIdx + 1) + '位 に記録済み！')
+      ? (ms('trophy', 'ms-sm') + ' ' + stLabel + ' 第' + (stageRankIdx + 1) + '位 に記録済み！')
       : (stage === 5 ? (ms('target', 'ms-sm') + ' 弱点特訓モード完了！') : 'ランキング記録');
 
-    $('r-review').innerHTML = missed.map((m) =>
-      '<tr>' +
-      '<td class="en"><button class="spk-btn" data-spk="' + esc(m.speak || m.en) + '" title="英語発音を聞く">' + ms('vol-on', 'ms-xs') + '</button> ' + esc(m.en) + '<small>' + esc(m.tag) + '</small></td>' +
-      '<td>' + esc(m.ja) + '</td><td class="ans">' + esc(m.answer) + '</td></tr>'
-    ).join('');
+    $('r-review').innerHTML = missed.map((m) => {
+      const sp = ('speak' in m) ? m.speak : m.en;
+      const spBtn = sp ? ('<button class="spk-btn" data-spk="' + esc(sp) + '" title="英語発音を聞く">' + ms('vol-on', 'ms-xs') + '</button> ') : '';
+      return '<tr><td class="en">' + spBtn + esc(m.en) + '<small>' + esc(m.tag) + '</small></td><td>' + esc(m.ja) + '</td><td class="ans">' + esc(m.answer) + '</td></tr>';
+    }).join('');
     bindSpeakButtons($('r-review'));
     show('r-review-table', missed.length > 0);
     $('r-perfect').innerHTML = eng.total === 0
@@ -5971,16 +6094,17 @@ window.QUESTION_DATA = {
             '<td class="en">' + esc(e.me ? 'あなた' : String(e.name || '名前なし')) + '</td>' +
             '<td class="rk-sc">' + Math.round(Number(e.score) || 0).toLocaleString() + '</td>' +
             '<td><span class="rk-grade' + rankTierClass(rInfo.tier) + '" style="color:' + esc(rInfo.color) + ';border-color:' + esc(rInfo.color) + '">' + esc(rInfo.name) + '</span></td>' +
-            '<td>S' + esc(String(e.stage || '-')) + '</td>' +
+            '<td>' + (e.stage === 6 ? '単語帳' : ('S' + esc(String(e.stage || '-')))) + '</td>' +
             '<td>–</td><td>–</td><td class="dim">–</td>' +
             '</tr>'
           );
         }).join('')
-      : '<tr><td colspan="8" class="empty">' + esc(rkFriendsMsg && !rkFriends.length ? rkFriendsMsg : ('Stage ' + rkFilter + ' の友達のスコアがまだありません。')) + '</td></tr>';
+      : '<tr><td colspan="8" class="empty">' + esc(rkFriendsMsg && !rkFriends.length ? rkFriendsMsg : (rkFilter === 6 ? '単語帳モードの友達のスコアがまだありません。' : ('Stage ' + rkFilter + ' の友達のスコアがまだありません。'))) + '</td></tr>';
   }
 
   function openRanking(filterStage) {
-    rkFilter = filterStage >= 1 && filterStage <= 4 ? filterStage : (stage >= 1 && stage <= 4 ? stage : 1);
+    const okSt = (s) => (s >= 1 && s <= 4) || s === 6;
+    rkFilter = okSt(filterStage) ? filterStage : (okSt(stage) ? stage : 1);
     screen = 'ranking';
     show('title', false);
     show('result', false);
@@ -5994,12 +6118,13 @@ window.QUESTION_DATA = {
   function openReview() {
     screen = 'review';
     $('rv-body').innerHTML = reviewAll.length
-      ? reviewAll.map((m) =>
-          '<tr>' +
-          '<td class="en"><button class="spk-btn" data-spk="' + esc(m.speak || m.en) + '" title="英語発音を聞く">' + ms('vol-on', 'ms-xs') + '</button> ' + esc(m.en) + '<small>' + esc(m.tag) + '</small></td>' +
-          '<td>' + esc(m.ja) + '</td><td class="ans">' + esc(m.answer) + '</td>' +
-          '<td class="cnt">×' + m.count + '</td></tr>'
-        ).join('')
+      ? reviewAll.map((m) => {
+          const sp = ('speak' in m) ? m.speak : m.en;
+          const spBtn = sp ? ('<button class="spk-btn" data-spk="' + esc(sp) + '" title="英語発音を聞く">' + ms('vol-on', 'ms-xs') + '</button> ') : '';
+          return '<tr><td class="en">' + spBtn + esc(m.en) + '<small>' + esc(m.tag) + '</small></td>' +
+            '<td>' + esc(m.ja) + '</td><td class="ans">' + esc(m.answer) + '</td>' +
+            '<td class="cnt">×' + m.count + '</td></tr>';
+        }).join('')
       : '<tr><td colspan="4" class="empty">まだ間違えた問題はありません。</td></tr>';
     bindSpeakButtons($('rv-body'));
     $('btn-rv-drill').disabled = reviewAll.length === 0;
@@ -6053,11 +6178,11 @@ window.QUESTION_DATA = {
     if (confirm('復習リストをすべて消去しますか？')) { reviewAll = []; saveReview(); openReview(); }
   });
   $('btn-ranking').addEventListener('click', () => openRanking());
-  $('btn-r-ranking').addEventListener('click', () => openRanking(stage <= 4 ? stage : 0));
+  $('btn-r-ranking').addEventListener('click', () => openRanking((stage <= 4 || stage === 6) ? stage : 0));
   $('btn-rk-back').addEventListener('click', goTitle);
-  $('btn-wb').addEventListener('click', openWb);
+  $('btn-wb-start').addEventListener('click', startWbGame);
   $('btn-wb-close').addEventListener('click', closeWb);
-  ['wb-mode', 'wb-book', 'wb-dir', 'wb-from', 'wb-to'].forEach((id) => $(id).addEventListener('change', wbChanged));
+  ['wb-book', 'wb-dir', 'wb-from', 'wb-to'].forEach((id) => $(id).addEventListener('change', wbChanged));
   $('wb-all').addEventListener('click', () => { cfg.wbFrom = 1; cfg.wbTo = 0; saveCfg(); wbRender(); });
   $('rk-tabs').querySelectorAll('button').forEach((b) => {
     b.addEventListener('click', () => { rkFilter = +b.dataset.st; Sound.init(); Sound.select(); renderRanking(); });
@@ -6068,7 +6193,11 @@ window.QUESTION_DATA = {
     setTimeout(() => { $('btn-save-name').textContent = '名前更新'; }, 1200);
   });
   $('btn-zone').addEventListener('click', (e) => { e.currentTarget.blur(); game.activateZone(); });
-  $('btn-quiz-spk').addEventListener('click', () => { if (quiz) speakEn(quiz.q.review.speak || quiz.q.review.en); });
+  $('btn-quiz-spk').addEventListener('click', () => {
+    if (!quiz) return;
+    const sp = ('speak' in quiz.q.review) ? quiz.q.review.speak : quiz.q.review.en;
+    if (sp) speakEn(sp);
+  });
 
   $('btn-settings').addEventListener('click', openSettings);
   $('btn-pause-settings').addEventListener('click', openSettings);
@@ -6113,6 +6242,7 @@ window.QUESTION_DATA = {
 
     if (screen === 'wbcfg') {
       if (code === 'Escape') closeWb();
+      else if (code === 'Enter') startWbGame();
       return;
     }
     if (screen === 'settings') {
@@ -6120,8 +6250,9 @@ window.QUESTION_DATA = {
       return;
     }
     if (screen === 'title') {
-      const n = { Digit1: 1, Digit2: 2, Digit3: 3, Digit4: 4, Numpad1: 1, Numpad2: 2, Numpad3: 3, Numpad4: 4 }[code];
-      if (n) startGame(n);
+      const n = { Digit1: 1, Digit2: 2, Digit3: 3, Digit4: 4, Digit5: 6, Numpad1: 1, Numpad2: 2, Numpad3: 3, Numpad4: 4, Numpad5: 6 }[code];
+      if (n === 6) openWb();
+      else if (n) startGame(n);
       return;
     }
     if (screen === 'review' || screen === 'ranking') {
