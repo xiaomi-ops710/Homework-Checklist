@@ -4904,19 +4904,136 @@ html[data-theme="dark"] .thub-top .tsub:not(.on){background:var(--s3);color:var(
 .nt-liq.a{background:#fde68a;color:#78350f}.nt-liq.n{background:#bbf7d0;color:#14532d}.nt-liq.b{background:#bfdbfe;color:#1e3a8a}
 @media(max-width:520px){.nt-card{padding:12px;border-radius:20px}.nt-tab{padding:0 12px;font-size:.86rem}.nt-cards2{grid-template-columns:1fr}.nt-conds{grid-template-columns:1fr 1fr}.nt-kv{flex-wrap:wrap}.nt-kv>b{text-align:left}.nt-grid{grid-template-columns:1fr 1fr}.nt-rowd{padding-left:10px}}
 </style>
+<style id="v1896-layout">
+/* ===== 18.10：全体ヘッダーと右上の連続日数・アカウント(#acct)の重なり解消 ===== */
+#main{padding-top:calc(74px + env(safe-area-inset-top,0px))}
+@media (max-width:699px){
+  body:not(.ai-full):not(.set-full) #main{padding-top:calc(74px + env(safe-area-inset-top,0px))!important}
+  .thub-top{position:static!important;top:auto!important}
+}
+@media (min-width:700px){
+  body:not(.ai-full):not(.set-full) #main{padding-top:calc(72px + env(safe-area-inset-top,0px))!important}
+  .greet{padding-top:4px!important}
+  .tbar,.subbar,#view>.notice:first-child{padding-right:0!important;margin-right:0!important}
+  .thub-top{top:calc(64px + env(safe-area-inset-top,0px))!important}
+  .tb-calc .kc{min-height:calc(100dvh - 172px)}
+  .tb-calc .kc-hp{max-height:calc(100dvh - 172px)}
+}
+html[data-navmode=menu] body:not(.ai-full):not(.set-full) #main{padding-top:calc(92px + env(safe-area-inset-top,0px))!important}
+.tsub-row{top:calc(64px + env(safe-area-inset-top,0px))}
+@media (min-width:1000px){.cal-side{top:calc(72px + env(safe-area-inset-top,0px))}}
+/* 数学の証明：四角形（平行四辺形・長方形・ひし形・正方形） */
+.nt-qbox{padding:12px 14px;border-radius:16px;background:var(--s2);display:grid;gap:6px}
+.nt-qbox b{font-size:.92rem}
+.nt-qul{margin:0;padding-left:1.25em;display:grid;gap:5px;font-size:.9rem;line-height:1.55}
+.nt-qnum{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--primary);color:var(--bg);font-size:.72rem;font-weight:800;margin-right:6px;flex:none}
+.nt-qcond{display:flex;align-items:flex-start;gap:6px;font-size:.9rem;line-height:1.5}
+.nt-qtag{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--s3);font-size:.72rem;font-weight:700;margin-right:5px}
+.nt-tbl.nt-qrel th,.nt-tbl.nt-qrel td{text-align:center;vertical-align:middle}
+.nt-tbl.nt-qrel tbody th{text-align:left}
+</style>
+<style id="v1896-music">
+/* ===== 18.10：音楽画面 M3E ＆ YTMusic / Spotify風UI刷新 ===== */
+.mz-top{display:grid;gap:12px}
+.mz-sbox{position:relative;min-width:0}
+.mz-search{height:54px!important;padding:0 6px 0 18px!important;border-radius:999px!important;background:var(--s2);border:1px solid color-mix(in srgb,var(--out-v) 65%,transparent);gap:8px;transition:box-shadow .2s,background .2s}
+.mz-search:focus-within{background:var(--s1);box-shadow:0 0 0 2px var(--primary)!important}
+.mz-sic{font-size:22px;color:var(--on-v);flex:none;pointer-events:none}
+.mz-clr{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--on-v);display:grid;place-items:center;cursor:pointer}
+.mz-clr:hover{background:var(--s3);color:var(--on)}
+#muyq::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.mz-go{width:42px!important;height:42px!important;border-radius:999px!important}
+.mz-sugbox{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:var(--s2);border:1px solid var(--out-v);border-radius:24px;padding:8px;box-shadow:0 16px 40px -12px rgba(0,0,0,.35);display:grid;gap:4px;max-height:360px;overflow-y:auto}
+.mz-sugi{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:16px;background:transparent;color:var(--on);font:inherit;text-align:left;cursor:pointer;min-width:0}
+.mz-sugi:hover,.mz-sugi:focus-visible{background:var(--pc);color:var(--on-pc)}
+.mz-sugimg{width:40px;height:40px;border-radius:10px;object-fit:cover;background:var(--s3);flex:none;display:grid;place-items:center}
+.mz-sugtx{flex:1;min-width:0;display:grid;gap:1px}
+.mz-sugtx b{font-size:.92rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mz-sugtx small{font-size:.76rem;color:var(--on-v);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mz-sugt{font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--s3);color:var(--on-v);flex:none}
+.mz-hero{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:28px;background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 82%,var(--s1)),color-mix(in srgb,var(--ter-c) 52%,var(--s2)));color:var(--on);border:1px solid color-mix(in srgb,var(--primary) 22%,transparent);box-shadow:0 10px 28px -16px rgba(0,0,0,.35);min-width:0;flex-wrap:wrap}
+.mz-hcv{width:64px;height:64px;border-radius:18px;background:var(--s3) center/cover no-repeat;display:grid;place-items:center;flex:none;overflow:hidden;box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
+.mz-htx{flex:1 1 180px;min-width:0;display:grid;gap:3px}
+.mz-hbadge{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:800;color:var(--primary);letter-spacing:.03em}
+.mz-hbadge .ms{font-size:15px}
+.mz-htx b{font-size:1.05rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mz-htx small{font-size:.82rem;color:var(--on-v);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mz-hctl{display:flex;align-items:center;gap:6px;flex:none}
+.mz-hpbtn{width:46px;height:46px;border:0;border-radius:23px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;cursor:pointer;transition:transform .2s var(--spring),border-radius .3s}
+.mz-hpbtn:active{transform:scale(.9);border-radius:16px}
+.mz-hibtn{width:40px;height:40px;border:0;border-radius:20px;background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--on);display:grid;place-items:center;cursor:pointer}
+.mz-hibtn.on{background:var(--ter-c);color:var(--ter)}
+.mz-moods,.mz-filters,.mz-qhist{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0;-webkit-overflow-scrolling:touch}
+.mz-moods::-webkit-scrollbar,.mz-filters::-webkit-scrollbar,.mz-qhist::-webkit-scrollbar{display:none}
+.mz-mood,.mz-flt{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;border:1px solid var(--out-v);border-radius:14px;background:var(--s1);color:var(--on);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;transition:border-radius .3s var(--spring),background .2s,transform .2s}
+.mz-mood:active,.mz-flt:active{transform:scale(.94)}
+.mz-mood.on,.mz-flt.on{border-radius:999px;background:var(--pc);color:var(--on-pc);border-color:transparent}
+.mz-qhchip{flex:none;display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 6px 0 12px;border-radius:999px;background:var(--s2);border:1px solid color-mix(in srgb,var(--out-v) 60%,transparent)}
+.mz-qhbtn{border:0;background:none;color:var(--on);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;padding:4px 4px 4px 0}
+.mz-qhdel{border:0;background:none;color:var(--on-v);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.mz-qhdel .ms{font-size:16px}
+.mz-qpicks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:860px){.mz-qpicks{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+.mz-qpick{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;border:0;border-radius:18px;background:var(--s1);border:1px solid color-mix(in srgb,var(--out-v) 45%,transparent);color:var(--on);font:inherit;text-align:left;cursor:pointer;min-width:0;transition:background .2s,transform .2s}
+.mz-qpick:hover{background:var(--s2)}
+.mz-qpick:active{transform:scale(.97)}
+.mz-qpth{width:52px;height:52px;border-radius:12px;overflow:hidden;background:var(--s3);flex:none;position:relative}
+.mz-qpth img{width:100%;height:100%;object-fit:cover;display:block}
+.mz-qptx{flex:1;min-width:0;display:grid;gap:2px}
+.mz-qptx b{font-size:.88rem;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.mz-qptx small{font-size:.75rem;color:var(--on-v);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mz-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:700px){.mz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:980px){.mz-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mz .mz-cd{width:auto!important;min-width:0;display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:24px;background:var(--s1);border:1px solid color-mix(in srgb,var(--out-v) 40%,transparent);transition:background .2s,transform .25s var(--spring)}
+.mz .mz-cd:hover{background:var(--s2)}
+.mz-cd-p{border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer;display:grid;gap:8px;min-width:0}
+.mz .mz-cth{width:100%!important;height:auto!important;aspect-ratio:16/10;border-radius:18px!important;position:relative;overflow:hidden;background:var(--s3);display:block}
+.mz .mz-cth img{width:100%;height:100%;object-fit:cover;display:block}
+.mz-pl{position:absolute;right:8px;bottom:8px;width:42px;height:42px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.35);opacity:.92;transition:transform .25s var(--spring)}
+.mz-cd:hover .mz-pl{transform:scale(1.08)}
+.mz .mz-cth .mz-len{left:8px;right:auto}
+.mz-cd-p b{font-size:.92rem;font-weight:750;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0 2px}
+.mz .mz-au{display:block;border:0;background:none;color:var(--on-v);font:inherit;font-size:.78rem;font-weight:600;text-align:left;padding:0 2px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mz .mz-au:hover{color:var(--primary);text-decoration:underline}
+.mz-genres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.mz-genres{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.mz-gcard{position:relative;overflow:hidden;min-height:88px;padding:14px 16px;border:0;border-radius:22px;background:linear-gradient(135deg,hsl(var(--gh,220) 76% 48%),hsl(calc(var(--gh,220) + 34) 72% 36%));color:#fff;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s var(--spring),border-radius .35s var(--spring)}
+.mz-gcard:hover{transform:translateY(-2px)}
+.mz-gcard:active{transform:scale(.96);border-radius:16px}
+.mz-gcard b{font-size:1rem;font-weight:800;position:relative;z-index:1}
+.mz-gcard small{font-size:.74rem;opacity:.88;position:relative;z-index:1}
+.mz-gcard .ms{position:absolute;right:8px;bottom:-6px;font-size:48px;opacity:.26;transform:rotate(-12deg)}
+.mz-sp2{display:grid;gap:14px;min-width:0}
+@media(min-width:860px){.mz-sp2{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start}}
+.mz-tophit{display:grid;gap:12px;padding:18px;border-radius:28px;background:linear-gradient(155deg,color-mix(in srgb,var(--pc) 75%,var(--s1)),var(--s1));border:1px solid var(--out-v);min-width:0}
+.mz-topth{position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--s3)}
+.mz-topth img{width:100%;height:100%;object-fit:cover;display:block}
+.mz-tophit h3{margin:0;font-size:1.25rem;font-weight:800;line-height:1.3}
+.mz-topacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mz-num{flex:none;width:24px;text-align:center;font-weight:800;font-size:.82rem;color:var(--on-v)}
+.mz-row .mz-th{width:64px!important;height:64px!important;border-radius:14px!important}
+.mz-row.sq .mz-rb{gap:10px}
+.mz-row{border-radius:20px!important;border:1px solid color-mix(in srgb,var(--out-v) 40%,transparent);transition:background .15s}
+.mz-row:hover{background:var(--s2)}
+.mz-cta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mz-lib-grid{display:grid;gap:16px}
+@media(min-width:860px){.mz-local-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:16px;align-items:start}}
+@media(max-width:520px){.mz-grid{gap:10px}.mz-qpicks{grid-template-columns:1fr}.mz-row .mz-th{width:54px!important;height:54px!important}.mz-hero{padding:12px;border-radius:22px}.mz-hcv{width:52px;height:52px}}
+</style>
 <script src="firebase-config.js"></script>
 <script>
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.10'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.10';
+const RELEASE_VER = '18.10.1'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.10.1';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
 const APP_VERSION = IS_BETA ? BETA_VER : STABLE_VER;
 // この版より古いアプリを開いた端末は、設定でアップデートをオフにしていても、新しい版が見つかり次第かならず更新する
-const FORCE_UPD_VER = '18.10';
+const FORCE_UPD_VER = '18.10.1';
 const verLess = (a, b) => { const x = String(a).split(/[^0-9]+/).filter(Boolean).map(Number), y = String(b).split(/[^0-9]+/).filter(Boolean).map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const p = x[i] || 0, q = y[i] || 0; if (p !== q) return p < q; } return false; };
 const MUST_UPD = verLess(APP_VERSION, FORCE_UPD_VER);
 if (IS_BETA) document.documentElement.classList.add('is-beta');
@@ -5287,7 +5404,180 @@ function syncResetBases() {
   _entBase = entSnapshot(S);
   _ids = { d: new Set((S.decks || []).map(x => x.id)), c: new Set((S.cards || []).map(x => x.id)) };
 }
-function save() { try { pushSyncSoon(); } catch (e) { } try { shAutoSoon(); } catch (e) { } try { tlPush(); } catch (e) { } try { setStamp(); if (!_noSync) S.mt = Date.now(); trackDeletes(S); entStamp(S); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('保存に失敗しました。容量を確認してください'); } if (!_noSync) cloudPush(); }
+/* ===== 18.10：同期エラー・Firebase制限時のオフラインキャッシュ保存＆回復後自動同期 ===== */
+const SYNC_Q_KEY = 'kosa-sync-q', RANK_CACHE_KEY = 'kosa-rank-cache';
+let SYNCQ_T = 0;
+const syncQUid = () => (typeof CLOUD === 'object' && CLOUD && CLOUD.user && CLOUD.user.uid) || '';
+function syncQLoad() {
+  const def = { uid: '', stateAt: 0, rankAt: 0, shareAt: 0, pushAt: 0, mgBest: 0, mgVer: 0, scores: {}, acts: [], quotaUntil: 0, backoff: 0 };
+  try {
+    const j = JSON.parse(localStorage.getItem(SYNC_Q_KEY) || 'null');
+    if (j && typeof j === 'object') return { ...def, ...j, scores: (j.scores && typeof j.scores === 'object') ? j.scores : {}, acts: Array.isArray(j.acts) ? j.acts.slice(-20) : [] };
+  } catch (e) { }
+  return def;
+}
+const SYNCQ = syncQLoad();
+const syncQSave = () => { try { localStorage.setItem(SYNC_Q_KEY, JSON.stringify(SYNCQ)); } catch (e) { } };
+const isQuotaErr = e => {
+  if (!e) return false;
+  const c = String(e.code || '').toLowerCase(), m = String(e.message || e || '').toLowerCase();
+  return c === 'resource-exhausted' || c.endsWith('/resource-exhausted') || /resource-exhausted|quota|too many requests|429/.test(c + ' ' + m);
+};
+const isTempSyncErr = e => isQuotaErr(e) || navigator.onLine === false || /unavailable|deadline|aborted|network|offline|timeout|failed to fetch/i.test(String((e && (e.code || e.message)) || e || ''));
+const syncQuotaCool = () => (Number(SYNCQ.quotaUntil) || 0) > Date.now();
+function syncArmRetry(ms) {
+  clearTimeout(SYNCQ_T);
+  SYNCQ_T = setTimeout(() => { try { syncQueueFlush(false); } catch (e) { } }, Math.max(2000, ms));
+}
+if (syncQuotaCool()) syncArmRetry(SYNCQ.quotaUntil - Date.now() + 600);
+function syncQuotaClear() {
+  if (!SYNCQ.quotaUntil && !SYNCQ.backoff) return;
+  SYNCQ.quotaUntil = 0; SYNCQ.backoff = 0; clearTimeout(SYNCQ_T); SYNCQ_T = 0; syncQSave();
+}
+function syncMarkQuota(e) {
+  if (!isQuotaErr(e)) return false;
+  const prev = Number(SYNCQ.backoff) || 0;
+  SYNCQ.backoff = Math.min(15, prev ? prev * 2 : 2);
+  SYNCQ.quotaUntil = Date.now() + SYNCQ.backoff * 60000;
+  syncQSave();
+  syncArmRetry(SYNCQ.backoff * 60000 + 800);
+  if (typeof CLOUD === 'object' && CLOUD) {
+    CLOUD.status = 'error';
+    CLOUD.err = `Firebaseの読み取り・書き込み上限に達したため、この端末に一時保存しています（あと約${SYNCQ.backoff}分で自動再試行）`;
+  }
+  if (typeof cloudRefresh === 'function') { try { cloudRefresh(); } catch (x) { } }
+  return true;
+}
+function syncQMark(kind, extra) {
+  const u = syncQUid() || (localStorage.getItem('kosa-sync-uid') || '');
+  if (SYNCQ.uid && u && SYNCQ.uid !== u) {
+    Object.assign(SYNCQ, { uid: u, stateAt: 0, rankAt: 0, shareAt: 0, pushAt: 0, mgBest: 0, mgVer: 0, scores: {}, acts: [], quotaUntil: 0, backoff: 0 });
+  }
+  if (!SYNCQ.uid && u) SYNCQ.uid = u;
+  const now = Date.now();
+  if (kind === 'state') SYNCQ.stateAt = now;
+  else if (kind === 'rank') {
+    SYNCQ.rankAt = now;
+    if (extra && extra.game) SYNCQ.scores[extra.game] = extra.snap || { score: Number(extra.score) || 0, t: now };
+  }
+  else if (kind === 'share') SYNCQ.shareAt = now;
+  else if (kind === 'push') SYNCQ.pushAt = now;
+  syncQSave();
+  if (typeof renderAcct === 'function') { try { renderAcct(); } catch (e) { } }
+}
+function syncActQueue(k, d) {
+  const act = { k: String(k || '').slice(0, 20), d: String(d || '').slice(0, 200), t: Date.now() };
+  const cut = Date.now() - 24 * 3600 * 1000;
+  SYNCQ.acts = [...(SYNCQ.acts || []).filter(x => x && x.t > cut), act].slice(-20);
+  syncQSave();
+}
+function syncHasPending() {
+  const mgVer = typeof MG_VER === 'number' ? MG_VER : 3;
+  return !!(SYNCQ.stateAt || SYNCQ.rankAt || SYNCQ.shareAt || SYNCQ.pushAt || (SYNCQ.mgBest && SYNCQ.mgVer === mgVer) || (SYNCQ.acts && SYNCQ.acts.length) || (typeof CLOUD === 'object' && CLOUD && CLOUD.dirty));
+}
+function syncPendingSummary() {
+  const items = [];
+  if (SYNCQ.stateAt || (typeof CLOUD === 'object' && CLOUD && CLOUD.dirty)) items.push('課題・学習記録');
+  if (SYNCQ.rankAt || SYNCQ.mgBest) items.push('ゲームスコア・ランキング');
+  if (SYNCQ.shareAt) items.push('共有単語帳');
+  if (SYNCQ.pushAt) items.push('通知設定');
+  return items;
+}
+function syncScoreReconcile() {
+  try {
+    const sc = SYNCQ.scores || {}, mx = (cur, val) => Math.max(Number(cur) || 0, Number(val) || 0);
+    if (sc.mg && sc.mg.score) {
+      const m = JSON.parse(localStorage.getItem('kosa-merge') || '{}') || {};
+      if ((sc.mg.score || 0) > (m.best || 0)) { m.best = sc.mg.score; if (sc.mg.bd) m.bd = { ...(m.bd || {}), ...sc.mg.bd }; localStorage.setItem('kosa-merge', JSON.stringify(m)); }
+    }
+    if (sc.tt && sc.tt.bs) {
+      const t = JSON.parse(localStorage.getItem('kosa-tetris') || '{}') || {};
+      t.bs = { ...(t.bs || {}) };
+      Object.keys(sc.tt.bs).forEach(k => { t.bs[k] = mx(t.bs[k], sc.tt.bs[k]); });
+      t.best = Object.values(t.bs).reduce((a, b) => Math.max(a, Number(b) || 0), 0);
+      localStorage.setItem('kosa-tetris', JSON.stringify(t));
+    }
+    if (sc.rk && sc.rk.score) {
+      const r = JSON.parse(localStorage.getItem('kosa-rekida') || '{}') || {};
+      if ((sc.rk.score || 0) > (r.best || 0)) { r.best = sc.rk.score; r.season = sc.rk.season || r.season || 2; localStorage.setItem('kosa-rekida', JSON.stringify(r)); }
+    }
+    if (sc.iv && sc.iv.score) {
+      const v = JSON.parse(localStorage.getItem('kosa-inv') || '{}') || {};
+      if ((sc.iv.score || 0) > (v.best || 0)) { v.best = sc.iv.score; localStorage.setItem('kosa-inv', JSON.stringify(v)); }
+    }
+  } catch (e) { }
+}
+function rankCacheLoad(uid) {
+  try { const c = JSON.parse(localStorage.getItem(RANK_CACHE_KEY) || 'null'); return (c && c.uid === uid && Array.isArray(c.rows)) ? c.rows : []; } catch (e) { return []; }
+}
+function rankCacheSave(uid, rows) {
+  try {
+    if (!uid || !Array.isArray(rows)) return;
+    const slim = rows.slice(0, 60).map(r => ({ ...r, data: r.data ? { ...r.data, av: '' } : r.data }));
+    localStorage.setItem(RANK_CACHE_KEY, JSON.stringify({ uid, at: Date.now(), rows: slim }));
+  } catch (e) { }
+}
+async function syncQueueFlush(manual) {
+  if (typeof CLOUD !== 'object' || !CLOUD || !CLOUD.user || !CLOUD.fb || CLOUD.hold) return false;
+  if (!manual && syncQuotaCool()) return false;
+  if (SYNCQ._flushing) return false;
+  if (SYNCQ.uid && SYNCQ.uid !== CLOUD.user.uid) return false;
+  if (!SYNCQ.uid) SYNCQ.uid = CLOUD.user.uid;
+  if (manual) syncQuotaClear();
+  const hadPending = syncHasPending();
+  SYNCQ._flushing = true;
+  let allOk = true;
+  try {
+    if (!CLOUD.unsub && typeof cloudStart === 'function') { try { cloudStart(); } catch (e) { } }
+    if (SYNCQ.stateAt || CLOUD.dirty) {
+      await cloudPushNow(false, true);
+      if (CLOUD.status === 'ok') { SYNCQ.stateAt = 0; syncQSave(); } else allOk = false;
+    }
+    const mgVer = typeof MG_VER === 'number' ? MG_VER : 3;
+    if (allOk && (SYNCQ.rankAt || (SYNCQ.mgBest && SYNCQ.mgVer === mgVer))) {
+      const g = growGet();
+      if (g.shared) {
+        try {
+          await growPublish();
+          if (SYNCQ.mgBest && SYNCQ.mgVer === mgVer) {
+            const r = (S.mgReg && typeof S.mgReg === 'object' && S.mgReg.v === mgVer) ? S.mgReg : null;
+            if (!r || SYNCQ.mgBest > (Number(r.best) || 0)) {
+              S.mgReg = { v: mgVer, best: SYNCQ.mgBest, first: r ? (Number(r.first) || SYNCQ.mgBest) : SYNCQ.mgBest, at: Date.now() };
+              save();
+            }
+          }
+          SYNCQ.rankAt = 0; SYNCQ.mgBest = 0; syncQSave();
+          try { if (typeof frChanged === 'function') frChanged(); if (typeof ttRankLoad === 'function') ttRankLoad(true); if (typeof mgRankLoad === 'function') mgRankLoad(true); if (typeof grkLoad === 'function') grkLoad(true); } catch (e) { }
+        } catch (e) { allOk = false; syncMarkQuota(e); }
+      } else { SYNCQ.rankAt = 0; SYNCQ.mgBest = 0; syncQSave(); }
+    }
+    if (allOk && SYNCQ.shareAt) { SYNCQ.shareAt = 0; syncQSave(); try { await shAutoRun(); } catch (e) { } }
+    if (allOk && SYNCQ.pushAt) {
+      SYNCQ.pushAt = 0; syncQSave();
+      try { if (typeof tlPush === 'function') tlPush(); if (typeof pushSyncNow === 'function') await pushSyncNow(); } catch (e) { }
+    }
+    if (allOk && SYNCQ.acts && SYNCQ.acts.length) {
+      const { fs, db } = CLOUD.fb, uid = CLOUD.user.uid, cut = Date.now() - 24 * 3600 * 1000;
+      const todo = SYNCQ.acts.filter(x => x && x.t > cut).slice(0, 10), keep = SYNCQ.acts.filter(x => x && x.t > cut).slice(10);
+      for (let i = 0; i < todo.length; i++) {
+        try {
+          const x = todo[i], id = x.t.toString(36) + Math.random().toString(36).slice(2, 7);
+          await fs.setDoc(fs.doc(db, 'activity', uid, 'ev', id), { k: x.k, d: x.d, t: x.t });
+        } catch (e) { SYNCQ.acts = [...todo.slice(i), ...keep].slice(-20); syncQSave(); syncMarkQuota(e); allOk = false; break; }
+      }
+      if (allOk) { SYNCQ.acts = keep; syncQSave(); }
+    }
+    if (allOk) {
+      syncQuotaClear();
+      if (!manual && hadPending && !syncHasPending()) toast('キャッシュに保存していたデータを同期しました');
+    }
+  } finally {
+    SYNCQ._flushing = false;
+    if (typeof cloudRefresh === 'function') { try { cloudRefresh(); } catch (e) { } }
+  }
+  return allOk;
+}
+function save() { try { pushSyncSoon(); } catch (e) { } try { shAutoSoon(); } catch (e) { } try { tlPush(); } catch (e) { } try { setStamp(); if (!_noSync) S.mt = Date.now(); trackDeletes(S); entStamp(S); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('保存に失敗しました。容量を確認してください'); } if (!_noSync) { if (syncQUid() || localStorage.getItem('kosa-sync-uid')) syncQMark('state'); cloudPush(); } }
 setApplied();
 _entBase = entSnapshot(S);
 const snap = () => JSON.stringify(S);
@@ -5483,10 +5773,10 @@ function sumNow(st, opts) {
 // 活動ログ（先生だけが見られます。生徒の画面には出しません）
 function actLog(k, d) {
   try {
-    if (!CLOUD.user || !CLOUD.fb) return;
+    if (!CLOUD.user || !CLOUD.fb || syncQuotaCool()) { if (syncQUid() || localStorage.getItem('kosa-sync-uid')) syncActQueue(k, d); return; }
     const { fs, db } = CLOUD.fb, id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    fs.setDoc(fs.doc(db, 'activity', CLOUD.user.uid, 'ev', id), { k: String(k).slice(0, 20), d: String(d || '').slice(0, 200), t: Date.now() }).catch(() => { });
-  } catch (e) { }
+    fs.setDoc(fs.doc(db, 'activity', CLOUD.user.uid, 'ev', id), { k: String(k).slice(0, 20), d: String(d || '').slice(0, 200), t: Date.now() }).catch(e => { syncMarkQuota(e); syncActQueue(k, d); });
+  } catch (e) { syncActQueue(k, d); }
 }
 async function actPrune() {   // 1日より前の自分の記録を消す
   try {
@@ -6292,7 +6582,7 @@ function stuFixApply(sn) {
 }
 // サーバーから最新の修正指示（stuFix / rekidaFix）を明示的に取得して適用する（起動後・今すぐ同期・復帰時）
 async function stuFixFetchNow(force) {
-  if (!CLOUD.user || !CLOUD.fb || CLOUD.first || CLOUD.hold) return 0;
+  if (!CLOUD.user || !CLOUD.fb || CLOUD.first || CLOUD.hold || (!force && syncQuotaCool())) return 0;
   const now = Date.now();
   if (!force && now - _stuFixLastFetch < 600000) return 0;   // 18.9.4：戻るたびに読まない（10分に1回まで）
   _stuFixLastFetch = now;
@@ -6483,13 +6773,27 @@ function postRender() {
 
 /* ====================== 画面描画 ====================== */
 const VIEWS = { home: viewHome, tasks: viewTasks, cal: viewCal, stats: viewStats, ai: viewAi, tools: viewTools, settings: viewSettings };
-const NAVH = { stack: [], k: null, tab: '', tool: '', skip: false };
+const getScrollY = () => {
+  const de = document.scrollingElement || document.documentElement, m = document.getElementById('main');
+  return Math.max(window.scrollY || 0, (de && de.scrollTop) || 0, (m && m.scrollTop) || 0);
+};
+const setScrollY = y => {
+  const v = Math.max(0, Number(y) || 0);
+  try { window.scrollTo({ top: v, left: 0, behavior: 'instant' }); } catch (e) { try { window.scrollTo(0, v); } catch (x) { } }
+  const de = document.scrollingElement || document.documentElement, m = document.getElementById('main');
+  if (de) de.scrollTop = v;
+  if (m) m.scrollTop = v;
+};
+const TOOL_SCROLL = { hub: 0, byTool: {} };
+const NAVH = { stack: [], k: null, tab: '', tool: '', skip: false, prevY: null };
 // 画面の移動の履歴：画面（タブ・ツール）が変わるたびに、前の画面を積む。ツールの戻るは、ここから一つ前に戻る
 function navTrack() {
   const k = ui.tab + '|' + (ui.tool || '');
   if (NAVH.k === null) { NAVH.k = k; NAVH.tab = ui.tab; NAVH.tool = ui.tool || ''; return; }
   if (k === NAVH.k) return;
-  if (!NAVH.skip) { NAVH.stack.push({ tab: NAVH.tab, tool: NAVH.tool, wct: NAVH.tool === 'card' ? WC.tab : '' }); if (NAVH.stack.length > 30) NAVH.stack.shift(); }
+  const sy = NAVH.prevY != null ? NAVH.prevY : getScrollY();
+  if (!NAVH.skip) { NAVH.stack.push({ tab: NAVH.tab, tool: NAVH.tool, wct: NAVH.tool === 'card' ? WC.tab : '', y: sy }); if (NAVH.stack.length > 30) NAVH.stack.shift(); }
+  NAVH.prevY = null;
   NAVH.skip = false; NAVH.k = k; NAVH.tab = ui.tab; NAVH.tool = ui.tool || '';
 }
 // 画面が表示できなかったときの案内（ほかの画面は、そのまま使えます）
@@ -6843,10 +7147,14 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
-  { v: '18.10', d: '2026/12/04 11:40', t: 'ツールとテトリスを更新しました', n: [
-    'ツール一覧に検索バーと「最近使ったツール」を追加しました',
-    'ツールの画面を見やすく整えました',
-    'テトリスで、Tスピンを決めると +10000 点になりました',
+  { v: '18.10.1', d: '2026/12/04 14:10', t: 'ツール・音楽・同期・テトリスを更新しました', n: [
+    'ツール一覧に検索バーと「最近使ったツール」を追加し、ツールから戻ったときに元のスクロール位置へ戻るようにしました',
+    '数学の証明ツールに、平行四辺形・長方形・ひし形・正方形の定義・定理・成り立つ条件と証明を追加しました',
+    '音楽の画面を新しくし、検索で見つけやすくしてホーム・探す・ライブラリを見やすく整えました',
+    '画面の上のヘッダーと右上の連続日数・アカウントボタンが重ならないように調整しました',
+    '通信できないときや混み合っているときも課題やゲームスコアを一時保存し、回復したときに自動で同期してランキングに反映するようにしました',
+    'テトリスのタイトル画面に「単語帳モード」を並べて「全範囲」が出ない問題を直し、単語帳モードのランキングを追加しました',
+    'テトリスのTスピンで、難しい決め方（ダブル・トリプル・壁蹴り・連続など）ほど高いスコアが入るようにしました',
   ] },
   { v: '18.9.4', d: '2026/12/04 10:30', t: '通信量を減らしました', n: [
     '掲示やアンケートを、常に読み込むのをやめ、起動時と時々だけ読むようにしました',
@@ -8676,7 +8984,12 @@ const ACT = {
   tab(id) {
     if (document.documentElement.dataset.navopen) { delete document.documentElement.dataset.navopen; applyTheme(); }
     const ord = navList(), from = navCur(); let tid = '';
-    if (id.startsWith('tool:')) { tid = id.slice(5); if (!ui.sub && ui.tab === 'tools' && ui.tool === tid) { window.scrollTo(0, 0); return; } }
+    if (ui.tab === 'tools' && !ui.sub) {
+      const sy = getScrollY();
+      if (!ui.tool) TOOL_SCROLL.hub = sy; else TOOL_SCROLL.byTool[ui.tool] = sy;
+      if (tid) NAVH.prevY = sy;
+    }
+    if (id.startsWith('tool:')) { tid = id.slice(5); if (!ui.sub && ui.tab === 'tools' && ui.tool === tid) { setScrollY(0); return; } }
     else if (id === 'tools') { if (ui.tab === 'tools' || navPinned().includes(ui.tool)) ui.tool = ''; }
     if (ui.sub === 'fsh') { FSH_SELM = false; FSH_SEL.clear(); }
     ui.sub = ''; ui.stack = [];
@@ -8915,7 +9228,7 @@ const ACT = {
   undo() { if (lastUndo) { S = migrate(JSON.parse(lastUndo)); lastUndo = null; applyTheme(); save(); render(); $('#toast').classList.remove('show'); } },
   export() { exportData(); }, csv() { exportCsv(); }, share() { shareProgress(); },
   import() { $('#imp').click(); },
-  acct() { acctDlg(); }, cloudin() { closeDlg(); cloudLogin(); }, cloudout() { confirmDlg('ログアウトしますか？', 'ログアウトしても、この端末のデータは消えません。同期は止まります。', 'ログアウト', () => { closeDlg(); cloudLogout(); }); }, async cloudnow() { await cloudPushNow(); if (CLOUD.status === 'ok') CLOUD.first = false; await stuFixFetchNow(true); toast(CLOUD.status === 'ok' ? '同期しました' : '同期できませんでした'); },
+  acct() { acctDlg(); }, cloudin() { closeDlg(); cloudLogin(); }, cloudout() { confirmDlg('ログアウトしますか？', 'ログアウトしても、この端末のデータは消えません。同期は止まります。', 'ログアウト', () => { closeDlg(); cloudLogout(); }); }, async cloudnow() { const had = syncHasPending(); await syncQueueFlush(true); if (CLOUD.user && CLOUD.fb && !CLOUD.dirty && CLOUD.status !== 'error' && !SYNCQ.stateAt) await cloudPushNow(false, true); if (CLOUD.status === 'ok') { CLOUD.first = false; await stuFixFetchNow(true); } toast(CLOUD.status === 'ok' ? (had ? 'キャッシュに保存していたデータも同期しました' : '同期しました') : (CLOUD.err || '同期できませんでした')); },
   expsub() { exportSubjects(); }, impsub() { $('#impsub').click(); },
   expcards() { closeDlg(); exportCards(false); }, expcardsall() { closeDlg(); exportCards(true); }, impcards() { closeDlg(); $('#impcards').click(); },
   reset() { confirmDlg('すべてのデータを削除しますか？', '考査・教科・課題・記録がすべて消えます。事前にバックアップを保存してください。', 'すべて削除', () => undoable('すべて削除しました', () => { const now = Date.now(); S = fresh(); S.cleared = now; S.resetAt = now; ui.sid = ''; ui.tab = 'home'; })); },
@@ -9109,7 +9422,14 @@ const ACT = {
     const f = $('#labf'); if (f && f.scrollIntoView) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
   },
   vbmode(id) { VB.mode = id; VB.rev = {}; vbPaint(); }, vbrev(id) { VB.rev[id] = !VB.rev[id]; vbPaint(); }, vbclear() { VB.rev = {}; vbPaint(); },
-  uncat(id) { UN.cat = id; UN.from = 0; UN.to = 1; render(); }, tsub(id) { ui.tsub = id; render(); scrollTo(0, 0); }, tool(id) { ui.tool = id; ui.vin = true; ui.dir = 1; render(); scrollTo(0, 0); toolIntro(id); }, toolback() {
+  uncat(id) { UN.cat = id; UN.from = 0; UN.to = 1; render(); }, tsub(id) { ui.tsub = id; TOOL_SCROLL.hub = 0; render(); setScrollY(0); }, tool(id) {
+    if (ui.tab === 'tools' && !ui.sub) {
+      const sy = getScrollY();
+      if (!ui.tool) TOOL_SCROLL.hub = sy; else TOOL_SCROLL.byTool[ui.tool] = sy;
+      NAVH.prevY = sy;
+    }
+    ui.tool = id; ui.vin = true; ui.dir = 1; render(); setScrollY(0); toolIntro(id);
+  }, toolback() {
     if (ui.tool === 'quiz') { QZ.from = ''; QZ.phase = 'setup'; }
     const prev = NAVH.stack.pop(), cur = ui.tool || '';
     // 「ツール一覧へ戻る」：ツールの中から開いたツール（単語帳→クイズなど）だけ、そのツールへ戻る。それ以外は、必ずツール一覧へ
@@ -9117,7 +9437,10 @@ const ACT = {
     else ui.tool = '';
     ui.tab = 'tools';
     if (('tools|' + ui.tool) !== NAVH.k) NAVH.skip = true;   // 戻った操作は、履歴に積まない
-    ui.vin = true; ui.dir = -1; render(); scrollTo(0, 0);
+    const backY = ui.tool
+      ? ((prev && typeof prev.y === 'number') ? prev.y : (TOOL_SCROLL.byTool[ui.tool] || 0))
+      : ((prev && prev.tab === 'tools' && !prev.tool && typeof prev.y === 'number') ? prev.y : (TOOL_SCROLL.hub || 0));
+    ui.vin = true; ui.dir = -1; render(); setScrollY(backY); requestAnimationFrame(() => setScrollY(backY));
   }, ck(id) { calcKey(id); }, gz(id) { graphZoom(id); }, cswap() { const a = CR.from; CR.from = CR.to; CR.to = a; render(); }, crupd() { crFetch(); },
   trswap() { const f = TR.from === 'auto' ? 'ja-JP' : TR.from; TR.from = TR.to; TR.to = f; if (TR.out) { TR.text = TR.out; TR.out = ''; } render(); }, trgo() { trRun(); }, trclr() { TR.text = ''; TR.out = ''; TR.err = ''; render(); },
   trcopy() { navigator.clipboard && navigator.clipboard.writeText(TR.out).then(() => toast('コピーしました')); }, trspeak() { if (!window.speechSynthesis || !TR.out) return; const u = new SpeechSynthesisUtterance(TR.out); u.lang = TR.to; speechSynthesis.cancel(); speechSynthesis.speak(u); }, aisend() { aiSend(); }, aisug(id) { aiSend(AI.sug[+id]); }, aipick() { $('#aifile').click(); }, aiimport() { $('#aiimp').click(); },
@@ -9274,11 +9597,12 @@ async function shStart(d, upd) {
 // 共有中の単語帳：カードを変えると、共有の内容も自動で新しくします（相手が「最新を取り込む」を押したときに、いつも新しいものが届くように）
 var SHA = { t: 0, busy: false };
 function shAutoSoon() {
-  if (!CLOUD.user || !CLOUD.fb || !(S.decks || []).some(d => d.share)) return;
+  if (!(S.decks || []).some(d => d.share)) return;
+  if (!CLOUD.user || !CLOUD.fb || syncQuotaCool()) { if (syncQUid() || localStorage.getItem('kosa-sync-uid')) syncQMark('share'); return; }
   clearTimeout(SHA.t); SHA.t = setTimeout(shAutoRun, 4000);
 }
 async function shAutoRun() {
-  if (SHA.busy || !CLOUD.user || !CLOUD.fb) return; SHA.busy = true;
+  if (SHA.busy || !CLOUD.user || !CLOUD.fb || syncQuotaCool()) { if ((S.decks || []).some(d => d.share)) syncQMark('share'); return; } SHA.busy = true;
   try {
     const { fs, db } = CLOUD.fb;
     for (const d of (S.decks || []).filter(x => x.share)) {
@@ -9291,7 +9615,7 @@ async function shAutoRun() {
       if (x.owner !== CLOUD.user.uid || x.json === json) continue;
       await fs.setDoc(ref, { owner: CLOUD.user.uid, name: d.name, hue: +d.hue || 0, n: cards.length, json, mt: Date.now() });
     }
-  } catch (e) { } finally { SHA.busy = false; }
+  } catch (e) { syncMarkQuota(e); syncQMark('share'); } finally { SHA.busy = false; }
 }
 
 async function shStop(d) {
@@ -9578,7 +9902,7 @@ function userAv(sz) {
   return u.photoURL ? `<img src="${esc(u.photoURL)}" width="${sz}" height="${sz}" alt="" referrerpolicy="no-referrer" style="width:${sz}px;height:${sz}px;border-radius:50%" onerror="this.outerHTML='<span class=&quot;ini&quot; style=&quot;width:${sz}px;height:${sz}px&quot;>${ini}</span>'">` : `<span class="ini" style="width:${sz}px;height:${sz}px">${ini}</span>`;
 }
 function renderAcct() {
-  const u = CLOUD.user, bad = CLOUD.status === 'error' && u;
+  const u = CLOUD.user, pend = (u || localStorage.getItem('kosa-sync-uid')) && (syncHasPending() || syncQuotaCool()), bad = (CLOUD.status === 'error' && u) || pend;
   const st = (a2hsNeed() ? a2hsPill() : '') + stkHtml(); $('#acct').innerHTML = st + `<button type="button" class="fbtop" data-act="fbopen" aria-label="フィードバックを送る" title="フィードバックを送る">${ms('rate_review')}</button><button class="acctb" data-act="acct" aria-label="${u ? 'アカウントと同期' : 'ログイン'}">${myAv(36)}${bad ? '<i class="dot"></i>' : ''}${CLOUD.status === 'sync' ? '<i class="acc-sync" aria-hidden="true"></i>' : ''}${fbBadgeN() ? `<i class="nbadge">${Math.min(fbBadgeN(), 9)}${fbBadgeN() > 9 ? '+' : ''}</i>` : ''}</button>`;
   const ac = $('#acct'), ab = ac && ac.querySelector('.acctb'); document.documentElement.style.setProperty('--acct-w', ac && ab ? (ac.offsetWidth - ab.offsetWidth + 8) + 'px' : '0px');
 }
@@ -9597,17 +9921,17 @@ function acctHtml() {
   return `<div class="ac-top">${myAv(84)}<b class="ac-name">${esc(growGet().nick || u.displayName || 'ニックネーム未設定')}</b><div class="ac-mail">${ms('mail')}<span>Googleアカウント：${esc(u.email || '（メールアドレスなし）')}</span></div><button type="button" class="btn tonal sm" data-act="profedit" style="margin-top:8px">${ms('edit')}プロフィールを変える</button><span class="ac-st st-${st}"><i></i>${label}</span></div>
   <div class="ac-tri">${pill('fbopen', 'rate_review', 'フィードバック')}${showMine ? pill('fbmine', 'forum', '送った内容', fbN ? `<i class="nbadge in">${fbN}</i>` : '') : ''}${FBL.isAdmin ? pill('fbinbox', 'inbox', '受信箱', admN ? `<i class="nbadge in">${admN}</i>` : '') : ''}${FBL.isAdmin ? pill('annsend', 'campaign', 'お知らせ') : ''}${pill('svlist', 'poll', 'アンケート', svUnanswered() ? `<i class="nbadge in">${svUnanswered()}</i>` : '')}</div>
   <div class="ac-list ac-app"><button class="ac-row" data-act="notiopen">${ms('notifications')}<span>通知</span>${ms('chevron_right')}</button><button class="ac-row" data-act="updcheck">${ms('system_update')}<span>アップデートを確認</span><b>v${verTxt(APP_VERSION)}</b></button><button class="ac-row" data-act="setopen">${ms('settings')}<span>設定</span>${ms('chevron_right')}</button></div>
-  <div class="ac-sync"><div class="ac-sync-t">${st === 'sync' ? gspin(22) : ms('sync')}<div><b>データの同期</b><small>最終同期：${last}</small></div></div><button type="button" class="btn ac-sync-b" data-act="cloudnow" ${st === 'sync' ? 'disabled' : ''}>${st === 'sync' ? '同期しています…' : '今すぐ同期する'}</button><small class="ac-sync-n">${st === 'error' ? '同期できません。ネットの接続を確かめてから、もう一度押してください。' : '同じアカウントの別の端末とも、同じデータになります。'}</small></div><div class="ac-list"><button class="ac-row danger" data-act="cloudout">${ms('logout')}<span>ログアウト</span></button></div>
+  <div class="ac-sync"><div class="ac-sync-t">${st === 'sync' ? gspin(22) : ms('sync')}<div><b>データの同期</b><small>最終同期：${last}</small></div></div><button type="button" class="btn ac-sync-b" data-act="cloudnow" ${st === 'sync' ? 'disabled' : ''}>${st === 'sync' ? '同期しています…' : '今すぐ同期する'}</button><small class="ac-sync-n">${syncHasPending() ? `この端末に一時保存中（同期待ち：${syncPendingSummary().join('・')}）。同期が回復すると自動で反映されます。` : syncQuotaCool() ? 'Firebaseの上限に達したため一時停止中です。回復後に自動再開します。' : st === 'error' ? (CLOUD.err || '同期できません。ネットの接続を確かめてから、もう一度押してください。') : '同じアカウントの別の端末とも、同じデータになります。'}</small></div><div class="ac-list"><button class="ac-row danger" data-act="cloudout">${ms('logout')}<span>ログアウト</span></button></div>
   <div class="dact"><span class="sp"></span><button class="btn tonal" data-act="close">閉じる</button></div>`;
 }
 function acctDlg() { openDlg(acctHtml()); dlg.dataset.k = 'acct'; }
 dlg.addEventListener('close', () => { if (dlg.open) return; delete dlg.dataset.k; dlg.classList.remove('ty-full', 'fg-host'); document.documentElement.classList.toggle('bg-idle', document.hidden); if (_needRender) setTimeout(() => { if (_needRender) requestRedraw(true); }, 0); });
-const syncVisClass = () => { const h = document.hidden, r = document.documentElement.classList; r.toggle('tab-hidden', h); r.toggle('bg-idle', h || dlg.open); if (!h && CLOUD.user && CLOUD.fb && !CLOUD.first && !CLOUD.hold) { stuFixFetchNow(false); annWatchStart(); svWatchStart(); } };
+const syncVisClass = () => { const h = document.hidden, r = document.documentElement.classList; r.toggle('tab-hidden', h); r.toggle('bg-idle', h || dlg.open); if (!h && CLOUD.user && CLOUD.fb && !CLOUD.hold && !syncQuotaCool()) { if (syncHasPending()) syncQueueFlush(false); if (!CLOUD.first) { stuFixFetchNow(false); annWatchStart(); svWatchStart(); } } };
 document.addEventListener('visibilitychange', syncVisClass);
-window.addEventListener('online', () => { if (CLOUD.user && CLOUD.fb && !CLOUD.first && !CLOUD.hold) { stuFixFetchNow(false); if (CLOUD.dirty) cloudPush(); } });
+window.addEventListener('online', () => { if (CLOUD.user && CLOUD.fb && !CLOUD.hold) { syncQuotaClear(); syncQueueFlush(false); if (!CLOUD.first) stuFixFetchNow(false); } });
 syncVisClass();
 function cloudRefresh() {
-  fbFlush();
+  if (!syncQuotaCool()) fbFlush();
   renderAcct();
   if (dlg.open && dlg.dataset.k === 'acct') dlg.innerHTML = `<div class="dlg">${acctHtml()}</div>`;
   if (ui.tab === 'settings' && !dlg.open && !TM.open) render();
@@ -9624,7 +9948,7 @@ async function cloudInit() {
     if (window.APPCHECK_SITE_KEY) { try { const ac = await import(B + 'firebase-app-check.js'); CLOUD.ac = { mod: ac, inst: ac.initializeAppCheck(a, { provider: new ac.ReCaptchaEnterpriseProvider(window.APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true }) }; } catch (e) { if (window.__kosaLog) window.__kosaLog('App Checkの初期化に失敗: ' + ((e && e.message) || e)); } }
     const authI = auth.getAuth(a); let db; try { db = fs.initializeFirestore(a, { localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() }) }); } catch (e) { db = fs.getFirestore(a); }   // 18.9.4：端末に保存して、起動のたびの読み直しを減らす
     CLOUD.fb = { auth, fs, authI, db, app: a }; CLOUD.status = 'out';
-    auth.onAuthStateChanged(authI, u => { CLOUD.user = u; CLOUD.authed = true; betaCheck(u); if (u) inboxStart(); else { inboxStop(); srUnwatch(); svWatchStop(); } if (u) { cloudStart(); setTimeout(() => { fbWatchStart(); annWatchStart(); svWatchStart(); asgWatchStart(); }, 1500); } else { cloudStop(); fbWatchStop(); annWatchStop(); asgWatchStop(); } cloudRefresh(); frAuthRedraw(); });
+    auth.onAuthStateChanged(authI, u => { CLOUD.user = u; CLOUD.authed = true; betaCheck(u); if (u) inboxStart(); else { inboxStop(); srUnwatch(); svWatchStop(); } if (u) { cloudStart(); if (syncHasPending() && !syncQuotaCool()) setTimeout(() => syncQueueFlush(false), 1200); setTimeout(() => { fbWatchStart(); annWatchStart(); svWatchStart(); asgWatchStart(); }, 1500); } else { cloudStop(); fbWatchStop(); annWatchStop(); asgWatchStop(); } cloudRefresh(); frAuthRedraw(); });
     cloudResume();
   } catch (e) { CLOUD.status = 'error'; }
   cloudRefresh();
@@ -9912,14 +10236,14 @@ function cloudStart() {
     else if (last && last !== myUid && hasData(S) && hasData(remote) && !sameData(S, remote)) { CLOUD.hold = true; CLOUD.pend = { remote, rm }; CLOUD.pendAsked = false; setTimeout(syncChoiceShow, 300); }   // 別のアカウントで使っていた端末だけ、どちらを使うか選んでもらう
     else { cloudMergeRemote(remote, rm); done(); }   // 同じアカウントの端末どうしは、必ず足し合わせる
     CLOUD.first = false; cloudRefresh(); asgApply(); stuFixApply(); rkFixApply(); stuFixFetchNow(true);
-  }, e => { CLOUD.status = 'error'; CLOUD.err = '監視エラー: ' + String((e && ((e.code ? e.code + ' ' : '') + (e.message || ''))) || e).slice(0, 200); errLog('同期監視：' + CLOUD.err); cloudRefresh(); });
+  }, e => { CLOUD.unsub = null; CLOUD.status = 'error'; CLOUD.err = '監視エラー: ' + String((e && ((e.code ? e.code + ' ' : '') + (e.message || ''))) || e).slice(0, 200); errLog('同期監視：' + CLOUD.err); syncMarkQuota(e); cloudRefresh(); });
 }
-function cloudPush() { if (!CLOUD.user || !CLOUD.fb || CLOUD.hold) return; CLOUD.dirty = true; clearTimeout(CLOUD.timer); CLOUD.timer = setTimeout(cloudPushNow, 1500); }
+function cloudPush() { if (!CLOUD.user || !CLOUD.fb || CLOUD.hold) return; CLOUD.dirty = true; syncQMark('state'); if (syncQuotaCool()) return; clearTimeout(CLOUD.timer); CLOUD.timer = setTimeout(cloudPushNow, 1500); }
 function cloudPaintSync() { try { renderAcct(); if (dlg.open && dlg.dataset.k === 'acct') dlg.innerHTML = `<div class="dlg">${acctHtml()}</div>`; } catch (e) { } }
 // 読み込み（友達・ランキングなど）のときに、同期の表示を出して、同期ボタンと同じ同期を、少しまとめて行う（30秒は続けて行わない）
 const CSYNC = { busy: false, want: false, t: 0, last: 0 };
 function cloudAutoSync() {
-  if (!CLOUD.user || !CLOUD.fb || CLOUD.hold) return;
+  if (!CLOUD.user || !CLOUD.fb || CLOUD.hold || syncQuotaCool()) return;
   if (CSYNC.busy) { CSYNC.want = true; return; }
   clearTimeout(CSYNC.t);
   CSYNC.t = setTimeout(async () => {
@@ -9945,8 +10269,9 @@ function syncSnap() {
   } catch (e) { }
 }
 function sumFor(st) { return sumNow(st); }
-async function cloudPushNow(force) {
+async function cloudPushNow(force, manual) {
   if (!CLOUD.user || !CLOUD.fb || CLOUD.hold) return;
+  if (!force && !manual && syncQuotaCool()) { syncQMark('state'); CLOUD.status = 'error'; CLOUD.dirty = true; cloudRefresh(); return; }
   if (CLOUD.pushing) {
     CLOUD.pushAgain = true;
     if (force) CLOUD.pushForce = true;
@@ -9999,19 +10324,24 @@ async function cloudPushNow(force) {
     } finally { _noSync = false; }   // 取り込んだ分も、この端末に保存する
     if (!sameData(preObj, S)) requestRedraw(true);
     CLOUD.status = 'ok'; CLOUD.err = ''; setLast(); syncSnap();
+    if (SYNCQ.uid === CLOUD.user.uid || !SYNCQ.uid) { SYNCQ.uid = CLOUD.user.uid; SYNCQ.stateAt = 0; syncQuotaClear(); if (syncHasPending() && !SYNCQ._flushing) setTimeout(() => syncQueueFlush(false), 300); }
     if (CLOUD.first) { CLOUD.first = false; try { stuFixApply(); rkFixApply(); stuFixFetchNow(false); } catch (e) { } }
     if (S.cleared) { _noSync = true; try { delete S.cleared; localStorage.setItem(KEY, JSON.stringify(S)); } finally { _noSync = false; } }
     if (txWritten && !sameData(S, txWritten)) { CLOUD.dirty = true; CLOUD.pushAgain = true; }
   }
   catch (e) {
     CLOUD.status = 'error';
-    CLOUD.err = e && e.message === 'too-large' ? 'データが大きすぎて同期できません（古い記録を整理してください）' : String((e && ((e.code ? e.code + ' ' : '') + (e.message || ''))) || e).slice(0, 240);
-    CLOUD.dirty = true; clearTimeout(CLOUD.retry); CLOUD.retry = setTimeout(() => { if (CLOUD.status === 'error') cloudPush(); }, 60000);
+    CLOUD.dirty = true; syncQMark('state');
+    if (syncMarkQuota(e)) { clearTimeout(CLOUD.retry); }
+    else {
+      CLOUD.err = e && e.message === 'too-large' ? 'データが大きすぎて同期できません（古い記録を整理してください）' : String((e && ((e.code ? e.code + ' ' : '') + (e.message || ''))) || e).slice(0, 240);
+      clearTimeout(CLOUD.retry); CLOUD.retry = setTimeout(() => { if (CLOUD.status === 'error' && !syncQuotaCool()) cloudPush(); }, 60000);
+    }
   } finally {
     CLOUD.pushing = false;
     if (runResolve) runResolve();
     cloudRefresh();
-    if (CLOUD.pushAgain && CLOUD.user && CLOUD.fb && !CLOUD.hold && CLOUD.status !== 'error') {
+    if (CLOUD.pushAgain && CLOUD.user && CLOUD.fb && !CLOUD.hold && CLOUD.status !== 'error' && !syncQuotaCool()) {
       const f2 = CLOUD.pushForce; CLOUD.pushAgain = false; CLOUD.pushForce = false;
       setTimeout(() => cloudPushNow(f2), 200);
     }
@@ -10055,7 +10385,8 @@ function cloudCard() {
   if (st === 'error' && !CLOUD.fb) return `<div class="card"><p class="muted">同期サービスに接続できません。オフラインの場合は、接続後にもう一度開いてください。</p></div>`;
   if (!u) return `<div class="card"><p class="muted" style="margin-bottom:14px">Google アカウントでログインすると、同じアカウントでログインした端末どうしで進捗・考査日・設定などすべてのデータが同期されます。</p>${gBtn()}</div>`;
   const label = { sync: '同期しています…', ok: '同期済み', error: '同期できませんでした。接続を確認してください' }[st] || '';
-  return `<div class="card">${CLOUD.hold ? `<div class="notice" style="margin:0 0 14px">${ms('warning')}<span class="t">この端末とクラウドのデータがちがうため、同期を止めています。</span><button class="btn tonal sm" data-act="syncchoice">選ぶ</button></div>` : ''}<div class="setrow" style="padding-top:0"><span class="t">${esc(u.displayName || 'Google アカウント')}<small>${esc(u.email || '')}</small></span></div><p class="muted" style="margin:6px 0 14px">${ms(st === 'ok' ? 'cloud_done' : st === 'error' ? 'cloud_off' : 'cloud_sync', '', 'font-size:18px;vertical-align:-4px')} ${label}</p><div class="chips"><button class="btn tonal" data-act="cloudnow">${ms('sync')}今すぐ同期</button><button class="btn tonal" data-act="cloudout">${ms('logout')}ログアウト</button></div></div>`;
+  const pendNote = syncHasPending() ? `<p class="muted" style="margin:0 0 12px;font-size:.86rem">この端末に一時保存中（同期待ち：${syncPendingSummary().join('・')}）。同期できるようになると自動で反映されます。</p>` : (syncQuotaCool() ? `<p class="muted" style="margin:0 0 12px;font-size:.86rem">${esc(CLOUD.err || 'Firebaseの上限に達したため一時停止中です。回復後に自動再開します。')}</p>` : '');
+  return `<div class="card">${CLOUD.hold ? `<div class="notice" style="margin:0 0 14px">${ms('warning')}<span class="t">この端末とクラウドのデータがちがうため、同期を止めています。</span><button class="btn tonal sm" data-act="syncchoice">選ぶ</button></div>` : ''}<div class="setrow" style="padding-top:0"><span class="t">${esc(u.displayName || 'Google アカウント')}<small>${esc(u.email || '')}</small></span></div><p class="muted" style="margin:6px 0 10px">${ms(st === 'ok' ? 'cloud_done' : st === 'error' ? 'cloud_off' : 'cloud_sync', '', 'font-size:18px;vertical-align:-4px')} ${label}</p>${pendNote}<div class="chips"><button class="btn tonal" data-act="cloudnow">${ms('sync')}今すぐ同期</button><button class="btn tonal" data-act="cloudout">${ms('logout')}ログアウト</button></div></div>`;
 }
 
 /* ====================== テーマ・PWA・起動 ====================== */
@@ -11183,7 +11514,7 @@ function toolsGridHtml() {
 }
 Object.assign(ACT, {
   tqclr() { ui.tq = ''; const q = $('#toolq'), b = $('#tqclr'); if (q) { q.value = ''; q.focus(); } if (b) b.hidden = true; put('tools-hub-body', toolsGridHtml()); },
-  tqreset() { ui.tq = ''; ui.tsub = 'all'; render(); }
+  tqreset() { ui.tq = ''; ui.tsub = 'all'; TOOL_SCROLL.hub = 0; render(); setScrollY(0); }
 });
 document.addEventListener('input', e => {
   if (!e.target || e.target.id !== 'toolq') return;
@@ -14047,11 +14378,12 @@ function tlSetDone(it, on) { it.done = !!on; it.dt = on ? Date.now() : 0; it.u =
 // 20:00の確認のため、今日の終わっていない数を、サーバーの予約に入れる（この端末から、自分の端末へ送るため）
 let TL_PK = '';
 function tlPush() {
-  if (!(pushLocal().on && CLOUD.user && CLOUD.fb)) return;
+  if (!pushLocal().on) return;
+  if (!CLOUD.user || !CLOUD.fb || syncQuotaCool()) { if (syncQUid() || localStorage.getItem('kosa-sync-uid')) syncQMark('push'); return; }
   const td = today(), left = tlOn(td).filter(x => !x.done).length, key = td + ':' + left;
   if (TL_PK === key) return; TL_PK = key;
   const { fs, db } = CLOUD.fb;
-  fs.setDoc(fs.doc(db, 'pushPlan', CLOUD.user.uid), { daily: { xp: { date: td, left } }, updated: Date.now() }, { merge: true }).catch(() => { });
+  fs.setDoc(fs.doc(db, 'pushPlan', CLOUD.user.uid), { daily: { xp: { date: td, left } }, updated: Date.now() }, { merge: true }).catch(e => { TL_PK = ''; syncMarkQuota(e); syncQMark('push'); });
 }
 // 古いデータを、一度だけ取り込む（消さない。同じIDでは二重に入れない）
 function tlMigrate() {
@@ -14875,6 +15207,7 @@ function gbChipPaint() {
   c.classList.add('show'); c.classList.add('on');
 }
 function muChipPaint() {
+  if (typeof muBannerPaint === 'function') muBannerPaint();
   if (GB.on) return gbChipPaint();   // ゲームのBGMを流しているときも、上に小さなプレーヤーを出す
   if (yx.mode === 'bg' && yx.cur) return yxChipPaint();
   const m = muCur(), c = muChip(); if (!m) { c.classList.remove('show'); c.innerHTML = ''; return; }
@@ -14897,47 +15230,157 @@ function muState(structure) {
 function muPaintCtl() { const b = $('#mubig'); if (b) { b.innerHTML = ms(MU.playing ? 'pause' : 'play_arrow', '', 'font-size:40px'); b.setAttribute('aria-label', MU.playing ? '一時停止' : '再生'); } document.querySelectorAll('.mu-r').forEach(r => r.classList.toggle('pl', MU.playing && r.dataset.id === MU.cur)); }
 const muRefresh = () => { if (ui.tab === 'tools' && ui.tool === 'music' && !(dlg && dlg.open)) toolsRefresh(); };
 /* ---- ツールの画面 ---- */
-/* ---- 音楽のツール：YouTubeの曲を探して流す（公開の検索サーバーを使う。動画ツールと同じ仕組み） ---- */
-const MY = { q: '', list: [], busy: false, fail: false, last: '', view: 'home', home: [], hBusy: false, hFail: false };
+/* ---- 音楽のツール：検索精度・サジェスト強化 ＋ M3E / YT Music / Spotify風UI ---- */
+const MY = { q: '', list: [], raw: [], busy: false, fail: false, last: '', view: 'home', home: [], hBusy: false, hFail: false, mode: 'music', lib: 'all', sugs: [], sugQ: '', sugOpen: false, mood: '' };
+const MY_MOODS = [['勉強・集中', '勉強用 集中 Lo-Fi BGM', 'auto_awesome'], ['J-POP 最新', '最新 J-POP MV', 'trending_up'], ['ボカロ', 'ボカロ 人気曲 MV', 'graphic_eq'], ['アニソン', 'アニソン 人気曲 MV', 'movie'], ['洋楽ヒット', '洋楽 ヒット曲 MV', 'public'], ['ピアノ', 'ピアノ 作業用 集中 クラシック', 'piano'], ['作業用BGM', '作業用BGM 歌詞なし', 'headphones']];
+const MY_GENRES = [
+  ['J-POP・邦楽', '最新ヒットや定番曲', 'J-POP 最新 MV', 340, 'music_note'],
+  ['ボカロ・ネット発', '人気ボカロ曲・歌い手', 'ボカロ 人気曲 MV', 275, 'graphic_eq'],
+  ['アニメ・映画主題歌', '話題のアニソン・劇伴', 'アニソン 人気 MV', 210, 'live_tv'],
+  ['Lo-Fi・勉強BGM', '歌詞なしで集中しやすい', 'Lo-Fi Study 勉強用 BGM', 155, 'menu_book'],
+  ['クラシック・ピアノ', '静かなインスト曲', 'ピアノ 集中 作業用 BGM', 42, 'piano'],
+  ['洋楽・Pops', '世界の人気チャート', '洋楽 ヒット MV', 200, 'public'],
+  ['ロック・バンド', 'アップテンポでやる気UP', '邦楽 ロック バンド MV', 15, 'bolt'],
+  ['ゲーム音楽・サントラ', '冒険や作業に合う曲', 'ゲーム音楽 作業用 BGM', 295, 'sports_esports']
+];
+const MY_MODES = [['music', 'おすすめ曲'], ['all', 'すべて'], ['official', '公式MV'], ['lyric', '歌詞付き'], ['bgm', '作業用BGM']];
 function ytMeta(id) {
   const f = [...MY.list, ...MY.home, ...YXS.hist, ...YXS.fav].find(x => x && x.id === id);
   return f ? { id, title: f.title || '', author: f.author || '', len: f.len || 0 } : null;
 }
 const ytThumb = id => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const ytLenTag = v => v.len ? `<em class="mz-len">${yxLen(v.len)}</em>` : '';
+function muQHistAdd(q) {
+  q = String(q || '').trim(); if (!q || yxParse(q)) return;
+  YXS.qhist = [q, ...YXS.qhist.filter(x => x !== q)].slice(0, 12);
+  yxSave();
+}
+function muRankResults(list, q, mode, artist) {
+  const nq = tqNorm(q), toks = nq.split(/\s+/).filter(Boolean), ak = tqNorm(artist || '');
+  const seen = new Set(), out = [];
+  for (const v of (list || [])) {
+    if (!v || !v.id || seen.has(v.id)) continue;
+    seen.add(v.id);
+    const s = String(v.title || '') + ' ' + String(v.author || ''), ns = tqNorm(s);
+    let sc = 0;
+    if (nq && ns.includes(nq)) sc += 35;
+    toks.forEach(t => { if (ns.includes(t)) sc += 25; });
+    if (ak && ns.includes(ak)) sc += 40;
+    if (/official|vevo|topic|公式|music\s*video|\bmv\b|m\/v|full\s*ver|音源|audio/i.test(s)) sc += mode === 'official' ? 50 : 20;
+    if (/歌詞|lyric|lyrics|リリック/i.test(s)) sc += mode === 'lyric' ? 55 : 10;
+    if (/bgm|作業用|勉強|lofi|lo-fi|耐久|playlist|インスト|piano|instrumental/i.test(s)) sc += mode === 'bgm' ? 45 : 4;
+    if (v.len) {
+      if (mode === 'bgm' && v.len >= 600) sc += 28;
+      else if (mode !== 'bgm' && v.len >= 90 && v.len <= 480) sc += 14;
+      else if (mode !== 'all' && mode !== 'bgm' && v.len > 1500) sc -= 20;
+      if (v.len < 45 && mode !== 'all') sc -= 24;
+    }
+    if (mode !== 'all' && /解説|実況|reaction|リアクション|切り抜き|unboxing|ニュース|shorts|まとめ|考察/i.test(s)) sc -= 32;
+    out.push({ v, sc });
+  }
+  if (mode === 'all') return out.map(x => x.v);
+  return out.sort((a, b) => b.sc - a.sc).map(x => x.v);
+}
 function ytCardHtml(v) {
   const f = ytInfo(v), name = f.song || v.title || v.id, who = f.artist || v.author || '';
-  return `<button type="button" class="mz-cd" data-act="muyplay" data-id="${esc(v.id)}" aria-label="再生：${esc(name)}"><span class="mz-cth"><img loading="lazy" alt="" src="${ytThumb(v.id)}">${ytLenTag(v)}<span class="mz-pl" aria-hidden="true">${ms('play_arrow')}</span></span><b>${esc(name)}</b><span class="mz-au" role="link" data-act="muartist" data-name="${esc(who)}">${esc(who)}</span></button>`;
+  return `<div class="mz-cd"><button type="button" class="mz-cd-p" data-act="muyplay" data-id="${esc(v.id)}" aria-label="再生：${esc(name)}"><span class="mz-cth"><img loading="lazy" alt="" src="${ytThumb(v.id)}">${ytLenTag(v)}<span class="mz-pl" aria-hidden="true">${ms('play_arrow')}</span></span><b>${esc(name)}</b></button><button type="button" class="mz-au" data-act="muartist" data-name="${esc(who)}">${esc(who || 'YouTube')}</button></div>`;
 }
-
-function ytRowHtml(v) {
+function ytRowHtml(v, idx) {
   const f = yxIsFav(v.id), inf = ytInfo(v), name = inf.song || v.title || v.id, who = inf.artist || v.author || '';
-  return `<div class="mz-row"><button type="button" class="mz-rb" data-act="muyplay" data-id="${esc(v.id)}" aria-label="再生：${esc(name)}"><span class="mz-th"><img loading="lazy" alt="" src="${ytThumb(v.id)}">${ytLenTag(v)}</span><span class="mz-tx"><b>${esc(name)}</b><small><span class="mz-au" role="link" data-act="muartist" data-name="${esc(who)}">${esc(who)}</span>${v.views ? '<i class="mz-dot">・</i>' + esc(v.views) : ''}</small></span></button><button type="button" class="mz-ic ${f ? 'on' : ''}" data-act="muyfav" data-id="${esc(v.id)}" aria-pressed="${f}" aria-label="${f ? 'お気に入りから外す' : 'お気に入りに保存'}">${ms('favorite', f ? 'f' : '')}</button></div>`;
+  const num = typeof idx === 'number' ? `<span class="mz-num">${yx.cur && yx.cur.id === v.id ? ms('graphic_eq', '', 'font-size:18px;color:var(--primary)') : (idx + 1)}</span>` : '';
+  return `<div class="mz-row sq">${num}<button type="button" class="mz-rb" data-act="muyplay" data-id="${esc(v.id)}" aria-label="再生：${esc(name)}"><span class="mz-th"><img loading="lazy" alt="" src="${ytThumb(v.id)}">${ytLenTag(v)}</span><span class="mz-tx"><b>${esc(name)}</b><small>${esc(who)}${v.views ? ' ・ ' + esc(v.views) : ''}</small></span></button>${who ? `<button type="button" class="mz-ic" data-act="muartist" data-name="${esc(who)}" aria-label="${esc(who)}の曲を見る" title="${esc(who)}">${ms('person')}</button>` : ''}<button type="button" class="mz-ic ${f ? 'on' : ''}" data-act="muyfav" data-id="${esc(v.id)}" aria-pressed="${f}" aria-label="${f ? 'お気に入りから外す' : 'お気に入りに保存'}">${ms('favorite', f ? 'f' : '')}</button></div>`;
+}
+function muSugHtml() {
+  if (!MY.sugOpen) return '';
+  const q = MY.q.trim(), nq = tqNorm(q), items = [];
+  if (nq) {
+    (YXS.qhist || []).filter(h => tqNorm(h).includes(nq) && h !== q).slice(0, 2).forEach(h => items.push({ q: h, title: h, sub: '最近の検索', tag: '履歴', ic: 'history' }));
+    (YXS.artists || []).filter(a => tqNorm(a.name).includes(nq)).slice(0, 2).forEach(a => items.push({ q: a.name + ' 曲', title: a.name, sub: '保存したアーティスト', tag: 'アーティスト', artist: a.name, ic: 'person' }));
+  } else {
+    (YXS.qhist || []).slice(0, 5).forEach(h => items.push({ q: h, title: h, sub: '最近の検索', tag: '履歴', ic: 'history' }));
+  }
+  const seen = new Set(items.map(x => tqNorm(x.title)));
+  (MY.sugs || []).forEach(s => { if (!seen.has(tqNorm(s.title))) { seen.add(tqNorm(s.title)); items.push(s); } });
+  if (!items.length) return '';
+  return `<div class="mz-sugbox" role="listbox">${items.slice(0, 7).map(it => `<button type="button" class="mz-sugi" data-act="${it.artist ? 'muartist' : 'musugpick'}" data-name="${esc(it.artist || it.q)}"><span class="mz-sugimg">${it.img ? `<img src="${esc(it.img)}" alt="" style="width:40px;height:40px;border-radius:10px;object-fit:cover">` : ms(it.ic || 'search')}</span><span class="mz-sugtx"><b>${esc(it.title)}</b><small>${esc(it.sub || '')}</small></span>${it.tag ? `<span class="mz-sugt">${esc(it.tag)}</span>` : ''}</button>`).join('')}</div>`;
+}
+function muSugPaint() { const el = $('#musug'); if (el) el.innerHTML = muSugHtml(); }
+let MU_SUG_T = 0, MU_SUG_AC = null;
+function muSuggestFetch(q) {
+  clearTimeout(MU_SUG_T);
+  q = String(q || '').trim();
+  if (!q || yxParse(q)) { MY.sugs = []; muSugPaint(); return; }
+  muSugPaint();
+  if (q.length < 2) return;
+  MU_SUG_T = setTimeout(async () => {
+    try { if (MU_SUG_AC) MU_SUG_AC.abort(); } catch (e) { }
+    MU_SUG_AC = new AbortController();
+    const timer = setTimeout(() => { try { MU_SUG_AC.abort(); } catch (e) { } }, 3200);
+    try {
+      const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&country=JP&lang=ja_jp&media=music&limit=6`, { signal: MU_SUG_AC.signal });
+      if (!r.ok) return;
+      const j = await r.json();
+      if (MY.q.trim() !== q) return;
+      const seen = new Set(), sugs = [];
+      (j.results || []).forEach(x => {
+        const title = String(x.trackName || x.collectionName || x.artistName || '').trim();
+        const art = String(x.artistName || '').trim();
+        const key = tqNorm(title + ' ' + art);
+        if (!title || seen.has(key)) return;
+        seen.add(key);
+        sugs.push({ q: art ? `${title} ${art}` : title, title, sub: art || '楽曲候補', tag: x.kind === 'song' ? '曲' : '候補', img: String(x.artworkUrl60 || '').replace('http://', 'https://') });
+      });
+      MY.sugs = sugs; muSugPaint();
+    } catch (e) { } finally { clearTimeout(timer); }
+  }, 260);
 }
 function ytInner() {
-  if (MY.busy) return `<div class="mz-empty">${gspin(36)}<p>探しています…</p></div>`;
-  if (MY.fail) return `<div class="mz-empty">${ms('cloud_off')}<p>検索サーバーにつながりませんでした。少し待ってから、もう一度試すか、動画のURLを貼り付けてください。</p></div>`;
-  if (!MY.list.length) return MY.last ? '<div class="mz-empty">見つかりませんでした</div>' : '<div class="mz-empty">曲名やアーティスト名を入れて、探してください</div>';
-  return artStrip(MY.list) + `<div class="mz-list">${MY.list.map(ytRowHtml).join('')}</div>`;
+  if (MY.busy) return `<div class="mz-empty">${gspin(36)}<p>より見つかりやすい曲を探しています…</p></div>`;
+  if (MY.fail) {
+    const u = `https://music.youtube.com/search?q=${encodeURIComponent(MY.last || MY.q)}`;
+    return `<div class="mz-empty">${ms('cloud_off')}<p>公開の検索サーバーにつながりませんでした。<br>少し待って再試行するか、動画のURLを上の検索欄に貼り付けてそのまま再生できます。</p><div class="mz-cta-row"><button type="button" class="btn tonal" data-act="muytgo">${ms('refresh')}もう一度探す</button><a class="btn text" href="${u}" target="_blank" rel="noopener">${ms('open_in_new')}YouTube Musicで探す</a></div></div>`;
+  }
+  const fbar = MY.artist ? '' : `<div class="mz-filters" role="group" aria-label="検索フィルター">${MY_MODES.map(([k, l]) => `<button type="button" class="mz-flt ${MY.mode === k ? 'on' : ''}" data-act="mumode" data-id="${k}">${l}</button>`).join('')}</div>`;
+  if (!MY.list.length) {
+    if (MY.last) return `${fbar}<div class="mz-empty"><p>「${esc(MY.last)}」に合う曲が見つかりませんでした。</p><div class="mz-cta-row"><button type="button" class="btn tonal" data-act="mumode" data-id="all">「すべて」で広げて探す</button><button type="button" class="btn text" data-act="muytclear">検索をクリア</button></div></div>`;
+    const hist = (YXS.qhist || []).length ? `<section class="mz-sec"><div class="mz-sh"><h3>最近の検索</h3></div><div class="mz-qhist">${YXS.qhist.map(q => `<span class="mz-qhchip"><button type="button" class="mz-qhbtn" data-act="musugpick" data-name="${esc(q)}">${esc(q)}</button><button type="button" class="mz-qhdel" data-act="muqdel" data-name="${esc(q)}" aria-label="${esc(q)}を履歴から消す">${ms('close')}</button></span>`).join('')}</div></section>` : '';
+    const genres = `<section class="mz-sec"><div class="mz-sh"><h3>ジャンルから探す</h3></div><div class="mz-genres">${MY_GENRES.map(([t, sub, q, h, ic]) => `<button type="button" class="mz-gcard" style="--gh:${h}" data-act="muquick" data-name="${esc(q)}"><b>${t}</b><small>${sub}</small>${ms(ic)}</button>`).join('')}</div></section>`;
+    return hist + genres;
+  }
+  const top = MY.list[0], topInf = ytInfo(top), topWho = topInf.artist || top.author || '', favTop = yxIsFav(top.id);
+  const restHead = MY.list.slice(1, 7), restTail = MY.list.slice(7);
+  const topHitHtml = (!MY.artist && top) ? `<div class="mz-sp2"><div class="mz-tophit"><span class="mz-hbadge">${ms('star')}トップヒット</span><div class="mz-topth"><img src="${ytThumb(top.id)}" alt="">${ytLenTag(top)}</div><h3>${esc(topInf.song || top.title || top.id)}</h3><button type="button" class="mz-au" data-act="muartist" data-name="${esc(topWho)}">${esc(topWho || 'YouTube')}</button><div class="mz-topacts"><button type="button" class="btn filled" data-act="muyplay" data-id="${esc(top.id)}">${ms('play_arrow')}再生する</button><button type="button" class="mz-ic ${favTop ? 'on' : ''}" data-act="muyfav" data-id="${esc(top.id)}" aria-label="お気に入り">${ms('favorite', favTop ? 'f' : '')}</button></div></div><div class="mz-list">${restHead.map((v, i) => ytRowHtml(v, i + 1)).join('')}</div></div>` : `<div class="mz-list">${MY.list.map((v, i) => ytRowHtml(v, i)).join('')}</div>`;
+  const moreTail = (!MY.artist && restTail.length) ? `<section class="mz-sec"><div class="mz-sh"><h3>そのほかの結果</h3></div><div class="mz-list">${restTail.map((v, i) => ytRowHtml(v, i + 7)).join('')}</div></section>` : '';
+  return `${fbar}${topHitHtml}${artStrip(MY.list)}${moreTail}<div class="mz-cta-row"><button type="button" class="btn text sm" data-act="muytclear">${ms('close')}検索結果を閉じる</button><a class="btn text sm" href="https://music.youtube.com/search?q=${encodeURIComponent(MY.last)}" target="_blank" rel="noopener">${ms('open_in_new')}YouTube Musicで開く</a></div>`;
 }
 function muYtPaint() { const el = $('#muyt'); if (el) el.innerHTML = ytInner(); }
-function muYtPlayId(id) { const m = ytMeta(id); if (!m) return; muYtStart({ id, title: m.title, author: m.author }); }
+function muYtPlayId(id) {
+  const pool = MY.view === 'search' ? MY.list : MY.view === 'home' ? MY.home : MY.view === 'fav' ? YXS.fav : [...MY.list, ...MY.home, ...YXS.fav, ...YXS.hist];
+  let i = pool.findIndex(x => x && x.id === id);
+  let list = i >= 0 ? pool : null;
+  const m = i >= 0 ? pool[i] : ytMeta(id);
+  if (!m) return;
+  muYtStart({ id, title: m.title, author: m.author }, list ? list.slice() : undefined, i >= 0 ? i : undefined);
+}
 // 曲を流す：音楽ファイルの再生は止めて、YouTubeの小さな画面で流す
 function muYtStart(v, list, i) {
   yxDom(); yxDiscover();
+  if (GB.on) gbStop();
   if (MU.audio && !MU.audio.paused) MU.audio.pause();
-  if (list) { yx.q = list; yx.qi = i; } else { yx.q = []; yx.qi = -1; }
+  if (list && list.length) { yx.q = list; yx.qi = Math.max(0, i | 0); } else { yx.q = []; yx.qi = -1; }
   if (yx.mode === 'off' || yx.mode === 'page') yx.mode = 'pip';
-  yxPlay(v); yxHist(v);
+  yxPlay(v); yxHist(v); muBannerPaint();
 }
 function muYtPlay(i) { const v = MY.list[+i]; if (!v) return; muYtStart({ id: v.id, title: v.title, author: v.author }, MY.list.slice(), +i); }
 async function muYtGo() {
   const q = MY.q.trim(); if (!q || MY.busy) return;
+  MY.sugOpen = false; muSugPaint();
   const p = yxParse(q);
   if (p) { MY.q = ''; const el = $('#muyq'); if (el) el.value = ''; muYtStart(p); return; }
+  muQHistAdd(q);
   const changed = MY.view !== 'search' || !!MY.artist;
   MY.view = 'search'; MY.artist = ''; MY.help = null;
-  if (changed) muRefresh();   // ホームの検索バーからも、ここで結果を出す
+  if (changed) muRefresh();
   aiSearchHelp(q);
   await muYtRunQ(q);
 }
@@ -14952,7 +15395,7 @@ function muRowHtml(t) {
   const u = muCovUrl(t), on = t.id === MU.cur;
   return `<div class="mu-r ${on ? 'on' : ''} ${on && MU.playing ? 'pl' : ''}" data-id="${t.id}"><button type="button" class="mu-b" data-act="muplay" data-id="${t.id}"><span class="mu-cv ${u ? '' : 'no'}" ${u ? `style="background-image:url('${u}')"` : ''}>${u ? '' : ms('music_note', '', 'font-size:22px')}</span><span class="mu-t"><b>${esc(t.title)}</b><small>${esc(t.artist ? t.artist + ' ・ ' : '')}${muFmt(t.dur)}</small></span><span class="mu-eq" aria-hidden="true"><i></i><i></i><i></i></span></button><button type="button" class="ibtn" data-act="mudel" data-id="${t.id}" aria-label="削除：${esc(t.title)}">${ms('delete')}</button></div>`;
 }
-/* ---------- 17.99.3：音楽の「おすすめ」（音楽の動画だけ）・好きなアーティスト・曲名とアーティストの分け方 ---------- */
+/* ---------- 音楽の「おすすめ」・アーティスト・曲名分離 ---------- */
 const MUS_BAD = /ゲーム|game|解説|講座|vlog|ランキング|ranking|reaction|リアクション|shorts|メイキング|実況|料理|レビュー|検証|tutorial|ニュース|news|asmr|攻略|切り抜き|配信|講義|授業|unboxing|mukbang/i;
 const MUS_GOOD = /\bmv\b|m\/v|music|ミュージック|official|オフィシャル|audio|lyric|vevo|topic|records|レコード|歌|ライブ|live|feat|新曲|ボカロ|song|曲/i;
 function musOk(v, artist) {
@@ -14979,13 +15422,19 @@ async function musicHomeList() {
 }
 async function muYtRunQ(q, artist) {
   if (!q || MY.busy) return;
-  MY.busy = true; MY.fail = false; MY.last = q; muYtPaint();
+  MY.busy = true; MY.fail = false; MY.last = q; MY.raw = []; MY.list = []; muYtPaint();
   try {
-    let l = await yxQuery('music', q).catch(() => yxQuery('search', q));
-    const k = String(artist || '').toLowerCase();
-    if (k) { const f = l.filter(v => { const inf = ytInfo(v); return [inf.artist, v.author, v.title].some(x => String(x || '').toLowerCase().includes(k)); }); if (f.length) l = f; }
-    MY.list = l;
-  } catch (e) { MY.list = []; MY.fail = true; }
+    const mode = MY.mode || 'music';
+    const suf = artist ? '' : mode === 'official' ? ' Official MV' : mode === 'lyric' ? ' 歌詞' : mode === 'bgm' ? ' 作業用BGM' : '';
+    const kind = (mode === 'all' || mode === 'bgm') ? 'search' : 'music';
+    let l = await yxQuery(kind, q + suf).catch(() => yxQuery('search', q));
+    if (!artist && l.length < 6 && mode === 'music' && !/mv|曲|song/i.test(q)) {
+      const l2 = await yxQuery('search', q + ' 曲').catch(() => []);
+      l = [...l, ...l2];
+    }
+    MY.raw = l;
+    MY.list = muRankResults(l, q, mode, artist);
+  } catch (e) { MY.raw = []; MY.list = []; MY.fail = true; }
   MY.busy = false; muYtPaint();
   if (MY.list.length) ytAiBatch(MY.list);
 }
@@ -15001,7 +15450,6 @@ function artToggle(n) {
 function artAvHtml(a, rm) {
   return `<span class="mz-av2"><button type="button" class="mz-av" data-act="muartist" data-name="${esc(a.name)}" style="--h:${artHue(a.name)}"><i>${esc(a.name.charAt(0))}</i><b>${esc(a.name)}</b></button>${rm ? `<button type="button" class="mz-x2" data-act="muartrm" data-name="${esc(a.name)}" aria-label="${esc(a.name)}を保存から外す">${ms('close')}</button>` : ''}</span>`;
 }
-/* 曲名とアーティストを分ける。区切りがはっきりしないときは、AIに聞く（ログイン中のみ） */
 function ytSplit(title, author) {
   const t = String(title || '').replace(/\s+/g, ' ').trim(), a = String(author || '').replace(/\s+/g, ' ').trim();
   const same = (x, y) => !!x && !!y && (x.includes(y) || y.includes(x) || (y.split(' ')[0] || '').length >= 2 && x.includes(y.split(' ')[0]));
@@ -15009,10 +15457,10 @@ function ytSplit(title, author) {
   const m = t.match(/^(.{1,40}?)\s[-–—|｜／]\s(.+)$/);
   if (m) {
     const left = m[1].trim(), right = m[2].trim();
-    if (same(right, a) && !same(left, a)) { song = left; artist = right; }      // 「曲名 - アーティスト」の形
-    else if (same(left, a)) { song = right; artist = left; }                      // 「アーティスト - 曲名」の形
-    else if (!a) { song = right; artist = left; needsAI = true; }                 // 投稿者名がないときは、先頭をアーティストとみなす
-    else { song = right; artist = a; needsAI = true; }                            // どちらか分からない
+    if (same(right, a) && !same(left, a)) { song = left; artist = right; }
+    else if (same(left, a)) { song = right; artist = left; }
+    else if (!a) { song = right; artist = left; needsAI = true; }
+    else { song = right; artist = a; needsAI = true; }
     if (/\s[-–—|｜／]\s/.test(song)) { song = song.split(/\s[-–—|｜／]\s/)[0]; needsAI = true; }
   } else if (!a) needsAI = true;
   for (let k = 0; k < 4 && /[(（\[【][^)）\]】]*[)）\]】]$/.test(song); k++) song = song.replace(/\s*[(（\[【][^)）\]】]*[)）\]】]$/, '').trim();
@@ -15036,27 +15484,25 @@ async function ytAiSplit(v) {
     if (r && (r.song || r.artist)) { YXS.split[v.id] = { song: String(r.song || '').slice(0, 60), artist: String(r.artist || '').slice(0, 40) }; yxSave(); muChipPaint(); yxSync(); muRefresh(); }
   } catch (e) { }
 }
-/* ---------- 17.99.4：アーティストのページ・検索（AIで言葉を直す）・同じアーティストの見分け・AIのおすすめ ---------- */
 function muOpenArtist(name) {
   name = String(name || '').trim(); if (!name) return;
-  MY.artist = name; MY.view = 'search'; MY.q = name; MY.list = []; MY.fail = false; MY.help = null; MY.helpQ = ''; MY.busy = false;
+  MY.artist = name; MY.view = 'search'; MY.q = name; MY.list = []; MY.raw = []; MY.fail = false; MY.help = null; MY.helpQ = ''; MY.busy = false; MY.sugOpen = false;
   muRefresh(); muYtRunQ(name + ' 曲', name);
 }
 function muBarHtml() {
-  return `<div class="mz-search"><input id="muyq" type="search" value="${esc(MY.q)}" placeholder="曲名・アーティスト・URL" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="曲・アーティストを探す"><button type="button" class="mz-go" data-act="muytgo" aria-label="探す">${ms('search')}</button></div>`;
+  return `<div class="mz-sbox"><div class="mz-search">${ms('search', 'mz-sic')}<input id="muyq" type="search" value="${esc(MY.q)}" placeholder="曲名・アーティスト・歌詞・YouTube URL" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="曲・アーティストを探す"><button type="button" class="mz-clr" id="muqclr" data-act="muqclr" aria-label="検索語を消す" ${MY.q ? '' : 'hidden'}>${ms('close')}</button><button type="button" class="mz-go" data-act="muytgo" aria-label="探す">${ms('arrow_forward')}</button></div><div id="musug">${muSugHtml()}</div></div>`;
 }
 function muHelpHtml() {
   if (MY.artist) {
     const on = artSaved(MY.artist);
-    return `<div class="mz-ahd" style="--h:${artHue(MY.artist)}"><span class="mz-avbig">${esc(MY.artist.charAt(0))}</span><div class="mz-ahd-t"><small>アーティスト</small><h2>${esc(MY.artist)}</h2></div><button type="button" class="mz-follow ${on ? 'on' : ''}" data-act="muartsave" data-name="${esc(MY.artist)}" aria-pressed="${on}">${ms(on ? 'favorite' : 'add', on ? 'f' : '')}${on ? '保存済み' : '保存'}</button></div><h3 class="mz-subh">曲・MV</h3>`;
+    return `<div class="mz-ahd" style="--h:${artHue(MY.artist)}"><span class="mz-avbig">${esc(MY.artist.charAt(0))}</span><div class="mz-ahd-t"><small>アーティスト</small><h2>${esc(MY.artist)}</h2></div><div class="mz-topacts">${MY.list.length ? `<button type="button" class="btn filled sm" data-act="muplayall">${ms('play_arrow')}すべて再生</button>` : ''}<button type="button" class="mz-follow ${on ? 'on' : ''}" data-act="muartsave" data-name="${esc(MY.artist)}" aria-pressed="${on}">${ms(on ? 'favorite' : 'add', on ? 'f' : '')}${on ? '保存済み' : '保存'}</button></div></div><h3 class="mz-subh">人気の曲・MV</h3>`;
   }
   const h = MY.help || {};
   let t = '';
   if (h.fixed && h.fixed !== MY.last) t += `<p class="mz-note">もしかして：<button type="button" class="mz-fix" data-act="muytfix" data-name="${esc(h.fixed)}">${esc(h.fixed)}</button></p>`;
   if (h.artist) t += `<button type="button" class="mz-sug" data-act="muartist" data-name="${esc(h.artist)}">${ms('person')}${esc(h.artist)}のページを開く</button>`;
-  return t || '<p class="mz-note">曲名・アーティスト名・動画のURLで探せます。♡ で保存でき、アーティスト名を押すと、その人の曲が並びます。</p>';
+  return t;
 }
-// 検索語を、AIで読みや綴りを直し、アーティストかどうかも見る（Googleログイン中だけ）
 async function aiSearchHelp(q) {
   if (!CLOUD.user || !q || q.length > 40 || MY.helpQ === q || yxParse(q)) return;
   MY.helpQ = q;
@@ -15065,7 +15511,6 @@ async function aiSearchHelp(q) {
   MY.help = { fixed: String(r.fixed || '').trim().slice(0, 60), artist: String(r.artist || '').trim().slice(0, 40) };
   const el = $('#muhelp'); if (el && MY.view === 'search') el.innerHTML = muHelpHtml();
 }
-// 結果に出てきたアーティスト（多い順）
 function artistsOf(list) {
   const c = new Map();
   (list || []).forEach(v => { const a = ytInfo(v).artist; if (a) c.set(a, (c.get(a) || 0) + 1); });
@@ -15078,13 +15523,11 @@ function artStrip(list) {
   return `<section class="mz-sec"><div class="mz-sh"><h3>アーティスト</h3></div><div class="mz-art">${names.map(n => artAvHtml({ name: n }, false)).join('')}</div></section>`;
 }
 function artDayKey() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-// 聴いた曲・お気に入りから、よく出てくるアーティスト
 function artistsFromHistory() {
   const c = new Map();
   [...YXS.fav, ...YXS.hist].forEach(v => { const a = ytInfo(v).artist; if (a) c.set(a, (c.get(a) || 0) + 1); });
   return [...c.entries()].sort((x, y) => y[1] - x[1]).map(x => x[0]);
 }
-// AIが、保存したアーティストや聴いた曲から、似たアーティストを選ぶ（1日1回。Googleログイン中だけ）
 async function aiRelated() {
   const rec = YXS.rec || {};
   if (rec.d === artDayKey() && Array.isArray(rec.list) && rec.list.length) return rec.list;
@@ -15097,7 +15540,6 @@ async function aiRelated() {
   if (list.length) { YXS.rec = { d: artDayKey(), list }; yxSave(); }
   return list;
 }
-// 曲名とアーティストが分かれていない動画を、まとめてAIに分けてもらう（一度に最大20本。Googleログイン中だけ）
 async function ytAiBatch(list) {
   if (!CLOUD.user) return;
   const todo = (list || []).filter(v => v && v.id && !YXS.split[v.id] && !YT_AI_TRIED.has(v.id) && ytInfo(v).needsAI).slice(0, 20);
@@ -15354,31 +15796,57 @@ Object.assign(ACT, {
   },
   grnext() { GR.i++; if (GR.i < GR.qs.length) grSetOpts(); render(); }
 });
-function muSec(title, more, body) {
-  return `<section class="mz-sec"><div class="mz-sh"><h3>${title}</h3>${more ? `<button type="button" data-act="muview" data-id="${more}">すべて</button>` : ''}</div>${body}</section>`;
+function muNowBannerHtml() {
+  if (GB.on) {
+    const g = GB_GAMES.find(x => x.key === GB.key);
+    if (!g || GB.idx < 0) return '';
+    return `<div class="mz-hero"><div class="mz-hcv">${ms('graphic_eq', '', 'font-size:32px;color:var(--primary)')}</div><div class="mz-htx"><span class="mz-hbadge">${ms('sports_esports')}ゲームBGM 再生中</span><b>${esc(g.tracks[GB.idx])}</b><small>${esc(g.title)}</small></div><div class="mz-hctl"><button type="button" class="mz-hibtn" data-act="gbprev" aria-label="前の曲">${ms('skip_previous')}</button><button type="button" class="mz-hpbtn" data-act="gbstop" aria-label="止める">${ms('stop')}</button><button type="button" class="mz-hibtn" data-act="gbnext" aria-label="次の曲">${ms('skip_next')}</button></div></div>`;
+  }
+  if (yx.cur) {
+    const c = yx.cur, inf = ytInfo({ id: c.id, title: c.title, author: c.author }), cv = c.id ? ytThumb(c.id) : '', f = c.id && yxIsFav(c.id), who = inf.artist || c.author || '';
+    return `<div class="mz-hero"><div class="mz-hcv" ${cv ? `style="background-image:url('${cv}')"` : ''}>${cv ? '' : ms('music_note', '', 'font-size:30px')}</div><div class="mz-htx"><span class="mz-hbadge">${ms(yx.playing ? 'equalizer' : 'pause_circle')}${yx.playing ? '再生中' : '一時停止中'}</span><b>${esc(inf.song || c.title || '読み込み中…')}</b><small>${esc(who || 'YouTube')}</small></div><div class="mz-hctl">${c.id ? `<button type="button" class="mz-hibtn ${f ? 'on' : ''}" data-act="muyfav" data-id="${esc(c.id)}" aria-label="お気に入り">${ms('favorite', f ? 'f' : '')}</button>` : ''}<button type="button" class="mz-hibtn" data-yx="prev" aria-label="前へ">${ms('skip_previous')}</button><button type="button" class="mz-hpbtn" data-yx="pp" aria-label="${yx.playing ? '一時停止' : '再生'}">${ms(yx.playing ? 'pause' : 'play_arrow')}</button><button type="button" class="mz-hibtn" data-yx="next" aria-label="次へ">${ms('skip_next')}</button><button type="button" class="mz-hibtn" data-yx="${yx.mode === 'bg' ? 'pip' : 'bg'}" aria-label="${yx.mode === 'bg' ? '映像を出す' : '音声のみ'}" title="${yx.mode === 'bg' ? '映像を出す' : '音声のみ'}">${ms(yx.mode === 'bg' ? 'picture_in_picture_alt' : 'headphones')}</button></div></div>`;
+  }
+  const m = muCur();
+  if (m) {
+    const cv = muCovUrl(m);
+    return `<div class="mz-hero"><div class="mz-hcv" ${cv ? `style="background-image:url('${cv}')"` : ''}>${cv ? '' : ms('music_note', '', 'font-size:30px')}</div><div class="mz-htx"><span class="mz-hbadge">${ms(MU.playing ? 'equalizer' : 'pause_circle')}端末の曲</span><b>${esc(m.title)}</b><small>${esc(m.artist || muFmt(m.dur))}</small></div><div class="mz-hctl"><button type="button" class="mz-hibtn" data-act="muprev" aria-label="前の曲">${ms('skip_previous')}</button><button type="button" class="mz-hpbtn" data-act="muplay" aria-label="${MU.playing ? '一時停止' : '再生'}">${ms(MU.playing ? 'pause' : 'play_arrow')}</button><button type="button" class="mz-hibtn" data-act="munext" aria-label="次の曲">${ms('skip_next')}</button></div></div>`;
+  }
+  return '';
+}
+function muBannerPaint() { const el = $('#munp'); if (el) el.innerHTML = muNowBannerHtml(); }
+function muSec(title, more, body, extra = '') {
+  return `<section class="mz-sec"><div class="mz-sh"><h3>${title}</h3>${extra}${more ? `<button type="button" data-act="muview" data-id="${more}">すべて見る</button>` : ''}</div>${body}</section>`;
 }
 function muHomeHtml(n) {
   const hist = YXS.hist.slice(0, 12), favs = YXS.fav.slice(0, 12), arts = YXS.artists.slice(0, 16);
+  const picksSeen = new Set(), picks = [];
+  [...YXS.hist, ...YXS.fav].forEach(v => { if (v && v.id && !picksSeen.has(v.id) && picks.length < 6) { picksSeen.add(v.id); picks.push(v); } });
   const h = new Date().getHours(), greet = h < 11 ? 'おはようございます' : h < 18 ? 'こんにちは' : 'こんばんは';
+  const moods = `<div class="mz-moods" role="group" aria-label="ムード・ジャンル">${MY_MOODS.map(([l, q, ic]) => `<button type="button" class="mz-mood ${MY.mood === l ? 'on' : ''}" data-act="muquick" data-id="${esc(l)}" data-name="${esc(q)}">${ms(ic, '', 'font-size:18px')}${l}</button>`).join('')}</div>`;
+  const qpHtml = picks.length ? muSec('クイックピック', 'fav', `<div class="mz-qpicks">${picks.map(v => { const inf = ytInfo(v); return `<button type="button" class="mz-qpick" data-act="muyplay" data-id="${esc(v.id)}"><span class="mz-qpth"><img loading="lazy" alt="" src="${ytThumb(v.id)}"></span><span class="mz-qptx"><b>${esc(inf.song || v.title || v.id)}</b><small>${esc(inf.artist || v.author || '')}</small></span></button>`; }).join('')}</div>`) : '';
   const hs = list => `<div class="mz-hs">${list.map(ytCardHtml).join('')}</div>`;
   let grid;
   if (MY.hBusy) grid = `<div class="mz-empty">${gspin(36)}<p>おすすめを探しています…</p></div>`;
   else if (MY.hFail) grid = `<div class="mz-empty">${ms('cloud_off')}<p>おすすめを読み込めませんでした。</p><button type="button" class="btn tonal" data-act="muytretry">もう一度</button></div>`;
-  else grid = MY.home.length ? `<div class="mz-grid">${MY.home.slice(0, 16).map(ytCardHtml).join('')}</div>` : '<div class="mz-empty">おすすめを準備しています…</div>';
-  return `<div class="mz-hello">${greet}</div>${muBarHtml()}`
-    + muSec('あなたのアーティスト', arts.length ? 'fav' : '', arts.length ? `<div class="mz-art">${arts.map(a => artAvHtml(a, false)).join('')}</div>` : '<div class="mz-empty">好きなアーティストのページで「保存」を押すと、ここに並び、おすすめが変わります</div>')
-    + muSec('あなたにおすすめの音楽', '', grid)
-    + muSec('最近聴いた', '', hist.length ? hs(hist) : '<div class="mz-empty">動画を再生すると、ここに残ります</div>')
-    + muSec('お気に入りの曲', favs.length ? 'fav' : '', favs.length ? hs(favs) : '<div class="mz-empty">♡ を押すと、ここに保存されます</div>')
+  else grid = MY.home.length ? `<div class="mz-grid">${MY.home.slice(0, 12).map(ytCardHtml).join('')}</div>` : '<div class="mz-empty">おすすめを準備しています…</div>';
+  return `<div class="mz-hello">${greet}</div>${moods}${qpHtml}`
+    + muSec('あなたのアーティスト', arts.length ? 'fav' : '', arts.length ? `<div class="mz-art">${arts.map(a => artAvHtml(a, false)).join('')}</div>` : '<div class="mz-empty">アーティストのページで「保存」を押すと、ここに並び、おすすめが変わります</div>')
+    + muSec('あなたへのおすすめ', '', grid)
+    + (hist.length ? muSec('最近聴いた曲', 'fav', hs(hist)) : '')
+    + (favs.length ? muSec('お気に入りの曲', 'fav', hs(favs)) : '')
     + (n ? muSec('端末の曲', 'local', `<div class="mz-list">${MU.list.slice(0, 4).map(muRowHtml).join('')}</div>`) : '');
 }
 function muSearchHtml() {
-  return muBarHtml() + `<div id="muhelp">${muHelpHtml()}</div><div id="muyt">${ytInner()}</div>`;
+  return `<div id="muhelp">${muHelpHtml()}</div><div id="muyt">${ytInner()}</div>`;
 }
 function muFavHtml() {
-  const f = YXS.fav, a = YXS.artists;
-  return `<section class="mz-sec"><div class="mz-sh"><h3>アーティスト（${a.length}）</h3></div>${a.length ? `<div class="mz-art">${a.map(x => artAvHtml(x, true)).join('')}</div>` : '<div class="mz-empty">アーティストのページで「保存」を押すと、ここに並びます</div>'}</section>`
-    + `<section class="mz-sec"><div class="mz-sh"><h3>お気に入りの曲（${f.length}）</h3></div>${f.length ? `<div class="mz-list">${f.map(ytRowHtml).join('')}</div>` : '<div class="mz-empty">動画の ♡ を押すと、ここに保存されます</div>'}</section>`;
+  const f = YXS.fav, h = YXS.hist, a = YXS.artists, lb = MY.lib || 'all';
+  const ctl = f.length ? `<div class="mz-cta-row"><button type="button" class="btn filled sm" data-act="muplayfav" data-id="seq">${ms('play_arrow')}お気に入りを連続再生（${f.length}）</button><button type="button" class="btn tonal sm" data-act="muplayfav" data-id="shuf">${ms('shuffle')}シャッフル再生</button></div>` : '';
+  const tabs = `<div class="mz-filters">${[['all', 'すべて'], ['fav', `お気に入り (${f.length})`], ['hist', `履歴 (${h.length})`], ['art', `アーティスト (${a.length})`]].map(([k, l]) => `<button type="button" class="mz-flt ${lb === k ? 'on' : ''}" data-act="mulib" data-id="${k}">${l}</button>`).join('')}</div>`;
+  const secA = (lb === 'all' || lb === 'art') ? `<section class="mz-sec"><div class="mz-sh"><h3>アーティスト（${a.length}）</h3></div>${a.length ? `<div class="mz-art">${a.map(x => artAvHtml(x, true)).join('')}</div>` : '<div class="mz-empty">アーティストのページで「保存」を押すと、ここに並びます</div>'}</section>` : '';
+  const secF = (lb === 'all' || lb === 'fav') ? `<section class="mz-sec"><div class="mz-sh"><h3>お気に入りの曲（${f.length}）</h3></div>${f.length ? `<div class="mz-list">${f.map((v, i) => ytRowHtml(v, i)).join('')}</div>` : '<div class="mz-empty">曲の ♡ を押すと、ここに保存されます</div>'}</section>` : '';
+  const secH = (lb === 'all' || lb === 'hist') ? `<section class="mz-sec"><div class="mz-sh"><h3>再生履歴（${h.length}）</h3></div>${h.length ? `<div class="mz-list">${h.map((v, i) => ytRowHtml(v, i)).join('')}</div>` : '<div class="mz-empty">曲を再生すると履歴に残ります</div>'}</section>` : '';
+  return `${ctl}${tabs}${secA}${secF}${secH}`;
 }
 function muLocalHtml(n, cur) {
   const total = MU.list.reduce((a, t) => a + (t.size || 0), 0);
@@ -15387,9 +15855,8 @@ function muLocalHtml(n, cur) {
   const help = `<details class="ax-n mu-help" ${n ? '' : 'open'}><summary>${ms('info')}使いかた・保存について</summary><p>端末の中の音楽ファイル（MP3・M4A・AAC・WAV・FLAC など）を追加すると、アプリを開いている間は、どの画面でも流せます。再生中は、右上のアカウントの左に、小さなプレーヤーが出ます。<br>ファイルは、<b>この端末の中だけ</b>に保存されます（クラウドには送りません。ほかの端末には、移りません）。<br>ほかのアプリを開いたときも、止まらずに流れる場合があります（端末と、OSのバージョンによります）。ロック画面やイヤホンの操作ボタンにも、対応しています。<br>iPad・iPhone では、「ファイル」アプリに入れた音楽を選べます。使える形式は、端末によって違います。</p></details>`;
   const head = `<div class="mz-sh"><h3>${n ? `${n}曲` : 'まだ音楽がありません'}</h3><small>${n ? `${(total / 1048576).toFixed(0)}MB ・ この端末の中に保存` : '下のボタンから、追加できます'}</small></div>`;
   const clear = n ? `<div class="dact" style="margin-top:12px"><span class="sp"></span><button type="button" class="btn text danger" data-act="muclear">${ms('delete_sweep')}すべて消す</button></div>` : '';
-  return `<section class="mz-sec">${head}${add}${now}${n ? `<div class="mz-list stg">${MU.list.map(muRowHtml).join('')}</div>` : ''}${help}${clear}</section>`;
+  return `<div class="${now ? 'mz-local-grid' : 'mz-sec'}">${now ? `<div>${now}</div>` : ''}<section class="mz-sec">${head}${add}${n ? `<div class="mz-list stg">${MU.list.map(muRowHtml).join('')}</div>` : ''}${help}${clear}</section></div>`;
 }
-/* ---- ゲームのBGM：歴打・元素インベーダー・元素マージの合成音を、音楽アプリで聴く（assets/bgm/*.js） ---- */
 const GB_GAMES = [
   { key: 'rekida', title: '歴打', tracks: ['雅（平安の大合奏）', '陣（合戦絵巻）', '暁（維新疾走）'] },
   { key: 'invader', title: '元素インベーダー', tracks: ['COSMIC AURORA（立体美旋律）', 'STELLAR SYMPHONY（幻想交響）', 'QUANTUM HORIZON（疾走重低音）'] },
@@ -15439,12 +15906,12 @@ Object.assign(ACT, {
 });
 function muHtml() {
   if (!MU.loaded) { muLoad().then(() => muRefresh()); return `<div class="card aq-load">${gspin(40)}<b>読み込んでいます…</b></div>`; }
-  const v = MY.view || 'home', n = MU.list.length, cur = muCur();
+  const v = MY.view || 'home', n = MU.list.length, favN = YXS.fav.length, cur = muCur();
   if (v === 'home' && !MY.home.length && !MY.hFail && !MY.hBusy) setTimeout(muYtHome, 0);
-  const chips = [['home', 'ホーム', 'home'], ['search', '検索', 'search'], ['fav', 'ライブラリ', 'library_music'], ['local', '端末の曲', 'folder_open'], ['bgm', 'ゲームBGM', 'sports_esports']]
+  const chips = [['home', 'ホーム', 'home'], ['search', '検索', 'search'], ['fav', `ライブラリ${favN ? ` (${favN})` : ''}`, 'library_music'], ['local', `端末の曲${n ? ` (${n})` : ''}`, 'folder_open'], ['bgm', 'ゲームBGM', 'sports_esports']]
     .map(([id, t, ic]) => `<button type="button" class="mz-chip ${v === id ? 'on' : ''}" data-act="muview" data-id="${id}" aria-pressed="${v === id}">${ms(ic)}${t}</button>`).join('');
   const body = v === 'home' ? muHomeHtml(n) : v === 'search' ? muSearchHtml() : v === 'fav' ? muFavHtml() : v === 'bgm' ? gbHtml() : muLocalHtml(n, cur);
-  return `<div class="mz"><div class="mz-chips" role="tablist">${chips}</div>${body}</div>`;
+  return `<div class="mz"><div class="mz-top">${muBarHtml()}<div class="mz-chips" role="tablist">${chips}</div><div id="munp">${muNowBannerHtml()}</div></div>${body}</div>`;
 }
 Object.assign(ACT, {
   muadd() { const i = $('#mufile'); if (i) i.click(); },
@@ -15459,17 +15926,29 @@ Object.assign(ACT, {
   mudel(id) { const m = MU.list.find(t => t.id === id); if (!m) return; confirmDlg(`「${m.title.slice(0, 24)}」を、消しますか？`, 'この端末の中から、消えます。元にもどせません。', '消す', async () => { if (MU.cur === id) muStop(); try { await muRemove(id); } catch (e) { } MU.list = MU.list.filter(t => t.id !== id); if (MU.cov[id]) { URL.revokeObjectURL(MU.cov[id]); delete MU.cov[id]; } MU.order = []; try { localStorage.setItem(MU_N, String(MU.list.length)); } catch (e) { } muRefresh(); }); },
   muclear() { confirmDlg('すべての音楽を、消しますか？', `${MU.list.length}曲が、この端末の中から消えます。元にもどせません。`, 'すべて消す', async () => { muStop(); for (const t of MU.list.slice()) { try { await muRemove(t.id); } catch (e) { } } Object.values(MU.cov).forEach(u => URL.revokeObjectURL(u)); MU.cov = {}; MU.list = []; MU.order = []; try { localStorage.setItem(MU_N, '0'); } catch (e) { } muRefresh(); }); }
 });
-Object.assign(ACT, { muytgo() { muYtGo(); }, muytplay(id) { muYtPlay(id); }, muytclear() { MY.list = []; MY.last = ''; MY.fail = false; muYtPaint(); } });
+Object.assign(ACT, { muytgo() { muYtGo(); }, muytplay(id) { muYtPlay(id); }, muytclear() { MY.list = []; MY.raw = []; MY.last = ''; MY.fail = false; MY.artist = ''; muYtPaint(); } });
 Object.assign(ACT, {
-  muview(id) { if (id !== 'search') MY.artist = ''; MY.view = id || 'home'; if (MY.view === 'home' && !MY.home.length && !MY.hFail) setTimeout(muYtHome, 0); muRefresh(); },
+  muview(id) { MY.sugOpen = false; if (id !== 'search') MY.artist = ''; MY.view = id || 'home'; if (MY.view === 'home' && !MY.home.length && !MY.hFail) setTimeout(muYtHome, 0); muRefresh(); },
   muyplay(id) { muYtPlayId(id); },
   muyfav(id) {
     const m = ytMeta(id); if (!m) return;
     const i = YXS.fav.findIndex(x => x.id === id);
     if (i >= 0) { YXS.fav.splice(i, 1); toast('お気に入りから外しました'); } else { YXS.fav.unshift({ id, title: m.title, author: m.author }); toast('お気に入りに保存しました'); }
-    yx.lists.fav = YXS.fav; yxSave(); muRefresh(); muYtPaint();
+    yx.lists.fav = YXS.fav; yxSave(); muBannerPaint(); muRefresh(); muYtPaint();
   },
-  muytretry() { MY.hFail = false; MY.home = []; muYtHome(); }
+  muytretry() { MY.hFail = false; MY.home = []; muYtHome(); },
+  muqclr() { MY.q = ''; MY.sugs = []; MY.sugOpen = false; const el = $('#muyq'), cb = $('#muqclr'); if (el) { el.value = ''; el.focus(); } if (cb) cb.hidden = true; muSugPaint(); },
+  musugpick(_, b) { const q = String((b && b.dataset.name) || '').trim(); if (!q) return; MY.q = q; const el = $('#muyq'); if (el) el.value = q; muYtGo(); },
+  muquick(id, b) { const q = String((b && b.dataset.name) || '').trim(); if (!q) return; MY.mood = id || ''; MY.q = q; muYtGo(); },
+  mumode(id) { MY.mode = id || 'music'; if (MY.last && !MY.artist) muYtRunQ(MY.last); else muYtPaint(); },
+  muqdel(_, b) { const q = String((b && b.dataset.name) || '').trim(); YXS.qhist = (YXS.qhist || []).filter(x => x !== q); yxSave(); muYtPaint(); },
+  mulib(id) { MY.lib = id || 'all'; muRefresh(); },
+  muplayfav(id) {
+    let list = YXS.fav.slice(); if (!list.length) return;
+    if (id === 'shuf') list.sort(() => Math.random() - .5);
+    muYtStart({ id: list[0].id, title: list[0].title, author: list[0].author }, list, 0);
+  },
+  muplayall() { if (!MY.list.length) return; const v = MY.list[0]; muYtStart({ id: v.id, title: v.title, author: v.author }, MY.list.slice(), 0); }
 });
 Object.assign(ACT, {
   muartist(_, b) { muOpenArtist(b && b.dataset.name); },
@@ -15477,7 +15956,9 @@ Object.assign(ACT, {
   muartrm(_, b) { artToggle(b && b.dataset.name); },
   muytfix(_, b) { const n = String((b && b.dataset.name) || '').trim(); if (!n) return; MY.q = n; MY.helpQ = n; MY.help = null; const el = $('#muyq'); if (el) el.value = n; muYtGo(); }
 });
-document.addEventListener('input', e => { if (e.target && e.target.id === 'muyq') MY.q = e.target.value; });
+document.addEventListener('focusin', e => { if (e.target && e.target.id === 'muyq') { MY.sugOpen = true; muSugPaint(); } });
+document.addEventListener('click', e => { if (MY.sugOpen && !e.target.closest('.mz-sbox')) { MY.sugOpen = false; muSugPaint(); } });
+document.addEventListener('input', e => { if (e.target && e.target.id === 'muyq') { MY.q = e.target.value; MY.sugOpen = true; const cb = $('#muqclr'); if (cb) cb.hidden = !MY.q; muSuggestFetch(MY.q); } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'muyq') { e.preventDefault(); muYtGo(); } });
 document.addEventListener('change', e => { const t = e.target; if (t && t.id === 'mufile') { const fl = [...t.files]; t.value = ''; muImport(fl); } });
 document.addEventListener('input', e => { const t = e.target; if (t && t.id === 'museek') { MU.seeking = true; const tc = $('#mutc'); if (tc) tc.textContent = muFmt(t.value); t.style.setProperty('--p', (+t.value / (+t.max || 1)) * 100); } });
@@ -15620,7 +16101,7 @@ Object.assign(ACT, { fshmixdlg() { fshMixDlg(); }, fshmix(id) { fshCombine(id); 
   xphopen() { if (ui.sub !== 'xph') subGo('xph'); },
   xphtab(k) { if (['all', 'lv', 'xp'].includes(k)) { XPH_TAB = k; render(); } } });
 // アプリを開いている間は、5分ごとに自動で同期する（同期の選択が出ている間や、オフラインのときは送らない）
-setInterval(() => { try { if (CLOUD.user && CLOUD.fb && !CLOUD.hold && !CSYNC.busy && !document.hidden && navigator.onLine !== false) cloudPushNow(); } catch (e) { } }, 5 * 60 * 1000);
+setInterval(() => { try { if (CLOUD.user && CLOUD.fb && !CLOUD.hold && !CSYNC.busy && !document.hidden && navigator.onLine !== false) { if (!syncQuotaCool()) { if (syncHasPending()) syncQueueFlush(false); else cloudPushNow(); } } } catch (e) { } }, 5 * 60 * 1000);
 // 単語帳：追加の3択、範囲の終わり
 Object.assign(ACT, {
   wcchoose() { wcChooseDlg(); },
@@ -15986,7 +16467,7 @@ function idenCalc(st) {
 }
 /* ===== 18.9.x 追加ツール（9種）：図形と証明・関数の変域・敬語辞典・作文カウンター・地理ナビ・三権分立・憲法/資料・電気回路・水溶液/気体 ===== */
 var NT_BODY = {};
-const NT = { proof: { tab: 'cong', on: {}, right: false, ang: 'doui' }, func: { tab: 'lin', v: { a: '2', b: '1', p: '-1', q: '3', c: '', d: '' } }, keigo: { tab: 'kg', q: '', hide: false, rev: {} }, sakubun: { goal: 400, view: false, txt: null }, chiri: { tab: 'jp', reg: 'all', q: '', sel: '', hide: false, rev: {}, cz: 0, quiz: '' }, komin: { tab: 'san', arrow: -1, hide: false, rev: {}, step: 0, dh: { seats: '6', p: [['A党', '12000'], ['B党', '7500'], ['C党', '4800'], ['D党', '2400']] } }, kenpo: { g: 'all', q: '', hide: true, rev: {} }, circuit: { tab: 'ser', v: { V: '6', R1: '2', R2: '4', t: '60', m: '100' } }, bunseki: { tab: 'aq', f: {} } };
+const NT = { proof: { tab: 'cong', on: {}, right: false, ang: 'doui', q: 'para', qp: 0, hide: false, rev: {} }, func: { tab: 'lin', v: { a: '2', b: '1', p: '-1', q: '3', c: '', d: '' } }, keigo: { tab: 'kg', q: '', hide: false, rev: {} }, sakubun: { goal: 400, view: false, txt: null }, chiri: { tab: 'jp', reg: 'all', q: '', sel: '', hide: false, rev: {}, cz: 0, quiz: '' }, komin: { tab: 'san', arrow: -1, hide: false, rev: {}, step: 0, dh: { seats: '6', p: [['A党', '12000'], ['B党', '7500'], ['C党', '4800'], ['D党', '2400']] } }, kenpo: { g: 'all', q: '', hide: true, rev: {} }, circuit: { tab: 'ser', v: { V: '6', R1: '2', R2: '4', t: '60', m: '100' } }, bunseki: { tab: 'aq', f: {} } };
 const ntNum = s => { let t = String(s ?? '').trim().replace(/[０-９．／]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[－−ー‐]/g, '-'); if (!t) return NaN; const m = t.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if (m) return +m[2] === 0 ? NaN : +m[1] / +m[2]; return /^-?\d+(\.\d+)?$/.test(t) ? +t : NaN; };
 const ntFmt = x => { if (!isFinite(x)) return '—'; const r = Math.round(x * 1e6) / 1e6; if (Number.isInteger(r)) return String(r).replace('-', '−'); for (let d = 2; d <= 12; d++) { const n = Math.round(r * d); if (Math.abs(n / d - r) < 1e-9) return `${n < 0 ? '−' : ''}${Math.abs(n)}/${d}`; } return String(Math.round(r * 1000) / 1000).replace('-', '−'); };
 const ntDec = x => isFinite(x) ? String(Math.round(x * 1000) / 1000) : '—';
@@ -16052,6 +16533,141 @@ function pfChecker(sim) {
   const pills = PF_SIDES.map(([k]) => ntPill('pfon', 'proof', k, S.on[k], sim ? `${k}：${corr[k]}` : `${k}＝${corr[k]}`)).join('') + PF_ANG.map(k => ntPill('pfon', 'proof', k, S.on[k], `∠${k}＝∠${corr[k]}`)).join('');
   return `<div class="nt-split"><div class="nt-card">${pfTri(S.on, S.right, sim)}<p class="nt-mut">${sim ? '△ABC と △DEF で、比が等しい辺・等しい角を選びます。' : '△ABC と △DEF で、等しいとわかっている辺・角を選びます。'}</p></div><div class="nt-card nt-res"><div class="nt-pills">${pills}</div><div class="nt-pills">${ntPill('pfright', 'proof', '1', S.right, `${ms('square_foot')}∠C＝∠F＝90°（直角三角形）`)}${ntPill('pfclr', 'proof', '0', false, `${ms('restart_alt')}選択を消す`)}</div><div class="nt-verdict ${ok ? 'ok' : 'ng'}">${ms(ok ? 'check_circle' : 'help')}<div><b>${ok ? (sim ? '相似といえる！ △ABC∽△DEF' : '合同といえる！ △ABC≡△DEF') : (sim ? 'まだ相似とはいえません' : 'まだ合同とはいえません')}</b><span>${esc(msg)}</span></div></div></div></div>`;
 }
+const PF_QUAD = {
+  para: {
+    name: '平行四辺形',
+    def: '2組の向かい合う辺（対辺）がそれぞれ平行である四角形（AB∥DC、AD∥BC）',
+    thms: ['2組の対辺はそれぞれ等しい（AB＝DC、AD＝BC）', '2組の対角はそれぞれ等しい（∠A＝∠C、∠B＝∠D）', '対角線はそれぞれの中点で交わる（AO＝CO、BO＝DO）'],
+    conds: [
+      ['定義', '2組の対辺がそれぞれ平行である（AB∥DC かつ AD∥BC）'],
+      ['対辺', '2組の対辺がそれぞれ等しい（AB＝DC かつ AD＝BC）'],
+      ['対角', '2組の対角がそれぞれ等しい（∠A＝∠C かつ ∠B＝∠D）'],
+      ['対角線', '対角線がそれぞれの中点で交わる（AO＝CO かつ BO＝DO）'],
+      ['重要', '1組の対辺が平行で、その長さが等しい（AD∥BC かつ AD＝BC）']
+    ],
+    proofs: [
+      ['性質の証明（対辺・対角）', ['四角形ABCDで、AB∥DC・AD∥BC（定義）より、対角線ACをひく。', '△ABC と △CDA において、平行線の錯角は等しいから ∠BAC＝∠DCA …①、∠BCA＝∠DAC …②', '共通な辺だから AC＝CA …③', '①②③より、1組の辺とその両端の角がそれぞれ等しいから △ABC≡△CDA', 'よって、AB＝CD、BC＝DA、∠B＝∠D。同様に ∠A＝∠C もいえる。']],
+      ['成り立つ証明①（1組平行・等しい）', ['仮定：AD∥BC、AD＝BC の四角形ABCD。対角線ACをひく。', '△ABC と △CDA において、仮定より AD＝BC …①', 'AD∥BC の錯角より ∠DAC＝∠BCA …②、共通な辺より AC＝CA …③', '①②③より、2組の辺とその間の角がそれぞれ等しいから △ABC≡△CDA', 'よって ∠DCA＝∠BAC。錯角が等しいので AB∥DC。AD∥BC とあわせ、2組の対辺が平行（定義）なので平行四辺形。']],
+      ['成り立つ証明②（対角線が中点）', ['仮定：AO＝CO、BO＝DO の四角形ABCD。', '△ABO と △CDO において、AO＝CO、BO＝DO、対頂角より ∠AOB＝∠COD', '2組の辺とその間の角がそれぞれ等しいから △ABO≡△CDO', 'よって ∠BAO＝∠DCO。錯角が等しいので AB∥DC。同様に △ADO≡△CBO より AD∥BC。定義より平行四辺形。']]
+    ]
+  },
+  rect: {
+    name: '長方形',
+    def: '4つの角がすべて等しい四角形（内角の和360°÷4 より、4つの角はすべて90°）',
+    thms: ['平行四辺形の性質をすべて持つ（対辺平行・等しい、中点で交わる）', '対角線の長さが等しい（AC＝BD）', '対角線の長さの半分どうしもすべて等しい（AO＝BO＝CO＝DO）'],
+    conds: [
+      ['四角形から', '4つの角がすべて等しい（または3つの角が90°）'],
+      ['平行四辺形から①', '1つの角が90°である平行四辺形'],
+      ['平行四辺形から②', '対角線の長さが等しい平行四辺形（AC＝BD）']
+    ],
+    proofs: [
+      ['平行四辺形・対角線の証明', ['4つの角がすべて90°なので、向かい合う2組の対角（∠A＝∠C＝90°、∠B＝∠D＝90°）がそれぞれ等しく、平行四辺形である。', '次に △ABC と △DCB において、対辺より AB＝DC …①', '定義より ∠ABC＝∠DCB＝90° …②、共通な辺より BC＝CB …③', '①②③より、2組の辺とその間の角がそれぞれ等しいから △ABC≡△DCB', 'よって AC＝DB（長方形の対角線は等しい）。']],
+      ['成り立つ証明①（1角90°の平行四辺形）', ['平行四辺形ABCDで ∠B＝90° とする。', '平行四辺形の対角は等しいので ∠D＝∠B＝90°。', 'また AD∥BC の同側内角の和は180°だから ∠A＝180°−90°＝90°、対角より ∠C＝90°。', '4つの角がすべて等しく90°になるので、定義より長方形。']],
+      ['成り立つ証明②（対角線等しい平行四辺形）', ['平行四辺形ABCDで AC＝BD とする。△ABC と △DCB において、', '対辺より AB＝DC、仮定より AC＝DB、共通より BC＝CB。', '3組の辺がそれぞれ等しいから △ABC≡△DCB。よって ∠ABC＝∠DCB。', 'AB∥DC より ∠ABC＋∠DCB＝180° だから ∠ABC＝∠DCB＝90°。対角も90°となり、長方形。']]
+    ]
+  },
+  rhom: {
+    name: 'ひし形',
+    def: '4つの辺がすべて等しい四角形（AB＝BC＝CD＝DA）',
+    thms: ['平行四辺形の性質をすべて持つ（対辺平行・対角等しい・中点で交わる）', '対角線は垂直に交わる（AC⊥BD）', '対角線が頂点の角を2等分する'],
+    conds: [
+      ['四角形から', '4つの辺がすべて等しい（定義）'],
+      ['平行四辺形から①', 'となり合う2つの辺が等しい平行四辺形（例：AB＝BC）'],
+      ['平行四辺形から②', '対角線が垂直に交わる平行四辺形（AC⊥BD）']
+    ],
+    proofs: [
+      ['平行四辺形・対角線垂直の証明', ['4つの辺がすべて等しいので、2組の対辺がそれぞれ等しく、平行四辺形である（したがって AO＝CO、BO＝DO）。', '△ABO と △ADO において、定義より AB＝AD、中点より BO＝DO、共通より AO＝AO。', '3組の辺がそれぞれ等しいから △ABO≡△ADO。よって ∠AOB＝∠AOD。', '∠AOB＋∠AOD＝180°（直線）だから ∠AOB＝∠AOD＝90°。よって AC⊥BD。']],
+      ['成り立つ証明①（隣辺等しい平行四辺形）', ['平行四辺形ABCDで、となり合う辺 AB＝BC とする。', '平行四辺形の対辺は等しいから AB＝DC、BC＝AD。', 'あわせて AB＝BC＝CD＝DA。4つの辺がすべて等しいので、定義よりひし形。']],
+      ['成り立つ証明②（対角線垂直の平行四辺形）', ['平行四辺形ABCDで AC⊥BD とする。', '平行四辺形の対角線は中点で交わるので BO＝DO …①', '仮定より ∠AOB＝∠AOD＝90° …②、共通より AO＝AO …③', '①②③より、2組の辺とその間の角がそれぞれ等しいから △ABO≡△ADO。よって AB＝AD。対辺も等しいので4辺すべて等しくひし形。']]
+    ]
+  },
+  sq: {
+    name: '正方形',
+    def: '4つの角がすべて等しく（90°）、4つの辺がすべて等しい四角形（長方形とひし形の両方の定義をもつ）',
+    thms: ['平行四辺形・長方形・ひし形の性質をすべて持つ', '対角線の長さが等しく（AC＝BD）、垂直に交わり（AC⊥BD）、それぞれの中点で交わる（AO＝BO＝CO＝DO）'],
+    conds: [
+      ['四角形から', '4つの角がすべて90°で、4つの辺がすべて等しい（定義）'],
+      ['平行四辺形から', '①1つの角が90°で隣り合う辺が等しい ②対角線が等しく垂直'],
+      ['長方形から', 'となり合う2辺が等しい長方形／対角線が垂直に交わる長方形'],
+      ['ひし形から', '1つの角が90°であるひし形／対角線の長さが等しいひし形']
+    ],
+    proofs: [
+      ['性質の証明（対角線の3つ）', ['正方形は平行四辺形なので、対角線はそれぞれの中点で交わる（AO＝CO、BO＝DO）。', 'また長方形でもあるので対角線の長さが等しく（AC＝BD）、ひし形でもあるので垂直に交わる（AC⊥BD）。']],
+      ['成り立つ証明①（対角線3条件）', ['仮定：AO＝CO、BO＝DO、AC＝BD、AC⊥BD の四角形ABCD。', '① 対角線が中点で交わるので平行四辺形。', '② 対角線が等しい平行四辺形なので長方形（4つの角がすべて90°）。', '③ 対角線が垂直な平行四辺形なのでひし形（4つの辺がすべて等しい）。', '以上より、4つの角がすべて等しく4つの辺もすべて等しいので、定義より正方形。']],
+      ['成り立つ証明②（長方形・ひし形から）', ['例：平行四辺形ABCDで ∠B＝90°、AB＝BC とする。', '1つの角が90°の平行四辺形なので長方形（4角90°）。', 'となり合う辺が等しい平行四辺形なのでひし形（4辺等しい）。', '両方の定義を満たすので正方形。']]
+    ]
+  }
+};
+function pfQuadSvg(k) {
+  const mk = (x, y, lb, ax = 'middle') => `<text x="${x}" y="${y}" text-anchor="${ax}" font-size="14" font-weight="800" fill="currentColor">${lb}</text>`;
+  const tick = (x1, y1, x2, y2, n = 1) => {
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    return (n === 1 ? [0] : [-3, 3]).map(o => `<line x1="${(mx + ux * o - nx * 5).toFixed(1)}" y1="${(my + uy * o - ny * 5).toFixed(1)}" x2="${(mx + ux * o + nx * 5).toFixed(1)}" y2="${(my + uy * o + ny * 5).toFixed(1)}" style="stroke:var(--primary)" stroke-width="2"/>`).join('');
+  };
+  let P, g = '';
+  if (k === 'para') {
+    P = { A: [92, 38], B: [52, 162], C: [248, 162], D: [288, 38] };
+    g += tick(...P.A, ...P.B, 1) + tick(...P.D, ...P.C, 1) + tick(...P.A, ...P.D, 2) + tick(...P.B, ...P.C, 2);
+  } else if (k === 'rect') {
+    P = { A: [68, 40], B: [68, 162], C: [272, 162], D: [272, 40] };
+    g += `<path d="M68 54 H82 V40 M68 148 H82 V162 M258 40 V54 H272 M258 162 V148 H272" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+    g += tick(...P.A, ...P.B, 1) + tick(...P.D, ...P.C, 1) + tick(...P.A, ...P.D, 2) + tick(...P.B, ...P.C, 2);
+  } else if (k === 'rhom') {
+    P = { A: [170, 26], B: [64, 101], C: [170, 176], D: [276, 101] };
+    g += `<rect x="170" y="89" width="12" height="12" fill="none" style="stroke:var(--primary)" stroke-width="1.6"/>`;
+    g += tick(...P.A, ...P.B, 1) + tick(...P.B, ...P.C, 1) + tick(...P.C, ...P.D, 1) + tick(...P.D, ...P.A, 1);
+  } else {
+    P = { A: [108, 36], B: [108, 164], C: [236, 164], D: [236, 36] };
+    g += `<path d="M108 50 H122 V36 M108 150 H122 V164 M222 36 V50 H236 M222 164 V150 H236" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+    g += `<rect x="172" y="88" width="11" height="11" transform="rotate(-45 172 100)" fill="none" style="stroke:var(--primary)" stroke-width="1.6"/>`;
+    g += tick(...P.A, ...P.B, 1) + tick(...P.B, ...P.C, 1) + tick(...P.C, ...P.D, 1) + tick(...P.D, ...P.A, 1);
+  }
+  const O = [(P.A[0] + P.C[0]) / 2, (P.A[1] + P.C[1]) / 2];
+  const diag = `<line x1="${P.A[0]}" y1="${P.A[1]}" x2="${P.C[0]}" y2="${P.C[1]}" stroke="var(--on-v)" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="${P.B[0]}" y1="${P.B[1]}" x2="${P.D[0]}" y2="${P.D[1]}" stroke="var(--on-v)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  const poly = `<polygon points="${[P.A, P.B, P.C, P.D].map(p => p.join(',')).join(' ')}" fill="color-mix(in srgb,var(--primary) 10%,transparent)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const labels = k === 'rhom'
+    ? mk(170, 18, 'A') + mk(48, 106, 'B') + mk(170, 194, 'C') + mk(290, 106, 'D') + mk(182, 118, 'O')
+    : mk(P.A[0] - 12, P.A[1] - 6, 'A') + mk(P.B[0] - 12, P.B[1] + 15, 'B') + mk(P.C[0] + 12, P.C[1] + 15, 'C') + mk(P.D[0] + 12, P.D[1] - 6, 'D') + mk(O[0], O[1] - 8, 'O');
+  return `<svg class="nt-svg" viewBox="0 0 340 202" role="img" aria-label="${PF_QUAD[k].name}">${poly}${diag}${g}${labels}</svg>`;
+}
+function pfQuadRelSvg() {
+  const bx = (x, y, w, h, t, s, c) => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${c}" stroke="currentColor" stroke-width="1.4"/><text x="${x + w / 2}" y="${y + 20}" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">${t}</text>${s ? `<text x="${x + w / 2}" y="${y + 35}" text-anchor="middle" font-size="9.5" fill="var(--on-v)">${s}</text>` : ''}</g>`;
+  return `<svg class="nt-svg" viewBox="0 0 380 235" role="img" aria-label="四角形の関係図">
+    <defs><marker id="pfar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--on-v)"/></marker></defs>
+    ${bx(125, 6, 130, 32, '四角形', '', 'var(--s2)')}
+    <line x1="190" y1="38" x2="190" y2="66" stroke="var(--on-v)" stroke-width="2" marker-end="url(#pfar)"/>
+    <text x="196" y="56" font-size="9.5" fill="var(--primary)" font-weight="700">平行四辺形になる5条件</text>
+    ${bx(115, 68, 150, 38, '平行四辺形', '2組の対辺が平行', 'var(--pc)')}
+    <path d="M150 106 L88 134 M230 106 L292 134" stroke="var(--on-v)" stroke-width="2" marker-end="url(#pfar)"/>
+    <text x="64" y="122" font-size="9" fill="var(--primary)" font-weight="700">1角90°／AC＝BD</text>
+    <text x="242" y="122" font-size="9" fill="var(--primary)" font-weight="700">隣辺等しい／AC⊥BD</text>
+    ${bx(20, 136, 136, 42, '長方形', '4つの角が90°', 'var(--ter-c)')}
+    ${bx(224, 136, 136, 42, 'ひし形', '4つの辺が等しい', 'var(--ter-c)')}
+    <path d="M88 178 L150 194 M292 178 L230 194" stroke="var(--on-v)" stroke-width="2" marker-end="url(#pfar)"/>
+    ${bx(115, 192, 150, 38, '正方形', '4角90° かつ 4辺等しい', 'var(--pc)')}
+  </svg>`;
+}
+function pfQuadHtml() {
+  const S = NT.proof, q = S.q || 'para';
+  const tabs = [['para', '平行四辺形'], ['rect', '長方形'], ['rhom', 'ひし形'], ['sq', '正方形'], ['rel', '関係・比較表']].map(([v, l]) => ntPill('pfq', 'proof', v, q === v, l)).join('');
+  if (q === 'rel') {
+    const H = S.hide;
+    const rows = [
+      ['定義の核', '2組の対辺平行', '4角すべて90°', '4辺すべて等しい', '4角90°＆4辺等しい'],
+      ['対辺が平行', '○', '○', '○', '○'],
+      ['対辺が等しい', '○', '○', '○', '○'],
+      ['対角が等しい', '○', '○', '○', '○'],
+      ['4つの角が90°', '×', '○', '×', '○'],
+      ['4つの辺が等しい', '×', '×', '○', '○'],
+      ['対角線が中点で交わる', '○', '○', '○', '○'],
+      ['対角線の長さが等しい', '×', '○', '×', '○'],
+      ['対角線が垂直に交わる', '×', '×', '○', '○']
+    ];
+    return `<div class="nt-pills">${tabs}</div><div class="nt-split"><div class="nt-card">${pfQuadRelSvg()}<div class="nt-qbox"><b>覚え方のコツ</b><ul class="nt-qul"><li>正方形は「平行四辺形・長方形・ひし形」の<b>すべて</b>の性質をもつ。</li><li>長方形・ひし形はどちらも<b>特別な平行四辺形</b>。</li></ul></div></div><div class="nt-card"><div class="nt-bar"><h4 class="nt-h">性質の比較表</h4>${ntSw('proof', H, '表をかくす')}</div><div class="nt-tblw"><table class="nt-tbl nt-qrel"><thead><tr><th>性質</th><th>平行四辺形</th><th>長方形</th><th>ひし形</th><th>正方形</th></tr></thead><tbody>${rows.map((r, ri) => `<tr><th>${r[0]}</th>${r.slice(1).map((v, ci) => `<td>${ntHid('proof', `qr:${ri}:${ci}`, v, H)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></div>`;
+  }
+  const D = PF_QUAD[q] || PF_QUAD.para, pi = Math.max(0, Math.min(D.proofs.length - 1, S.qp || 0)), pr = D.proofs[pi];
+  return `<div class="nt-pills">${tabs}</div><div class="nt-split"><div class="nt-card">${pfQuadSvg(q)}<div class="nt-verdict ok">${ms('bookmark')}<div><b>定義（これが${D.name}の意味）</b><span>${esc(D.def)}</span></div></div><div class="nt-qbox"><b>${ms('verified')} ${D.name}の定理（性質）</b><ul class="nt-qul">${D.thms.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></div><div class="nt-card nt-res"><h4 class="nt-h">${ms('checklist')}${D.name}が成り立つための条件</h4><div class="nt-res">${D.conds.map(([t, c]) => `<div class="nt-qcond"><span class="nt-qtag">${esc(t)}</span><span>${esc(c)}</span></div>`).join('')}</div><h4 class="nt-h" style="margin-top:6px">${ms('edit_note')}${D.name}の証明</h4><div class="nt-pills">${D.proofs.map((p, i) => ntPill('pfqp', 'proof', i, pi === i, p[0])).join('')}</div><ol class="nt-proof">${pr[1].map((st, i) => `<li><b>ステップ${i + 1}</b><span>${esc(st)}</span></li>`).join('')}</ol></div></div>`;
+}
 const PF_COND = { cong: [['3組の辺がそれぞれ等しい', { AB: 1, BC: 1, CA: 1 }], ['2組の辺とその間の角がそれぞれ等しい', { AB: 1, BC: 1, B: 1 }], ['1組の辺とその両端の角がそれぞれ等しい', { BC: 1, B: 1, C: 1 }]], sim: [['3組の辺の比がすべて等しい', { AB: 1, BC: 1, CA: 1 }], ['2組の辺の比とその間の角がそれぞれ等しい', { AB: 1, BC: 1, B: 1 }], ['2組の角がそれぞれ等しい', { B: 1, C: 1 }]] };
 function pfAngles() {
   const S = NT.proof, k = S.ang;
@@ -16071,9 +16687,10 @@ NT_BODY.proof = () => {
   if (S.tab === 'cong' || S.tab === 'sim') {
     const sim = S.tab === 'sim';
     body = pfChecker(sim) + `<div class="nt-card"><h4 class="nt-h">${sim ? '三角形の相似条件' : '三角形の合同条件'}</h4><div class="nt-conds">${PF_COND[S.tab].map(([l, o], i) => `<button type="button" class="nt-cond" data-nt="pfset" data-t="proof" data-v="${i}"><b>${i + 1}</b>${pfTri(o, false, sim)}<span>${l}</span></button>`).join('')}${sim ? '' : `<button type="button" class="nt-cond" data-nt="pfset" data-t="proof" data-v="r1"><b>直</b>${pfTri({ AB: 1, A: 1 }, true, false)}<span>直角三角形：斜辺と1つの鋭角</span></button><button type="button" class="nt-cond" data-nt="pfset" data-t="proof" data-v="r2"><b>直</b>${pfTri({ AB: 1, BC: 1 }, true, false)}<span>直角三角形：斜辺と他の1辺</span></button>`}</div><p class="nt-mut">カードをタップすると、上のチェッカーにその条件が入ります。</p></div>`;
-  } else if (S.tab === 'ang') body = pfAngles();
+  } else if (S.tab === 'quad') body = pfQuadHtml();
+  else if (S.tab === 'ang') body = pfAngles();
   else body = `<div class="nt-split"><div class="nt-card"><h4 class="nt-h">証明の書き方（型）</h4><ol class="nt-proof"><li><b>△ABC と △DEF において</b><span>どの三角形を比べるかを最初に書く</span></li><li><b>仮定より　AB＝DE …①</b><span>根拠（仮定・共通・対頂角・平行線の錯角など）を必ず書く</span></li><li><b>仮定より　BC＝EF …②</b></li><li><b>対頂角は等しいから　∠ABC＝∠DEF …③</b></li><li><b>①②③より、2組の辺とその間の角がそれぞれ等しいから</b><span>合同条件は一字一句正確に</span></li><li><b>△ABC≡△DEF</b><span>頂点は対応する順に書く</span></li><li><b>合同な図形の対応する辺は等しいから　AC＝DF</b><span>結論（証明したいこと）で終える</span></li></ol></div><div class="nt-card"><h4 class="nt-h">よく使う根拠</h4><ul class="nt-ul"><li>共通な辺（例：辺BCは共通）</li><li>対頂角は等しい</li><li>平行線の同位角・錯角は等しい</li><li>二等辺三角形の底角は等しい</li><li>平行四辺形の対辺・対角はそれぞれ等しい</li><li>半円の弧に対する円周角は90°</li><li>同じ弧に対する円周角は等しい</li><li>円周角は、同じ弧に対する中心角の半分</li></ul><h4 class="nt-h">減点されやすいミス</h4><ul class="nt-ul warn"><li>頂点の順番が対応していない（△ABC≡△EDF など）</li><li>根拠を書かずに「AB＝DE」とだけ書く</li><li>合同条件の「それぞれ」「間の」がぬけている</li><li>相似の記号「∽」と合同の記号「≡」の書きまちがい</li></ul></div></div>`;
-  return `<div class="nt">${ntTabs('proof', S.tab, [['cong', '合同', 'join_inner'], ['sim', '相似', 'zoom_out_map'], ['ang', '平行線と角', 'architecture'], ['how', '証明の書き方', 'edit_note']])}${body}</div>`;
+  return `<div class="nt">${ntTabs('proof', S.tab, [['cong', '合同', 'join_inner'], ['sim', '相似', 'zoom_out_map'], ['quad', '四角形', 'crop_square'], ['ang', '平行線と角', 'architecture'], ['how', '証明の書き方', 'edit_note']])}${body}</div>`;
 };
 
 /* ---------- 3. 関数 変化の割合・変域 ---------- */
@@ -16342,6 +16959,8 @@ const NT_ACT = {
   pfclr() { NT.proof.on = {}; NT.proof.right = false; },
   pfset(id, v) { const S = NT.proof; if (v === 'r1') { S.on = { AB: 1, A: 1 }; S.right = true; } else if (v === 'r2') { S.on = { AB: 1, BC: 1 }; S.right = true; } else { S.on = { ...PF_COND[S.tab][+v][1] }; S.right = false; } },
   pfang(id, v) { NT.proof.ang = v; },
+  pfq(id, v) { NT.proof.q = v; NT.proof.qp = 0; },
+  pfqp(id, v) { NT.proof.qp = +v || 0; },
   fnpre(id, v) { const [a, b, p, q, c, d] = v.split(','); Object.assign(NT.func.v, { a, b, p, q, c, d }); },
   skgoal(id, v) { NT.sakubun.goal = +v; skSave(); },
   skview() { NT.sakubun.view = !NT.sakubun.view; },
@@ -16380,7 +16999,7 @@ function ntClick(el) {
 document.addEventListener('click', e => { const el = e.target.closest && e.target.closest('[data-nt]'); if (el && el.closest('#view')) { e.preventDefault(); ntClick(el); } });
 document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const el = e.target.closest && e.target.closest('[data-nt][role="button"]'); if (el) { e.preventDefault(); ntClick(el); } });
 document.addEventListener('input', e => { const t = e.target, k = t && t.dataset && t.dataset.nti; if (k && NT_INP[k]) NT_INP[k](t); });
-TOOLS.push(['proof', '図形と証明', 'change_history', '合同・相似の条件チェック、平行線と角、証明の書き方', 200, 'c'], ['func', '関数の変域', 'stacked_line_chart', '変化の割合・y の変域・交点をグラフで確認', 230, 'c'], ['keigo', '敬語・ことば辞典', 'record_voice_over', '敬語の表・同音異義語・四字熟語を、かくして暗記', 10, 'c'], ['sakubun', '作文カウンター', 'edit_note', '字数・文体のまざりチェック・原稿用紙で見る', 350, 'c'], ['chiri', '地理ナビ', 'map', '47都道府県の地図と特色・世界と日本の気候（雨温図）', 30, 'c'], ['komin', '三権分立・選挙', 'account_balance', '三権分立の図・衆議院の優越・ドント式', 45, 'c'], ['kenpo', '憲法・歴史資料', 'history_edu', '日本国憲法の条文と歴史資料を、穴うめで暗記', 25, 'c'], ['circuit', '電気回路', 'electrical_services', '直列・並列の電流・電圧・抵抗・電力・熱量', 55, 'c'], ['bunseki', '水溶液・気体の判定', 'science', '性質を選んで、水溶液や気体を見分ける', 165, 'c']);
+TOOLS.push(['proof', '図形と証明', 'change_history', '合同・相似・平行四辺形/長方形/ひし形/正方形の定義・定理・証明', 200, 'c'], ['func', '関数の変域', 'stacked_line_chart', '変化の割合・y の変域・交点をグラフで確認', 230, 'c'], ['keigo', '敬語・ことば辞典', 'record_voice_over', '敬語の表・同音異義語・四字熟語を、かくして暗記', 10, 'c'], ['sakubun', '作文カウンター', 'edit_note', '字数・文体のまざりチェック・原稿用紙で見る', 350, 'c'], ['chiri', '地理ナビ', 'map', '47都道府県の地図と特色・世界と日本の気候（雨温図）', 30, 'c'], ['komin', '三権分立・選挙', 'account_balance', '三権分立の図・衆議院の優越・ドント式', 45, 'c'], ['kenpo', '憲法・歴史資料', 'history_edu', '日本国憲法の条文と歴史資料を、穴うめで暗記', 25, 'c'], ['circuit', '電気回路', 'electrical_services', '直列・並列の電流・電圧・抵抗・電力・熱量', 55, 'c'], ['bunseki', '水溶液・気体の判定', 'science', '性質を選んで、水溶液や気体を見分ける', 165, 'c']);
 Object.assign(TOOL_SUBJ, { proof: '数学', func: '数学', keigo: '国語', sakubun: '国語', chiri: '社会', komin: '社会', kenpo: '社会', circuit: '理科', bunseki: '理科' });
 const T3F = { nengo: nengoCalc, jisa: jisaCalc, gcd: gcdCalc, quad: quadCalc, mol: molCalc, res: resCalc, iden: idenCalc, rika: null };
 Object.assign(ACT, {
@@ -17620,14 +18239,17 @@ async function cfgRefresh() {
 }
 let PUSH_SYNC_T = 0, PUSH_LAST = '';
 // 通知の中身（新しいもの・毎日の内容）が変わったら、少し待ってから、サーバーに書く（同じ内容なら書かない）
+async function pushSyncNow() {
+  if (!pushLocal().on || !CLOUD.user || !CLOUD.fb || syncQuotaCool()) { if (pushLocal().on && (syncQUid() || localStorage.getItem('kosa-sync-uid'))) syncQMark('push'); return; }
+  const items = pushItems(), daily = pushDaily(), key = JSON.stringify({ items, daily });
+  if (key === PUSH_LAST) return;
+  try { const { fs, db } = CLOUD.fb; await fs.setDoc(fs.doc(db, 'pushPlan', CLOUD.user.uid), { items, daily, updated: Date.now() }, { merge: true }); PUSH_LAST = key; } catch (e) { syncMarkQuota(e); syncQMark('push'); }
+}
 function pushSyncSoon() {
-  if (!pushLocal().on || !CLOUD.user || !CLOUD.fb) return;
+  if (!pushLocal().on) return;
+  if (!CLOUD.user || !CLOUD.fb || syncQuotaCool()) { if (syncQUid() || localStorage.getItem('kosa-sync-uid')) syncQMark('push'); return; }
   clearTimeout(PUSH_SYNC_T);
-  PUSH_SYNC_T = setTimeout(async () => {
-    const items = pushItems(), daily = pushDaily(), key = JSON.stringify({ items, daily });
-    if (key === PUSH_LAST) return;
-    try { const { fs, db } = CLOUD.fb; await fs.setDoc(fs.doc(db, 'pushPlan', CLOUD.user.uid), { items, daily, updated: Date.now() }, { merge: true }); PUSH_LAST = key; } catch (e) { }
-  }, 4000);
+  PUSH_SYNC_T = setTimeout(pushSyncNow, 4000);
 }
 function notiHtml() { setTimeout(pushLoadRes, 0); return notiHtmlBase().replace('</h2>', '<button type="button" class="noti-gear" data-act="pushprefs" aria-label="プッシュ通知の内容" title="プッシュ通知の内容">' + ms('settings') + '</button></h2>').replace('</h2>', '</h2>' + pushCardHtml()); }
 function notiHtmlBase() {
@@ -19005,16 +19627,25 @@ async function growAddFriend(code) {
   } catch (e) { toast('友達を追加できませんでした（Firestoreの設定を確認してください）'); }
 }
 async function friendsLoad() {
+  const me = (CLOUD.user && CLOUD.user.uid) || '';
+  if (!CLOUD.fb || !CLOUD.user || syncQuotaCool()) {
+    const cached = rankCacheLoad(me);
+    if (cached.length || syncQuotaCool()) return cached;
+  }
   cloudAutoSync();
-  const { fs, db } = CLOUD.fb, me = CLOUD.user ? CLOUD.user.uid : '', g = growGet();
-  // undefined = 読めなかった、null = 見せていない
-  const one = async (code) => { try { const d = await fs.getDoc(fs.doc(db, 'friendStats', code)); return d.exists() ? d.data() : null; } catch (e) { return undefined; } };
+  const { fs, db } = CLOUD.fb, g = growGet();
+  const one = async (code) => { try { const d = await fs.getDoc(fs.doc(db, 'friendStats', code)); return d.exists() ? d.data() : null; } catch (e) { syncMarkQuota(e); return undefined; } };
   const direct = await Promise.all(g.friends.map(async f => { const d = await one(f.code); return { f, data: d || null, err: d === undefined }; }));
-  // 友達の友達：自分の友達が登録している人（自分と、直接の友達を除く）
+  if ((direct.length && direct.every(r => r.err)) || syncQuotaCool()) {
+    const cached = rankCacheLoad(me);
+    if (cached.length) return cached;
+  }
   const seen = new Set([me, ...g.friends.map(f => f.uid)]), want = [];
   direct.forEach(r => { (r.data && Array.isArray(r.data.fr) ? r.data.fr : []).forEach(x => { if (x && x.o && x.c && !seen.has(x.o)) { seen.add(x.o); want.push({ o: String(x.o), c: String(x.c).toUpperCase(), n: String(x.n || '') }); } }); });
-  const fof = await Promise.all(want.slice(0, 30).map(async x => { const d = await one(x.c); return { f: { uid: x.o, code: x.c, name: x.n }, data: d ? { ...d, name: `${String(d.name || x.n || '名前なし').slice(0, 20)}（友達の友達）` } : null, err: d === undefined, fof: true }; }));
-  return [...direct, ...fof];
+  const fof = syncQuotaCool() ? [] : await Promise.all(want.slice(0, 30).map(async x => { const d = await one(x.c); return { f: { uid: x.o, code: x.c, name: x.n }, data: d ? { ...d, name: `${String(d.name || x.n || '名前なし').slice(0, 20)}（友達の友達）` } : null, err: d === undefined, fof: true }; }));
+  const all = [...direct, ...fof];
+  if (!direct.length || !direct.every(r => r.err)) rankCacheSave(me, all);
+  return all;
 }
 function friendsHtml(me, rows) {
   if (!rows.length) return `<div class="card"><p class="muted" style="font-weight:500;margin:0">まだ友達がいません。友達の「友達コード」を上の入力欄に入れて追加してください。</p></div>`;
@@ -19225,7 +19856,7 @@ let PUB_SIG = '';
 const growSig = m => JSON.stringify([m.lv, m.pct, m.wkMin, m.wkPg, m.tt, m.typed, m.iv, m.rk, m.mg, m.mgBd, m.tk, m.fi]);
 let GPUB_T = 0;
 // 変わったら4秒後に送る（10分待たない）。上がっても下がっても、友達の画面に反映される
-function growPubSoon() { try { if (!CLOUD.user || !growGet().shared) return; clearTimeout(GPUB_T); GPUB_T = setTimeout(() => { const g = growGet(); if (CLOUD.user && g.shared && growSig(growMine(g)) !== PUB_SIG) growPublish().catch(() => { clearTimeout(GPUB_T); GPUB_T = setTimeout(growPubSoon, 20000); }); }, 4000); } catch (e) { } }   // 友達に見せる内容を、最後に送った時刻
+function growPubSoon() { try { if (!growGet().shared) return; syncQMark('rank'); if (!CLOUD.user || !CLOUD.fb || syncQuotaCool()) return; clearTimeout(GPUB_T); GPUB_T = setTimeout(() => { const g = growGet(); if (CLOUD.user && CLOUD.fb && !syncQuotaCool() && g.shared && growSig(growMine(g)) !== PUB_SIG) growPublish().catch(e => { syncQMark('rank'); syncMarkQuota(e); }); else if (growSig(growMine(g)) === PUB_SIG) { SYNCQ.rankAt = 0; syncQSave(); } }, 4000); } catch (e) { } }   // 友達に見せる内容を、最後に送った時刻
 const PF = { av: '' };
 function safeAv(v) { return typeof v === 'string' && v.length < 200000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v) ? v : ''; }
 function avHtml(av, ch, cls = '') { const s = safeAv(av); return s ? `<img class="av-img ${cls}" src="${s}" alt="">` : `<span class="av-ch ${cls}">${esc(Array.from(String(ch || '？'))[0] || '？')}</span>`; }
@@ -19318,6 +19949,7 @@ function frLoadingHtml() {
   if (Date.now() - FRL_T0 > 12000) return `<p class="fh-lock">${ms('cloud_off')}友達の進み具合を読み込めませんでした。通信がつながると、自動で表示されます</p>`;
   return `<div class="fr-sk" role="status" aria-label="読み込み中"><div class="fr-sk-h">${gspin(26)}<span>友達の進み具合を読んでいます…</span></div><div class="fr-sk-r"><i></i><i></i><i></i></div></div>`; }
 async function growPublish() {
+  if (!CLOUD.user || !CLOUD.fb || syncQuotaCool()) { syncQMark('rank'); throw new Error(syncQuotaCool() ? 'quota' : 'offline'); }
   PUB_AT = Date.now();
   const g = growGet(), m = growMine(g); growPut(g);
   const { fs, db } = CLOUD.fb, ref = fs.doc(db, 'friendStats', m.code);
@@ -19328,8 +19960,9 @@ async function growPublish() {
   const tries = m.av ? [{ ...full, av: m.av }, { ...ext, av: m.av }, full, ext, base] : [full, ext, base];
   let err = null;
   for (const data of tries) {
-    try { await fs.setDoc(ref, data); FR_AV_OK = !!data.av || !m.av; PUB_SIG = growSig(m); return; } catch (e) { err = e; }   // 送れたときだけ、送った内容として覚える（失敗したら、あとで送り直す）
+    try { await fs.setDoc(ref, data); FR_AV_OK = !!data.av || !m.av; PUB_SIG = growSig(m); SYNCQ.rankAt = 0; syncQuotaClear(); syncQSave(); return; } catch (e) { err = e; if (isQuotaErr(e) || isTempSyncErr(e)) break; }   // 送れたときだけ、送った内容として覚える（失敗したら、あとで送り直す）
   }
+  syncMarkQuota(err); syncQMark('rank');
   throw err;
 }
 async function friendNotify(ownerUid) {
@@ -19368,6 +20001,7 @@ function bootApp() {
   const bt = window.__bt = {};
   const bootStep = (n, f) => { const t0 = performance.now(); try { f(); return true; } catch (e) { try { window.__kosaLog && __kosaLog('起動(' + n + '): ' + ((e && e.message) || e)); } catch (x) { } return false; } finally { bt[n] = +(performance.now() - t0).toFixed(1); } };
   bootStep('legacy-xp', () => { if (migrateGrowSpent()) _entBase = entSnapshot(S); });
+  bootStep('sync-cache', syncScoreReconcile);
   bootStep('theme', applyTheme); bootStep('timer', () => tmReset('focus')); bootStep('tl', tlMigrate); bootStep('fab', renderFab);
   let booted = bootStep('render', render);
   if (!booted) booted = bootStep('render-safe', () => { const hm = S.set.home; delete S.set.home; try { ui.tab = 'home'; render(); } finally { if (hm !== undefined) S.set.home = hm; } });   // ホームの配置データが原因のときは、この回だけ標準の配置で表示する
@@ -19823,7 +20457,7 @@ function annWatchStop() { try { ANN.unsub && ANN.unsub(); } catch (e) { } ANN.un
 // 18.9.4：掲示は常時購読せず、起動時と60分に1回だけ読む（画面に戻ったときも、60分たっていれば読む）
 const PULL_GAP = 60 * 60 * 1000;
 function annWatchStart(force) {
-  if (!CLOUD.user || !CLOUD.fb) return; const me = CLOUD.user.uid;
+  if (!CLOUD.user || !CLOUD.fb || (!force && syncQuotaCool())) return; const me = CLOUD.user.uid;
   if (!force && ANN.uid === me && Date.now() - (ANN.at || 0) < PULL_GAP) return;
   ANN.uid = me; ANN.at = Date.now(); const { fs, db } = CLOUD.fb;
   try { fs.getDocs(fs.query(fs.collection(db, 'announcements'), fs.orderBy('t', 'desc'), fs.limit(20))).then(annOn).catch(() => { }); } catch (e) { }
@@ -19887,7 +20521,7 @@ const SV_SEEN = 'kosa-sv-seen';
 function svWatchStop() { try { SV.unsub && SV.unsub(); } catch (e) { } Object.values(SV.vu).forEach(f => { try { f(); } catch (e) { } }); SV.unsub = null; SV.vu = {}; SV.votes = {}; SV.rows = []; SV.uid = ''; svRefresh(); }
 // 18.9.4：アンケートも常時購読せず、起動時と60分に1回だけ読む
 function svWatchStart(force) {
-  if (!CLOUD.user || !CLOUD.fb) return; const me = CLOUD.user.uid;
+  if (!CLOUD.user || !CLOUD.fb || (!force && syncQuotaCool())) return; const me = CLOUD.user.uid;
   if (!force && SV.uid === me && Date.now() - (SV.at || 0) < PULL_GAP) return;
   if (SV.uid !== me) svWatchStop();
   SV.uid = me; SV.at = Date.now(); const { fs, db } = CLOUD.fb;
@@ -20423,28 +21057,30 @@ setTimeout(() => { try { const d = abkList().find(x => x.why === '毎日の自�
 
 /* ===== 動画ビューア（設定のバージョン表記を5回タップで開く） ===== */
 const YXS = (() => { try { return JSON.parse(localStorage.getItem('kosa-yx') || '{}') || {}; } catch (e) { return {}; } })();
-YXS.hist = YXS.hist || []; YXS.fav = YXS.fav || []; YXS.artists = Array.isArray(YXS.artists) ? YXS.artists : []; YXS.split = YXS.split || {};
+YXS.hist = YXS.hist || []; YXS.fav = YXS.fav || []; YXS.artists = Array.isArray(YXS.artists) ? YXS.artists : []; YXS.split = YXS.split || {}; YXS.qhist = Array.isArray(YXS.qhist) ? YXS.qhist : [];
 const yxSave = () => { try { localStorage.setItem('kosa-yx', JSON.stringify(YXS)); } catch (e) { } };
 /* 公開サーバー（APIキー不要）。つながらなくなったら、ここを書き換える */
 const yx = {
   ui: null, box: null, mode: 'off', pl: null, ready: false, fb: false, cur: null, q: [], qi: -1, tab: 'home', playing: false, err: '', prev: 'page',
   lists: { home: [], search: [], hist: YXS.hist, fav: YXS.fav }, busy: {}, fail: {}, lastQ: '', apiP: null, disc: false, homeTried: false, drag: null, good: YXS.good || null,
+  bad: {},
   inv: ['https://inv.nadeko.net', 'https://yewtu.be', 'https://invidious.nerdvpn.de', 'https://invidious.privacyredirect.com', 'https://invidious.fdn.fr', 'https://iv.ggtyler.dev'],
   pip: ['https://pipedapi.kavin.rocks', 'https://pipedapi.adminforge.de', 'https://pipedapi.leptons.xyz', 'https://api.piped.private.coffee', 'https://pipedapi.nosebs.ru']
 };
 const yxAct = {};
-async function yxJson(url, ms = 5000) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error('http'); return await r.json(); } finally { clearTimeout(t); } }
+async function yxJson(url, ms = 6500) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error('http'); return await r.json(); } finally { clearTimeout(t); } }
 function yxDiscover() {
   if (yx.disc) return; yx.disc = true;
   yxJson('https://api.invidious.io/instances.json?sort_by=health').then(a => { if (!Array.isArray(a)) return; const f = []; a.forEach(x => { const o = x && x[1]; if (o && o.api && o.cors && o.type === 'https' && o.uri) f.push(String(o.uri).replace(/\/$/, '')); }); yx.inv = [...f.slice(0, 8), ...yx.inv]; }).catch(() => { });
   yxJson('https://piped-instances.kavin.rocks/').then(a => { if (!Array.isArray(a)) return; const f = []; a.forEach(x => { if (x && x.api_url) f.push(String(x.api_url).replace(/\/$/, '')); }); yx.pip = [...f.slice(0, 8), ...yx.pip]; }).catch(() => { });
 }
 function yxCands() {
-  const out = [], seen = new Set(), add = (t, u) => { const k = t + u; if (!seen.has(k)) { seen.add(k); out.push({ t, u }); } };
+  const now = Date.now(), all = [], seen = new Set(), add = (t, u) => { const k = t + u; if (!seen.has(k)) { seen.add(k); all.push({ t, u, k }); } };
   if (yx.good && yx.good.u) add(yx.good.t, yx.good.u);
   const n = Math.max(yx.inv.length, yx.pip.length);
   for (let i = 0; i < n; i++) { if (yx.inv[i]) add('i', yx.inv[i]); if (yx.pip[i]) add('p', yx.pip[i]); }
-  return out;
+  const fresh = all.filter(c => !(yx.bad[c.k] && now - yx.bad[c.k] < 180000));
+  return fresh.length ? fresh : all;
 }
 const yxViews = n => { n = +n; if (!n) return ''; return n >= 1e8 ? (n / 1e8).toFixed(1) + '億回視聴' : n >= 1e4 ? Math.round(n / 1e4) + '万回視聴' : n + '回視聴'; };
 const yxLen = s => { s = +s; if (!s || s < 0) return ''; const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(r).padStart(2, '0'); };
@@ -20458,13 +21094,23 @@ function yxNorm(t, j) {
 const MUSIC_Q = ['最新 J-POP ミュージックビデオ', '邦楽 新曲 MV', 'ヒット曲 ミュージックビデオ', '洋楽 ヒット MV', 'ボカロ 新曲 MV', 'アニソン 新曲 MV', '人気の曲 ミュージックビデオ'];
 const musicQ = () => MUSIC_Q[new Date().getDate() % MUSIC_Q.length];
 async function yxQuery(kind, arg) {
-  const one = c => {
+  const one = async c => {
     const q = encodeURIComponent(arg || '');
     const music = kind === 'music';
-    const url = c.t === 'i'
+    const urlOf = f => c.t === 'i'
       ? (kind === 'trending' ? `${c.u}/api/v1/trending?region=JP&type=music` : `${c.u}/api/v1/search?q=${q}&type=video&region=JP&hl=ja`)
-      : (kind === 'trending' ? `${c.u}/search?q=${encodeURIComponent(musicQ())}&filter=music_videos` : `${c.u}/search?q=${q}&filter=${music ? 'music_videos' : 'videos'}`);
-    return yxJson(url).then(j => { const l = yxNorm(c.t, j); if (!l.length) throw new Error('empty'); yx.good = c; YXS.good = c; yxSave(); return l; });
+      : (kind === 'trending' ? `${c.u}/search?q=${encodeURIComponent(musicQ())}&filter=music_videos` : `${c.u}/search?q=${q}&filter=${f}`);
+    try {
+      let j = await yxJson(urlOf(music ? 'music_videos' : 'videos'));
+      let l = yxNorm(c.t, j);
+      if (!l.length && c.t === 'p' && music) {
+        j = await yxJson(urlOf('videos'));
+        l = yxNorm(c.t, j);
+      }
+      if (!l.length) throw new Error('empty');
+      delete yx.bad[c.k];
+      yx.good = { t: c.t, u: c.u }; YXS.good = yx.good; yxSave(); return l;
+    } catch (e) { yx.bad[c.k] = Date.now(); throw e; }
   };
   const c = yxCands();
   for (let i = 0; i < c.length && i < 25; i += 5) { try { return await Promise.any(c.slice(i, i + 5).map(one)); } catch (e) { } }
@@ -21040,8 +21686,8 @@ const CHEAT = {
   ivRun: (score, hits) => hits >= 0 && hits <= 3000 && score >= 0 && score <= hits * 150 + 1000,
   // 元素マージ：1回の合成は最大2117点（Lv.11）。Lvから上限を決める
   mgRun: (score, lv) => lv >= 1 && lv <= 11 && score >= 0 && score <= 2200 * Math.pow(2, lv) + 3000,
-  // English Tetris：1回の点数は、消した行数から上限を決める（1行あたり最大2万点＋基本の余裕）
-  ttRun: (score, lines) => lines >= 0 && lines <= 100000 && score >= 0 && score <= lines * 20000 + 200000,
+  // English Tetris：1回の点数は、消した行数から上限を決める（高難度Tスピン等も含めた余裕）
+  ttRun: (score, lines) => lines >= 0 && lines <= 100000 && score >= 0 && score <= lines * 150000 + 300000,
   // ページ：1回の操作で増やせる上限
   pgJump: d => Math.abs(d) <= PG_TASK_MAX,
   flag(k) { try { S.cheat = S.cheat || {}; S.cheat[k] = (S.cheat[k] || 0) + 1; } catch (e) { } },
@@ -21082,8 +21728,9 @@ window.addEventListener('message', e => {
   rkExtra(v, d, keys);
   S.typed = (S.typed || 0) + keys;
   try { localStorage.setItem('kosa-rekida', JSON.stringify(v)); } catch (x) { }
+  syncQMark('rank', { game: 'rk', score: v.best, snap: { score: v.best, season: RK_SEASON, t: Date.now() } });
   const el = document.getElementById('rkstat'); if (el) el.innerHTML = rkStatHtml();
-  checkBadges(false); save(); frChanged();
+  checkBadges(false); save(); frChanged(); growPubSoon();
 });
 // 全画面：枠を画面いっぱいに広げる。iframe は作り直さないので、ゲームは途中から続く
 // 全画面のゲームが開いているか（ゲームの種類が増えても、ここを直さなくてよいように GF_STATE で見る）
@@ -21991,16 +22638,30 @@ function mgStatHtml() { const v = mgStat(); return `<span>最高点 <b>${v.best 
 // 同期ボタンと同じ同期（アカウントのデータ）を、こちらから強制で行う。ランキング用の点数は「友達に見せる」がオンのときだけ送る
 let MG_NAG = false;
 async function mgRegSync(score) {
-  if (!CLOUD.user || !CLOUD.fb) return;
   const r = (S.mgReg && typeof S.mgReg === 'object' && S.mgReg.v === MG_VER) ? S.mgReg : null;
   if (r && score <= (Number(r.best) || 0)) return;
+  if (!CLOUD.user || !CLOUD.fb || syncQuotaCool()) {
+    if (syncQUid() || localStorage.getItem('kosa-sync-uid')) {
+      SYNCQ.mgBest = Math.max(SYNCQ.mgBest || 0, score); SYNCQ.mgVer = MG_VER; syncQMark('rank');
+      toast('同期が制限中・未接続のため端末に保存しました。同期が回復するとランキングに反映されます');
+    }
+    return;
+  }
   await cloudPushNow();
-  if (CLOUD.status !== 'ok') { toast('同期できませんでした。接続を確認して、もう一度お試しください'); return; }
+  if (CLOUD.status !== 'ok') {
+    SYNCQ.mgBest = Math.max(SYNCQ.mgBest || 0, score); SYNCQ.mgVer = MG_VER; syncQMark('rank');
+    toast('端末にスコアを保存しました。同期が回復するとランキングに反映されます');
+    return;
+  }
   if (!growGet().shared) {
     if (!MG_NAG) { MG_NAG = true; toast('ランキングに載せるには、友達との比較で「進み具合を友達に見せる」をオンにしてください'); }
     return;
   }
-  try { await growPublish(); } catch (e) { toast('ランキングの更新に失敗しました。接続を確認して、もう一度お試しください'); return; }
+  try { await growPublish(); } catch (e) {
+    SYNCQ.mgBest = Math.max(SYNCQ.mgBest || 0, score); SYNCQ.mgVer = MG_VER; syncQMark('rank');
+    toast('端末にスコアを保存しました。同期が回復するとランキングに反映されます');
+    return;
+  }
   S.mgReg = { v: MG_VER, best: score, first: r ? (Number(r.first) || score) : score, at: Date.now() };
   save();
   toast(r ? 'ランキングの点数を更新しました' : 'ランキングに登録しました');
@@ -22018,6 +22679,7 @@ window.addEventListener('message', e => {
   v.plays = (v.plays || 0) + 1; v.best = Math.max(v.best || 0, score); v.maxLv = Math.max(v.maxLv || 0, lv);
   const dk = ['easy', 'normal', 'hard'].includes(d.difficulty) ? d.difficulty : 'normal'; v.bd = Object.assign({}, v.bd || {}); v.bd[dk] = Math.max(v.bd[dk] || 0, score);
   try { localStorage.setItem('kosa-merge', JSON.stringify(v)); } catch (x) { }
+  syncQMark('rank', { game: 'mg', score: v.best, snap: { score: v.best, bd: v.bd || {}, t: Date.now() } });
   const el = document.getElementById('mgstat'); if (el) el.innerHTML = mgStatHtml();
   mgPostFriends(); // ゲームの中の友達ランキングに、いまの点数をすぐ出す
   checkBadges(false); save(); frChanged(); mgRankLoad(true);
@@ -22334,7 +22996,7 @@ TPAINT.merge = () => { if (document.getElementById('mgrank')) mgRankLoad(); };
 TPAINT.rekida = () => { grkLoad(); };
 
 /* ====================== English Tetris（18.5.7）：レベル9で解放。games/tetris.html を埋め込み、最高点を友達と比べる ====================== */
-const TT_VER = 1, TT_CAP = 10000000, TT_STAGES = [1, 2, 3, 4];
+const TT_VER = 1, TT_CAP = 10000000, TT_STAGES = [1, 2, 3, 4, 6], TT_ALL_ID = '__all';
 // 記録（ゲームから届いた結果を保存する。ステージごとの最高点を、友達と比べるために使う）
 function ttStat() {
   let v = {}; try { v = JSON.parse(localStorage.getItem('kosa-tetris') || '{}') || {}; } catch (e) { v = {}; }
@@ -22360,26 +23022,33 @@ function ttPostFriends() {
   const msg = !CLOUD.user ? 'Googleログインすると、友達と比べられます' : ((TT_RANK.rows && TT_RANK.rows.length) ? '' : '友達のスコアがまだありません。「進み具合を友達に見せる」をオンにすると、ここに並びます');
   try { fr.contentWindow.postMessage({ type: 'kosa-tetris-friends', rows: ttRows(), msg }, '*'); } catch (x) { }
 }
-// 単語帳の単語を、英語テトリス（単語帳の4択）に渡す。英語と日本語が1枚ずつのカードだけ使う（did を指定すると、その単語帳だけ）
+// 単語帳の単語を、英語テトリス（単語帳の4択）に渡す。did が空または '__all' なら全範囲（全単語帳の合計）を返す
 function ttWordsList(did) {
+  const allMode = !did || did === TT_ALL_ID;
   const isJa = (x) => /[ぁ-んァ-ヶ一-龠]/.test(x);
-  const isEn = (x) => /[A-Za-z]/.test(x) && !/[^\x20-\x7e’'\-\s.,!?()\/&:;"]/.test(x);
+  const isEn = (x) => /[A-Za-z]/.test(x) && !/[^\x20-\x7eÀ-ÖØ-öø-ÿ’'\-\s.,!?()\/&:;"～〜（）　・…—–‘’“”]/.test(x);
   const out = [], seen = new Set();
   (S.cards || []).forEach(c => {
-    if (did && c.d !== did) return;
+    if (!allMode && c.d !== did) return;
     const f = String(c.f || '').trim(), b = String(c.b || '').trim();
-    let en = '', ja = '', fe = true;
-    if (isEn(f) && isJa(b)) { en = f; ja = b; fe = true; } else if (isEn(b) && isJa(f)) { en = b; ja = f; fe = false; } else return;
-    const k = en.toLowerCase();
-    if (seen.has(k) || out.length >= 400) return;
+    if (!f || !b) return;
+    let en = '', ja = '', fe = true, enOk = true;
+    if (isEn(f) && isJa(b)) { en = f; ja = b; fe = true; }
+    else if (isEn(b) && isJa(f)) { en = b; ja = f; fe = false; }
+    else if (isEn(f)) { en = f; ja = b; fe = true; }
+    else if (isEn(b)) { en = b; ja = f; fe = false; }
+    else { en = f; ja = b; fe = true; enOk = false; }
+    const k = en.toLowerCase() + '\u0001' + ja.toLowerCase();
+    if (seen.has(k) || out.length >= 5000) return;
     seen.add(k);
-    out.push({ en: en.slice(0, 60), ja: ja.slice(0, 60), fe });
+    out.push({ en: en.slice(0, 60), ja: ja.slice(0, 60), fe, isEn: enOk });
   });
   return out;
 }
-// 単語帳の一覧（名前と、使える単語の数）
+// 単語帳の一覧（先頭に「全範囲」を入れ、続けて各単語帳を並べる）
 function ttBooksList() {
-  return (S.decks || []).map(d => ({ id: d.id, name: String(d.name || '単語帳').slice(0, 30), n: ttWordsList(d.id).length }));
+  const list = (S.decks || []).map(d => ({ id: d.id, name: String(d.name || '単語帳').slice(0, 30), n: ttWordsList(d.id).length }));
+  return [{ id: TT_ALL_ID, name: '全範囲', n: ttWordsList(TT_ALL_ID).length }, ...list];
 }
 function ttPostBooks() {
   const fr = document.querySelector('#ttframe iframe'); if (!fr || !fr.contentWindow) return;
@@ -22387,7 +23056,8 @@ function ttPostBooks() {
 }
 function ttPostWords(did) {
   const fr = document.querySelector('#ttframe iframe'); if (!fr || !fr.contentWindow) return;
-  try { fr.contentWindow.postMessage({ type: 'kosa-tetris-words', book: did || '', words: ttWordsList(did) }, '*'); } catch (x) { }
+  const id = did || TT_ALL_ID;
+  try { fr.contentWindow.postMessage({ type: 'kosa-tetris-words', book: id, words: ttWordsList(id) }, '*'); } catch (x) { }
 }
 // 友達の点数は、ゲームの「スコアランキング」（FRIENDSのタブ）に出す。ツールの画面には出さない
 function ttRankRedraw() { ttPostFriends(); }
@@ -22439,10 +23109,11 @@ window.addEventListener('message', e => {
   const stg = TT_STAGES.includes(Math.floor(Number(d.stage))) ? Math.floor(Number(d.stage)) : 1;
   if (score <= 0) return;
   if (!CHEAT.ttRun(score, lines)) { CHEAT.flag('tt'); save(); return; }
-  actLog('tt', `${score}点 S${stg}・${lines}行`);
+  actLog('tt', `${score}点 ${stg === 6 ? '単語帳' : 'S' + stg}・${lines}行`);
   const v = ttStat();
   v.plays = (v.plays || 0) + 1; v.bs[stg] = Math.max(v.bs[stg] || 0, score); v.best = ttBest(v.bs);
   try { localStorage.setItem('kosa-tetris', JSON.stringify(v)); } catch (x) { }
+  syncQMark('rank', { game: 'tt', score: v.best, snap: { score: v.best, bs: v.bs, t: Date.now() } });
   const el = document.getElementById('ttstat'); if (el) el.innerHTML = ttStatHtml();
   checkBadges(false); save(); frChanged();
   ttRankLoad(true);
@@ -22480,9 +23151,10 @@ window.addEventListener('message', e => {
   const v = invStat();
   v.plays = (v.plays || 0) + 1; v.hits = (v.hits || 0) + hits; v.best = Math.max(v.best || 0, score);
   try { localStorage.setItem('kosa-inv', JSON.stringify(v)); } catch (x) { }
+  syncQMark('rank', { game: 'iv', score: v.best, snap: { score: v.best, t: Date.now() } });
   if (v.best > PS.best) { PS.best = v.best; try { localStorage.setItem('kosa-ps-best', String(PS.best)); } catch (x) { } }
   const el = document.getElementById('invstat'); if (el) el.innerHTML = invStatHtml();
-  checkBadges(false); save(); frChanged();
+  checkBadges(false); save(); frChanged(); growPubSoon();
 });
 function gameHtml() {
   return `<div class="ps"><div class="card ps-st" id="invstat">${invStatHtml()}</div><div class="card grk" id="grk-iv">${grkInner('iv')}</div><div class="ps-bar"><button type="button" class="btn tonal sm" data-act="psreload">${ms('refresh')}読み直す</button><button type="button" class="btn tonal sm" id="psfb" data-act="psfull">${ms('fullscreen')}全画面</button></div>
