@@ -3318,6 +3318,7 @@ window.QUESTION_DATA = {
  * ========================================================================= */
 (function () {
   const COLS = 10, ROWS = 22, HIDDEN = 2, VIS = 20, CELL = 30;
+  const TSPIN_BONUS = 10000; // Tスピン成立時の追加得点（固定）
   const DAS = 0.14, ARR = 0.03, LOCK_DELAY = 1.0, CLEAR_TIME = 0.34;
 
   const SHAPES = {
@@ -4022,7 +4023,7 @@ window.QUESTION_DATA = {
           for (let i = 0; i < rows.length; i++) this.board.push(Array(COLS).fill('ZONE'));
           this.zoneLines += rows.length;
           if (tspin) {
-            const tzPts = Math.round((tspin === 'full' ? 600 : 200) * rows.length * this.level * this.stageMult);
+            const tzPts = TSPIN_BONUS;
             this.addScore(tzPts, 'line');
             this.emit('tspin');
             Sound.tspinZero(tspin);
@@ -4035,7 +4036,7 @@ window.QUESTION_DATA = {
           if (!lite) this.shake = Math.max(this.shake, 5);
         } else {
           if (tspin) {
-            const tPts = Math.round((tspin === 'full' ? 400 : 100) * this.level * this.stageMult);
+            const tPts = TSPIN_BONUS;
             this.addScore(tPts, 'line');
             Sound.tspinZero(tspin);
             this.hooks.text((tspin === 'mini' ? 'T-SPIN MINI! +' : 'T-SPIN! +') + tPts, 'fx-combo');
@@ -4050,7 +4051,7 @@ window.QUESTION_DATA = {
       if (!rows.length) {
         this.combo = -1;
         if (tspin) {
-          const tPts = Math.round((tspin === 'full' ? 400 : 100) * this.level * this.stageMult);
+          const tPts = TSPIN_BONUS;
           this.addScore(tPts, 'line');
           Sound.tspinZero(tspin);
           if (!lite) {
@@ -4171,6 +4172,8 @@ window.QUESTION_DATA = {
       const streak = (res && res.streak) || 1;
 
       this.addScore(this.pendingBase, 'line');
+      const tsBonus = this.pendingTSpin ? TSPIN_BONUS : 0;
+      this.addScore(tsBonus, 'line');
 
       if (ok) {
         const multGain = Math.round(this.pendingBase * (mult - 1));
@@ -4183,7 +4186,7 @@ window.QUESTION_DATA = {
         this.addScore(extraGain, 'speedBonus');
         this.chargeZone(tLeft >= 6.0 ? 35 : 25);
 
-        const totalGain = this.pendingBase + multGain + extraGain;
+        const totalGain = this.pendingBase + tsBonus + multGain + extraGain;
         this.queue.unshift('I');
         this.bonusNext = true;
         this.hooks.text('+' + totalGain.toLocaleString() + ' PTS!', 'fx-bonus');
