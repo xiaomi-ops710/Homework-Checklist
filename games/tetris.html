@@ -5315,6 +5315,7 @@ window.QUESTION_DATA = {
     runs: 0, wordRuns: 0, lines: 0, tetris: 0, pc: 0, tspin: 0, maxCombo: 0,
     quizOk: 0, quizNg: 0, instant: 0, bestStreak: 0, wordOk: 0, zones: 0, holds: 0,
     best: 0, rankIdx: 0, mastered: 0, longRun: 0, stages: 0,
+    tspinD: 0, tspinT: 0, maxB2b: 0, wordBest: 0,
   }, load(ACH_STAT_KEY, {}));
   {
     const bestHigh = Object.values(highs || {}).reduce((m, v) => Math.max(m, Number(v) || 0), 0);
@@ -5363,6 +5364,11 @@ window.QUESTION_DATA = {
     { id: 'word1', ico: 'book', name: '単語帳で挑戦', desc: '単語帳の4択で1回プレイする', ok: (s) => s.wordRuns >= 1 },
     { id: 'word100', ico: 'book', name: '単語帳マスター', desc: '単語帳の4択で100問正解する', ok: (s) => s.wordOk >= 100 },
     { id: 'mast1', ico: 'target', name: '弱点克服', desc: '復習リストの弱点問題を克服する', ok: (s) => s.mastered >= 1 },
+    { id: 'tspinD1', ico: 'bolt', name: 'Tスピン・ダブル', desc: 'Tスピン・ダブルで2ライン同時に消す', ok: (s) => (s.tspinD || 0) >= 1 },
+    { id: 'tspinT1', ico: 'fire', name: 'Tスピン・トリプル', desc: 'Tスピン・トリプルで3ライン同時に消す', ok: (s) => (s.tspinT || 0) >= 1 },
+    { id: 'b2b5', ico: 'fire', name: 'B2Bマスター', desc: 'Back-to-Backを5回連続で決める', ok: (s) => (s.maxB2b || 0) >= 5 },
+    { id: 'word10', ico: 'book', name: '単語帳ランナー', desc: '単語帳モードで10回プレイする', ok: (s) => (s.wordRuns || 0) >= 10 },
+    { id: 'wordSc50k', ico: 'trophy', name: '単語帳ハイスコア', desc: '単語帳モードで1ゲーム50,000点以上を取る', ok: (s) => (s.wordBest || 0) >= 50000 },
   ];
   function achSave() {
     try {
@@ -5393,6 +5399,7 @@ window.QUESTION_DATA = {
     streak5: 25, streak20: 50, streak50: 100, zone1: 10, zone30: 25, hold50: 25,
     sc10k: 25, sc100k: 50, sc500k: 100, rkA: 25, rkSSS: 50, rkGod: 100,
     word1: 10, word100: 50, mast1: 25,
+    tspinD1: 40, tspinT1: 80, b2b5: 50, word10: 30, wordSc50k: 60,
   };
   let achOut = (() => { const v = load(ACH_OUT_KEY, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; })();
   function achOutSave() {
@@ -5727,7 +5734,13 @@ window.QUESTION_DATA = {
     achS.lines += info.lines;
     if (info.lines >= 4) achS.tetris++;
     if (info.pc) achS.pc++;
-    if (info.tspin) achS.tspin++;
+    if (info.tspin) {
+      achS.tspin++;
+      if (info.lines === 2) achS.tspinD = (achS.tspinD || 0) + 1;
+      if (info.lines >= 3) achS.tspinT = (achS.tspinT || 0) + 1;
+    }
+    if (typeof game === 'object' && game && game.b2b > 0) achS.maxB2b = Math.max(achS.maxB2b || 0, game.b2b);
+    if (runWord && typeof game === 'object' && game) achS.wordBest = Math.max(achS.wordBest || 0, game.score || 0);
     achS.maxCombo = Math.max(achS.maxCombo, (info.combo || 0) + 1);
     achCheck();
     let q = deck.next(game.level);
@@ -5970,6 +5983,7 @@ window.QUESTION_DATA = {
       try { localStorage.setItem(HS_KEY, JSON.stringify(highs)); } catch (e) { }
     }
     achS.best = Math.max(achS.best, game.score);
+    if (runWord) achS.wordBest = Math.max(achS.wordBest || 0, game.score);
     achS.longRun = Math.max(achS.longRun, Math.round(game.playTime || 0));
     achS.rankIdx = Math.max(achS.rankIdx, game.getRank().idx);
     achCheck();
