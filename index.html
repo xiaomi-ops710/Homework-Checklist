@@ -5875,14 +5875,14 @@ html.noanim .sw2 .th,html.noanim .psw .th{transition:transform .24s cubic-bezier
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.11.0'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.11.0';
+const RELEASE_VER = '18.11.1'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.11.1';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
 const APP_VERSION = IS_BETA ? BETA_VER : STABLE_VER;
 // この版より古いアプリを開いた端末は、設定でアップデートをオフにしていても、新しい版が見つかり次第かならず更新する
-const FORCE_UPD_VER = '18.11.0';
+const FORCE_UPD_VER = '18.11.1';
 const verLess = (a, b) => { const x = String(a).split(/[^0-9]+/).filter(Boolean).map(Number), y = String(b).split(/[^0-9]+/).filter(Boolean).map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const p = x[i] || 0, q = y[i] || 0; if (p !== q) return p < q; } return false; };
 const MUST_UPD = verLess(APP_VERSION, FORCE_UPD_VER);
 if (IS_BETA) document.documentElement.classList.add('is-beta');
@@ -8019,6 +8019,11 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.11.1', d: '2026/12/08 09:20', t: 'テトリスと単語帳を修正・強化しました', n: [
+    'テトリスで1列消すたびに青いIミノが出てくる不具合を直しました',
+    'テトリスでI・J・L・S・Zミノにもスピン（回転技）が使えるようになり、決まると得点とエフェクトが入るようにしました（Tスピンと同じく、難しい決め方ほど高得点です）',
+    '単語帳モードで語数が400で止まる・0語と表示される不具合を直しました',
+  ] },
   { v: '18.11.0', d: '2026/12/07 18:00', t: '実績・タイマー・ショップ・学習ツール・設定を大幅にアップデートしました', n: [
     '英語テトリスの全45実績をアプリ本体の「実績」画面に統合し、進捗やXPを一覧で確認できるようにしました（単語帳・高難度Tスピンの新実績5つも追加）',
     '集中タイマーのドット（マイクラ）テーマの背景を昼の平原・夜の焚き火オーバーワールドへ大幅進化させ、新テーマ「夜桜」「サイバー」「カフェ」を追加しました',
@@ -24580,13 +24585,27 @@ function ttPostFriends() {
 }
 // 単語帳の単語を、英語テトリス（単語帳の4択）に渡す。did が空または '__all' なら全範囲（全単語帳の合計）を返す
 function ttWordsList(did) {
+  ensureDecks();
   const allMode = !did || did === TT_ALL_ID;
+  const wantId = String(did || '');
   const isJa = (x) => /[ぁ-んァ-ヶ一-龠]/.test(x);
   const isEn = (x) => /[A-Za-z]/.test(x) && !/[^\x20-\x7eÀ-ÖØ-öø-ÿ’'\-\s.,!?()\/&:;"～〜（）　・…—–‘’“”]/.test(x);
+  let src;
+  if (allMode) {
+    src = [];
+    (S.decks || []).forEach(dk => {
+      wcNums(dk.id);
+      const list = (S.cards || []).filter(c => String(c.d) === String(dk.id)).sort((a, b) => (a.n || 0) - (b.n || 0));
+      src.push(...list);
+    });
+  } else {
+    wcNums(did);
+    src = (S.cards || []).filter(c => String(c.d) === wantId).sort((a, b) => (a.n || 0) - (b.n || 0));
+  }
   const out = [], seen = new Set();
-  (S.cards || []).forEach(c => {
-    if (!allMode && c.d !== did) return;
-    const f = String(c.f || '').trim(), b = String(c.b || '').trim();
+  src.forEach(c => {
+    const f = String((c && (c.f ?? c.front)) ?? '').trim();
+    const b = String((c && (c.b ?? c.back)) ?? '').trim();
     if (!f || !b) return;
     let en = '', ja = '', fe = true, enOk = true;
     if (isEn(f) && isJa(b)) { en = f; ja = b; fe = true; }
@@ -24595,15 +24614,16 @@ function ttWordsList(did) {
     else if (isEn(b)) { en = b; ja = f; fe = false; }
     else { en = f; ja = b; fe = true; enOk = false; }
     const k = en.toLowerCase() + '\u0001' + ja.toLowerCase();
-    if (seen.has(k) || out.length >= 5000) return;
+    if (seen.has(k) || out.length >= 50000) return;
     seen.add(k);
-    out.push({ en: en.slice(0, 60), ja: ja.slice(0, 60), fe, isEn: enOk });
+    out.push({ en: en.slice(0, 200), ja: ja.slice(0, 400), fe, isEn: enOk });
   });
   return out;
 }
 // 単語帳の一覧（先頭に「全範囲」を入れ、続けて各単語帳を並べる）
 function ttBooksList() {
-  const list = (S.decks || []).map(d => ({ id: d.id, name: String(d.name || '単語帳').slice(0, 30), n: ttWordsList(d.id).length }));
+  ensureDecks();
+  const list = (S.decks || []).map(d => ({ id: String(d.id), name: String(d.name || '単語帳').slice(0, 30), n: ttWordsList(d.id).length }));
   return [{ id: TT_ALL_ID, name: '全範囲', n: ttWordsList(TT_ALL_ID).length }, ...list];
 }
 function ttPostBooks() {
@@ -24651,12 +24671,12 @@ function ttAchFromStore() {
   if (!v || typeof v !== 'object') return;
   if (ttAchMerge(v)) { save(); checkBadges(false); }
 }
-TPAINT.tetris = () => { if (document.getElementById('ttframe')) { ttAchFromStore(); ttRankLoad(); } };
+TPAINT.tetris = () => { if (document.getElementById('ttframe')) { ttAchFromStore(); ttRankLoad(); ttPostBooks(); } };
 // ゲームの結果を受け取って保存する（0点の挑戦は数えない）。ゲームからの連絡：準備できた・友達の点数がほしい
 window.addEventListener('message', e => {
   const d = e.data; if (!d || typeof d.type !== 'string' || d.type.indexOf('kosa-tetris') !== 0) return;
   const fr = document.querySelector('#ttframe iframe'); if (!fr || e.source !== fr.contentWindow) return;
-  if (d.type === 'kosa-tetris-ready') { ttPostFriends(); return; }
+  if (d.type === 'kosa-tetris-ready') { ttPostFriends(); ttPostBooks(); return; }
   if (d.type === 'kosa-tetris-want-friends') { ttRankLoad(true); return; }
   if (d.type === 'kosa-tetris-want-words') { ttPostWords(d.book); return; }
   if (d.type === 'kosa-tetris-want-books') { ttPostBooks(); return; }
