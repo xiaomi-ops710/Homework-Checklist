@@ -748,7 +748,7 @@ body.lite .fx-text { opacity: 0.95; }
             <span id="zone-lbl" class="zone-lbl">ZONE GAUGE 0%</span>
           </button>
           <div class="chips">
-            <span id="chip-i" class="chip chip-i"><svg class="ms ms-xs"><use href="#ms-star"/></svg> I-MINO BONUS</span>
+            <span id="chip-i" class="chip chip-i" hidden><svg class="ms ms-xs"><use href="#ms-star"/></svg> I-MINO BONUS</span>
             <div class="chips-row">
               <span id="chip-b2b" class="chip chip-b2b">B2B / REN</span>
               <span id="chip-speed" class="chip chip-speed">SPEED +0%</span>
@@ -3350,19 +3350,25 @@ window.QUESTION_DATA = {
   const COLS = 10, ROWS = 22, HIDDEN = 2, VIS = 20, CELL = 30;
   const DAS = 0.14, ARR = 0.03, LOCK_DELAY = 1.0, CLEAR_TIME = 0.34;
 
-  // Skill/difficulty-based T-Spin bonus (scales by type, lines, wall-kick depth, 4-corner lock, 180° spin, B2B, combo, level)
+  // Skill/difficulty-based Spin bonus (T-Spin & All-Spin I/J/L/S/Z: scales by piece, type, lines, wall-kick depth, lock, 180° spin, B2B, combo, level)
   function calcTSpinBonus(info, lines = 0, b2b = -1, combo = 0, level = 1, stageMult = 1, zeroStreak = 0) {
     if (!info) return 0;
     const kind = typeof info === 'string' ? info : (info.kind || 'full');
+    const pieceType = (typeof info === 'object' && info.type) ? info.type : 'T';
+    const isT = pieceType === 'T';
     const kick = Math.max(0, Math.min(4, Number(info.kick) || 0));
     const corners = Math.max(3, Math.min(4, Number(info.corners) || 3));
     const rot180 = !!(typeof info === 'object' && info.rot180);
     const ln = Math.max(0, Math.min(4, Math.floor(Number(lines) || 0)));
 
     // Base strictly ordered: Mini0 < Full0 < Mini1 < Mini2 < Full1 < Full2 < Full3
-    const base = kind === 'mini'
-      ? ([600, 2200, 3800, 5200, 6800][ln] || 600)
-      : ([1400, 5000, 9500, 16000, 22000][ln] || 1400);
+    const base = isT
+      ? (kind === 'mini'
+          ? ([600, 2200, 3800, 5200, 6800][ln] || 600)
+          : ([1400, 5000, 9500, 16000, 22000][ln] || 1400))
+      : (kind === 'mini'
+          ? ([450, 1600, 2800, 4200, 5800][ln] || 450)
+          : ([1000, 3800, 7200, 12000, 18000][ln] || 1000));
 
     const kickMult = [1.0, 1.15, 1.28, 1.42, 1.75][kick] || 1.0;
     const cornerMult = corners >= 4 ? 1.25 : 1.0;
@@ -3380,11 +3386,20 @@ window.QUESTION_DATA = {
     const tags = [];
     if (info.kick === 4) tags.push('SUPER KICK!!');
     else if (info.kick >= 1) tags.push('WALL KICK');
-    if (info.corners === 4) tags.push('4-CORNER');
+    if (info.type && info.type !== 'T') {
+      if (info.corners === 4) tags.push('ALL-LOCK');
+    } else if (info.corners === 4) {
+      tags.push('4-CORNER');
+    }
     if (info.rot180) tags.push('180°');
     return tags.join(' / ');
   }
+  function spinColor(type) {
+    if (!type || type === 'T') return '#ff2bd6';
+    return COLORS[type] || '#00f0ff';
+  }
   window.ETCalcTSpinBonus = calcTSpinBonus;
+  window.ETCalcSpinBonus = calcTSpinBonus;
 
   const SHAPES = {
     I: [[0, 0, 0, 0], [1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0]],
@@ -3407,18 +3422,29 @@ window.QUESTION_DATA = {
     '23': [[0, 0], [1, 0], [1, 1], [0, -2], [1, -2]], '32': [[0, 0], [-1, 0], [-1, -1], [0, 2], [-1, 2]],
     '30': [[0, 0], [-1, 0], [-1, -1], [0, 2], [-1, 2]], '03': [[0, 0], [1, 0], [1, 1], [0, -2], [1, -2]],
   };
+  // Official SRS I-mino Kicks + Symmetric SRS+ Fallback Kicks for smooth left/right I-Spins
   const KI = {
-    '01': [[0, 0], [-2, 0], [1, 0], [-2, -1], [1, 2]], '10': [[0, 0], [2, 0], [-1, 0], [2, 1], [-1, -2]],
-    '12': [[0, 0], [-1, 0], [2, 0], [-1, 2], [2, -1]], '21': [[0, 0], [1, 0], [-2, 0], [1, -2], [-2, 1]],
-    '23': [[0, 0], [2, 0], [-1, 0], [2, 1], [-1, -2]], '32': [[0, 0], [-2, 0], [1, 0], [-2, -1], [1, 2]],
-    '30': [[0, 0], [1, 0], [-2, 0], [1, -2], [-2, 1]], '03': [[0, 0], [-1, 0], [2, 0], [-1, 2], [2, -1]],
+    '01': [[0, 0], [-2, 0], [1, 0], [-2, -1], [1, 2], [2, 0], [-1, 0], [0, -1], [0, -2], [0, 1]],
+    '10': [[0, 0], [2, 0], [-1, 0], [2, 1], [-1, -2], [-2, 0], [1, 0], [0, -1], [0, -2], [0, 1]],
+    '12': [[0, 0], [-1, 0], [2, 0], [-1, 2], [2, -1], [1, 0], [-2, 0], [0, -1], [0, -2], [0, 1]],
+    '21': [[0, 0], [1, 0], [-2, 0], [1, -2], [-2, 1], [-1, 0], [2, 0], [0, -1], [0, -2], [0, 1]],
+    '23': [[0, 0], [2, 0], [-1, 0], [2, 1], [-1, -2], [-2, 0], [1, 0], [0, -1], [0, -2], [0, 1]],
+    '32': [[0, 0], [-2, 0], [1, 0], [-2, -1], [1, 2], [2, 0], [-1, 0], [0, -1], [0, -2], [0, 1]],
+    '30': [[0, 0], [1, 0], [-2, 0], [1, -2], [-2, 1], [-1, 0], [2, 0], [0, -1], [0, -2], [0, 1]],
+    '03': [[0, 0], [-1, 0], [2, 0], [-1, 2], [2, -1], [1, 0], [-2, 0], [0, -1], [0, -2], [0, 1]],
   };
-  // SRS+ 180° Kick Tables
+  // SRS+ 180° Kick Tables (JLSTZ + dedicated I-mino 180° kicks)
   const K180 = {
     '02': [[0, 0], [0, 1], [1, 1], [-1, 1], [1, 0], [-1, 0]],
     '20': [[0, 0], [0, -1], [-1, -1], [1, -1], [-1, 0], [1, 0]],
     '13': [[0, 0], [1, 0], [1, 2], [1, 1], [0, 2], [0, 1]],
     '31': [[0, 0], [-1, 0], [-1, 2], [-1, 1], [0, 2], [0, 1]],
+  };
+  const KI180 = {
+    '02': [[0, 0], [0, 1], [0, -1], [1, 0], [-1, 0], [2, 0], [-2, 0]],
+    '20': [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0], [-2, 0], [2, 0]],
+    '13': [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [0, 2], [0, -2]],
+    '31': [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [0, -2], [0, 2]],
   };
 
   /* 16-Tier Prestige Rank Ladder (Expanded up to 10,000,000 = 10M!) */
@@ -3819,11 +3845,11 @@ window.QUESTION_DATA = {
       p.x += dx; p.y += dy; p.visualY = p.y;
       this.syncLowestY(p);
       this.lastMoveWasRotate = false;
-      if (dx !== 0 || dy !== 0) { this.tspinFlash = 0; this.tspinKind = null; }
+      if (dx !== 0 || dy !== 0) { this.tspinFlash = 0; this.tspinKind = null; this.spinType = null; }
       return true;
     }
 
-    /* Full Guideline SRS CW / CCW / 180° Rotation + Immediate T-Spin Twist Feedback! */
+    /* Full Guideline SRS CW / CCW / 180° Rotation + Immediate All-Spin (T/I/J/L/S/Z) Twist Feedback! */
     rotate(dir) {
       const p = this.piece;
       if (!p || p.plunging || this.state !== 'playing') return false;
@@ -3832,7 +3858,7 @@ window.QUESTION_DATA = {
       if (dir === 2) {
         to = (p.rot + 2) % 4;
         nm = rot180(p.m);
-        kicks = K180['' + p.rot + to] || [[0, 0]];
+        kicks = (p.type === 'I' ? KI180 : K180)['' + p.rot + to] || [[0, 0]];
       } else {
         to = (p.rot + dir + 4) % 4;
         nm = dir > 0 ? rotCW(p.m) : rotCCW(p.m);
@@ -3844,25 +3870,28 @@ window.QUESTION_DATA = {
           p.m = nm; p.x += kx; p.y -= ky; p.visualY = p.y; p.rot = to;
           this.syncLowestY(p); // Downward kick into deeper pocket resets lockT cleanly; same/upward does NOT!
           this.lastMoveWasRotate = true;
-          this.lastKickIndex = ki;
+          this.lastKickIndex = Math.min(4, ki);
           this.lastRotateDir = dir;
 
-          const ts = this.detectTSpin(p);
-          if (ts) {
+          const sp = this.detectSpinInfo(p);
+          if (sp) {
             this.tspinFlash = 0.36;
-            this.tspinKind = ts;
-            Sound.tspinTwist(ts);
+            this.tspinKind = sp.kind;
+            this.spinType = sp.type;
+            Sound.tspinTwist(sp.kind);
             if (!LITE_ON()) {
-              const cx = (p.x + 1.5) * CELL;
-              const cy = (p.y + 1.5 - HIDDEN) * CELL;
-              for (let i = 0; i < (ts === 'full' ? 10 : 6); i++) {
+              const cx = (p.x + p.m[0].length / 2) * CELL;
+              const cy = (p.y + p.m.length / 2 - HIDDEN) * CELL;
+              const sCol = spinColor(sp.type);
+              for (let i = 0; i < (sp.kind === 'full' ? 10 : 6); i++) {
                 const ang = (i / 10) * Math.PI * 2;
-                this.addParticle(cx, cy, Math.cos(ang) * 140, Math.sin(ang) * 140 - 30, '#ff2bd6', 0.36, 3.2);
+                this.addParticle(cx, cy, Math.cos(ang) * 140, Math.sin(ang) * 140 - 30, sCol, 0.36, 3.2);
               }
             }
           } else {
             this.tspinFlash = 0;
             this.tspinKind = null;
+            this.spinType = null;
             if (dir === 2) Sound.rotate180(); else Sound.rotate();
           }
           return true;
@@ -3969,7 +3998,25 @@ window.QUESTION_DATA = {
       const frontCount = (fronts[0] ? 1 : 0) + (fronts[1] ? 1 : 0);
       const kick = Math.max(0, Math.min(4, Number(this.lastKickIndex) || 0));
       const kind = (frontCount === 2 || kick === 4) ? 'full' : 'mini';
-      return { kind, corners, frontCount, kick, rot180: this.lastRotateDir === 2 };
+      return { type: 'T', kind, corners, frontCount, kick, rot180: this.lastRotateDir === 2 };
+    }
+    detectAllSpinInfo(p) {
+      if (!p || !this.lastMoveWasRotate || !/^[IJLSZ]$/.test(p.type)) return null;
+      const up = this.collide(p.m, p.x, p.y - 1);
+      const down = this.collide(p.m, p.x, p.y + 1);
+      if (!up || !down) return null;   // 天井と床の両方で挟まれていない通常の空中回転は除外
+      const left = this.collide(p.m, p.x - 1, p.y);
+      const right = this.collide(p.m, p.x + 1, p.y);
+      const kick = Math.max(0, Math.min(4, Number(this.lastKickIndex) || 0));
+      const all4 = left && right;
+      if (!all4 && !((left || right) && kick >= 1)) return null;
+      const kind = all4 ? 'full' : 'mini';
+      return { type: p.type, kind, corners: all4 ? 4 : 3, frontCount: all4 ? 2 : 1, kick, rot180: this.lastRotateDir === 2, isAllSpin: true };
+    }
+    detectSpinInfo(p) {
+      if (!p || !this.lastMoveWasRotate) return null;
+      if (p.type === 'T') return this.detectTSpinInfo(p);
+      return this.detectAllSpinInfo(p);
     }
     detectTSpin(p) {
       const info = this.detectTSpinInfo(p);
@@ -4064,7 +4111,11 @@ window.QUESTION_DATA = {
     lockPiece(silentLock = false) {
       const p = this.piece;
       if (!p) return;
-      const tsInfo = this.detectTSpinInfo(p), tspin = tsInfo ? tsInfo.kind : null;
+      const spinInfo = this.detectSpinInfo(p);
+      const spinKind = spinInfo ? spinInfo.kind : null;
+      const isTSpin = !!(spinInfo && spinInfo.type === 'T');
+      const spinName = spinInfo ? (spinInfo.type + '-SPIN') : '';
+      const sCol = spinInfo ? spinColor(spinInfo.type) : '#ff2bd6';
       let allHidden = true;
       const lite = LITE_ON();
       for (let r = 0; r < p.m.length; r++) {
@@ -4087,6 +4138,7 @@ window.QUESTION_DATA = {
       this.piecesPlaced++;
       this.tspinFlash = 0;
       this.tspinKind = null;
+      this.spinType = null;
       this.boardRev++;
 
       if (allHidden) {
@@ -4106,27 +4158,27 @@ window.QUESTION_DATA = {
           this.board = this.board.filter((_, r) => !rows.includes(r));
           for (let i = 0; i < rows.length; i++) this.board.push(Array(COLS).fill('ZONE'));
           this.zoneLines += rows.length;
-          if (tspin) {
-            const tzPts = calcTSpinBonus(tsInfo, rows.length, this.b2b, this.combo, this.level, this.stageMult, 0);
-            const tzTag = tspinDiffTags(tsInfo);
+          if (spinKind) {
+            const tzPts = calcTSpinBonus(spinInfo, rows.length, this.b2b, this.combo, this.level, this.stageMult, 0);
+            const tzTag = tspinDiffTags(spinInfo);
             this.addScore(tzPts, 'line');
-            this.emit('tspin');
-            Sound.tspinZero(tspin);
+            if (isTSpin) this.emit('tspin');
+            Sound.tspinZero(spinKind);
             Sound.zoneLineBank(this.zoneLines);
-            this.hooks.text('T-SPIN ZONE +' + rows.length + '! +' + tzPts.toLocaleString() + (tzTag ? ' (' + tzTag + ')' : ''), 'fx-tetris');
+            this.hooks.text(spinName + ' ZONE +' + rows.length + '! +' + tzPts.toLocaleString() + (tzTag ? ' (' + tzTag + ')' : ''), 'fx-tetris');
           } else {
             Sound.zoneLineBank(this.zoneLines);
             this.hooks.text('ZONE +' + rows.length + ' (' + this.zoneLines + ' LINES!)', 'fx-bonus');
           }
           if (!lite) this.shake = Math.max(this.shake, 5);
         } else {
-          if (tspin) {
-            const tPts = calcTSpinBonus(tsInfo, 0, this.b2b, 0, this.level, this.stageMult, this.zeroTSpinStreak);
+          if (spinKind) {
+            const tPts = calcTSpinBonus(spinInfo, 0, this.b2b, 0, this.level, this.stageMult, this.zeroTSpinStreak);
             this.zeroTSpinStreak++;
-            const tTag = tspinDiffTags(tsInfo);
+            const tTag = tspinDiffTags(spinInfo);
             this.addScore(tPts, 'line');
-            Sound.tspinZero(tspin);
-            this.hooks.text((tspin === 'mini' ? 'T-SPIN MINI! +' : 'T-SPIN! +') + tPts.toLocaleString() + (tTag ? ' (' + tTag + ')' : ''), 'fx-combo');
+            Sound.tspinZero(spinKind);
+            this.hooks.text((spinKind === 'mini' ? spinName + ' MINI! +' : spinName + '! +') + tPts.toLocaleString() + (tTag ? ' (' + tTag + ')' : ''), 'fx-combo');
           } else if (!silentLock) {
             Sound.lock();
           }
@@ -4137,19 +4189,19 @@ window.QUESTION_DATA = {
 
       if (!rows.length) {
         this.combo = -1;
-        if (tspin) {
-          const tPts = calcTSpinBonus(tsInfo, 0, this.b2b, 0, this.level, this.stageMult, this.zeroTSpinStreak);
+        if (spinKind) {
+          const tPts = calcTSpinBonus(spinInfo, 0, this.b2b, 0, this.level, this.stageMult, this.zeroTSpinStreak);
           this.zeroTSpinStreak++;
-          const tTag = tspinDiffTags(tsInfo);
+          const tTag = tspinDiffTags(spinInfo);
           this.addScore(tPts, 'line');
-          Sound.tspinZero(tspin);
+          Sound.tspinZero(spinKind);
           if (!lite) {
             this.shockwaves.push({
-              x: (p.x + 1.5) * CELL, y: (p.y + 1.5 - HIDDEN) * CELL,
-              r: 10, maxR: 105, color: '#ff2bd6', life: 0.42, max: 0.42,
+              x: (p.x + p.m[0].length / 2) * CELL, y: (p.y + p.m.length / 2 - HIDDEN) * CELL,
+              r: 10, maxR: 105, color: sCol, life: 0.42, max: 0.42,
             });
           }
-          this.hooks.text((tspin === 'mini' ? 'T-SPIN MINI! +' : 'T-SPIN! +') + tPts.toLocaleString() + (tTag ? ' (' + tTag + ')' : ''), 'fx-combo');
+          this.hooks.text((spinKind === 'mini' ? spinName + ' MINI! +' : spinName + '! +') + tPts.toLocaleString() + (tTag ? ' (' + tTag + ')' : ''), 'fx-combo');
         } else if (!silentLock) {
           Sound.lock();
         }
@@ -4162,10 +4214,12 @@ window.QUESTION_DATA = {
       this.combo++;
       this.maxCombo = Math.max(this.maxCombo, this.combo);
 
-      const difficult = n === 4 || !!tspin;
+      const difficult = n === 4 || !!spinKind;
       let base;
-      if (tspin === 'full') base = [0, 800, 1200, 1600, 2000][n] * this.level;
-      else if (tspin === 'mini') base = [0, 200, 400, 800, 1200][n] * this.level;
+      if (isTSpin && spinKind === 'full') base = [0, 800, 1200, 1600, 2000][n] * this.level;
+      else if (isTSpin && spinKind === 'mini') base = [0, 200, 400, 800, 1200][n] * this.level;
+      else if (spinKind === 'full') base = [0, 600, 1000, 1400, 1800][n] * this.level;
+      else if (spinKind === 'mini') base = [0, 200, 400, 700, 1000][n] * this.level;
       else base = [0, 100, 300, 500, 800][n] * this.level;
 
       let b2bApplied = false;
@@ -4175,31 +4229,31 @@ window.QUESTION_DATA = {
       } else {
         this.b2b = -1;
       }
-      if (tspin) this.chargeZone(15);
+      if (spinKind) this.chargeZone(isTSpin ? 15 : 12);
 
       const comboPts = this.combo > 0 ? 50 * this.combo * this.level : 0;
       this.pendingBase = Math.round((base + comboPts) * this.stageMult);
       this.pendingLines = n;
-      this.pendingTSpin = tspin;
-      this.pendingTSpinInfo = tsInfo;
-      this.pendingTSpinBonus = tsInfo ? calcTSpinBonus(tsInfo, n, this.b2b, this.combo, this.level, this.stageMult, 0) : 0;
+      this.pendingTSpin = isTSpin ? spinKind : null;
+      this.pendingTSpinInfo = spinInfo;
+      this.pendingTSpinBonus = spinInfo ? calcTSpinBonus(spinInfo, n, this.b2b, this.combo, this.level, this.stageMult, 0) : 0;
       this.pendingB2B = b2bApplied;
 
       this.clearRows = rows;
       this.clearT = 0;
       this.state = 'clearing';
-      Sound.lineClear(n, !!tspin, b2bApplied);
+      Sound.lineClear(n, !!spinKind, b2bApplied);
       if (this.combo > 0) Sound.comboPitch(this.combo);
 
       if (!lite) {
-        this.shake = Math.max(this.shake, 5 + n * 4.5 + (tspin ? 4 : 0));
-        const swCol = tspin ? '#ff2bd6' : (n >= 4 ? '#f8ff3a' : '#00f0ff');
+        this.shake = Math.max(this.shake, 5 + n * 4.5 + (spinKind ? 4 : 0));
+        const swCol = spinKind ? sCol : (n >= 4 ? '#f8ff3a' : '#00f0ff');
         for (let idx = 0; idx < rows.length; idx++) {
           const r = rows[idx];
           const cy = (r - HIDDEN) * CELL + CELL / 2;
           this.shockwaves.push({ x: COLS * CELL / 2, y: cy, r: 16, maxR: 210 + n * 35, color: swCol, life: 0.48, max: 0.48 });
           for (let c = 0; c < COLS; c++) {
-            const col = tspin && (c % 2 === 0) ? '#ff2bd6' : (COLORS[this.board[r][c]] || '#fff');
+            const col = spinKind && (c % 2 === 0) ? sCol : (COLORS[this.board[r][c]] || '#fff');
             const pCnt = 4 + n;
             for (let i = 0; i < pCnt; i++) {
               this.addParticle(
@@ -4213,11 +4267,12 @@ window.QUESTION_DATA = {
         }
       }
 
-      const tsTags = tspin ? tspinDiffTags(tsInfo) : '';
-      const label = tspin
-        ? (tspin === 'mini' ? 'T-SPIN MINI ' : 'T-SPIN ') + ['', 'SINGLE!', 'DOUBLE!!', 'TRIPLE!!!'][n] + (tsTags ? ' [' + tsTags + ']' : '')
+      const tsTags = spinKind ? tspinDiffTags(spinInfo) : '';
+      const clearRank = ['', 'SINGLE!', 'DOUBLE!!', 'TRIPLE!!!', 'QUAD!!!!'][n] || '';
+      const label = spinKind
+        ? (spinKind === 'mini' ? spinName + ' MINI ' : spinName + ' ') + clearRank + (tsTags ? ' [' + tsTags + ']' : '')
         : ['', 'SINGLE', 'DOUBLE', 'TRIPLE', 'TETRIS!!'][n];
-      this.hooks.text(label, n >= 4 || tspin ? 'fx-tetris' : 'fx-line');
+      this.hooks.text(label, n >= 4 || spinKind ? 'fx-tetris' : 'fx-line');
       if (b2bApplied) setTimeout(() => this.hooks.text('BACK-TO-BACK ×1.5', 'fx-combo'), 120);
       else if (this.combo > 0) setTimeout(() => this.hooks.text(this.combo + ' REN COMBO!', 'fx-combo'), 150);
     }
@@ -4252,6 +4307,7 @@ window.QUESTION_DATA = {
         combo: this.combo,
         b2b: this.pendingB2B,
         tspin: this.pendingTSpin,
+        spin: this.pendingTSpinInfo,
         pc: allClear,
       });
     }
@@ -4265,7 +4321,8 @@ window.QUESTION_DATA = {
       const streak = (res && res.streak) || 1;
 
       this.addScore(this.pendingBase, 'line');
-      const tsBonus = this.pendingTSpin ? (this.pendingTSpinBonus || calcTSpinBonus(this.pendingTSpinInfo || this.pendingTSpin, this.pendingLines, this.b2b, this.combo, this.level, this.stageMult, 0)) : 0;
+      const hasSpin = !!(this.pendingTSpin || this.pendingTSpinInfo);
+      const tsBonus = hasSpin ? (this.pendingTSpinBonus || calcTSpinBonus(this.pendingTSpinInfo || this.pendingTSpin, this.pendingLines, this.b2b, this.combo, this.level, this.stageMult, 0)) : 0;
       this.pendingTSpinBonus = 0;
       this.pendingTSpinInfo = null;
       this.addScore(tsBonus, 'line');
@@ -4282,8 +4339,6 @@ window.QUESTION_DATA = {
         this.chargeZone(tLeft >= 6.0 ? 35 : 25);
 
         const totalGain = this.pendingBase + tsBonus + multGain + extraGain;
-        this.queue.unshift('I');
-        this.bonusNext = true;
         this.hooks.text('+' + totalGain.toLocaleString() + ' PTS!', 'fx-bonus');
       } else {
         this.addGarbage(1);
@@ -4848,7 +4903,8 @@ window.QUESTION_DATA = {
         const lockFade = isGrounded ? 1 - lockRatio * 0.28 : 1;
         const baseY = p.plunging ? p.visualY : p.y;
         const tspinGlow = this.tspinFlash > 0 && this.tspinKind;
-        const haloCol = tspinGlow ? '#ff2bd6' : (p.plunging || p.bonus ? '#ffffff' : col);
+        const spinCol = spinColor(this.spinType || p.type);
+        const haloCol = tspinGlow ? spinCol : (p.plunging || p.bonus ? '#ffffff' : col);
         const haloSp = !lite ? glowSprite(haloCol) : null;
 
         for (let r = 0; r < p.m.length; r++) {
@@ -4863,11 +4919,11 @@ window.QUESTION_DATA = {
           }
         }
 
-        // Pre-Lock T-Spin Twist Halo Ring
+        // Pre-Lock All-Spin Twist Halo Ring
         if (tspinGlow) {
-          const cx = (p.x + 1.5) * CELL;
-          const cy = (baseY + 1.5 - HIDDEN) * CELL;
-          ctx.strokeStyle = this.tspinKind === 'full' ? '#ff2bd6' : '#00f0ff';
+          const cx = (p.x + p.m[0].length / 2) * CELL;
+          const cy = (baseY + p.m.length / 2 - HIDDEN) * CELL;
+          ctx.strokeStyle = this.tspinKind === 'full' ? spinCol : '#00f0ff';
           ctx.lineWidth = 2.5;
           ctx.beginPath();
           ctx.arc(cx, cy, CELL * (1.2 + (0.36 - this.tspinFlash) * 1.4), 0, Math.PI * 2);
@@ -5061,8 +5117,8 @@ window.QUESTION_DATA = {
   function bookWords(id) { return id && wordsByBook[id] ? wordsByBook[id] : null; }
   function bookCount(id) {
     const w = bookWords(id);
-    if (w) return w.length;
     const b = bookList().find((x) => x.id === id);
+    if (w && (w.length > 0 || !b || b.n === 0)) return w.length;
     return b ? b.n : 0;
   }
   function rangeOf(n) {
@@ -5155,7 +5211,12 @@ window.QUESTION_DATA = {
         n: Math.max(0, Math.floor(Number(b.n) || 0)),
       });
     });
-    booksFromApp = out.slice(0, 60);
+    booksFromApp = out.slice(0, 500);
+    // 親アプリ側で枚数が変わった（または未読込・0件キャッシュの）単語帳はキャッシュを破棄して再取得する
+    booksFromApp.forEach((b) => {
+      const cached = wordsByBook[b.id];
+      if (cached && cached.length !== b.n) delete wordsByBook[b.id];
+    });
     const id = curBookId();
     if (id !== cfg.wbBook) { cfg.wbBook = id; cfg.wbFrom = 1; cfg.wbTo = 0; saveCfg(); }
     if (id && !bookWords(id)) tellParent('kosa-tetris-want-words', { book: id });
@@ -5166,14 +5227,18 @@ window.QUESTION_DATA = {
     const seen = new Set();
     (Array.isArray(list) ? list : []).forEach((w) => {
       if (!w || typeof w.en !== 'string' || typeof w.ja !== 'string') return;
-      const en = w.en.trim().slice(0, 60), ja = w.ja.trim().slice(0, 60);
+      const en = w.en.trim().slice(0, 200), ja = w.ja.trim().slice(0, 400);
       const k = normKey(en) + '\u0001' + normKey(ja);
-      if (!en || !ja || seen.has(k) || out.length >= 5000) return;
+      if (!en || !ja || seen.has(k) || out.length >= 50000) return;
       seen.add(k);
       out.push({ en, ja, fe: w.fe !== false, isEn: w.isEn !== false });
     });
     const id = typeof bookId === 'string' && bookId ? bookId.slice(0, 80) : DEF_BOOK;
     wordsByBook[id] = out;
+    if (booksFromApp) {
+      const bk = booksFromApp.find((x) => x.id === id);
+      if (bk) bk.n = out.length;
+    }
     refreshWbUI();
   }
   function refreshWbUI() {
@@ -5185,7 +5250,7 @@ window.QUESTION_DATA = {
     cfg.wbFrom = 1;
     cfg.wbTo = 0;
     saveCfg();
-    if (id && !bookWords(id)) tellParent('kosa-tetris-want-words', { book: id });
+    if (id) tellParent('kosa-tetris-want-words', { book: id });
     wbRender();
   }
 
@@ -5229,7 +5294,7 @@ window.QUESTION_DATA = {
     show('title', false);
     tellParent('kosa-tetris-want-books');
     const id = curBookId() || DEF_BOOK;
-    if (!bookWords(id)) tellParent('kosa-tetris-want-words', { book: id });
+    tellParent('kosa-tetris-want-words', { book: id });
     wbRender();
     show('wbcfg', true);
   }
