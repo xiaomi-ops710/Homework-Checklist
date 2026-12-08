@@ -159,7 +159,51 @@ html[data-tid=matcha] .card{border-top:1px solid rgba(140,170,70,.28)}
 html[data-tid=matcha] .chip.on,html[data-tid=matcha] .pillchip.on{background:#6f9a3a!important;color:#fff!important}
 html[data-tid=matcha] #nav .ni.on .pill{background:#6f9a3a!important;color:#fff!important}
 
-body.tmo #mchip.show{z-index:70;right:auto;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 28px);top:calc(74px + env(safe-area-inset-top))}
+body.tmo #mchip.show{z-index:70;right:auto;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 28px);top:calc(74px + env(safe-area-inset-top));transition:background .25s ease,border-color .25s ease,box-shadow .25s ease,color .25s ease}
+/* 18.11.2：集中タイマーのテーマごとの上部音楽バー（#mchip）デザイン */
+body.tmo[data-fst=m3e] #mchip.show{background:color-mix(in srgb,var(--s1) 88%,var(--pc));border:1px solid color-mix(in srgb,var(--primary) 26%,transparent);color:var(--on);box-shadow:0 8px 24px rgba(0,0,0,.14)}
+body.tmo[data-fst=dot] #mchip.show{border-radius:0!important;background:#3a3a3e!important;color:#fff!important;border:0!important;box-shadow:inset 0 0 0 3px #000,inset 3px 3px 0 #707078,inset -3px -3px 0 #1f1f22,0 6px 0 rgba(0,0,0,.45)!important;padding:5px 8px!important;font-family:"DotGothic16","Noto Sans JP",monospace}
+body.tmo[data-fst=dot] #mchip.show .mc-b,body.tmo[data-fst=dot] #mchip.show .mc-t b{color:#fff!important;font-family:"DotGothic16","Noto Sans JP",monospace;text-shadow:2px 2px 0 #262626}
+body.tmo[data-fst=dot] #mchip.show .mc-t small{color:#a8ff78!important;font-family:"DotGothic16","Noto Sans JP",monospace}
+body.tmo[data-fst=dot] #mchip.show .mc-cv{border-radius:0!important;box-shadow:0 0 0 2px #000!important;background:#5c9c35!important;color:#fff!important}
+body.tmo[data-fst=dot] #mchip.show .mc-p,body.tmo[data-fst=dot] #mchip.show .mc-x{border-radius:0!important;background:#8b8b8b!important;color:#fff!important;box-shadow:inset -3px -3px 0 #4a4a4a,inset 3px 3px 0 #c6c6c6,0 0 0 2px #000!important}
+body.tmo[data-fst=dot] #mchip.show .mc-p::before{display:none!important}
+body.tmo[data-fst=dot] #mchip.show.on .mc-p{background:#5fbf3f!important;box-shadow:inset -3px -3px 0 #2f6a1a,inset 3px 3px 0 #9fe070,0 0 0 2px #000!important}
+body.tmo[data-fst=wafuu] #mchip.show{border-radius:12px!important;background:linear-gradient(135deg,#fffbf0,#f6e6c2)!important;color:#2b1d12!important;border:1.5px solid #c9973e!important;box-shadow:inset 0 0 0 2px rgba(179,38,30,.16),0 10px 26px rgba(64,34,12,.22)!important;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+body.tmo[data-fst=wafuu] #mchip.show .mc-t b{color:#2b1d12!important;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+body.tmo[data-fst=wafuu] #mchip.show .mc-t small{color:#8f2c22!important}
+body.tmo[data-fst=wafuu] #mchip.show .mc-cv{border-radius:8px!important;border:1.5px solid #c9973e!important;background:#b3261e!important;color:#fff6e2!important}
+body.tmo[data-fst=wafuu] #mchip.show .mc-p{background:conic-gradient(#c9973e calc(var(--p,0)*1%),rgba(179,38,30,.22) 0)!important;color:#fff8e8!important;box-shadow:0 3px 10px rgba(179,38,30,.32)!important}
+body.tmo[data-fst=wafuu] #mchip.show .mc-p::before{background:#b3261e!important}
+body.tmo[data-fst=wafuu] #mchip.show .mc-x{color:#6b4728!important}
+body.tmo[data-fst=neon] #mchip.show{background:rgba(10,12,28,.88)!important;color:#dff8ff!important;border:1.5px solid #2ef2ff!important;box-shadow:0 0 18px rgba(46,242,255,.32),inset 0 0 12px rgba(255,47,214,.18)!important;backdrop-filter:blur(12px)}
+body.tmo[data-fst=neon] #mchip.show .mc-t b{color:#fff!important;text-shadow:0 0 8px rgba(46,242,255,.6)}
+body.tmo[data-fst=neon] #mchip.show .mc-t small{color:#ff7be5!important}
+body.tmo[data-fst=neon] #mchip.show .mc-cv{background:linear-gradient(135deg,#2ef2ff,#ff2fd6)!important;color:#070713!important}
+body.tmo[data-fst=neon] #mchip.show .mc-p{background:conic-gradient(#2ef2ff calc(var(--p,0)*1%),rgba(255,47,214,.28) 0)!important;color:#070713!important;box-shadow:0 0 12px rgba(255,47,214,.65)!important}
+body.tmo[data-fst=neon] #mchip.show .mc-p::before{background:#ff2fd6!important}
+body.tmo[data-fst=neon] #mchip.show .mc-x{color:#2ef2ff!important}
+body.tmo[data-fst=sakura_night] #mchip.show{background:linear-gradient(135deg,rgba(26,18,54,.92),rgba(58,24,68,.9))!important;color:#fff0f6!important;border:1.5px solid rgba(244,156,184,.58)!important;box-shadow:0 10px 28px rgba(12,6,28,.5),0 0 18px rgba(244,156,184,.22)!important;backdrop-filter:blur(12px)}
+body.tmo[data-fst=sakura_night] #mchip.show .mc-t b{color:#fff4f8!important}
+body.tmo[data-fst=sakura_night] #mchip.show .mc-t small{color:#f9b4cb!important}
+body.tmo[data-fst=sakura_night] #mchip.show .mc-cv{background:linear-gradient(135deg,#f49cb8,#a855f7)!important;color:#1d0d2e!important}
+body.tmo[data-fst=sakura_night] #mchip.show .mc-p{background:conic-gradient(#ffd6e6 calc(var(--p,0)*1%),rgba(244,156,184,.25) 0)!important;color:#1a0c24!important;box-shadow:0 0 12px rgba(244,156,184,.48)!important}
+body.tmo[data-fst=sakura_night] #mchip.show .mc-p::before{background:linear-gradient(135deg,#f49cb8,#ec4899)!important}
+body.tmo[data-fst=sakura_night] #mchip.show .mc-x{color:#f9b4cb!important}
+body.tmo[data-fst=cyber] #mchip.show{border-radius:12px!important;background:rgba(4,12,28,.9)!important;color:#d6fbff!important;border:1.5px solid rgba(0,229,255,.7)!important;box-shadow:0 0 20px rgba(0,229,255,.28),inset 0 1px 0 rgba(125,249,255,.3)!important;backdrop-filter:blur(12px)}
+body.tmo[data-fst=cyber] #mchip.show .mc-t b{color:#e8feff!important;letter-spacing:.03em}
+body.tmo[data-fst=cyber] #mchip.show .mc-t small{color:#00e5ff!important}
+body.tmo[data-fst=cyber] #mchip.show .mc-cv{border-radius:8px!important;background:linear-gradient(135deg,#00e5ff,#2563eb)!important;color:#020b18!important}
+body.tmo[data-fst=cyber] #mchip.show .mc-p{border-radius:8px!important;background:conic-gradient(#7df9ff calc(var(--p,0)*1%),rgba(0,229,255,.24) 0)!important;color:#03101e!important;box-shadow:0 0 12px rgba(0,229,255,.55)!important}
+body.tmo[data-fst=cyber] #mchip.show .mc-p::before{border-radius:6px!important;background:#00e5ff!important}
+body.tmo[data-fst=cyber] #mchip.show .mc-x{color:#67e8f9!important}
+body.tmo[data-fst=cafe] #mchip.show{background:linear-gradient(135deg,#fbf3e8,#efdec7)!important;color:#3d2514!important;border:1.5px solid #c49b72!important;box-shadow:0 8px 22px rgba(74,44,20,.18)!important}
+body.tmo[data-fst=cafe] #mchip.show .mc-t b{color:#3d2514!important}
+body.tmo[data-fst=cafe] #mchip.show .mc-t small{color:#8a5a36!important}
+body.tmo[data-fst=cafe] #mchip.show .mc-cv{background:#6f4526!important;color:#fdf6ed!important}
+body.tmo[data-fst=cafe] #mchip.show .mc-p{background:conic-gradient(#c49b72 calc(var(--p,0)*1%),rgba(90,53,27,.22) 0)!important;color:#fff7ec!important}
+body.tmo[data-fst=cafe] #mchip.show .mc-p::before{background:#5a351b!important}
+body.tmo[data-fst=cafe] #mchip.show .mc-x{color:#7c4f2b!important}
 #mini.pop{animation:miniPop .45s var(--spring)}
 @keyframes miniPop{0%{transform:translate(-50%,0) scale(.6)}60%{transform:translate(-50%,0) scale(1.12)}100%{transform:translate(-50%,0) scale(1)}}
 .pfx{position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow:hidden;pointer-events:none;animation:pfxIn .35s ease-out both}
@@ -2153,6 +2197,7 @@ html.bg-idle #view *,html.bg-idle #nav *{animation-play-state:paused!important}
 .card.broken{border:2px solid color-mix(in srgb,var(--primary) 35%,transparent)}
 .ps-ovx{position:fixed;inset:0;z-index:9500;pointer-events:none}
 .ps-ovx .ps-exit{pointer-events:auto;display:flex;position:absolute;align-items:center;gap:6px;border:0;border-radius:999px;padding:10px 16px;background:rgba(4,8,25,.85);color:#e6f0ff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5);top:calc(env(safe-area-inset-top,0px) + 12px);right:12px}
+#ttov .ps-exit{left:calc(env(safe-area-inset-left,0px) + 12px);right:auto}
 .stk-g{display:inline-flex;align-items:center;gap:6px;margin-left:8px;height:40px;padding:0 14px;border:0;border-radius:20px;background:var(--s3);color:inherit;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
 .mg-medal{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#4a3300;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .mg-medal.m1{background:linear-gradient(#ffe27a,#e0a800)}
@@ -3368,40 +3413,47 @@ html.is-beta #nav .beta-fb .material-symbols-rounded{font-size:18px}
 @media (prefers-reduced-motion: reduce){#betaCur *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
 <style id="ti-css">
-.ti{position:fixed;inset:0;z-index:2147483000;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;animation:tiOut .45s ease 2.3s forwards}
+.ti{position:fixed;inset:0;z-index:2147483000;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;animation:tiOut .45s ease 2.45s forwards}
 @keyframes tiOut{to{opacity:0;visibility:hidden}}
-.ti-rekida{background:radial-gradient(90% 70% at 50% 42%,#4a3420 0%,#1d130b 58%,#080503 100%);color:#f5e6c8;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;animation:tiOut .55s ease 3.3s forwards}
-.ti-rekida .rk-stage{position:absolute;inset:0;animation:rkShake .45s ease 2.05s}
-.ti-rekida .rk-rays{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(from 0deg,rgba(232,196,120,.2) 0deg 4deg,transparent 4deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);opacity:0;animation:tiFade 1.2s ease .05s forwards,rkSpin 16s linear infinite}
-.ti-rekida .rk-ring{position:absolute;left:50%;top:50%;width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;border:2px solid rgba(232,196,120,.75);box-shadow:0 0 30px rgba(232,196,120,.5),inset 0 0 30px rgba(232,196,120,.35);transform:scale(.2);opacity:0;animation:rkRing 1.5s cubic-bezier(.2,.7,.2,1) .1s forwards}
-.ti-rekida .ti-paper{position:absolute;left:50%;top:50%;width:min(78vw,380px);height:min(56vh,440px);transform:translate(-50%,-50%) scaleY(0);background:radial-gradient(circle at 50% 50%,transparent 0 8px,rgba(139,106,61,.16) 8px 9px) 0 0/28px 28px,linear-gradient(180deg,#fbf3dc,#ecdcb6 60%,#e2cc9c);box-shadow:0 0 0 1px #8b6a3d inset,0 0 0 5px #f3e6c2 inset,0 0 0 6px #b8924f inset,0 24px 70px #000b,0 0 60px #d8b26a40;animation:tiUnroll .9s cubic-bezier(.2,.8,.2,1) .25s forwards}
-.ti-rekida .ti-rod{position:absolute;left:50%;width:min(86vw,410px);height:22px;margin-left:calc(min(86vw,410px) / -2);border-radius:999px;background:linear-gradient(#f3d890,#8a5d24 45%,#f7e2a4 55%,#7a4e22);box-shadow:0 6px 16px #000a;transform:scaleX(0);animation:tiRod .7s cubic-bezier(.2,.8,.2,1) .15s forwards}
-.ti-rekida .ti-rod::before,.ti-rekida .ti-rod::after{content:'';position:absolute;top:-6px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#b8862f 60%,#6b4513)}
-.ti-rekida .ti-rod::before{left:-14px}
-.ti-rekida .ti-rod::after{right:-14px}
-.ti-rekida .ti-rod.t{top:calc(50% - min(56vh,440px) / 2 - 11px)}
-.ti-rekida .ti-rod.b{top:calc(50% + min(56vh,440px) / 2 - 11px)}
-.ti-rekida .rk-kanji{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);writing-mode:vertical-rl;font-size:clamp(56px,15vw,88px);font-weight:900;letter-spacing:.18em;line-height:1.05;color:#2a1a0c}
-.ti-rekida .rk-kanji span{display:inline-block;opacity:0;filter:blur(10px);animation:rkChar .6s ease forwards}
-.ti-rekida .rk-kanji span:nth-child(1){animation-delay:1.1s}
-.ti-rekida .rk-kanji span:nth-child(2){color:#b3261e;animation-delay:1.35s}
-.ti-rekida .rk-brush{position:absolute;left:50%;bottom:17%;width:min(36vw,140px);height:4px;margin-left:calc(min(36vw,140px) / -2);border-radius:4px;background:linear-gradient(90deg,transparent,#b3261e 22%,#b3261e 78%,transparent);transform:scaleX(0);animation:rkBrush .6s ease 1.9s forwards}
-.ti-rekida .rk-seal{position:absolute;right:22px;bottom:26px;width:66px;height:66px;display:grid;place-items:center;background:#b3261e;color:#fff4e2;border-radius:9px;font-size:22px;font-weight:900;letter-spacing:.04em;box-shadow:0 5px 14px #0009,inset 0 0 0 3px #b3261e,inset 0 0 0 5px #ffe9c477;opacity:0;animation:rkStamp .42s cubic-bezier(.3,1.5,.5,1) 2.05s forwards}
-.ti-rekida .rk-dot{position:absolute;right:calc(55px - var(--x));bottom:calc(59px - var(--y));width:var(--s);height:var(--s);border-radius:50%;background:#b3261e;opacity:0;animation:rkDot .5s ease 2.12s forwards}
+/* 歴打：豪華な金箔・朱の斬撃・和紙巻物・落款 */
+.ti-rekida{background:radial-gradient(90% 72% at 50% 42%,#5b3316 0%,#241208 55%,#090402 100%);color:#f5e6c8;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;animation:tiOut .55s ease 3.35s forwards}
+.ti-rekida .rk-stage{position:absolute;inset:0;animation:rkShake .45s ease 2.02s}
+.ti-rekida .rk-rays{position:absolute;left:50%;top:50%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(from 0deg,rgba(247,208,118,.26) 0deg 3.5deg,transparent 3.5deg 13deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 56%);mask:radial-gradient(circle,#000 0,transparent 56%);opacity:0;animation:tiFade 1.1s ease .05s forwards,rkSpin 14s linear infinite}
+.ti-rekida .rk-ring{position:absolute;left:50%;top:50%;width:72vmin;height:72vmin;margin:-36vmin 0 0 -36vmin;border-radius:50%;border:2.5px solid rgba(246,204,114,.88);box-shadow:0 0 36px rgba(246,204,114,.62),inset 0 0 36px rgba(212,56,40,.42);transform:scale(.18);opacity:0;animation:rkRing 1.45s cubic-bezier(.2,.7,.2,1) .08s forwards}
+.ti-rekida .rk-ring2{position:absolute;left:50%;top:50%;width:52vmin;height:52vmin;margin:-26vmin 0 0 -26vmin;border-radius:50%;border:2px dashed rgba(255,220,138,.65);transform:scale(.25);opacity:0;animation:rkRing 1.6s cubic-bezier(.2,.7,.2,1) .28s forwards}
+.ti-rekida .rk-slash{position:absolute;left:-15%;top:48%;width:130%;height:5px;background:linear-gradient(90deg,transparent,#ff3b2f 25%,#fff4c2 50%,#ff3b2f 75%,transparent);box-shadow:0 0 26px #ff4d3d,0 0 55px #ffd27d;transform:rotate(-16deg) scaleX(0);transform-origin:left center;opacity:0;animation:rkSlash .55s cubic-bezier(.15,.85,.25,1) .12s forwards}
+.ti-rekida .ti-paper{position:absolute;left:50%;top:50%;width:min(80vw,396px);height:min(58vh,456px);transform:translate(-50%,-50%) scaleY(0);background:radial-gradient(circle at 50% 50%,transparent 0 8px,rgba(168,122,52,.18) 8px 9px) 0 0/28px 28px,linear-gradient(180deg,#fff7e2,#f2e1b8 56%,#e6ca8e);box-shadow:0 0 0 2px #8b5a22 inset,0 0 0 6px #f9edce inset,0 0 0 8px #c9973e inset,0 26px 80px #000c,0 0 75px rgba(244,196,94,.48);animation:tiUnroll .88s cubic-bezier(.2,.82,.2,1) .24s forwards}
+.ti-rekida .ti-rod{position:absolute;left:50%;width:min(88vw,426px);height:24px;margin-left:calc(min(88vw,426px) / -2);border-radius:999px;background:linear-gradient(#ffeba8,#9b6822 44%,#fff0b8 56%,#6f4214);box-shadow:0 8px 20px #000b,0 0 14px rgba(255,214,120,.38);transform:scaleX(0);animation:tiRod .68s cubic-bezier(.2,.82,.2,1) .14s forwards}
+.ti-rekida .ti-rod::before,.ti-rekida .ti-rod::after{content:'';position:absolute;top:-7px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7d1,#c9912c 58%,#5e380d);box-shadow:0 0 12px rgba(255,219,128,.45)}
+.ti-rekida .ti-rod::before{left:-15px}
+.ti-rekida .ti-rod::after{right:-15px}
+.ti-rekida .ti-rod.t{top:calc(50% - min(58vh,456px) / 2 - 12px)}
+.ti-rekida .ti-rod.b{top:calc(50% + min(58vh,456px) / 2 - 12px)}
+.ti-rekida .rk-kanji{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);writing-mode:vertical-rl;font-size:clamp(58px,15.5vw,92px);font-weight:900;letter-spacing:.18em;line-height:1.05;color:#241409;text-shadow:0 2px 0 rgba(255,244,210,.7)}
+.ti-rekida .rk-kanji span{display:inline-block;opacity:0;filter:blur(10px);animation:rkChar .58s ease forwards}
+.ti-rekida .rk-kanji span:nth-child(1){animation-delay:.98s}
+.ti-rekida .rk-kanji span:nth-child(2){color:#b3261e;text-shadow:0 0 22px rgba(179,38,30,.32);animation-delay:1.22s}
+.ti-rekida .rk-sub{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(12px,3.2vw,15px);font-weight:800;letter-spacing:.26em;color:#7a4a1b;opacity:0;animation:tiFade .6s ease 1.55s forwards}
+.ti-rekida .rk-brush{position:absolute;left:50%;bottom:18%;width:min(40vw,158px);height:4px;margin-left:calc(min(40vw,158px) / -2);border-radius:4px;background:linear-gradient(90deg,transparent,#c9973e 18%,#b3261e 50%,#c9973e 82%,transparent);transform:scaleX(0);animation:rkBrush .58s ease 1.72s forwards}
+.ti-rekida .rk-seal{position:absolute;right:20px;bottom:24px;width:68px;height:68px;display:grid;place-items:center;background:linear-gradient(135deg,#c92a22,#991b14);color:#fff4e2;border-radius:10px;font-size:22px;font-weight:900;letter-spacing:.04em;box-shadow:0 6px 18px #0009,inset 0 0 0 3px #b3261e,inset 0 0 0 5px #ffe9c499,0 0 22px rgba(179,38,30,.55);opacity:0;animation:rkStamp .42s cubic-bezier(.3,1.5,.5,1) 2.02s forwards}
+.ti-rekida .rk-dot{position:absolute;right:calc(54px - var(--x));bottom:calc(58px - var(--y));width:var(--s);height:var(--s);border-radius:50%;background:#b3261e;opacity:0;animation:rkDot .5s ease 2.1s forwards}
 .ti-rekida .ti-petal{position:absolute;top:-8%;border-radius:70% 0 70% 0;opacity:.92;animation:tiPetal 2.6s linear forwards}
-.ti-rekida .rk-spark{position:absolute;color:#ffe9a8;font-size:14px;font-style:normal;text-shadow:0 0 8px #ffd77a;opacity:0;animation:rkSpark 1.6s ease-in-out 2.2s infinite}
+.ti-rekida .rk-foil{position:absolute;bottom:-6%;background:linear-gradient(135deg,#fff7c2,#eab308);box-shadow:0 0 8px rgba(253,224,71,.7);opacity:0;animation:rkFoil 2.4s ease-out forwards}
+.ti-rekida .rk-spark{position:absolute;color:#ffe9a8;font-size:15px;font-style:normal;text-shadow:0 0 10px #ffd77a;opacity:0;animation:rkSpark 1.5s ease-in-out 1.8s infinite}
 @keyframes tiUnroll{to{transform:translate(-50%,-50%) scaleY(1)}}
 @keyframes tiFade{to{opacity:1}}
 @keyframes tiRod{to{transform:scaleX(1)}}
-@keyframes tiPetal{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(60px,110vh) rotate(540deg)}}
+@keyframes tiPetal{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(68px,112vh) rotate(540deg)}}
+@keyframes rkFoil{0%{transform:translateY(0) rotate(0) scale(.6);opacity:0}18%{opacity:.95}100%{transform:translate(var(--fx,24px),-108vh) rotate(420deg) scale(1);opacity:0}}
+@keyframes rkSlash{0%{opacity:0;transform:rotate(-16deg) scaleX(0)}35%{opacity:1;transform:rotate(-16deg) scaleX(1)}100%{opacity:0;transform:rotate(-16deg) scaleX(1.05)}}
 @keyframes rkSpin{to{transform:rotate(360deg)}}
-@keyframes rkRing{from{transform:scale(.2);opacity:0}25%{opacity:1}to{transform:scale(1.2);opacity:0}}
-@keyframes rkChar{from{opacity:0;filter:blur(10px);transform:translateY(-14px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes rkRing{from{transform:scale(.2);opacity:0}25%{opacity:1}to{transform:scale(1.24);opacity:0}}
+@keyframes rkChar{from{opacity:0;filter:blur(10px);transform:translateY(-14px) scale(1.12)}to{opacity:1;filter:blur(0);transform:none}}
 @keyframes rkBrush{to{transform:scaleX(1)}}
-@keyframes rkStamp{0%{opacity:0;transform:scale(2.6) rotate(-14deg)}60%{opacity:1}100%{opacity:1;transform:scale(1) rotate(-6deg)}}
-@keyframes rkShake{0%,100%{transform:none}20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(2px,1px)}}
+@keyframes rkStamp{0%{opacity:0;transform:scale(2.7) rotate(-16deg)}60%{opacity:1}100%{opacity:1;transform:scale(1) rotate(-6deg)}}
+@keyframes rkShake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(2px,1px)}}
 @keyframes rkDot{from{opacity:0;transform:scale(.2)}40%{opacity:.95}to{opacity:.75;transform:scale(1)}}
-@keyframes rkSpark{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+@keyframes rkSpark{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
 .ti-ptable{background:radial-gradient(80% 70% at 50% 45%,#0f3443 0%,#07141f 60%,#03070d 100%);color:#e6fbff;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;animation:tiOut .55s ease 3.3s forwards}
 .ti-ptable::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(94,234,212,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(94,234,212,.08) 1px,transparent 1px);background-size:36px 36px;animation:lbDrift 8s linear infinite;-webkit-mask:radial-gradient(circle at 50% 45%,#000 0,transparent 70%);mask:radial-gradient(circle at 50% 45%,#000 0,transparent 70%)}
 .ti-ptable .lb-glow{position:absolute;left:50%;top:42%;width:90vmin;height:90vmin;margin:-45vmin 0 0 -45vmin;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.35) 0,rgba(34,211,238,0) 65%);opacity:0;transform:scale(.4);animation:lbGlow 1.4s ease .05s forwards}
@@ -3424,15 +3476,43 @@ html.is-beta #nav .beta-fb .material-symbols-rounded{font-size:18px}
 @keyframes lbTitle{from{opacity:0;letter-spacing:.4em;transform:translate(-50%,8px)}to{opacity:1;letter-spacing:.22em;transform:translate(-50%,0)}}
 @keyframes lbShine{to{background-position:200% 0}}
 .ti-ptable .lb-bubs{position:absolute;inset:0;pointer-events:none}
-.ti-merge{background:radial-gradient(80% 70% at 50% 50%,#1a2a4a 0%,#0b1020 75%);color:#e8f4ff;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
-.ti-merge .ti-atom{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;display:grid;place-items:center;border-radius:50%;font-weight:900;font-size:18px;color:#0b1020;background:radial-gradient(circle at 35% 35%,#fff,#7fd6ff);box-shadow:0 0 22px #7fd6ff99;transform:translate(var(--dx),var(--dy));animation:tiAtom .95s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes tiAtom{0%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:1}70%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(0,0) scale(.1);opacity:0}}
+/* 元素マージ：豪華な電子軌道・カラー元素球収束・核融合バースト */
+.ti-merge{background:radial-gradient(85% 75% at 50% 45%,#1b3564 0%,#0b1530 58%,#040814 100%);color:#eef7ff;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;animation:tiOut .52s ease 2.65s forwards}
+.ti-merge::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(56,189,248,.22),transparent 55%);animation:mgAura 1.8s ease forwards}
+.ti-merge .mg-orb{position:absolute;left:50%;top:45%;border-radius:50%;border:2px solid var(--oc,rgba(125,211,252,.55));box-shadow:0 0 24px var(--oc,rgba(56,189,248,.45)),inset 0 0 18px var(--oc,rgba(56,189,248,.25));opacity:0;animation:mgOrbit 2.2s cubic-bezier(.2,.7,.2,1) var(--od,0s) forwards}
+.ti-merge .mg-orb.o1{width:56vmin;height:24vmin;margin:-12vmin 0 0 -28vmin;--oc:rgba(56,189,248,.68);--or:24deg}
+.ti-merge .mg-orb.o2{width:56vmin;height:24vmin;margin:-12vmin 0 0 -28vmin;--oc:rgba(192,132,252,.65);--or:-36deg;--od:.1s}
+.ti-merge .mg-orb.o3{width:46vmin;height:46vmin;margin:-23vmin 0 0 -23vmin;--oc:rgba(253,224,71,.48);--or:0deg;--od:.18s}
+.ti-merge .mg-core{position:absolute;left:50%;top:45%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:24px;color:#0b1224;background:radial-gradient(circle at 32% 30%,#fff,#fde047 52%,#f59e0b);box-shadow:0 0 55px #fde047cc,0 0 110px #38bdf899;opacity:0;transform:scale(.15);animation:mgCore .75s cubic-bezier(.2,1.4,.4,1) 1.08s forwards}
+.ti-merge .mg-wave{position:absolute;left:50%;top:45%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid #7dd3fc;box-shadow:0 0 36px #38bdf8;opacity:0;transform:scale(.3);animation:mgWave 1.1s ease-out 1.12s forwards}
+.ti-merge .mg-wave.w2{border-color:#fde047;box-shadow:0 0 36px #facc15;animation-delay:1.26s}
+.ti-merge .ti-atom{position:absolute;left:50%;top:45%;width:58px;height:58px;margin:-29px 0 0 -29px;display:grid;place-items:center;border-radius:50%;font-weight:900;font-size:18px;color:#071022;background:radial-gradient(circle at 32% 30%,#fff,var(--ac,#7fd6ff) 64%);box-shadow:0 0 26px var(--ac,#7fd6ff),inset 0 -4px 8px rgba(0,0,0,.22);transform:translate(var(--dx),var(--dy));animation:tiAtom 1.05s cubic-bezier(.55,0,.2,1) forwards}
+.ti-merge .ti-atom small{position:absolute;top:5px;left:10px;font-size:8px;opacity:.75}
+@keyframes tiAtom{0%{transform:translate(var(--dx),var(--dy)) scale(.85) rotate(0);opacity:0}18%{opacity:1}76%{transform:translate(0,0) scale(1.1) rotate(140deg);opacity:1}100%{transform:translate(0,0) scale(.08) rotate(220deg);opacity:0}}
 .ti-merge .ti-bonds{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ti-merge .ti-bonds path{fill:none;stroke:#ffe27a;stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-dasharray:80;stroke-dashoffset:80;filter:drop-shadow(0 0 4px #ffe27a);animation:tiBond .5s ease 1s forwards}
+.ti-merge .ti-bonds path{fill:none;stroke:#ffe27a;stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-dasharray:80;stroke-dashoffset:80;filter:drop-shadow(0 0 6px #ffe27a);animation:tiBond .55s ease .82s forwards}
 @keyframes tiBond{to{stroke-dashoffset:0}}
-.ti-merge .ti-flash{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;box-shadow:0 0 80px 40px #fff9;opacity:0;animation:tiFlash .5s ease 1.3s forwards}
-@keyframes tiFlash{0%{opacity:0;transform:scale(1)}40%{opacity:1;transform:scale(30)}100%{opacity:0;transform:scale(40)}}
-.ti-merge .ti-title{position:absolute;left:50%;top:62%;transform:translateX(-50%);font-size:clamp(24px,7vw,40px);font-weight:900;letter-spacing:.12em;opacity:0;text-shadow:0 0 18px #7fd6ff;animation:tiFade .6s ease 1.5s forwards}
+.ti-merge .ti-flash{position:absolute;left:50%;top:45%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;box-shadow:0 0 90px 48px #fff9,0 0 150px 70px #38bdf888;opacity:0;animation:tiFlash .6s ease 1.06s forwards}
+@keyframes tiFlash{0%{opacity:0;transform:scale(1)}38%{opacity:1;transform:scale(28)}100%{opacity:0;transform:scale(42)}}
+@keyframes mgOrbit{0%{opacity:0;transform:rotate(var(--or,0deg)) scale(.35)}25%{opacity:1}100%{opacity:.85;transform:rotate(calc(var(--or,0deg) + 180deg)) scale(1.06)}}
+@keyframes mgCore{0%{opacity:0;transform:scale(.15)}65%{opacity:1;transform:scale(1.14)}100%{opacity:1;transform:scale(1)}}
+@keyframes mgWave{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(5.2)}}
+@keyframes mgAura{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.15)}}
+.ti-merge .ti-title{position:absolute;left:50%;top:66%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(28px,8vw,48px);font-weight:900;letter-spacing:.18em;color:#fff;opacity:0;text-shadow:0 0 12px #7fd6ff,0 0 34px #38bdf8;animation:lbTitle .65s cubic-bezier(.2,.8,.2,1) 1.32s forwards}
+.ti-merge .mg-sub{position:absolute;left:50%;top:76%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(11px,3vw,14px);font-weight:800;letter-spacing:.26em;color:#fde68a;opacity:0;animation:tiFade .55s ease 1.52s forwards}
+/* English Tetris：ブロック落下・ライン消去フラッシュ起動演出 */
+.ti-tetris{background:radial-gradient(85% 75% at 50% 45%,#0b1a42 0%,#05091d 60%,#02030c 100%);color:#e8fcff;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;animation:tiOut .5s ease 2.25s forwards}
+.ti-tetris::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,240,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.09) 1px,transparent 1px);background-size:32px 32px;-webkit-mask:radial-gradient(circle at 50% 48%,#000 10%,transparent 75%);mask:radial-gradient(circle at 50% 48%,#000 10%,transparent 75%);animation:lbDrift 6s linear infinite}
+.ti-tetris .tt-well{position:relative;width:min(82vw,310px);height:min(44vh,270px);border:2px solid rgba(0,240,255,.55);border-radius:14px;background:rgba(4,9,28,.78);box-shadow:0 0 42px rgba(0,240,255,.28),inset 0 0 28px rgba(0,240,255,.12);overflow:hidden;transform:translateY(-28px)}
+.ti-tetris .tt-mino{position:absolute;left:var(--x);bottom:var(--y);display:grid;grid-template-columns:repeat(var(--cols),var(--sz,26px));grid-auto-rows:var(--sz,26px);gap:2px;opacity:0;transform:translateY(-260px) rotate(var(--r0,0deg));animation:ttDrop .52s cubic-bezier(.22,.9,.32,1) var(--d,0s) forwards}
+.ti-tetris .tt-mino i{display:block;border-radius:4px;background:var(--c);box-shadow:inset 2px 2px 0 rgba(255,255,255,.48),inset -2px -2px 0 rgba(0,0,0,.35),0 0 12px var(--c)}
+.ti-tetris .tt-mino i.e{background:transparent;box-shadow:none}
+.ti-tetris .tt-laser{position:absolute;left:-8%;right:-8%;bottom:8px;height:56px;background:linear-gradient(180deg,transparent,rgba(0,240,255,.85) 35%,#fff 50%,rgba(255,43,214,.85) 65%,transparent);box-shadow:0 0 44px #00f0ff,0 0 80px #ff2bd6;opacity:0;transform:scaleX(.05);animation:ttClear .72s cubic-bezier(.15,.85,.25,1) 1.02s forwards}
+.ti-tetris .tt-burst{position:absolute;left:50%;top:45%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;box-shadow:0 0 90px 44px rgba(0,240,255,.7),0 0 140px 70px rgba(255,43,214,.45);opacity:0;animation:lbFlash .7s ease 1.05s forwards}
+.ti-tetris .tt-title{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(26px,8.2vw,50px);font-weight:900;letter-spacing:.14em;background:linear-gradient(180deg,#fff 0%,#aefbff 42%,#00f0ff 72%,#c084fc 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 16px rgba(0,240,255,.85)) drop-shadow(0 0 32px rgba(255,43,214,.5));opacity:0;animation:lbTitle .6s cubic-bezier(.2,.85,.25,1) 1.18s forwards}
+.ti-tetris .tt-sub{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(11px,3vw,14px);font-weight:800;letter-spacing:.28em;color:#ff8ae8;text-shadow:0 0 12px rgba(255,43,214,.7);opacity:0;animation:tiFade .5s ease 1.38s forwards}
+@keyframes ttDrop{0%{opacity:0;transform:translateY(-260px) rotate(var(--r0,0deg)) scale(1.06)}25%{opacity:1}82%{opacity:1;transform:translateY(4px) rotate(0) scale(.98)}100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+@keyframes ttClear{0%{opacity:0;transform:scaleX(.05) scaleY(.4)}35%{opacity:1;transform:scaleX(1.05) scaleY(1.15)}100%{opacity:0;transform:scaleX(1.2) scaleY(.15)}}
 @media (prefers-reduced-motion: reduce){.ti,.ti *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 <style id="wc6-css">
@@ -4938,6 +5018,26 @@ html[data-navmode=menu] body:not(.ai-full):not(.set-full) #main{padding-top:calc
 .nt-qtag{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--s3);font-size:.72rem;font-weight:700;margin-right:5px}
 .nt-tbl.nt-qrel th,.nt-tbl.nt-qrel td{text-align:center;vertical-align:middle}
 .nt-tbl.nt-qrel tbody th{text-align:left}
+/* 18.11.2：ツール画面は右上のアカウント・連続日数(#acct)を隠し、上部ぼかしを避けつつ上へ詰める */
+body.tools-view #acct{display:none!important}
+@media (max-width:699px){
+  body.tools-view:not(.ai-full):not(.set-full) #main{padding-top:calc(24px + env(safe-area-inset-top,0px))!important}
+}
+@media (min-width:700px){
+  body.tools-view:not(.ai-full):not(.set-full) #main{padding-top:calc(32px + env(safe-area-inset-top,0px))!important}
+  body.tools-view .thub-top{top:calc(26px + env(safe-area-inset-top,0px))!important}
+  body.tools-view .tsub-row{top:calc(26px + env(safe-area-inset-top,0px))!important}
+}
+html[data-navmode=menu] body.tools-view:not(.ai-full):not(.set-full) #main{padding-top:calc(54px + env(safe-area-inset-top,0px))!important}
+/* 18.11.2：単語帳4択テスト AIモード（似た選択肢＆間違い即時解説） */
+.qz-ai-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,var(--pc) 55%,var(--s1));border:1px solid color-mix(in srgb,var(--primary) 28%,transparent)}
+.qz-ai-row .qz-ai-tx{display:grid;gap:2px;min-width:0}
+.qz-ai-row .qz-ai-tx b{display:inline-flex;align-items:center;gap:6px;font-size:.94rem;color:var(--on)}
+.qz-ai-row .qz-ai-tx small{font-size:.8rem;color:var(--on-v);line-height:1.45}
+.qz-ai-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--ter));color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--primary) 32%,transparent)}
+.qz-ai-busy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:42px 20px;text-align:center;border-radius:24px;background:var(--s1);border:1px solid var(--out-v)}
+.qz-ai-busy b{font-size:1.05rem}
+.qz-ai-busy small{color:var(--on-v);line-height:1.55}
 </style>
 <style id="v1896-music">
 /* ===== 18.10：音楽画面 M3E ＆ YTMusic / Spotify風UI刷新 ===== */
@@ -5875,14 +5975,14 @@ html.noanim .sw2 .th,html.noanim .psw .th{transition:transform .24s cubic-bezier
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.11.1'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.11.1';
+const RELEASE_VER = '18.11.2'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.11.2';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
 const APP_VERSION = IS_BETA ? BETA_VER : STABLE_VER;
 // この版より古いアプリを開いた端末は、設定でアップデートをオフにしていても、新しい版が見つかり次第かならず更新する
-const FORCE_UPD_VER = '18.11.1';
+const FORCE_UPD_VER = '18.11.2';
 const verLess = (a, b) => { const x = String(a).split(/[^0-9]+/).filter(Boolean).map(Number), y = String(b).split(/[^0-9]+/).filter(Boolean).map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const p = x[i] || 0, q = y[i] || 0; if (p !== q) return p < q; } return false; };
 const MUST_UPD = verLess(APP_VERSION, FORCE_UPD_VER);
 if (IS_BETA) document.documentElement.classList.add('is-beta');
@@ -7423,19 +7523,24 @@ function stuFixApply(sn) {
   }
   return n;
 }
-// サーバーから最新の修正指示（stuFix / rekidaFix）を明示的に取得して適用する（起動後・今すぐ同期・復帰時）
+// サーバーから最新の修正指示（stuFix / rekidaFix）を取得して適用する（60分TTLキャッシュ付き・今すぐ同期では強制取得）
+const FIX_CHK_KEY = 'kosa-fix-chk';
 async function stuFixFetchNow(force) {
-  if (!CLOUD.user || !CLOUD.fb || CLOUD.first || CLOUD.hold || (!force && syncQuotaCool())) return 0;
-  const now = Date.now();
-  if (!force && now - _stuFixLastFetch < 600000) return 0;   // 18.9.4：戻るたびに読まない（10分に1回まで）
-  const { fs, db } = CLOUD.fb, me = CLOUD.user.uid;
+  if (!CLOUD.user || !CLOUD.fb || CLOUD.hold || (!force && syncQuotaCool())) return 0;
+  const now = Date.now(), me = CLOUD.user.uid;
+  if (!force) {
+    if (now - _stuFixLastFetch < 3600000) return 0;
+    const c = lsj(FIX_CHK_KEY, null);
+    if (c && c.uid === me && now - (c.t || 0) < 3600000) { _stuFixLastFetch = c.t; return 0; }
+  }
+  const { fs, db } = CLOUD.fb;
   const getQ = async q => {
-    try { return await fs.getDocsFromServer(q); }
+    try { return (typeof fs.getDocsFromServer === 'function') ? await fs.getDocsFromServer(q) : await fs.getDocs(q); }
     catch (e) { return await fs.getDocs(q); }
   };
   let applied = 0, fetchedOk = false;
   try {
-    const q1 = fs.query(fs.collection(db, 'stuFix', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(100));
+    const q1 = fs.query(fs.collection(db, 'stuFix', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(20));
     const sn1 = await getQ(q1);
     fetchedOk = true;
     CLOUD.fixErr = ''; CLOUD.fixCount = sn1.size;
@@ -7446,11 +7551,11 @@ async function stuFixFetchNow(force) {
     try { errLog('stuFix取得：' + rawFix); } catch (x) { }
   }
   try {
-    const q2 = fs.query(fs.collection(db, 'rekidaFix', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(50));
+    const q2 = fs.query(fs.collection(db, 'rekidaFix', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(15));
     const sn2 = await getQ(q2);
     rkFixApply(sn2);
   } catch (e) { }
-  if (fetchedOk) _stuFixLastFetch = Date.now();
+  if (fetchedOk) { _stuFixLastFetch = Date.now(); lss(FIX_CHK_KEY, { uid: me, t: _stuFixLastFetch }); }
   return applied;
 }
 // ===== レベルに必要なXP（18.3.12）：低いレベルほど、少ないXPで上がる =====
@@ -7676,6 +7781,7 @@ function render() {
   document.body.classList.toggle('ai-full', (ui.tab === 'ai' || (ui.tab === 'tools' && ui.tool === 'eng-drill')) && !(ui.sub && ui.subTab === ui.tab));
   winSync();
   document.body.classList.toggle('set-full', ui.tab === 'settings' && !ui.sub);   // AIタブは全画面（右上のアカウント等を隠す）。ショップなどの下のページを開いたときは、通常の画面に戻す
+  document.body.classList.toggle('tools-view', ui.tab === 'tools' && !ui.sub);    // ツール画面も右上のアカウント・連続日数を隠して上部を有効活用する
   if (gameOv()) return;   // 全画面のゲーム中は、画面を描き直さない（ゲームの枠を守る）
   setTimeout(kbSync, 0);
   applyHomeBg();
@@ -8019,6 +8125,14 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.11.2', d: '2026/12/08 08:00', t: 'テトリス練習モード・起動演出・AI高難度クイズ・タイマー音楽バー・同期の軽量化', n: [
+    'English Tetrisのタイトル画面右上に「練習モード」を追加しました。出てくるブロックの順番を自分で選べ、クイズなし・ランキング対象外で自由に練習できます',
+    '歴打・元素マージの起動アニメーションをより豪華にし、ブロックが落ちて消えるEnglish Tetrisの起動アニメーションを追加しました。English Tetrisは起動後そのまま全画面のタイトル画面で遊べます',
+    '単語帳の4択テストに「AIモード」を追加しました。似た選択肢で難易度が上がり、間違えたときに「なぜ違うのか」をすぐ解説してくれます',
+    '集中タイマーで音楽ツールから再生しているとき、上の音楽バーがタイマーのテーマに合わせたデザインになり、下の音楽ボタンにも「再生中」と表示されるようになりました',
+    'ツール画面では右上の連続日数・アカウント表示を隠し、検索欄やショートカットをすっきり見やすく配置しました',
+    'クラウド同期やランキング読み込みの通信量を大幅に削減し、1日に複数人で使っても上限に達しにくくしました'
+  ] },
   { v: '18.11.1', d: '2026/12/08 09:20', t: 'テトリスと単語帳を修正・強化しました', n: [
     'テトリスで1列消すたびに青いIミノが出てくる不具合を直しました',
     'テトリスでI・J・L・S・Zミノにもスピン（回転技）が使えるようになり、決まると得点とエフェクトが入るようにしました（Tスピンと同じく、難しい決め方ほど高得点です）',
@@ -8818,11 +8932,11 @@ function grkInner(key) {
 }
 function grkRedraw() { ['rk', 'iv'].forEach(k => { const el = document.getElementById('grk-' + k); if (el) el.innerHTML = grkInner(k); }); }
 async function grkLoad(force) {
-  if (!CLOUD.user || GRK.busy || (!force && GRK.rows && Date.now() - GRK.at < 60000)) return grkRedraw();
+  if (!CLOUD.user || GRK.busy || (!force && GRK.rows && Date.now() - GRK.at < 1800000)) return grkRedraw();
   if (!growGet().friends.length) { GRK.rows = { rk: [], iv: [] }; GRK.miss = {}; GRK.err = false; GRK.at = Date.now(); return grkRedraw(); }
   GRK.busy = true; GRK.err = false; grkRedraw();
   try {
-    const rows = await friendsLoad(), ok = rows.filter(r => !r.fof && r.data && !r.err);
+    const rows = await friendsLoad(force, false), ok = rows.filter(r => !r.fof && r.data && !r.err);
     const pick = k => ok.filter(r => typeof r.data[k] === 'number' && (k !== 'rk' || (r.data.mg || {}).rs === RK_SEASON)).map(r => ({ name: String(r.data.name || r.f.name || '名前なし'), v: Number(r.data[k]) || 0 }));
     const miss = k => ok.filter(r => typeof r.data[k] !== 'number').length;
     GRK.rows = { rk: pick('rk'), iv: pick('iv') }; GRK.miss = { rk: miss('rk'), iv: miss('iv') }; GRK.at = Date.now();
@@ -9810,9 +9924,21 @@ function miniDragStart(e, h) {
 /* 画面の文字や線は、変わったときだけ書き換える（毎秒の書き換えで画面を描き直さないように） */
 function updateMini() { const e = $('#mtime'); if (!e) return; const v = fmtT(TM.remain); if (e.textContent !== v) e.textContent = v; }
 const flabelText = () => { if (TM.mode !== 'focus') return TM.mode === 'break' ? 'ひと休み' : 'ゆっくり長めの休憩'; const k = T(TM.tid); return k ? esc(k.title) : '集中タイマー'; };
+const isMusicToolPlaying = () => !!(
+  (typeof MU === 'object' && MU && MU.playing) ||
+  (typeof yx === 'object' && yx && yx.playing) ||
+  (typeof GB === 'object' && GB && GB.on)
+);
+const focusNatLabel = () => NS.kind ? (NAT.find(x => x[0] === NS.kind) || [0, 'なし'])[1] : (isMusicToolPlaying() ? '再生中' : 'なし');
+function focusMusicSync() {
+  try {
+    const b = document.querySelector('#focus .f-bar .fb[data-id="nat"] small');
+    if (b) { const v = focusNatLabel(); if (b.textContent !== v) b.textContent = v; }
+  } catch (e) { }
+}
 function fbarHtml() {
   const btn = (id, ic, l, sub) => `<button class="fb ${TM.sheet === id ? 'on' : ''}" data-act="fsheet" data-id="${id}">${ms(ic)}<b>${l}</b><small>${esc(sub)}</small></button>`, k = T(TM.tid);
-  return `<div class="f-bar">${TM.mode === 'focus' ? btn('task', 'task_alt', '課題', k ? k.title : '選ばない') : ''}${btn('dur', 'timer', '時間', Math.round(TM.total / 60) + '分')}${btn('nat', 'music_note', '音楽', (NAT.find(x => x[0] === NS.kind) || [0, 'なし'])[1])}</div>`;
+  return `<div class="f-bar">${TM.mode === 'focus' ? btn('task', 'task_alt', '課題', k ? k.title : '選ばない') : ''}${btn('dur', 'timer', '時間', Math.round(TM.total / 60) + '分')}${btn('nat', 'music_note', '音楽', focusNatLabel())}</div>`;
 }
 function tstyleRow(id, it, cur, pv) {
   const has = shopHas('tstyle', id), eq = cur === id, sp = spendXp(), locked = !!it.lv && !it.free && level().L < it.lv;
@@ -9921,6 +10047,7 @@ function renderFocus() {
   const el = $('#focus'), brk = TM.mode !== 'focus';
   const fst = TM.tsPrev || growGet().tstyle || 'm3e';
   el.dataset.fst = fst;
+  if (TM.open) document.body.dataset.fst = fst;
   if (fst === 'dot') el.style.setProperty('--mcbg', mcSceneBg(brk));
   el.classList.toggle('brk', brk); el.classList.toggle('noanim', S.set.timerAnim === false);
   const mcSword = `<svg width="14" height="14" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" style="flex:none"><rect x="5" y="0" width="2" height="1" fill="#8fffff"/><rect x="4" y="1" width="2" height="1" fill="#5ce8e8"/><rect x="3" y="2" width="2" height="1" fill="#5ce8e8"/><rect x="2" y="3" width="2" height="1" fill="#2cbcd1"/><rect x="1" y="4" width="2" height="1" fill="#ffd84d"/><rect x="2" y="5" width="2" height="1" fill="#ffd84d"/><rect x="0" y="6" width="2" height="2" fill="#6b4528"/></svg>`;
@@ -9968,7 +10095,7 @@ function openFocus(tid) {
   renderMini(); if (!floop) floop = requestAnimationFrame(fl);
 }
 function closeFocus() {
-  const el = $('#focus'); TM.open = false; TM.sheet = ''; document.body.classList.remove('tmo');
+  const el = $('#focus'); TM.open = false; TM.sheet = ''; document.body.classList.remove('tmo'); delete document.body.dataset.fst;
   if (_needRender) setTimeout(() => { if (_needRender) requestRedraw(true); }, 0);
   if (timerReduced() || el.hidden || !el.animate) { el.hidden = true; renderMini(); return; }
   el.style.transformOrigin = `${innerWidth / 2}px ${innerHeight - 136}px`; el.style.overflow = 'hidden';
@@ -9982,7 +10109,7 @@ function tmStop() { TM.running = false; lockOff(); tmReset(TM.mode); TM.min = fa
 // 最小化：タイマーの画面が、チップへ吸い込まれて消える。計測はそのまま続く
 function minimizeFocus() {
   if (!TM.open) return;
-  const el = $('#focus'); TM.open = false; TM.min = true; TM.sheet = ''; document.body.classList.remove('tmo');
+  const el = $('#focus'); TM.open = false; TM.min = true; TM.sheet = ''; document.body.classList.remove('tmo'); delete document.body.dataset.fst;
   if (_needRender) setTimeout(() => { if (_needRender) requestRedraw(true); }, 0);
   if (timerReduced() || el.hidden || !el.animate) { el.hidden = true; renderMini(); return; }
   const chip = $('#mini'), f = el.getBoundingClientRect(), c = chip.getBoundingClientRect();
@@ -10049,8 +10176,8 @@ const ACT = {
     if (ui.sub === 'fsh') { FSH_SELM = false; FSH_SEL.clear(); }
     ui.sub = ''; ui.stack = [];
     ui.dir = id === from ? -1 : (ord.indexOf(id) >= ord.indexOf(from) ? 1 : -1);
-    if (tid) { ui.tab = 'tools'; ui.tool = tid; ui.vin = true; if (tid === 'shiri') { lss('kosa-sr-used', 1); srInboxStart(true); } if (tid === 'merge' && CLOUD.user) mgBanWatch(CLOUD.user, false); if ((tid === 'rekida' || tid === 'tetris') && CLOUD.user) toolBanWatch(CLOUD.user, false); } else ui.tab = id;
-    document.documentElement.classList.remove('kb'); ui.anim = true; ui.fab = false; ui.setPage = ''; ui.setCat = ''; ui.setSub = ''; ui.homeEdit = false; renderFab(); render(); setScrollY(0);
+    if (tid) { ui.tab = 'tools'; ui.tool = tid; ui.vin = true; if (tid === 'shiri') { lss('kosa-sr-used', 1); srInboxStart(true); } else srInboxStop(); if (tid === 'merge' && CLOUD.user) mgBanWatch(CLOUD.user, false); if ((tid === 'rekida' || tid === 'tetris') && CLOUD.user) toolBanWatch(CLOUD.user, false); } else { ui.tab = id; if (id !== 'tools' || ui.tool !== 'shiri') srInboxStop(); }
+    document.documentElement.classList.remove('kb'); ui.anim = true; ui.fab = false; ui.setPage = ''; ui.setCat = ''; ui.setSub = ''; ui.homeEdit = false; renderFab(); render(); setScrollY(0); if (tid) toolIntro(tid);
   },
   errcopy() { let t = '(記録はありません)'; try { const a = JSON.parse(localStorage.getItem(ERRK) || '[]'); if (a.length) t = a.map(x => `${x.t} v${x.v} [${x.tab || ''}] ${x.m}`).join('\n'); } catch (e) { } if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => toast('記録をコピーしました'), () => toast('コピーできませんでした')); else toast('コピーできませんでした'); },
   errclear() { try { localStorage.removeItem(ERRK); } catch (e) { } toast('記録を消しました'); },
@@ -10291,7 +10418,7 @@ const ACT = {
   reload() { startUpdate(); },
   updcopy() { const t = updErrText(), fail = () => toast('コピーできませんでした。文字を選んでコピーしてください'); try { navigator.clipboard.writeText(t).then(() => toast('詳しい内容をコピーしました'), fail); } catch (e) { fail(); } },
   hardrefresh() { okDlg('最新版を読み込み直しますか？', 'アプリの保存済みファイルを消して、最新版を読み込み直します。課題や成績などのデータは消えません。ネットにつながっている状態で行ってください。', '読み込み直す', hardRefresh); }, ai() { ACT.tab('ai'); },
-  simn(id) { SM.n = +id; toolsRefresh(); }, qzset(id) { quizStart(id); }, qzpick(id) { if (QZ.pick >= 0) return; QZ.pick = +id; QZ.why = ''; QZ.whyBusy = false; const q = QZ.q[QZ.i]; if (q.o[QZ.pick] === q.b) QZ.ok++; else { QZ.wrong.push(q); try { volcanoErupt(); } catch (e) { } } toolsRefresh(); }, qzfav() { const q = QZ.q[QZ.i]; if (!q || QZ.pick < 0) return; qzFavAdd(q); toast('お気に入りに入れました'); toolsRefresh(); }, qznext() { QZ.i++; QZ.pick = -1; QZ.why = ''; QZ.whyBusy = false; if (QZ.i >= QZ.q.length) { QZ.phase = 'done'; if (QZ.ok === QZ.q.length) { try { confetti(innerWidth / 2, innerHeight / 3, 70); } catch (e) { } } } toolsRefresh(); }, qzreset() { QZ.phase = 'setup'; toolsRefresh(); }, nat(id) { if (NS.kind === id) natStop(); else natStart(id); renderMini(); renderFocus(); }, natoff() { natStop(); renderMini(); if (TM.open) renderFocus(); }, ftanim() { S.set.timerAnim = S.set.timerAnim === false; save(); renderFocus(); },
+  simn(id) { SM.n = +id; toolsRefresh(); }, qzset(id) { quizStart(id); }, qzpick(id) { if (QZ.pick >= 0) return; QZ.pick = +id; QZ.why = ''; QZ.whyBusy = false; const q = QZ.q[QZ.i]; if (q.o[QZ.pick] === q.b) QZ.ok++; else { QZ.wrong.push(q); try { volcanoErupt(); } catch (e) { } if (QZ.ai) { const pk = q.o[QZ.pick], pre = q.aiExp && q.aiExp[pk]; if (pre) QZ.why = pre; else { toolsRefresh(); ACT.qzwhy(); return; } } } toolsRefresh(); }, qzfav() { const q = QZ.q[QZ.i]; if (!q || QZ.pick < 0) return; qzFavAdd(q); toast('お気に入りに入れました'); toolsRefresh(); }, qznext() { QZ.i++; QZ.pick = -1; QZ.why = ''; QZ.whyBusy = false; if (QZ.i >= QZ.q.length) { QZ.phase = 'done'; if (QZ.ok === QZ.q.length) { try { confetti(innerWidth / 2, innerHeight / 3, 70); } catch (e) { } } } toolsRefresh(); }, qzreset() { QZ.phase = 'setup'; toolsRefresh(); }, nat(id) { if (NS.kind === id) natStop(); else natStart(id); renderMini(); renderFocus(); }, natoff() { natStop(); renderMini(); if (TM.open) renderFocus(); }, ftanim() { S.set.timerAnim = S.set.timerAnim === false; save(); renderFocus(); },
   wcsheet() { WC.sheet = null; wcPaint(false); },
   wcflip() { const c = $('#wcc'); if (!c || WC.busy) return; WC.flip = !WC.flip; c.classList.toggle('flip', WC.flip); },
   wcok() { wcMark(1); }, wcng() { wcMark(0); },
@@ -10484,13 +10611,14 @@ const ACT = {
       if (!ui.tool) TOOL_SCROLL.hub = sy; else TOOL_SCROLL.byTool[ui.tool] = sy;
       NAVH.prevY = sy;
     }
-    ui.tool = id; ui.vin = true; ui.dir = 1; if (id === 'shiri') { lss('kosa-sr-used', 1); srInboxStart(true); } if (id === 'merge' && CLOUD.user) mgBanWatch(CLOUD.user, false); if ((id === 'rekida' || id === 'tetris') && CLOUD.user) toolBanWatch(CLOUD.user, false); render(); setScrollY(0, true); toolIntro(id);
+    ui.tool = id; ui.vin = true; ui.dir = 1; if (id === 'shiri') { lss('kosa-sr-used', 1); srInboxStart(true); } else srInboxStop(); if (id === 'merge' && CLOUD.user) mgBanWatch(CLOUD.user, false); if ((id === 'rekida' || id === 'tetris') && CLOUD.user) toolBanWatch(CLOUD.user, false); render(); setScrollY(0, true); toolIntro(id);
   }, toolback() {
     if (ui.tool === 'quiz') { QZ.from = ''; QZ.phase = 'setup'; }
     const prev = NAVH.stack.pop(), cur = ui.tool || '';
     // 「ツール一覧へ戻る」：ツールの中から開いたツール（単語帳→クイズなど）だけ、そのツールへ戻る。それ以外は、必ずツール一覧へ
     if (prev && prev.tab === 'tools' && prev.tool && prev.tool !== cur) { ui.tool = prev.tool; if (prev.wct) WC.tab = prev.wct; }
     else ui.tool = '';
+    if (ui.tool !== 'shiri') srInboxStop();
     ui.tab = 'tools';
     if (('tools|' + ui.tool) !== NAVH.k) NAVH.skip = true;   // 戻った操作は、履歴に積まない
     const backY = ui.tool
@@ -11095,14 +11223,14 @@ async function betaCheck(u, quiet) {
   if (IS_BETA) document.title = '【ベータ】考査課題マネージャー';
   if (was !== ok && !quiet) render();
 }
-// 先生の設定：生徒ごとに元素マージ・ツール利用を制御（30分TTLキャッシュ付き単発getDocで常時監視を削減）
+// 先生の設定：生徒ごとに元素マージ・ツール利用を制御（6時間TTLキャッシュ付き単発getDocで常時監視を削減）
 let MG_BAN = false, MG_BAN_UID = '', MG_BAN_UNSUB = null, MG_BAN_AT = 0;
 async function mgBanWatch(u, force) {
   if (!u || !CLOUD.fb) return;
-  if (!force && MG_BAN_UID === u.uid && Date.now() - MG_BAN_AT < 1800e3) return;
+  if (!force && MG_BAN_UID === u.uid && Date.now() - MG_BAN_AT < 6 * 3600e3) return;
   MG_BAN_UID = u.uid;
   const bc = lsj(BAN_CACHE_KEY, null);
-  if (!force && bc && bc.uid === u.uid && Date.now() - (bc.mt || 0) < 1800e3 && bc.mg !== undefined) {
+  if (!force && bc && bc.uid === u.uid && Date.now() - (bc.mt || 0) < 6 * 3600e3 && bc.mg !== undefined) {
     MG_BAN = !!bc.mg; MG_BAN_AT = bc.mt;
     if (MG_BAN && document.getElementById('mgov')) mgFullOn(false);
     return;
@@ -11116,7 +11244,7 @@ async function mgBanWatch(u, force) {
     if (was !== MG_BAN) { if (MG_BAN && document.getElementById('mgov')) mgFullOn(false); render(); }
   } catch (e) { }
 }
-// ツールの使用の設定（歴打・English Tetris）：30分TTLキャッシュ付き単発getDoc
+// ツールの使用の設定（歴打・English Tetris）：6時間TTLキャッシュ付き単発getDoc
 let TB_SELF = {}, TB_ALL = {}, TB_UID = '', TB_UNSUB = [], TB_LAST = { rk: false, tt: false }, TB_AT = 0;
 const toolBanOff = k => !adminOn() && !!(TB_ALL[k] || TB_SELF[k]);
 function toolBanApply() {
@@ -11130,10 +11258,10 @@ function toolBanApply() {
 async function toolBanWatch(u, force) {
   const uid0 = u ? u.uid : '';
   if (!u || !CLOUD.fb) { TB_UID = uid0; TB_SELF = {}; TB_ALL = {}; toolBanApply(); return; }
-  if (!force && TB_UID === uid0 && Date.now() - TB_AT < 1800e3) return;
+  if (!force && TB_UID === uid0 && Date.now() - TB_AT < 6 * 3600e3) return;
   TB_UID = uid0;
   const bc = lsj(BAN_CACHE_KEY, null);
-  if (!force && bc && bc.uid === uid0 && Date.now() - (bc.tt || 0) < 1800e3 && bc.ts !== undefined) {
+  if (!force && bc && bc.uid === uid0 && Date.now() - (bc.tt || 0) < 6 * 3600e3 && bc.ts !== undefined) {
     TB_SELF = bc.ts || {}; TB_ALL = bc.ta || {}; TB_AT = bc.tt; toolBanApply(); return;
   }
   try {
@@ -11152,21 +11280,21 @@ function betaInvited() {
   notiAdd({ k: 'beta-invite', icon: 'science', text: 'ベータ版に招待されました', sub: '「ベータ版を使う」から、新しい版を先に試せます' });
   nbar({ icon: 'science', text: 'ベータ版に招待されました', label: '見る', act: 'betago' });
 }
-// ツールを開くときの演出：歴打は和風の巻物と判子、元素マージは元素がくっついて分子になる
+// ツールを開くときの演出：歴打・元素マージ・元素ラボ・English Tetris
 function toolIntro(id) {
-  if (!['rekida', 'merge', 'ptable'].includes(id) || (typeof reduced === 'function' && reduced())) return;
+  if (!['rekida', 'merge', 'ptable', 'tetris'].includes(id) || (typeof reduced === 'function' && reduced())) return;
   document.querySelectorAll('.ti').forEach(e => e.remove());
   const el = document.createElement('div'); el.className = 'ti ti-' + id; el.setAttribute('aria-hidden', 'true');
   if (id === 'rekida') {
-    const pet = [];
-    for (let i = 0; i < 28; i++) pet.push(`<i class="ti-petal" style="left:${(i * 37) % 100}%;width:${9 + (i % 4) * 3}px;height:${7 + (i % 3) * 2}px;background:${['#f4b6c8', '#ffd6e0', '#e8a0b4'][i % 3]};animation-delay:${(((i * 7) % 11) * 0.16).toFixed(2)}s;animation-duration:${(2.6 + (i % 5) * 0.35).toFixed(2)}s"></i>`);
-    const spk = [];
-    for (let i = 0; i < 12; i++) spk.push(`<i class="rk-spark" style="left:${(i * 53 + 11) % 96}%;top:${(i * 31 + 7) % 90}%;animation-delay:${(i * 0.23).toFixed(2)}s">✦</i>`);
+    const pet = [], foil = [], spk = [];
+    for (let i = 0; i < 32; i++) pet.push(`<i class="ti-petal" style="left:${(i * 37) % 100}%;width:${9 + (i % 4) * 3}px;height:${7 + (i % 3) * 2}px;background:${['#f4b6c8', '#ffd6e0', '#e8a0b4', '#fff0f5'][i % 4]};animation-delay:${(((i * 7) % 11) * 0.14).toFixed(2)}s;animation-duration:${(2.4 + (i % 5) * 0.35).toFixed(2)}s"></i>`);
+    for (let i = 0; i < 18; i++) foil.push(`<i class="rk-foil" style="left:${(i * 29 + 5) % 94}%;width:${5 + (i % 4) * 2}px;height:${5 + (i % 3) * 2}px;--fx:${((i % 2 ? 1 : -1) * (18 + (i % 4) * 14))}px;animation-delay:${(0.15 + (i % 7) * 0.22).toFixed(2)}s"></i>`);
+    for (let i = 0; i < 14; i++) spk.push(`<i class="rk-spark" style="left:${(i * 53 + 9) % 94}%;top:${(i * 31 + 7) % 88}%;animation-delay:${(i * 0.2).toFixed(2)}s">✦</i>`);
     const dots = [[-58, -30, 7], [52, -44, 5], [-30, 40, 6], [64, 22, 4], [12, -62, 5], [-64, 8, 4], [36, 58, 6], [2, 68, 4]]
       .map(([x, y, s]) => `<i class="rk-dot" style="--x:${x}px;--y:${y}px;--s:${s}px"></i>`).join('');
-    el.innerHTML = '<div class="rk-stage"><div class="rk-rays"></div><div class="rk-ring"></div>'
-      + '<div class="ti-paper"><div class="rk-brush"></div><div class="rk-kanji"><span>歴</span><span>打</span></div><div class="rk-seal">歴打</div>' + dots + '</div>'
-      + '<div class="ti-rod t"></div><div class="ti-rod b"></div>' + pet.join('') + spk.join('') + '</div>';
+    el.innerHTML = '<div class="rk-stage"><div class="rk-rays"></div><div class="rk-ring"></div><div class="rk-ring2"></div><div class="rk-slash"></div>'
+      + '<div class="ti-paper"><div class="rk-brush"></div><div class="rk-kanji"><span>歴</span><span>打</span></div><div class="rk-sub">― 歴史早打ち絵巻 ―</div><div class="rk-seal">歴打</div>' + dots + '</div>'
+      + '<div class="ti-rod t"></div><div class="ti-rod b"></div>' + pet.join('') + foil.join('') + spk.join('') + '</div>';
   } else if (id === 'ptable') {
     // 元素ラボ：元素の表が、中心から波のように光って現れ、レーザーが走り、泡が上がって、題名が出る
     const syms = [[1, 'H'], [2, 'He'], [6, 'C'], [7, 'N'], [8, 'O'], [10, 'Ne'], [11, 'Na'], [12, 'Mg'], [13, 'Al'], [14, 'Si'], [17, 'Cl'], [18, 'Ar'], [20, 'Ca'], [26, 'Fe'], [29, 'Cu'], [30, 'Zn'], [47, 'Ag'], [79, 'Au']];
@@ -11183,16 +11311,35 @@ function toolIntro(id) {
       + '<div class="lb-flash"></div>'
       + '<div class="lb-title">元素ラボ</div>'
       + '<div class="lb-sub">118元素・くっつけて反応を見る</div>';
+  } else if (id === 'tetris') {
+    // English Tetris：カラフルなテトリミノが落下・回転してはまり、ライン消去レーザーフラッシュでタイトル表示
+    const blocks = [
+      { x: '14px',  y: '14px', cols: 2, c: '#ffe600', d: '0.06s', r0: '-12deg', m: [1,1, 1,1] },           // O
+      { x: '70px',  y: '14px', cols: 3, c: '#3b82ff', d: '0.18s', r0: '16deg',  m: [1,0,0, 1,1,1] },        // J
+      { x: '154px', y: '14px', cols: 3, c: '#ff9500', d: '0.30s', r0: '-14deg', m: [0,0,1, 1,1,1] },        // L
+      { x: '42px',  y: '70px', cols: 3, c: '#22ff88', d: '0.44s', r0: '18deg',  m: [0,1,1, 1,1,0] },        // S
+      { x: '126px', y: '70px', cols: 3, c: '#ff3b6b', d: '0.56s', r0: '-18deg', m: [1,1,0, 0,1,1] },        // Z
+      { x: '98px',  y: '42px', cols: 3, c: '#c84bff', d: '0.68s', r0: '24deg',  m: [0,1,0, 1,1,1] },        // T
+      { x: '238px', y: '14px', cols: 1, c: '#00f0ff', d: '0.80s', r0: '0deg',   m: [1, 1, 1, 1] },          // I
+    ];
+    const minos = blocks.map(b =>
+      `<div class="tt-mino" style="--x:${b.x};--y:${b.y};--cols:${b.cols};--c:${b.c};--d:${b.d};--r0:${b.r0}">${b.m.map(v => v ? '<i></i>' : '<i class="e"></i>').join('')}</div>`
+    ).join('');
+    el.innerHTML = `<div class="tt-well">${minos}<div class="tt-laser"></div></div><div class="tt-burst"></div><div class="tt-title">ENGLISH TETRIS</div><div class="tt-sub">CYBER EDITION</div>`;
   } else {
-    const atoms = ['H', 'C', 'N', 'O', 'Na', 'Cl', 'Fe', 'Cu'];
-    let h = '<div class="ti-flash"></div><svg class="ti-bonds" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 50L24 26M50 50L76 26M50 50L50 80M50 50L22 66M50 50L80 62"/></svg>';
-    atoms.forEach((a, i) => { const ang = i / atoms.length * Math.PI * 2; h += `<b class="ti-atom" style="--dx:${(Math.cos(ang) * 46).toFixed(1)}vmin;--dy:${(Math.sin(ang) * 46).toFixed(1)}vmin;animation-delay:${(i * 0.07).toFixed(2)}s">${a}</b>`; });
-    h += '<div class="ti-title">元素マージ</div>';
+    const atoms = [[1,'H','#7dd3fc'],[6,'C','#c4b5fd'],[7,'N','#67e8f9'],[8,'O','#fda4af'],[11,'Na','#fcd34d'],[17,'Cl','#86efac'],[26,'Fe','#fdba74'],[29,'Cu','#f9a8d4']];
+    let h = '<div class="mg-orb o1"></div><div class="mg-orb o2"></div><div class="mg-orb o3"></div><div class="mg-wave"></div><div class="mg-wave w2"></div><div class="ti-flash"></div>'
+      + '<svg class="ti-bonds" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 45L22 22M50 45L78 22M50 45L50 78M50 45L20 64M50 45L80 62M50 45L50 14"/></svg>';
+    atoms.forEach(([num, sym, col], i) => {
+      const ang = i / atoms.length * Math.PI * 2;
+      h += `<b class="ti-atom" style="--ac:${col};--dx:${(Math.cos(ang) * 44).toFixed(1)}vmin;--dy:${(Math.sin(ang) * 44).toFixed(1)}vmin;animation-delay:${(i * 0.06).toFixed(2)}s"><small>${num}</small>${sym}</b>`;
+    });
+    h += '<div class="mg-core">H₂O</div><div class="ti-title">元素マージ</div><div class="mg-sub">CHEMISTRY FUSION</div>';
     el.innerHTML = h;
   }
   el.addEventListener('click', () => el.remove());
   document.body.appendChild(el);
-  setTimeout(() => el.remove(), ['rekida', 'ptable'].includes(id) ? 3900 : 2800);
+  setTimeout(() => el.remove(), ['rekida', 'ptable'].includes(id) ? 3900 : id === 'tetris' ? 2750 : 3200);
 }
 // 管理者に出す、ベータ版の状態の説明
 function betaStatusTxt() {
@@ -11306,16 +11453,17 @@ function cloudEnsureWatch() {
     try { cloudStart(); } catch (e) { }
   }
 }
-function cloudPush() { if (!CLOUD.user || !CLOUD.fb || CLOUD.hold) return; CLOUD.dirty = true; syncQMark('state'); if (syncQuotaCool()) return; clearTimeout(CLOUD.timer); CLOUD.timer = setTimeout(cloudPushNow, 1500); }
+function cloudPush() { if (!CLOUD.user || !CLOUD.fb || CLOUD.hold) return; CLOUD.dirty = true; syncQMark('state'); if (syncQuotaCool()) return; clearTimeout(CLOUD.timer); CLOUD.timer = setTimeout(cloudPushNow, 5000); }
 function cloudPaintSync() { try { renderAcct(); if (dlg.open && dlg.dataset.k === 'acct') dlg.innerHTML = `<div class="dlg">${acctHtml()}</div>`; } catch (e) { } }
-// 読み込み（友達・ランキングなど）のときに、同期の表示を出して、同期ボタンと同じ同期を、少しまとめて行う（30秒は続けて行わない）
+// 未送信の変更があるときだけまとめて同期する（変更がなければ読み書きしない）
 const CSYNC = { busy: false, want: false, t: 0, last: 0 };
 function cloudAutoSync() {
   if (!CLOUD.user || !CLOUD.fb || CLOUD.hold || syncQuotaCool()) return;
+  if (!CLOUD.dirty && !syncHasPending()) return;
   if (CSYNC.busy) { CSYNC.want = true; return; }
   clearTimeout(CSYNC.t);
   CSYNC.t = setTimeout(async () => {
-    if (!CLOUD.user || !CLOUD.fb || CLOUD.hold) return;
+    if (!CLOUD.user || !CLOUD.fb || CLOUD.hold || (!CLOUD.dirty && !syncHasPending())) return;
     if (CSYNC.busy) { CSYNC.want = true; return; }
     CSYNC.busy = true; CSYNC.last = Date.now();
     try { await cloudPushNow(); } catch (e) { }
@@ -15050,7 +15198,7 @@ const QD = {
   histyr: ['歴史の重要できごと → 西暦・年号', '大化の改新,645年;平城京遷都,710年;墾田永年私財法,743年;平安京遷都,794年;鎌倉幕府成立（いい国・いい箱）,1185/1192年;承久の乱,1221年;御成敗式目,1232年;鉄砲伝来,1543年;楽市・楽座令,1577年;本能寺の変,1582年;江戸幕府を開く,1603年;大政奉還,1867年;大日本帝国憲法発布,1889年;普通選挙法と治安維持法,1925年;日本国憲法施行,1947年'],
   cards: ['自分の単語帳（表 → 裏）', '']
 };
-const QZ = { set: '', q: [], i: 0, ok: 0, pick: -1, wrong: [], phase: 'setup', from: '', why: '', whyBusy: false, barPct: -1, key: '' };
+const QZ = { set: '', q: [], i: 0, ok: 0, pick: -1, wrong: [], phase: 'setup', from: '', why: '', whyBusy: false, barPct: -1, key: '', ai: false, aiBusy: false, aiSeq: 0 };
 // 間違えた問題の単語を、お気に入り（★）に入れる。単語帳にない単語は、「お気に入り」の単語帳に作る
 function qzFavOf(q) { return q.rev ? [q.b, q.f] : [q.f, q.b]; }
 function qzFavCard(q) { const [f, b] = qzFavOf(q); return (S.cards || []).find(c => c.f === f && c.b === b) || null; }
@@ -15072,50 +15220,99 @@ function qzFavBtn(q) {
 const qpairs = id => id.startsWith('cards:') ? (ensureDecks(), wcTestCards(id.slice(6)).map(c => [c.f, c.b])) : id === 'cards' ? (S.cards || []).map(c => [c.f, c.b]) : QD[id][1].split(';').map(x => x.split(','));
 const qzName = id => id.startsWith('cards:') ? `単語帳「${(S.decks.find(d => d.id === id.slice(6)) || {}).name || ''}」` : QD[id][0];
 const qzDir = () => (S.set && ['f', 'b', 'r'].includes(S.set.qzdir) ? S.set.qzdir : 'f');
+const qzAiOn = () => !!(S.set && S.set.qzAi);
 const QZ_NS = [2, 3, 4, 5, 6, 8], QZ_QS = [5, 10, 15, 20];
 const qzN = () => { const n = Math.round(+(S.set && S.set.qzn)); return n >= 2 && n <= 100 ? n : 4; };   // 選択肢の数（2〜100・既定は4つ）。実際の数は、単語帳のカード枚数までになる
 const qzShuf = a => a.slice().sort(() => Math.random() - .5);
 const QZ_HUE = { pref: 200, elem: 150, elemr: 150, elemz: 150, elemall: 150, verb: 260, verbadv: 280, const1: 35, histyr: 120 };
 const qzHue = id => id.startsWith('cards:') ? ((S.decks.find(d => d.id === id.slice(6)) || {}).hue || 150) : (QZ_HUE[id] || 150);
 function qzTitle(id, rev) { const n = qzName(id); if (!rev || id.startsWith('cards:')) return n; const p = n.split(' → '); return p.length > 1 ? p.reverse().join(' → ') : n; }
-const qzDesc = () => ({ f: `表を見て、${qzN()}つの選択肢から裏を選びます`, b: `裏を見て、${qzN()}つの選択肢から表を選びます`, r: `表と裏が入れかわる、${qzN()}択のクイズです` })[qzDir()];
+const qzDesc = () => (qzAiOn() ? 'AIが似た選択肢を作って難易度を上げ、間違えたらすぐ解説します' : ({ f: `表を見て、${qzN()}つの選択肢から裏を選びます`, b: `裏を見て、${qzN()}つの選択肢から表を選びます`, r: `表と裏が入れかわる、${qzN()}択のクイズです` })[qzDir()]);
 const QZ_NOTE = { f: '表（単語など）を見て、裏（意味など）を選びます', b: '裏（意味など）を見て、表（単語など）を選びます', r: '1問ごとに、向きがランダムに入れかわります' };
 function qzDirSeg() {
-  const d = qzDir();
-  return `<div class="qz2-dir"><div class="lbl">出しかた</div><div class="wx-seg" role="radiogroup" aria-label="出しかた">${[['f', '表 → 裏', 'east'], ['b', '裏 → 表', 'west'], ['r', 'ミックス', 'shuffle']].map(([k, t, i]) => `<button type="button" role="radio" aria-checked="${d === k}" class="wx-sg ${d === k ? 'on' : ''}" data-act="qzdir" data-id="${k}">${ms(i, '', 'font-size:18px;vertical-align:-4px;margin-right:4px')}${t}</button>`).join('')}</div><small class="muted">${QZ_NOTE[d]}</small><div class="qz2-pair"><div class="qz2-c">${qznSetup()}</div><div class="qz2-c">${qzQSetup()}</div></div>`;
+  const d = qzDir(), ai = qzAiOn();
+  const aiRow = `<div class="qz-ai-row"><div class="qz-ai-tx"><b>${ms('auto_awesome', '', 'font-size:19px;color:var(--primary)')}AIモード（高難度4択）</b><small>似た選択肢をAIが作って難易度が上がり、間違えるとすぐ理由を解説します${CLOUD.user ? '' : '（Googleログインが必要）'}</small></div><button type="button" class="psw ${ai ? 'on' : ''}" role="switch" aria-checked="${ai}" aria-label="4択クイズのAIモード" data-act="qzai"><span class="tr"><span class="th">${ms('close')}${ms('check')}</span></span></button></div>`;
+  return `<div class="qz2-dir"><div class="lbl">出しかた</div><div class="wx-seg" role="radiogroup" aria-label="出しかた">${[['f', '表 → 裏', 'east'], ['b', '裏 → 表', 'west'], ['r', 'ミックス', 'shuffle']].map(([k, t, i]) => `<button type="button" role="radio" aria-checked="${d === k}" class="wx-sg ${d === k ? 'on' : ''}" data-act="qzdir" data-id="${k}">${ms(i, '', 'font-size:18px;vertical-align:-4px;margin-right:4px')}${t}</button>`).join('')}</div><small class="muted">${QZ_NOTE[d]}</small><div class="qz2-pair"><div class="qz2-c">${qznSetup()}</div><div class="qz2-c">${qzQSetup()}</div></div>${aiRow}</div>`;
+}
+const QZ_AI_SYS = 'あなたは中学・高校の学習クイズ作成の先生です。正解に意味・スペル・字面・時代などがよく似た紛らわしい誤答（ひっかけ選択肢）と、それぞれがなぜ違うかの簡潔な解説をJSON配列だけで返します。';
+async function qzAiBuild(qs, needD, seq) {
+  const list = qs.map((x, i) => ({ i, q: String(x.f).slice(0, 80), a: String(x.b).slice(0, 80) }));
+  const prompt = `次の問題それぞれについて、正解(a)に意味やスペル・見た目・分野がよく似ていて紛らわしい誤答をちょうど${needD}個と、それぞれの誤答がなぜ違うかの短い解説（中学生向け・70字以内）を作ってください。\n・誤答は正解(a)と同じ言語・同じ形式にし、正解そのものや同義語は絶対に入れないでください。\n・JSON配列のみ返してください：[{"i":0,"d":["誤答1","誤答2","誤答3"],"e":{"誤答1":"違う理由","誤答2":"違う理由","誤答3":"違う理由"}}]\n\n問題一覧：\n${JSON.stringify(list)}`;
+  const r = await aiRun({ json: true, system: QZ_AI_SYS, prompt });
+  if (seq !== QZ.aiSeq || QZ.phase !== 'play') return;
+  const arr = Array.isArray(r) ? r : (r && Array.isArray(r.items) ? r.items : []);
+  let okCnt = 0;
+  arr.forEach(item => {
+    const idx = Math.floor(Number(item && item.i));
+    if (!(idx >= 0 && idx < qs.length)) return;
+    const tq = qs[idx];
+    const ansNorm = String(tq.b).trim().toLowerCase();
+    const ds = (Array.isArray(item.d) ? item.d : []).map(v => String(v || '').trim().slice(0, 100)).filter(v => v && v.toLowerCase() !== ansNorm);
+    const uniq = [...new Set(ds)].slice(0, needD);
+    if (uniq.length < 1) return;
+    const fill = tq.o.filter(x => x !== tq.b && !uniq.includes(x));
+    while (uniq.length < needD && fill.length) uniq.push(fill.shift());
+    const expMap = {};
+    if (item.e && typeof item.e === 'object') {
+      Object.entries(item.e).forEach(([k, v]) => {
+        const kk = String(k || '').trim(), vv = String(v || '').replace(/\s+/g, ' ').trim().slice(0, 180);
+        if (kk && vv) expMap[kk] = vv;
+      });
+    }
+    tq.o = qzShuf([tq.b, ...uniq]);
+    tq.aiExp = expMap;
+    okCnt++;
+  });
+  QZ.aiBusy = false;
+  if (!okCnt) toast('AI選択肢を作れなかったため、通常の選択肢で始めます（間違い時の解説は使えます）');
+  toolsRefresh();
 }
 function quizStart(id) {
   const P = qpairs(id); if (P.length < 2) return toast('2枚以上のカードが必要です。単語帳でカードを追加してください');
-  const dir = qzDir();
-  const cap = Math.min(qzN(), P.length);   // 選択肢は、この単語帳のカードの枚数まで
+  const dir = qzDir(), useAi = qzAiOn() && !!CLOUD.user;
+  if (qzAiOn() && !CLOUD.user) toast('AIモードを使うにはGoogleログインが必要です（通常モードで始めます）');
+  const wantN = useAi ? 4 : qzN();
+  const cap = useAi ? 4 : Math.min(wantN, P.length);   // AIモードは4択（紛らわしい選択肢をAIが生成）
   const q = qzShuf(P).slice(0, qzQ()).map(([f, b]) => {
     const rev = dir === 'b' || (dir === 'r' && Math.random() < .5), Q = rev ? b : f, A = rev ? f : b;
-    const pool = [...new Set(P.map(p => rev ? p[0] : p[1]))].filter(x => x !== A), o = qzShuf(pool).slice(0, cap - 1); o.push(A);
-    return { f: Q, b: A, o: qzShuf(o), rev };
+    const pool = [...new Set(P.map(p => rev ? p[0] : p[1]))].filter(x => x !== A), o = qzShuf(pool).slice(0, Math.min(cap, pool.length + 1) - 1); o.push(A);
+    return { f: Q, b: A, o: qzShuf(o), rev, aiExp: {} };
   }).filter(x => x.o.length >= 2);
   if (!q.length) return toast('選択肢をつくれませんでした。別のカードを追加してください');
-  QZ.set = id; QZ.i = 0; QZ.ok = 0; QZ.pick = -1; QZ.wrong = []; QZ.phase = 'play'; QZ.q = q; QZ.barPct = -1; QZ.key = ''; QZ.why = ''; QZ.whyBusy = false;
+  const seq = ++QZ.aiSeq;
+  QZ.set = id; QZ.i = 0; QZ.ok = 0; QZ.pick = -1; QZ.wrong = []; QZ.phase = 'play'; QZ.q = q; QZ.barPct = -1; QZ.key = ''; QZ.why = ''; QZ.whyBusy = false; QZ.ai = useAi; QZ.aiBusy = useAi;
   toolsRefresh();
+  if (useAi) qzAiBuild(q, cap - 1, seq).catch(() => { if (seq === QZ.aiSeq) { QZ.aiBusy = false; toolsRefresh(); } });
 }
 function quizHtml() {
-  if (QZ.phase === 'setup') return `${qzDirSeg()}<div class="tgrid2">${Object.entries(QD).filter(([id]) => id !== 'cards').map(([id, [n]]) => `<button class="tcard sc" style="--sh:${qzHue(id)}" data-act="qzset" data-id="${id}"><b>${n}</b><span>${qzQ()}問・${qzN()}択</span></button>`).join('')}${(ensureDecks(), S.decks).map(d => `<button class="tcard sc" style="--sh:${d.hue}" data-act="qzset" data-id="cards:${d.id}"><b>単語帳「${esc(d.name)}」</b><span>${S.cards.filter(c => c.d === d.id).length}枚のカードから出題</span></button>`).join('')}</div>`;
+  if (QZ.phase === 'setup') return `${qzDirSeg()}<div class="tgrid2">${Object.entries(QD).filter(([id]) => id !== 'cards').map(([id, [n]]) => `<button class="tcard sc" style="--sh:${qzHue(id)}" data-act="qzset" data-id="${id}"><b>${n}</b><span>${qzQ()}問・${qzAiOn() ? 'AI高難度4択' : qzN() + '択'}</span></button>`).join('')}${(ensureDecks(), S.decks).map(d => `<button class="tcard sc" style="--sh:${d.hue}" data-act="qzset" data-id="cards:${d.id}"><b>単語帳「${esc(d.name)}」</b><span>${S.cards.filter(c => c.d === d.id).length}枚のカードから出題</span></button>`).join('')}</div>`;
   const n = QZ.q.length, hue = qzHue(QZ.set);
+  if (QZ.phase === 'play' && QZ.aiBusy) {
+    return `<div class="qz-ai-busy">${gspin(34)}<b>AIが似た選択肢を作成しています…</b><small>紛らわしい高難度4択と、間違い時の解説を準備しています</small><button type="button" class="btn tonal sm" data-act="qzaiskip">通常モードですぐ始める</button></div>`;
+  }
   if (QZ.phase === 'play') {
     const q = QZ.q[QZ.i], done = QZ.pick >= 0, ok = done && q.o[QZ.pick] === q.b, prog = (QZ.i + (done ? 1 : 0)) / n * 100;
     const barAnim = QZ.barPct !== prog; QZ.barPct = prog;
     const key = QZ.i + ':' + (done ? 1 : 0), calm = QZ.key === key; QZ.key = key;
     const cap = QZ.set.startsWith('cards:') ? (q.rev ? '裏を見て、表を選びます' : '表を見て、裏を選びます') : qzTitle(QZ.set, q.rev);
-    return `<div class="qz2${calm ? ' calm' : ''}"><div class="qz2-top"><span class="qz2-chip sc" style="--sh:${hue}">${ms('quiz')}<span>${esc(qzName(QZ.set))}</span></span><span class="sp" style="flex:1"></span><span class="qz2-sc" title="正解数">${ms('check_circle')}<b>${QZ.ok}</b></span></div>
+    return `<div class="qz2${calm ? ' calm' : ''}"><div class="qz2-top"><span class="qz2-chip sc" style="--sh:${hue}">${ms('quiz')}<span>${esc(qzName(QZ.set))}</span></span>${QZ.ai ? `<span class="qz-ai-badge">${ms('auto_awesome', '', 'font-size:14px')}AI高難度</span>` : ''}<span class="sp" style="flex:1"></span><span class="qz2-sc" title="正解数">${ms('check_circle')}<b>${QZ.ok}</b></span></div>
     <div class="qz2-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${QZ.i + (done ? 1 : 0)}"><i style="width:${prog}%;animation:${barAnim ? 'growX .9s var(--spring) both' : 'none'}"></i></div>
     <div class="qz2-q sc ${done ? (ok ? 'ok' : 'ng') : ''}" style="--sh:${hue}"><div class="qz2-m"><span>${QZ.i + 1}<small> / ${n}</small></span><em>${esc(cap)}</em></div><div class="qz2-t ${String(q.f).length > 22 ? 'long' : ''}">${wcNl(q.f)}</div></div>
     <div class="qz2-o${q.o.length === 4 ? ' four' : ''}">${q.o.map((o, k) => { const st = done ? (o === q.b ? 'ok' : k === QZ.pick ? 'ng' : 'dim') : ''; return `<button type="button" class="qz2-b ${st}" data-act="qzpick" data-id="${k}" ${done ? 'disabled' : ''}><span class="qz2-k">${st === 'ok' ? ms('check') : st === 'ng' ? ms('close') : k + 1}</span><span class="qz2-x">${wcNl(o)}</span></button>`; }).join('')}</div>
-    ${done ? `<div class="qz2-fb ${ok ? 'ok' : 'ng'}">${ms(ok ? 'celebration' : 'lightbulb')}<div><b>${ok ? '正解です！' : 'おしい！'}</b>${ok ? '' : `<span>答えは「${esc(q.b)}」です</span>`}</div><span class="sp" style="flex:1"></span>${ok ? '' : qzWhyBtn()}${ok ? '' : qzFavBtn(q)}<button type="button" class="btn" data-act="qznext">${QZ.i + 1 >= n ? '結果を見る' : '次の問題'}${ms('arrow_forward')}</button></div>${!ok && (QZ.whyBusy || QZ.why) ? `<div class="qz2-why">${ms('auto_awesome')}<span>${QZ.whyBusy ? '解説を考えています…' : esc(QZ.why)}</span></div>` : ''}` : `<p class="muted qz2-h">${ms('keyboard')}キーボードの 1〜${q.o.length} でも選べます</p>`}</div>`;
+    ${done ? `<div class="qz2-fb ${ok ? 'ok' : 'ng'}">${ms(ok ? 'celebration' : 'lightbulb')}<div><b>${ok ? '正解です！' : 'おしい！'}</b>${ok ? '' : `<span>答えは「${esc(q.b)}」です</span>`}</div><span class="sp" style="flex:1"></span>${ok ? '' : (QZ.ai && (QZ.why || QZ.whyBusy) ? '' : qzWhyBtn())}${ok ? '' : qzFavBtn(q)}<button type="button" class="btn" data-act="qznext">${QZ.i + 1 >= n ? '結果を見る' : '次の問題'}${ms('arrow_forward')}</button></div>${!ok && (QZ.whyBusy || QZ.why) ? `<div class="qz2-why">${ms('auto_awesome')}<span>${QZ.whyBusy ? 'なぜ違うのか解説を考えています…' : esc(QZ.why)}</span></div>` : ''}` : `<p class="muted qz2-h">${ms('keyboard')}キーボードの 1〜${q.o.length} でも選べます</p>`}</div>`;
   }
   const pct = Math.round(QZ.ok / n * 100), msg = pct === 100 ? 'パーフェクト！' : pct >= 80 ? 'すばらしい！' : pct >= 50 ? 'あと少し！' : 'もう一度チャレンジ！';
-  return `<div class="qz2-res"><div class="qz2-ring sc" style="--sh:${hue};--p:${pct}"><div><b>${QZ.ok}</b><small>/ ${n}</small></div></div><h2>${msg}</h2><p class="muted" style="margin:0">正解率 ${pct}%　・　${esc(qzName(QZ.set))}</p>${QZ.wrong.length ? `<div class="card qz2-w"><div class="lbl">まちがえた問題</div>${QZ.wrong.map(w => `<div><span>${wcNl(w.f)}</span><b>${wcNl(w.b)}</b></div>`).join('')}</div>` : ''}<div class="qz2-acts">${QZ.wrong.length ? `<button type="button" class="btn tonal" data-act="qzagain">${ms('rule')}まちがえた問題だけ</button>` : ''}<button type="button" class="btn tonal" data-act="qzreset">別のクイズ</button><button type="button" class="btn" data-act="qzset" data-id="${QZ.set}">${ms('replay')}もう一度</button></div></div>`;
+  return `<div class="qz2-res"><div class="qz2-ring sc" style="--sh:${hue};--p:${pct}"><div><b>${QZ.ok}</b><small>/ ${n}</small></div></div><h2>${msg}</h2><p class="muted" style="margin:0">正解率 ${pct}%　・　${esc(qzName(QZ.set))}${QZ.ai ? '（AIモード）' : ''}</p>${QZ.wrong.length ? `<div class="card qz2-w"><div class="lbl">まちがえた問題</div>${QZ.wrong.map(w => `<div><span>${wcNl(w.f)}</span><b>${wcNl(w.b)}</b></div>`).join('')}</div>` : ''}<div class="qz2-acts">${QZ.wrong.length ? `<button type="button" class="btn tonal" data-act="qzagain">${ms('rule')}まちがえた問題だけ</button>` : ''}<button type="button" class="btn tonal" data-act="qzreset">別のクイズ</button><button type="button" class="btn" data-act="qzset" data-id="${QZ.set}">${ms('replay')}もう一度</button></div></div>`;
 }
 Object.assign(ACT, {
   qzdir(id) { if (!['f', 'b', 'r'].includes(id)) return; S.set.qzdir = id; save(); toolsRefresh(); },
+  qzai() {
+    const next = !qzAiOn();
+    if (next && !CLOUD.user) { toast('AIモードはGoogleログイン後に使えます'); return; }
+    S.set = S.set || {}; S.set.qzAi = next; save(); toolsRefresh();
+    toast(next ? 'AIモードをオンにしました（似た選択肢・即時解説）' : 'AIモードをオフにしました');
+  },
+  qzaiskip() { QZ.aiSeq++; QZ.aiBusy = false; QZ.ai = false; toolsRefresh(); },
   qzn(id) { const n = Math.round(+id); if (!(n >= 2 && n <= 100)) return toast('2〜100の数字を入れてください'); S.set.qzn = n; save(); toolsRefresh(); },
   qznstep(id) { const el = $('#qznin'), cur = el ? Math.round(+el.value) : qzN(); ACT.qzn(Math.min(100, Math.max(2, (isFinite(cur) ? cur : 4) + (+id)))); },
   qzagain() { if (!QZ.wrong.length) return; QZ.q = QZ.wrong.map(q => ({ ...q, o: qzShuf(q.o) })); QZ.i = 0; QZ.ok = 0; QZ.pick = -1; QZ.wrong = []; QZ.phase = 'play'; QZ.barPct = -1; QZ.key = ''; QZ.why = ''; QZ.whyBusy = false; toolsRefresh(); }
@@ -16442,20 +16639,23 @@ function yxChipPaint() {
   if (inf.needsAI && c.id) ytAiSplit({ id: c.id, title: c.title, author: c.author });
   c2.innerHTML = `<button type="button" class="mc-b" data-yx="page" aria-label="動画を開く：${esc(inf.song || c.title || '')}"><span class="mc-cv" ${cv ? `style="background-image:url('${cv}')"` : ''}></span><span class="mc-t"><b>${esc(inf.song || c.title || '読み込み中…')}</b><small>${esc(inf.artist || c.author || (yx.playing ? '再生中' : '一時停止中'))}</small></span></button><button type="button" class="mc-p" data-yx="pp" aria-label="${yx.playing ? '一時停止' : '再生'}" style="--p:0">${ms(yx.playing ? 'pause' : 'play_arrow', '', 'font-size:26px')}</button><button type="button" class="mc-x" data-yx="stop" aria-label="停止して閉じる">${ms('close', '', 'font-size:20px')}</button>`;
   c2.classList.add('show'); c2.classList.toggle('on', !!yx.playing);
+  focusMusicSync();
 }
 function gbChipPaint() {
   const g = GB_GAMES.find(x => x.key === GB.key); const c = muChip(); if (!g || GB.idx < 0) return;
   c.innerHTML = `<button type="button" class="mc-b" data-act="mutool" aria-label="ゲームのBGMを開く：${esc(g.tracks[GB.idx])}"><span class="mc-cv no">${ms('graphic_eq', '', 'font-size:22px')}</span><span class="mc-t"><b>${esc(g.tracks[GB.idx])}</b><small>${esc(g.title)}のBGM</small></span></button>`;
   c.classList.add('show'); c.classList.add('on');
+  focusMusicSync();
 }
 function muChipPaint() {
   if (typeof muBannerPaint === 'function') muBannerPaint();
   if (GB.on) return gbChipPaint();   // ゲームのBGMを流しているときも、上に小さなプレーヤーを出す
   if (yx.mode === 'bg' && yx.cur) return yxChipPaint();
-  const m = muCur(), c = muChip(); if (!m) { c.classList.remove('show'); c.innerHTML = ''; return; }
+  const m = muCur(), c = muChip(); if (!m) { c.classList.remove('show'); c.innerHTML = ''; focusMusicSync(); return; }
   const cv = muCovUrl(m);
   c.innerHTML = `<button type="button" class="mc-b" data-act="mutool" aria-label="音楽を開く：${esc(m.title)}"><span class="mc-cv ${cv ? '' : 'no'}" ${cv ? `style="background-image:url('${cv}')"` : ''}>${cv ? '' : ms('music_note', '', 'font-size:22px')}</span><span class="mc-t"><b>${esc(m.title)}</b>${m.artist ? `<small>${esc(m.artist)}</small>` : ''}</span></button><button type="button" class="mc-p" data-act="muplay" aria-label="${MU.playing ? '一時停止' : '再生'}" style="--p:${MU._p || 0}">${ms(MU.playing ? 'pause' : 'play_arrow', '', 'font-size:26px')}</button>${MU.playing ? '' : `<button type="button" class="mc-x" data-act="muclose" aria-label="プレーヤーを閉じる">${ms('close', '', 'font-size:20px')}</button>`}`;
   c.classList.add('show'); c.classList.toggle('on', MU.playing);
+  focusMusicSync();
 }
 function muTick() {
   const a = MU.audio; if (!a || !MU.cur) return; const now = performance.now(); if (now - MU.tick < 250) return; MU.tick = now;
@@ -17394,8 +17594,8 @@ Object.assign(ACT, { stuxp(id) { admStuXp(id); }, stulv(id) { admStuLv(id); }, s
 Object.assign(ACT, { fshmixdlg() { fshMixDlg(); }, fshmix(id) { fshCombine(id); }, fshback() { fshOpen(); }, deckget(id) { deckGetNow(id); },
   xphopen() { if (ui.sub !== 'xph') subGo('xph'); },
   xphtab(k) { if (['all', 'lv', 'xp'].includes(k)) { XPH_TAB = k; render(); } } });
-// アプリを開いている間は、5分ごとに自動で同期する（同期の選択が出ている間や、オフラインのときは送らない）
-setInterval(() => { try { if (CLOUD.user && CLOUD.fb && !CLOUD.hold && !CSYNC.busy && !document.hidden && navigator.onLine !== false) { if (!syncQuotaCool()) { if (syncHasPending()) syncQueueFlush(false); else cloudPushNow(); } } } catch (e) { } }, 5 * 60 * 1000);
+// アプリを開いている間、未送信の変更があるときだけ5分ごとに同期する（変更がなければ読み書きしない）
+setInterval(() => { try { if (CLOUD.user && CLOUD.fb && !CLOUD.hold && !CSYNC.busy && !document.hidden && navigator.onLine !== false) { if (!syncQuotaCool()) { if (syncHasPending()) syncQueueFlush(false); else if (CLOUD.dirty) cloudPushNow(); } } } catch (e) { } }, 5 * 60 * 1000);
 // 単語帳：追加の3択、範囲の終わり
 Object.assign(ACT, {
   wcchoose() { wcChooseDlg(); },
@@ -21005,48 +21205,60 @@ async function growAddFriend(code) {
     if (data.owner === CLOUD.user.uid) return toast('それは、あなたのコードです');
     const g = growGet(); if (g.friends.some(f => f.uid === data.owner)) return toast('もう友達に入っています');
     g.friends.push({ uid: data.owner, code, name: data.name || '名前なし' }); g.at = { ...(g.at || {}), [data.owner]: Date.now() }; growPut(g);
-    await friendNotify(data.owner); toast('友達を追加しました'); frChanged();
+    await friendNotify(data.owner); toast('友達を追加しました'); frChanged(true);
   } catch (e) { toast('友達を追加できませんでした（Firestoreの設定を確認してください）'); }
 }
-let _frMem = { key: '', rows: null, at: 0 }, _frInFlight = { key: '', p: null };
-async function friendsLoad(force) {
+const FR_TTL = 1800000; // 30分キャッシュ（Firestore読み取り削減）
+let _frMem = { key: '', rows: null, at: 0, hasFof: false }, _frInFlight = { key: '', p: null }, _frForceAt = 0;
+async function friendsLoad(force, includeFof = false) {
   const me = (CLOUD.user && CLOUD.user.uid) || '';
   const g = growGet(), fKey = me + ':' + g.friends.map(f => f.code).join(',');
   if (!CLOUD.fb || !CLOUD.user || syncQuotaCool()) {
     const cached = rankCacheLoad(me);
     if (cached.length || syncQuotaCool()) return cached;
   }
+  const fofOk = (hasFof) => !includeFof || hasFof;
+  if (force && _frMem.rows && _frMem.key === fKey && fofOk(_frMem.hasFof) && Date.now() - _frForceAt < 60000) {
+    return _frMem.rows;
+  }
   if (!force) {
-    if (_frMem.rows && _frMem.key === fKey && Date.now() - _frMem.at < 300000) return _frMem.rows;
+    if (_frMem.rows && _frMem.key === fKey && fofOk(_frMem.hasFof) && Date.now() - _frMem.at < FR_TTL) return _frMem.rows;
     try {
       const lc = JSON.parse(localStorage.getItem(RANK_CACHE_KEY) || 'null');
-      if (lc && lc.uid === me && Array.isArray(lc.rows) && (Date.now() - (lc.at || 0) < 300000) && lc.rows.filter(r => !r.fof).length === g.friends.length) {
-        _frMem = { key: fKey, rows: lc.rows, at: lc.at || Date.now() };
+      const lcHasFof = !!(lc && (lc.hasFof || (Array.isArray(lc.rows) && lc.rows.some(r => r.fof))));
+      if (lc && lc.uid === me && Array.isArray(lc.rows) && (Date.now() - (lc.at || 0) < FR_TTL) && lc.rows.filter(r => !r.fof).length === g.friends.length && fofOk(lcHasFof)) {
+        _frMem = { key: fKey, rows: lc.rows, at: lc.at || Date.now(), hasFof: lcHasFof };
         return lc.rows;
       }
     } catch (e) { }
   }
-  if (_frInFlight.p && _frInFlight.key === fKey && !force) return _frInFlight.p;
+  const reqKey = fKey + (includeFof ? ':fof' : '');
+  if (_frInFlight.p && _frInFlight.key === reqKey && !force) return _frInFlight.p;
+  if (force) _frForceAt = Date.now();
   cloudAutoSync();
   const run = (async () => {
     const { fs, db } = CLOUD.fb;
     const one = async (code) => { try { const d = await fs.getDoc(fs.doc(db, 'friendStats', code)); return d.exists() ? d.data() : null; } catch (e) { syncMarkQuota(e); return undefined; } };
-    const direct = await Promise.all(g.friends.map(async f => { const d = await one(f.code); return { f, data: d || null, err: d === undefined }; }));
+    const reuseDirect = !force && _frMem.rows && _frMem.key === fKey && (Date.now() - _frMem.at < FR_TTL) ? _frMem.rows.filter(r => !r.fof) : null;
+    const direct = (reuseDirect && reuseDirect.length === g.friends.length) ? reuseDirect : await Promise.all(g.friends.map(async f => { const d = await one(f.code); return { f, data: d || null, err: d === undefined }; }));
     if ((direct.length && direct.every(r => r.err)) || syncQuotaCool()) {
       const cached = rankCacheLoad(me);
       if (cached.length) return cached;
     }
-    const seen = new Set([me, ...g.friends.map(f => f.uid)]), want = [];
-    direct.forEach(r => { (r.data && Array.isArray(r.data.fr) ? r.data.fr : []).forEach(x => { if (x && x.o && x.c && !seen.has(x.o)) { seen.add(x.o); want.push({ o: String(x.o), c: String(x.c).toUpperCase(), n: String(x.n || '') }); } }); });
-    const fof = syncQuotaCool() ? [] : await Promise.all(want.slice(0, 30).map(async x => { const d = await one(x.c); return { f: { uid: x.o, code: x.c, name: x.n }, data: d ? { ...d, name: `${String(d.name || x.n || '名前なし').slice(0, 20)}（友達の友達）` } : null, err: d === undefined, fof: true }; }));
+    let fof = [];
+    if (includeFof && !syncQuotaCool()) {
+      const seen = new Set([me, ...g.friends.map(f => f.uid)]), want = [];
+      direct.forEach(r => { (r.data && Array.isArray(r.data.fr) ? r.data.fr : []).forEach(x => { if (x && x.o && x.c && !seen.has(x.o)) { seen.add(x.o); want.push({ o: String(x.o), c: String(x.c).toUpperCase(), n: String(x.n || '') }); } }); });
+      fof = await Promise.all(want.slice(0, 10).map(async x => { const d = await one(x.c); return { f: { uid: x.o, code: x.c, name: x.n }, data: d ? { ...d, name: `${String(d.name || x.n || '名前なし').slice(0, 20)}（友達の友達）` } : null, err: d === undefined, fof: true }; }));
+    }
     const all = [...direct, ...fof];
     if (!direct.length || !direct.every(r => r.err)) {
-      rankCacheSave(me, all);
-      _frMem = { key: fKey, rows: all, at: Date.now() };
+      try { localStorage.setItem(RANK_CACHE_KEY, JSON.stringify({ uid: me, at: Date.now(), hasFof: !!includeFof, rows: all })); } catch (e) { rankCacheSave(me, all); }
+      _frMem = { key: fKey, rows: all, at: Date.now(), hasFof: !!includeFof };
     }
     return all;
   })();
-  _frInFlight = { key: fKey, p: run };
+  _frInFlight = { key: reqKey, p: run };
   try { return await run; }
   finally { if (_frInFlight.p === run) _frInFlight = { key: '', p: null }; }
 }
@@ -21108,7 +21320,7 @@ Object.assign(ACT, {
   bgpuse() { const id = BG_PREV; if (!id) return; ACT.shopeq('bg:' + id); bgPrevEnd(); },
   bgpbuy() { const id = BG_PREV; if (!id) return; ACT.shopbuy('bg:' + id); if (shopHas('bg', id)) bgPrevEnd(); },
   shoptry(id) { if (!S.set.sound) return toast('効果音がオフになっています（設定の「音」）'); sfxSeq([784, 988, 1319], .2, .5, .18, SFX_T[id]); },
-  friendsopen() { if (level().L < FRIEND_LV) return toast(`Lv.${FRIEND_LV}で使えるようになります`); openDlg(friendsShell()); dlg.dataset.k = 'friends'; friendsRefresh(); },
+  friendsopen() { if (level().L < FRIEND_LV) return toast(`Lv.${FRIEND_LV}で使えるようになります`); openDlg(friendsShell()); dlg.dataset.k = 'friends'; inboxCheck(true); friendsRefresh(false, true); },
   async frtoggle() {
     if (!CLOUD.user) return;
     try {
@@ -21117,10 +21329,10 @@ Object.assign(ACT, {
       if (turnOn) await growPublish(); else await growUnpublish();
       const g = growGet(); g.shared = turnOn; growPut(g); toast(turnOn ? '友達に見せるようにしました' : '見せるのを止めました'); }
     catch (e) { toast('共有の設定を変えられませんでした（Firestoreの設定を確認してください）'); }
-    friendsRedraw();
+    friendsRedraw(false);
   },
   async fradd() { const el = document.getElementById('frcode'); await growAddFriend(el ? el.value : ''); },
-  frdel(uid) { const g = growGet(); g.friends = g.friends.filter(f => f.uid !== uid); g.rm = { ...(g.rm || {}), [uid]: Date.now() }; growPut(g); toast('友達から外しました'); frChanged(); }
+  frdel(uid) { const g = growGet(); g.friends = g.friends.filter(f => f.uid !== uid); g.rm = { ...(g.rm || {}), [uid]: Date.now() }; growPut(g); toast('友達から外しました'); frChanged(true); }
 });
 setTimeout(applyHomeBg, 0);
 /* ===== 17.53：ホームの統計・友達との比較（ホームにも）・一番上の文字の設定・単語帳の長押しで名前変更 ===== */
@@ -21220,12 +21432,12 @@ function frHomeCard() {
 function frHomeRedraw() { const el = document.getElementById('frhome'); if (el) el.innerHTML = frHomeInner(); }
 async function frHomeLoad(force) {
   if (!CLOUD.user || level().L < FRIEND_LV || (FR_HOME.busy && !force)) return;
-  if (!force && FR_HOME.rows && Date.now() - FR_HOME.at < 60000) return;   // 1分以内は読み直さない
+  if (!force && FR_HOME.rows && Date.now() - FR_HOME.at < FR_TTL) { FR_HOME.me = growMine(growGet()); frHomeRedraw(); return; }
   if (!growGet().friends.length) { FR_HOME.seq++; FR_HOME.busy = false; FR_HOME.rows = []; FR_HOME.me = growMine(growGet()); FR_HOME.at = Date.now(); return frHomeRedraw(); }
   const my = ++FR_HOME.seq;
   FR_HOME.busy = true; FR_HOME.err = false; frHomeRedraw();
   try {
-    const rows = await friendsLoad(force);
+    const rows = await friendsLoad(force, false);
     if (my !== FR_HOME.seq) return;   // あとから始まった読み込みを優先
     FR_HOME.rows = rows; FR_HOME.me = growMine(growGet()); FR_HOME.at = Date.now();
   } catch (e) { if (my === FR_HOME.seq) FR_HOME.err = true; }
@@ -21319,24 +21531,39 @@ function friendRecordCard() {
   else { setTimeout(() => friendsRefresh(false), 0); body = friendsInner(); }
   return `<section class="card fr-rec"><div class="fh-h">${ms('group')}<b>友達と比べる</b><small>記録タブで、いつでも見られます</small></div><div id="frrec">${body}</div></section>`;
 }
-async function friendsRefresh(force = true) {
+async function friendsRefresh(force = false, includeFof = false) {
   const el = document.getElementById('frc'); if (!el || !CLOUD.user) return;
-  if (!force && FRR.html && Date.now() - FRR.at < 20000) { el.innerHTML = FRR.html; return; }
+  if (!force && FRR.html && Date.now() - FRR.at < 300000 && (!includeFof || FRR.hasFof)) { el.innerHTML = FRR.html; return; }
   const my = ++FRR.seq, put = h => { const t = document.getElementById('frc'); if (t) t.innerHTML = h; };
   try {
     const g = growGet(), pub = g.shared && (Date.now() - PUB_AT > 600000 || growSig(growMine(g)) !== PUB_SIG) ? growPublish().catch(() => { }) : null;
-    const rows = await friendsLoad(force); if (pub) await pub;
+    const rows = await friendsLoad(force, includeFof); if (pub) await pub;
     if (my !== FRR.seq) return;   // あとから始まった読み込みを優先
-    const h = friendsHtml(growMine(growGet()), rows); put(h); FRR.html = h; FRR.at = Date.now();
+    const h = friendsHtml(growMine(growGet()), rows); put(h); FRR.html = h; FRR.at = Date.now(); FRR.hasFof = !!includeFof;
   } catch (e) { if (my === FRR.seq) put(`<p class="muted" style="font-weight:500">友達の情報を読めませんでした。共有の設定（Firestore）が未設定か、通信できない状態です。</p>`); }
 }
-// 友達の一覧が変わったら、ホームと記録タブの両方を、すぐ読み直す（古い表示を残さない）
-function frChanged() { _frMem.at = 0; FRR.at = 0; FR_HOME.at = 0; if (CLOUD.user && growGet().shared) growPublish().catch(() => { }); frHomeLoad(true); if (CLOUD.user) friendsRedraw(); }
+// 友達一覧が変わったとき(listChanged=true)だけ読み直す。自分の点数更新だけならキャッシュで即再描画（Firestore読み取り0）
+function frChanged(listChanged = false) {
+  if (listChanged) {
+    _frMem.at = 0; FRR.at = 0; FR_HOME.at = 0; _frForceAt = 0;
+    if (CLOUD.user && growGet().shared) growPublish().catch(() => { });
+    frHomeLoad(true);
+    if (CLOUD.user) friendsRedraw(true);
+    return;
+  }
+  FRR.at = 0;
+  if (FR_HOME.rows) { FR_HOME.me = growMine(growGet()); frHomeRedraw(); }
+  try { if (typeof mgRankRedraw === 'function') mgRankRedraw(); } catch (e) { }
+  try { if (typeof ttRankRedraw === 'function') ttRankRedraw(); } catch (e) { }
+  try { if (typeof grkRedraw === 'function') grkRedraw(); } catch (e) { }
+  if (CLOUD.user) friendsRedraw(false);
+}
 Object.assign(ACT, { fofadd(code) { growAddFriend(code); } });
-function friendsRedraw() {
+function friendsRedraw(force = false) {
   const rc = document.getElementById('frrec'); if (rc && CLOUD.user) rc.innerHTML = friendsInner();
-  if (dlg.open && dlg.dataset.k === 'friends') dlg.innerHTML = `<div class="dlg">${friendsShell()}</div>`;
-  if (CLOUD.user && (rc || (dlg.open && dlg.dataset.k === 'friends'))) friendsRefresh(true);
+  const inDlg = dlg.open && dlg.dataset.k === 'friends';
+  if (inDlg) dlg.innerHTML = `<div class="dlg">${friendsShell()}</div>`;
+  if (CLOUD.user && (rc || inDlg)) friendsRefresh(!!force, inDlg);
 }
 Object.assign(ACT, {
   profedit() { profDlg(); },
@@ -21377,25 +21604,38 @@ async function friendNotify(ownerUid) {
     try { await fs.setDoc(fs.doc(col), { ...item, code: me.code }); } catch (e) { await fs.setDoc(fs.doc(col), item); }
   } catch (e) { }
 }
+const INBOX_CHK_KEY = 'kosa-inbox-chk';
+let INBOX_AT = 0;
+async function inboxCheck(force) {
+  if (!CLOUD.fb || !CLOUD.user || (!force && syncQuotaCool())) return;
+  const uid0 = CLOUD.user.uid, now = Date.now();
+  if (!force) {
+    if (now - INBOX_AT < 1800e3) return;
+    const c = lsj(INBOX_CHK_KEY, null);
+    if (c && c.uid === uid0 && now - (c.t || 0) < 1800e3) { INBOX_AT = c.t; return; }
+  }
+  INBOX_AT = now;
+  try {
+    const { fs, db } = CLOUD.fb;
+    const snap = await fs.getDocs(fs.query(fs.collection(db, 'friendInbox', uid0, 'items'), fs.limit(20)));
+    lss(INBOX_CHK_KEY, { uid: uid0, t: Date.now() });
+    let addedFriend = false;
+    snap.docs.forEach(docSnap => {
+      const d = docSnap.data() || {}, nm = String(d.name || '名前なし').slice(0, 20);
+      if (d.kind === 'deckadd') { deckAddNotice(docSnap.id, d, nm); return; }   // 単語帳のカードの知らせ（友達の申請ではない）
+      const g = growGet(), cd = String(d.code || '').toUpperCase();
+      if (/^[A-Z0-9]{6}$/.test(cd) && d.from && d.from !== uid0 && !g.friends.some(f => f.uid === d.from)) { g.friends.push({ uid: String(d.from), code: cd, name: nm }); g.at = { ...(g.at || {}), [String(d.from)]: Date.now() }; growPut(g); addedFriend = true; }
+      notiAdd({ k: 'friend-' + docSnap.id, icon: 'group', text: `${nm}さんと友達になりました`, sub: '記録タブの「友達と比べる」で、進み具合を比べられます', act: 'tab', aid: 'stats' });
+      toast(`${nm}さんと友達になりました`);
+      fs.deleteDoc(docSnap.ref).catch(() => { });
+    });
+    if (addedFriend) frChanged(true);
+  } catch (e) { }
+}
 function inboxStart() {
   inboxStop();
   srInboxStart();
-  if (!CLOUD.fb || !CLOUD.user) return;
-  try {
-    const { fs, db } = CLOUD.fb;
-    INBOX_UNSUB = fs.onSnapshot(fs.collection(db, 'friendInbox', CLOUD.user.uid, 'items'), snap => {
-      snap.docChanges().forEach(ch => {
-        if (ch.type !== 'added') return;
-        const d = ch.doc.data() || {}, nm = String(d.name || '名前なし').slice(0, 20);
-        if (d.kind === 'deckadd') { deckAddNotice(ch.doc.id, d, nm); return; }   // 単語帳のカードの知らせ（友達の申請ではない）
-        const g = growGet(), cd = String(d.code || '').toUpperCase();
-        if (/^[A-Z0-9]{6}$/.test(cd) && d.from && d.from !== CLOUD.user.uid && !g.friends.some(f => f.uid === d.from)) { g.friends.push({ uid: String(d.from), code: cd, name: nm }); g.at = { ...(g.at || {}), [String(d.from)]: Date.now() }; growPut(g); frChanged(); }
-        notiAdd({ k: 'friend-' + ch.doc.id, icon: 'group', text: `${nm}さんと友達になりました`, sub: '記録タブの「友達と比べる」で、進み具合を比べられます', act: 'tab', aid: 'stats' });
-        toast(`${nm}さんと友達になりました`);
-        fs.deleteDoc(ch.doc.ref).catch(() => { });
-      });
-    }, () => { });
-  } catch (e) { }
+  inboxCheck(false);
 }
 function inboxStop() { srInboxStop(); if (INBOX_UNSUB) { try { INBOX_UNSUB(); } catch (e) { } INBOX_UNSUB = null; } }
 // ログインの確認が終わったら、友達の画面やXP表示を描き直す
@@ -21639,10 +21879,11 @@ function asgWatchStart() {
   if (!CLOUD.user || !CLOUD.fb) return; const me = CLOUD.user.uid; if (ASG.uid === me && ASG.unsub.length) return;
   asgWatchStop(); ASG.uid = me; const { fs, db } = CLOUD.fb;
   try {
-    ASG.unsub.push(fs.onSnapshot(fs.query(fs.collection(db, 'assignAll'), fs.orderBy('t', 'desc'), fs.limit(50)), sn => { ASG.all = []; sn.forEach(d => ASG.all.push({ ...d.data(), id: d.id })); asgApply(); }, () => { }));
-    ASG.unsub.push(fs.onSnapshot(fs.query(fs.collection(db, 'assignUser', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(50)), sn => { ASG.mine = []; sn.forEach(d => ASG.mine.push({ ...d.data(), id: d.id })); asgApply(); }, () => { }));
-    ASG.unsub.push(fs.onSnapshot(fs.query(fs.collection(db, 'rekidaFix', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(50)), sn => rkFixApply(sn), e => { errLog('rekidaFix監視：' + String((e && ((e.code ? e.code + ' ' : '') + (e.message || ''))) || e).slice(0, 160)); }));
-    ASG.unsub.push(fs.onSnapshot(fs.query(fs.collection(db, 'stuFix', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(100)), sn => { CLOUD.fixErr = ''; stuFixApply(sn); }, e => { CLOUD.fixErr = String((e && ((e.code ? e.code + ' ' : '') + (e.message || ''))) || e).slice(0, 200); errLog('stuFix監視：' + CLOUD.fixErr); }));
+    // 先生の課題自動配信は遅延させないためリアルタイム監視を維持し、件数上限を15件に絞って再接続時の読み取りを大幅削減
+    ASG.unsub.push(fs.onSnapshot(fs.query(fs.collection(db, 'assignAll'), fs.orderBy('t', 'desc'), fs.limit(15)), sn => { ASG.all = []; sn.forEach(d => ASG.all.push({ ...d.data(), id: d.id })); asgApply(); }, () => { }));
+    ASG.unsub.push(fs.onSnapshot(fs.query(fs.collection(db, 'assignUser', me, 'items'), fs.orderBy('t', 'desc'), fs.limit(15)), sn => { ASG.mine = []; sn.forEach(d => ASG.mine.push({ ...d.data(), id: d.id })); asgApply(); }, () => { }));
+    // 先生の個別修正（stuFix / rekidaFix）は常時監視をやめ、60分TTLキャッシュ付き単発取得（＋今すぐ同期で即時取得）
+    stuFixFetchNow(false).catch(() => { });
   } catch (e) { errLog('配信監視の開始に失敗：' + String((e && e.message) || e).slice(0, 160)); }
 }
 function asgSubject(name) {
@@ -21866,8 +22107,8 @@ Object.assign(ACT, {
 })();
 const ANN = { unsub: null, uid: '', rows: [], wait: [] };
 function annWatchStop() { try { ANN.unsub && ANN.unsub(); } catch (e) { } ANN.unsub = null; ANN.uid = ''; ANN.rows = []; }
-// 18.9.4：掲示は常時購読せず、起動時と60分に1回だけ読む（画面に戻ったときも、60分たっていれば読む）
-const PULL_GAP = 60 * 60 * 1000;
+// 18.11.2：掲示は常時購読せず、3時間キャッシュ付きで読む（上限10件）
+const PULL_GAP = 3 * 60 * 60 * 1000;
 const ANN_CACHE = 'kosa-ann-cache', SV_CACHE = 'kosa-sv-cache', SV_ANS = 'kosa-sv-ans';
 function annWatchStart(force) {
   if (!CLOUD.user || !CLOUD.fb || (!force && syncQuotaCool())) return; const me = CLOUD.user.uid;
@@ -21879,7 +22120,7 @@ function annWatchStart(force) {
     }
   }
   ANN.uid = me; ANN.at = Date.now(); const { fs, db } = CLOUD.fb;
-  try { fs.getDocs(fs.query(fs.collection(db, 'announcements'), fs.orderBy('t', 'desc'), fs.limit(20))).then(annOn).catch(() => { }); } catch (e) { }
+  try { fs.getDocs(fs.query(fs.collection(db, 'announcements'), fs.orderBy('t', 'desc'), fs.limit(10))).then(annOn).catch(() => { }); } catch (e) { }
 }
 function annOn(sn, fromCache) {
   const rows = sn.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => typeof r.text === 'string' && r.text);
@@ -21951,7 +22192,7 @@ function svWatchStart(force) {
     }
   }
   SV.uid = me; SV.at = Date.now(); const { fs, db } = CLOUD.fb;
-  try { fs.getDocs(fs.query(fs.collection(db, 'surveys'), fs.orderBy('t', 'desc'), fs.limit(30))).then(svOn).catch(() => { }); } catch (e) { }
+  try { fs.getDocs(fs.query(fs.collection(db, 'surveys'), fs.orderBy('t', 'desc'), fs.limit(15))).then(svOn).catch(() => { }); } catch (e) { }
 }
 async function svOn(sn, fromCache) {
   const rows = sn.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => typeof r.q === 'string' && Array.isArray(r.opts) && (r.opts.length >= 2 || (r.free && r.opts.length === 0)));
@@ -21961,7 +22202,14 @@ async function svOn(sn, fromCache) {
   Object.keys(SV.votes).forEach(id => { if (!ids.has(id)) delete SV.votes[id]; });
   const ans = lsj(SV_ANS, null);
   const myAns = (ans && ans.uid === SV.uid && ans.m) ? ans.m : {};
-  rows.forEach(r => { if (r.open && !SV.votes[r.id] && myAns[r.id]) SV.votes[r.id] = { n: [], total: 0, texts: [], mine: myAns[r.id].mine ?? null, txt: myAns[r.id].txt || '', answered: true }; });
+  rows.forEach(r => {
+    const rec = myAns[r.id];
+    if (r.open && !SV.votes[r.id] && rec) {
+      if (rec.answered !== false || (rec.checkedAt && Date.now() - rec.checkedAt < PULL_GAP)) {
+        SV.votes[r.id] = { n: [], total: 0, texts: [], mine: rec.mine ?? null, txt: rec.txt || '', answered: rec.answered !== false };
+      }
+    }
+  });
   await Promise.all(rows.filter(r => r.open && !SV.votes[r.id]).map(r => svVotesLoad(r.id, false)));
   const newest = rows.reduce((m, r) => Math.max(m, +r.t || 0), 0), seen = lsj(SV_SEEN, null);
   svRefresh();
@@ -21981,7 +22229,9 @@ async function svVotesLoad(id, full) {
       const mine = Number.isInteger(v.c) ? v.c : null, txt = typeof v.txt === 'string' ? v.txt : '', prev = SV.votes[id] || {};
       const answered = mine !== null || !!txt.trim();
       SV.votes[id] = { ...prev, n: prev.n || [], total: prev.total || 0, texts: prev.texts || [], mine, txt, answered };
-      if (answered) { const a = lsj(SV_ANS, null), m = (a && a.uid === me && a.m) ? a.m : {}; m[id] = { mine, txt }; lss(SV_ANS, { uid: me, m }); }
+      const a = lsj(SV_ANS, null), m = (a && a.uid === me && a.m) ? a.m : {};
+      m[id] = { mine, txt, answered, checkedAt: Date.now() };
+      lss(SV_ANS, { uid: me, m });
       svRefresh();
     } catch (e) { }
     return;
@@ -22304,40 +22554,71 @@ function fbWatchStop() {
   try { FBL.unsubM && FBL.unsubM(); FBL.unsubA && FBL.unsubA(); } catch (e) { }
   Object.assign(FBL, { unsubM: null, unsubA: null, mine: [], adm: [], isAdmin: false, firstM: true, firstA: true, uid: '', noted: {} }); fbBadge();
 }
-const FB_EVER_KEY = 'kosa-fb-ever';
+const FB_EVER_KEY = 'kosa-fb-ever', FB_MCACHE = 'kosa-fbm-cache', FB_ACACHE = 'kosa-fba-cache';
 const fbEverMark = (uid) => { if (!uid) return; const m = lsj(FB_EVER_KEY, {}) || {}; if (!m[uid]) { m[uid] = 1; lss(FB_EVER_KEY, m); } };
+async function fbFetchMine(force) {
+  if (!CLOUD.user || !CLOUD.fb || (!force && syncQuotaCool())) return;
+  const uid = CLOUD.user.uid, now = Date.now();
+  if (!force) {
+    const c = lsj(FB_MCACHE, null);
+    if (c && c.uid === uid && now - (c.t || 0) < 3600e3 && Array.isArray(c.rows)) {
+      fbOnMine({ docs: c.rows.map(r => ({ id: r.id, data: () => r })) }, true); return;
+    }
+  }
+  try {
+    const { fs, db } = CLOUD.fb;
+    const sn = await fs.getDocs(fs.query(fs.collection(db, 'feedback'), fs.where('uid', '==', uid), fs.limit(20)));
+    fbOnMine(sn, false);
+  } catch (e) { }
+}
 async function fbWatchStart(forceMine) {
-  if (!CLOUD.user || !CLOUD.fb) return; const uid = CLOUD.user.uid; if (FBL.uid === uid && FBL.unsubM) return;
-  const keepM = FBL.unsubM && FBL.uid === uid;
-  if (!keepM) { fbWatchStop(); FBL.uid = uid; }
+  if (!CLOUD.user || !CLOUD.fb) return; const uid = CLOUD.user.uid;
+  const same = FBL.uid === uid;
+  if (!same) { fbWatchStop(); FBL.uid = uid; }
   const { fs, db } = CLOUD.fb;
   const ever = !!(lsj(FB_EVER_KEY, {}) || {})[uid] || fbQ().length > 0;
-  if ((forceMine || ever || adminOn()) && !FBL.unsubM) {
-    try { FBL.unsubM = fs.onSnapshot(fs.query(fs.collection(db, 'feedback'), fs.where('uid', '==', uid)), fbOnMine, () => { }); } catch (e) { }
-  }
+  if (forceMine || ever || adminOn()) fbFetchMine(!!forceMine);
   const adm = lsj(FB_ADM, null);   // 管理者かどうかは、「全体を読めるか」で調べる（管理者でないと分かったアカウントは、1週間は調べない）
-  if (adm && adm.uid === uid && (adm.v === 1 || Date.now() - adm.t < 7 * 864e5)) { if (adm.v === 1) fbAdminOn(); return; }
-  try { await fs.getDocs(fs.query(fs.collection(db, 'feedback'), fs.limit(1))); if (!CLOUD.user || CLOUD.user.uid !== uid || FBL.uid !== uid) return; lss(FB_ADM, { uid, v: 1, t: Date.now() }); fbAdminOn(); }
+  if (adm && adm.uid === uid && (adm.v === 1 || Date.now() - adm.t < 7 * 864e5)) { if (adm.v === 1) fbAdminOn(false); return; }
+  try { await fs.getDocs(fs.query(fs.collection(db, 'feedback'), fs.limit(1))); if (!CLOUD.user || CLOUD.user.uid !== uid || FBL.uid !== uid) return; lss(FB_ADM, { uid, v: 1, t: Date.now() }); fbAdminOn(false); }
   catch (e) { if (fbIsPerm(e)) lss(FB_ADM, { uid, v: 0, t: Date.now() }); }
 }
-function fbAdminOn() {
-  if (FBL.unsubA || !CLOUD.fb || !CLOUD.user || FBL.uid !== CLOUD.user.uid) return; const { fs, db } = CLOUD.fb; FBL.isAdmin = true;
-  try { FBL.unsubA = fs.onSnapshot(fs.query(fs.collection(db, 'feedback'), fs.orderBy('t', 'desc'), fs.limit(100)), fbOnAdm, e => { if (fbIsPerm(e)) { lss(FB_ADM, { uid: FBL.uid, v: 0, t: Date.now() }); FBL.isAdmin = false; FBL.unsubA = null; fbBadge(); requestRedraw(true); } }); } catch (e) { }
+async function fbAdminOn(force) {
+  if (!CLOUD.fb || !CLOUD.user || FBL.uid !== CLOUD.user.uid) return;
+  const { fs, db } = CLOUD.fb, uid = CLOUD.user.uid, now = Date.now();
+  FBL.isAdmin = true;
+  if (!force) {
+    const c = lsj(FB_ACACHE, null);
+    if (c && c.uid === uid && now - (c.t || 0) < 1800e3 && Array.isArray(c.rows)) {
+      fbOnAdm({ docs: c.rows.map(r => ({ id: r.id, data: () => r })), docChanges: () => [] }, true);
+      fbBadge(); requestRedraw(true); return;
+    }
+  }
+  try {
+    const sn = await fs.getDocs(fs.query(fs.collection(db, 'feedback'), fs.orderBy('t', 'desc'), fs.limit(30)));
+    fbOnAdm(sn, false);
+  } catch (e) {
+    if (fbIsPerm(e)) { lss(FB_ADM, { uid: FBL.uid, v: 0, t: Date.now() }); FBL.isAdmin = false; fbBadge(); requestRedraw(true); }
+  }
   fbBadge(); requestRedraw(true);
 }
-function fbOnMine(sn) {
-  FBL.mine = sn.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.t || 0) - (a.t || 0)); setTimeout(notiScan, 0);
+function fbOnMine(sn, fromCache) {
+  const rows = sn.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.t || 0) - (a.t || 0));
+  if (!fromCache && CLOUD.user) lss(FB_MCACHE, { uid: CLOUD.user.uid, t: Date.now(), rows: rows.slice(0, 20) });
+  FBL.mine = rows; setTimeout(notiScan, 0);
   const first = FBL.firstM, open = dlg.open && dlg.dataset.k === 'fbmine'; FBL.firstM = false;
   const un = fbUnreadMine().filter(r => !FBL.noted[r.id + ':' + r.rt]); un.forEach(r => { FBL.noted[r.id + ':' + r.rt] = 1; });
   if (open) { fbMineDlg(true); } else fbBadge();
   if (un.length && !open) nbar({ icon: 'mark_email_unread', text: first ? `管理者からの返信が ${un.length}件あります` : '管理者から、返信が届きました', sub: String(un[0].reply).replace(/\s+/g, ' ').slice(0, 40), label: '見る', act: 'fbmine' });
 }
-function fbOnAdm(sn) {
+function fbOnAdm(sn, fromCache) {
   if (sn.metadata && sn.metadata.fromCache && sn.empty) return;   // キャッシュだけの空の結果は、まだ本当の結果ではない
   const rows = sn.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.t || 0) - (a.t || 0)), first = FBL.firstA; FBL.firstA = false; FBL.adm = rows; setTimeout(notiScan, 0);
+  if (!fromCache && CLOUD.user) lss(FB_ACACHE, { uid: CLOUD.user.uid, t: Date.now(), rows: rows.slice(0, 30) });
   if (lsj(FB_ASEEN, null) === null) lss(FB_ASEEN, { ids: rows.map(r => r.id).slice(0, 400) });   // 初めて開くときは、いまある分を、既読にする
   const un = fbUnreadAdm(), open = dlg.open && dlg.dataset.k === 'fbinbox', me = FBL.uid;
-  const added = first ? [] : sn.docChanges().filter(c => c.type === 'added' && !c.doc.data().reply && c.doc.data().uid !== me && admUnread({ id: c.doc.id })).map(c => ({ id: c.doc.id, ...c.doc.data() }));
+  const chs = typeof sn.docChanges === 'function' ? sn.docChanges() : [];
+  const added = first ? [] : chs.filter(c => c.type === 'added' && !c.doc.data().reply && c.doc.data().uid !== me && admUnread({ id: c.doc.id })).map(c => ({ id: c.doc.id, ...c.doc.data() }));
   if (open) { if (added.length) { added.forEach(a => FBA.newIds.add(a.id)); } fbInboxRefresh(); fbBadge(); fbNotiSync(); } else fbBadge();
   if (open) return;
   if (first && un.length) nbar({ icon: 'inbox', text: `未読のフィードバックが ${un.length}件あります`, label: '開く', act: 'fbinbox' });
@@ -22454,13 +22735,15 @@ async function fbInbox() {
   if (!CLOUD.user || !CLOUD.fb) return fbInboxMsg('login');
   if (!FBL.isAdmin) {
     openDlg(`<div class="busy">${gspin(52)}<h2>読み込んでいます…</h2></div>`);
-    try { const { fs, db } = CLOUD.fb; await fs.getDocs(fs.query(fs.collection(db, 'feedback'), fs.limit(1))); lss(FB_ADM, { uid: CLOUD.user.uid, v: 1, t: Date.now() }); FBL.uid = CLOUD.user.uid; fbAdminOn(); for (let i = 0; i < 30 && FBL.firstA; i++) await new Promise(r => setTimeout(r, 100)); }
+    try { const { fs, db } = CLOUD.fb; await fs.getDocs(fs.query(fs.collection(db, 'feedback'), fs.limit(1))); lss(FB_ADM, { uid: CLOUD.user.uid, v: 1, t: Date.now() }); FBL.uid = CLOUD.user.uid; await fbAdminOn(true); }
     catch (e) { return fbInboxMsg(e); }
+  } else {
+    fbAdminOn(true);
   }
   openDlg(fbInboxHtml()); dlg.dataset.k = 'fbinbox'; fbBadge(); fbNotiSync();
 }
 Object.assign(ACT, {
-  fbmine() { fbMineDlg(); }, fbinbox() { fbInbox(); }, fbmread(id) { fbMRead(id); }, fbmreadall() { fbMReadAll(); }, fbread(id) { admMarkRead([id]); }, fbreadall() { admMarkRead(FBL.adm.map(r => r.id)); }, fbreload() { if (dlg.open && dlg.dataset.k === 'fbinbox') { dlg.innerHTML = `<div class="dlg">${fbInboxHtml()}</div>`; } else fbInbox(); },
+  fbmine() { fbMineDlg(); fbFetchMine(true); }, fbinbox() { fbInbox(); }, fbmread(id) { fbMRead(id); }, fbmreadall() { fbMReadAll(); }, fbread(id) { admMarkRead([id]); }, fbreadall() { admMarkRead(FBL.adm.map(r => r.id)); }, fbreload() { if (dlg.open && dlg.dataset.k === 'fbinbox') { fbAdminOn(true); } else fbInbox(); },
   nbclose() { const e = $('#nbar'); if (e) e.classList.remove('show'); },
   fbfilt(id) { FBA.filt = id; fbInboxRefresh(); },
   fbtpl(id, el) { const t = $('#fbrt-' + id); if (t && el) { t.value = FB_TPL[+el.dataset.t] || ''; t.focus(); } },
@@ -23850,23 +24133,25 @@ function srInboxStart(forceSnap) {
   const uid0 = CLOUD.user.uid;
   if (!forceSnap && typeof level === 'function' && level().L < (typeof SHIRI_LV === 'number' ? SHIRI_LV : 7)) return;
   const inShiri = typeof ui === 'object' && ui.tab === 'tools' && ui.tool === 'shiri';
-  if (!forceSnap && !inShiri && !lsj(SR_USED_KEY, 0)) {
+  // しりとり画面の外では常時購読せず、60分キャッシュ付きの単発確認のみ（しりとりを開いたときだけリアルタイム監視）
+  if (!forceSnap && !inShiri) {
     const c = lsj(SR_CHK_KEY, null);
-    if (c && c.uid === uid0 && Date.now() - (c.t || 0) < 1800e3) return;
+    if (c && c.uid === uid0 && Date.now() - (c.t || 0) < 3600e3) return;
     const { fs, db } = CLOUD.fb;
-    fs.getDocs(fs.collection(db, 'shiriInbox', uid0, 'items')).then(snap => {
+    fs.getDocs(fs.query(fs.collection(db, 'shiriInbox', uid0, 'items'), fs.limit(10))).then(snap => {
       lss(SR_CHK_KEY, { uid: uid0, t: Date.now() });
-      if (!snap.empty) {
-        lss(SR_USED_KEY, 1);
-        srInboxStart(true);
-      }
+      SR.reqs = []; snap.forEach(d => SR.reqs.push({ id: d.id, ...d.data() }));
+      SR.reqs.forEach(x => {
+        const nm = String(x.name || '友達').slice(0, 20);
+        notiAdd({ k: 'shiri-' + x.id, icon: 'forum', text: `${nm}さんから、しりとりの対戦リクエスト`, sub: 'タップすると、対戦に参加できます', act: 'shiriopen', aid: String(x.room || '') + '|' + x.id });
+      });
     }).catch(() => { });
     return;
   }
   let first = true;
   try {
     const { fs, db } = CLOUD.fb;
-    SR_INBOX_UNSUB = fs.onSnapshot(fs.collection(db, 'shiriInbox', uid0, 'items'), snap => {
+    SR_INBOX_UNSUB = fs.onSnapshot(fs.query(fs.collection(db, 'shiriInbox', uid0, 'items'), fs.limit(15)), snap => {
       SR.reqs = []; snap.forEach(d => SR.reqs.push({ id: d.id, ...d.data() }));
       snap.docChanges().forEach(ch => {
         if (ch.type !== 'added') return;
@@ -24243,7 +24528,7 @@ window.addEventListener('message', e => {
   syncQMark('rank', { game: 'mg', score: v.best, snap: { score: v.best, bd: v.bd || {}, t: Date.now() } });
   const el = document.getElementById('mgstat'); if (el) el.innerHTML = mgStatHtml();
   mgPostFriends(); // ゲームの中の友達ランキングに、いまの点数をすぐ出す
-  checkBadges(false); save(); frChanged(); mgRankLoad(true);
+  checkBadges(false); save(); frChanged(); mgRankLoad(false);
   mgRegSync(score).catch(() => { });
 });
 // 全画面：枠を画面いっぱいに広げる。ゲームの中で Escape を押しても戻せる（ゲームから届く）
@@ -24266,7 +24551,7 @@ window.addEventListener('message', e => {
   const d = e.data; const fr = document.querySelector('#mgframe iframe');
   if (!d || !fr || e.source !== fr.contentWindow) return;
   if (d.type === 'kosa-merge-ready') mgPostFriends();
-  else if (d.type === 'kosa-merge-want-friends') mgRankLoad(true);
+  else if (d.type === 'kosa-merge-want-friends') mgRankLoad(false);
   else if (d.type === 'kosa-merge-quit') mgQuit();
 });
 // XPで買う（ショップと、ロック画面のどちらからでも）
@@ -24540,11 +24825,11 @@ function mgRankInner() {
 }
 function mgRankRedraw() { const el = document.getElementById('mgrank'); if (el) el.innerHTML = mgRankInner(); mgPostFriends(); }
 async function mgRankLoad(force) {
-  if (!CLOUD.user || MG_RANK.busy || (!force && MG_RANK.rows && Date.now() - MG_RANK.at < 60000)) return mgRankRedraw();
+  if (!CLOUD.user || MG_RANK.busy || (!force && MG_RANK.rows && Date.now() - MG_RANK.at < FR_TTL)) return mgRankRedraw();
   if (!growGet().friends.length) { MG_RANK.rows = []; MG_RANK.err = false; MG_RANK.at = Date.now(); return mgRankRedraw(); }
   MG_RANK.busy = true; MG_RANK.err = false; mgRankRedraw();
   try {
-    const rows = await friendsLoad();
+    const rows = await friendsLoad(force, false);
     const okRows = rows.filter(r => !r.fof && r.data && !r.err && r.data.mg && typeof r.data.mg === 'object' && r.data.mg.v === MG_VER);
     MG_RANK.rows = okRows.map(r => ({ name: String(r.data.name || r.f.name || '名前なし'), mg: Number(r.data.mg.b) || 0, bd: (r.data.mg.bd && typeof r.data.mg.bd === 'object') ? r.data.mg.bd : null }));
     MG_RANK.unshared = rows.filter(r => !r.fof && !r.data && !r.err).length;   // 進み具合を見せていない友達
@@ -24638,11 +24923,11 @@ function ttPostWords(did) {
 // 友達の点数は、ゲームの「スコアランキング」（FRIENDSのタブ）に出す。ツールの画面には出さない
 function ttRankRedraw() { ttPostFriends(); }
 async function ttRankLoad(force) {
-  if (!CLOUD.user || TT_RANK.busy || (!force && TT_RANK.rows && Date.now() - TT_RANK.at < 60000)) return ttRankRedraw();
+  if (!CLOUD.user || TT_RANK.busy || (!force && TT_RANK.rows && Date.now() - TT_RANK.at < FR_TTL)) return ttRankRedraw();
   if (!growGet().friends.length) { TT_RANK.rows = []; TT_RANK.err = false; TT_RANK.at = Date.now(); return ttRankRedraw(); }
   TT_RANK.busy = true; TT_RANK.err = false; ttRankRedraw();
   try {
-    const rows = await friendsLoad();
+    const rows = await friendsLoad(force, false);
     TT_RANK.rows = rows.filter(r => !r.fof && r.data && !r.err && r.data.mg && typeof r.data.mg === 'object' && r.data.mg.tk && r.data.mg.tk.v === TT_VER)
       .map(r => ({ name: String(r.data.name || r.f.name || '名前なし'), bs: (r.data.mg.tk.bs && typeof r.data.mg.tk.bs === 'object') ? r.data.mg.tk.bs : {} }));
     TT_RANK.at = Date.now();
@@ -24671,13 +24956,13 @@ function ttAchFromStore() {
   if (!v || typeof v !== 'object') return;
   if (ttAchMerge(v)) { save(); checkBadges(false); }
 }
-TPAINT.tetris = () => { if (document.getElementById('ttframe')) { ttAchFromStore(); ttRankLoad(); ttPostBooks(); } };
+TPAINT.tetris = () => { if (document.getElementById('ttframe')) { ttAchFromStore(); ttRankLoad(false); ttPostBooks(); } };
 // ゲームの結果を受け取って保存する（0点の挑戦は数えない）。ゲームからの連絡：準備できた・友達の点数がほしい
 window.addEventListener('message', e => {
   const d = e.data; if (!d || typeof d.type !== 'string' || d.type.indexOf('kosa-tetris') !== 0) return;
   const fr = document.querySelector('#ttframe iframe'); if (!fr || e.source !== fr.contentWindow) return;
   if (d.type === 'kosa-tetris-ready') { ttPostFriends(); ttPostBooks(); return; }
-  if (d.type === 'kosa-tetris-want-friends') { ttRankLoad(true); return; }
+  if (d.type === 'kosa-tetris-want-friends') { ttRankLoad(false); return; }
   if (d.type === 'kosa-tetris-want-words') { ttPostWords(d.book); return; }
   if (d.type === 'kosa-tetris-want-books') { ttPostBooks(); return; }
   if (d.type === 'kosa-tetris-ach') { if (ttAchMerge({ [String(d.id || '')]: d })) { save(); checkBadges(false); } return; }
@@ -24695,7 +24980,7 @@ window.addEventListener('message', e => {
   syncQMark('rank', { game: 'tt', score: v.best, snap: { score: v.best, bs: v.bs, t: Date.now() } });
   const el = document.getElementById('ttstat'); if (el) el.innerHTML = ttStatHtml();
   checkBadges(false); save(); frChanged();
-  ttRankLoad(true);
+  ttRankLoad(false);
   growPubSoon();   // 友達に見せるがオンなら、点数を送る（ほかの記録と同じ仕組み）
 });
 function ttFullOn(on) { gameFull('tt', on); }
@@ -24705,7 +24990,10 @@ Object.assign(ACT, { ttfull() { ttFullOn(!document.getElementById('ttov')); }, t
 function tetrisHtml() {
   const lv = level().L;
   if (toolBanOff('tt')) return `<div class="rk-lock card mg-lux"><span class="rk-lk">${ms('lock', '', 'font-size:56px')}</span><h3>English Tetrisは、いまは使えません</h3><p class="muted">またあとで遊んでみてください。</p></div>`;
+  if (document.getElementById('ttov')) return `<div class="ps"><p class="muted ps-note" style="margin:10px 4px 0">全画面で遊んでいます。右上の「戻す」で、ツールの画面に戻ります。</p></div>`;
   if (!toolHas('tetris')) return `<div class="rk-lock card mg-lux"><span class="rk-lk">${ms('lock', '', 'font-size:56px')}</span><h3>English Tetrisは、レベル${TT_LV}で解放されます</h3><p class="muted">いまはレベル${lv}です。あと${TT_LV - lv}レベルです。</p>${lvNextHtml(TT_LV)}</div>`;
+  // 元素マージと同じように、起動アニメーションのあとすぐ全画面のタイトル画面で遊べるようにする
+  setTimeout(() => { if (!GF_STATE.tt && document.getElementById('ttframe')) ttFullOn(true); }, 0);
   return `<div class="tt-lux"><div class="tt-hero"><span class="tt-hi">${ms('crossword', '', 'font-size:26px')}</span><div><h3>英語を、ブロックで楽しく</h3><p>ラインを消して、英語のクイズに答えよう</p></div></div><div class="ps"><div class="card ps-st" id="ttstat">${ttStatHtml()}</div><div class="ps-bar"><button type="button" class="btn tonal sm" data-act="ttreload">${ms('refresh')}読み直す</button><button type="button" class="btn tonal sm" id="ttfb" data-act="ttfull">${ms('fullscreen')}全画面</button></div>
   <div class="ps-frame" id="ttframe"><iframe src="games/tetris.html" title="English Tetris"></iframe></div>
   <p class="muted ps-note" style="margin:10px 4px 0">画面の中のボタンやキーで操作します。キーで遊ぶときは、先に画面をタップしてください。友達との比べ方は、ゲームの「スコアランキング」で、ステージごとに見られます。</p></div></div>`;

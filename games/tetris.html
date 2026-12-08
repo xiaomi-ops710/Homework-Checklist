@@ -667,6 +667,61 @@ body.lite .fx-text { opacity: 0.95; }
 .wb-range input:disabled, .wb-range button:disabled { opacity: .4; cursor: not-allowed; }
 .wb-range span { color: #c7d9ff; }
 
+/* ---------- 練習モード（タイトル右上ボタン＆ブロック順番ビルダー） ---------- */
+.btn-practice-top {
+  position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); z-index: 30;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 16px; border-radius: 999px; cursor: pointer;
+  font-family: var(--ui); font-size: 13px; font-weight: 800; letter-spacing: 0.6px;
+  color: #e6fff5; background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(0, 240, 255, 0.22));
+  border: 1.5px solid rgba(52, 211, 153, 0.78);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px); transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.btn-practice-top:hover { transform: translateY(-2px); background: linear-gradient(135deg, rgba(16, 185, 129, 0.44), rgba(0, 240, 255, 0.32)); box-shadow: 0 0 26px rgba(52, 211, 153, 0.55); }
+.btn-practice-top:active { transform: translateY(0) scale(0.97); }
+.btn-practice-top .pr-tag { font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: rgba(16, 185, 129, 0.35); color: #a7f3d0; }
+@media (max-width: 640px) {
+  .btn-practice-top { top: calc(10px + env(safe-area-inset-top, 0px)); right: 10px; padding: 7px 12px; font-size: 12px; }
+  .btn-practice-top .pr-tag { display: none; }
+}
+.pr-palette { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; margin: 6px 0 4px; }
+.pr-mino {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: 8px 4px; border-radius: 10px; cursor: pointer;
+  background: rgba(8, 16, 44, 0.85); border: 1.5px solid var(--mc, #00f0ff);
+  color: #fff; font-family: var(--mono); font-size: 13px; font-weight: 900;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--mc, #00f0ff) 32%, transparent);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.pr-mino:hover { transform: translateY(-2px); box-shadow: 0 0 16px var(--mc, #00f0ff); }
+.pr-mino:active { transform: scale(0.94); }
+.pr-mino svg { width: 32px; height: 22px; display: block; }
+.pr-seq-wrap {
+  min-height: 52px; max-height: 118px; overflow-y: auto;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center; align-content: flex-start;
+  padding: 8px 10px; border-radius: 10px; background: rgba(4, 8, 26, 0.88);
+  border: 1px solid rgba(0, 240, 255, 0.28);
+}
+.pr-seq-empty { font-size: 12px; color: #8da6d8; width: 100%; text-align: center; padding: 8px 0; }
+.pr-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 7px;
+  font-family: var(--mono); font-size: 12px; font-weight: 900; color: #fff; cursor: pointer;
+  background: color-mix(in srgb, var(--mc, #00f0ff) 24%, rgba(6, 12, 34, 0.92));
+  border: 1.5px solid var(--mc, #00f0ff);
+  transition: transform .12s ease, opacity .12s ease;
+}
+.pr-chip small { font-size: 10px; opacity: .72; font-weight: 700; }
+.pr-chip:hover { opacity: .82; transform: scale(0.95); }
+.pr-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pr-presets .btn { padding: 5px 10px; font-size: 11px; }
+.pr-seq-acts { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.pr-notice {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;
+  background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0;
+}
+
   </style>
 </head>
 <body>
@@ -813,6 +868,11 @@ body.lite .fx-text { opacity: 0.95; }
 
   <!-- ===== SUPREME TITLE SCREEN ===== -->
   <div id="title" class="overlay screen title-screen">
+    <button id="btn-practice" class="btn-practice-top" type="button" title="ブロックの順番を自分で選んで練習（クイズなし・ランキング対象外）">
+      <svg class="ms ms-sm"><use href="#ms-target"/></svg>
+      <span>練習モード</span>
+      <span class="pr-tag">FREE</span>
+    </button>
     <div class="title-box">
       <div class="tele-bar">
         <span><i class="tele-dot"></i>SYSTEM: <b>ONLINE</b></span>
@@ -878,6 +938,7 @@ body.lite .fx-text { opacity: 0.95; }
       <div class="btns">
         <button id="btn-resume" class="btn btn-primary"><svg class="ms ms-sm"><use href="#ms-play"/></svg> RESUME [P]</button>
         <button id="btn-pause-retry" class="btn btn-gold"><svg class="ms ms-sm"><use href="#ms-replay"/></svg> RETRY [R]</button>
+        <button id="btn-pause-prcfg" class="btn hidden" type="button"><svg class="ms ms-sm"><use href="#ms-target"/></svg> ブロック順を変更</button>
         <button id="btn-pause-settings" class="btn"><svg class="ms ms-sm"><use href="#ms-settings"/></svg> SETTINGS</button>
         <button id="btn-quit" class="btn"><svg class="ms ms-sm"><use href="#ms-home"/></svg> TITLE [Q]</button>
       </div>
@@ -1006,6 +1067,46 @@ body.lite .fx-text { opacity: 0.95; }
       <div class="btns">
         <button id="btn-wb-start" class="btn btn-mag" type="button"><svg class="ms ms-sm"><use href="#ms-play"/></svg> この設定でスタート [Enter]</button>
         <button id="btn-wb-close" class="btn btn-primary" type="button"><svg class="ms ms-sm"><use href="#ms-back"/></svg> BACK [Esc]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 練習モードの設定（出てくるブロックの順番を自分で選ぶ） ===== -->
+  <div id="prcfg" class="overlay screen hidden">
+    <div class="result-box" style="width:min(620px,95vw)">
+      <h2 class="neon-title"><svg class="ms"><use href="#ms-target"/></svg> 練習モード</h2>
+      <p class="r-stage">出てくるブロックの順番を自由に選んで練習できます</p>
+      <div class="pr-notice"><svg class="ms ms-xs"><use href="#ms-check"/></svg> ラインを消してもクイズは出ません ・ ランキングや実績には反映されません</div>
+      <div class="cfg-grid" style="margin-top:10px">
+        <div class="cfg-row">
+          <label><span>ブロックをタップして順番に追加（最大40個）</span><b id="pr-cnt">0個</b></label>
+          <div id="pr-palette" class="pr-palette"></div>
+        </div>
+        <div class="cfg-row">
+          <label><span>出てくる順番（タップで1つ削除）</span></label>
+          <div id="pr-seq" class="pr-seq-wrap"></div>
+          <div class="pr-seq-acts">
+            <div class="pr-presets">
+              <button class="btn btn-sm" type="button" data-prpre="T,T,T,T">T連続</button>
+              <button class="btn btn-sm" type="button" data-prpre="I,I,I,I">I連続</button>
+              <button class="btn btn-sm" type="button" data-prpre="J,L,S,Z,T">スピン練習</button>
+              <button class="btn btn-sm" type="button" data-prpre="T,I,J,L,S,Z,O">7種順番</button>
+              <button class="btn btn-sm" type="button" data-prpre="">ランダム</button>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button id="btn-pr-undo" class="btn btn-sm" type="button">1つ戻す</button>
+              <button id="btn-pr-clear" class="btn btn-sm" type="button">すべて消す</button>
+            </div>
+          </div>
+        </div>
+        <div class="cfg-row cfg-check">
+          <label for="pr-loop"><svg class="ms ms-sm"><use href="#ms-sync"/></svg> 選んだ順番をくり返す（オフだと並んだ後は通常のランダム）</label>
+          <input id="pr-loop" type="checkbox" checked>
+        </div>
+      </div>
+      <div class="btns">
+        <button id="btn-pr-start" class="btn btn-gold" type="button"><svg class="ms ms-sm"><use href="#ms-play"/></svg> 練習スタート [Enter]</button>
+        <button id="btn-pr-close" class="btn btn-primary" type="button"><svg class="ms ms-sm"><use href="#ms-back"/></svg> BACK [Esc]</button>
       </div>
     </div>
   </div>
@@ -3642,8 +3743,12 @@ window.QUESTION_DATA = {
       set(this.ncv, 160, 286);
     }
 
-    start(stage, startLevel) {
+    start(stage, startLevel, opts) {
       this.stage = stage;
+      this.practice = !!(opts && opts.practice);
+      this.practiceSeq = (this.practice && Array.isArray(opts.seq)) ? opts.seq.filter((t) => !!SHAPES[t]) : [];
+      this.practiceLoop = !(opts && opts.loop === false);
+      this.practiceIdx = 0;
       this.startLevel = startLevel;
       this.stageMult = stage === 4 ? 1.25 : 1;
       this.board = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
@@ -3719,6 +3824,14 @@ window.QUESTION_DATA = {
 
     fillQueue() {
       while (this.queue.length < 10) {
+        if (this.practice && this.practiceSeq && this.practiceSeq.length) {
+          if (this.practiceIdx < this.practiceSeq.length) {
+            this.queue.push(this.practiceSeq[this.practiceIdx]);
+            this.practiceIdx++;
+            if (this.practiceLoop && this.practiceIdx >= this.practiceSeq.length) this.practiceIdx = 0;
+            continue;
+          }
+        }
         if (!this.bag.length) {
           this.bag = Object.keys(SHAPES);
           for (let i = this.bag.length - 1; i > 0; i--) {
@@ -4298,6 +4411,22 @@ window.QUESTION_DATA = {
         Sound.levelUp();
         Sound.setTempo(this.level);
         setTimeout(() => this.hooks.text('LEVEL UP! LV.' + this.level, 'fx-level'), 280);
+      }
+      if (this.practice) {
+        this.addScore(this.pendingBase, 'line');
+        const hasSpin = !!(this.pendingTSpin || this.pendingTSpinInfo);
+        const tsBonus = hasSpin ? (this.pendingTSpinBonus || calcTSpinBonus(this.pendingTSpinInfo || this.pendingTSpin, this.pendingLines, this.b2b, this.combo, this.level, this.stageMult, 0)) : 0;
+        this.pendingTSpinBonus = 0;
+        this.pendingTSpinInfo = null;
+        this.addScore(tsBonus, 'line');
+        const totalGain = this.pendingBase + tsBonus;
+        if (totalGain > 0) this.hooks.text('+' + totalGain.toLocaleString() + ' PTS', 'fx-bonus');
+        this.state = 'playing';
+        this.dasDir = this.held.left ? -1 : this.held.right ? 1 : 0;
+        this.dasT = 0; this.arrT = 0;
+        this.spawn();
+        this.hooks.hud();
+        return;
       }
       this.state = 'quiz';
       this.hooks.hud();
@@ -5055,6 +5184,7 @@ window.QUESTION_DATA = {
     4: { name: 'STAGE 04', icon: 'fire', stars: 3, title: '中2 総合ミックス', desc: '全ジャンルランダム出題 ＆ SCORE ×1.25', count: QUIZ_COUNTS.total + '問', level: 5, color: 'red' },
     5: { name: 'DRILL', icon: 'target', stars: 3, title: '弱点特訓モード', desc: '間違えた単語だけ集中出題＆克服！', count: '復習特訓', level: 2, color: 'magenta' },
     6: { name: 'WORD BOOK', icon: 'book', stars: 2, title: '単語帳モード', desc: 'アプリの単語帳から4択出題', count: '単語帳', level: 1, color: 'green' },
+    7: { name: 'PRACTICE', icon: 'target', stars: 0, title: '練習モード（記録なし）', desc: 'ブロックの順番を自分で選んで練習（クイズなし）', count: '練習', level: 1, color: 'green' },
   };
 
   /* ---------- Storage & Settings ---------- */
@@ -5069,7 +5199,9 @@ window.QUESTION_DATA = {
   let reviewAll = load(REV_KEY, []);
   let leaderboard = load(LB_KEY, []);
   let playerName = localStorage.getItem(NAME_KEY) || 'CYBER';
-  let cfg = Object.assign({ speech: true, bgmVol: 45, sfxVol: 94, qsrc: 'eng', rot: 'cw', lite: false, wbBook: '', wbFrom: 1, wbTo: 0, wbDir: 'front' }, load(CFG_KEY, {}));
+  let cfg = Object.assign({ speech: true, bgmVol: 45, sfxVol: 94, qsrc: 'eng', rot: 'cw', lite: false, wbBook: '', wbFrom: 1, wbTo: 0, wbDir: 'front', prSeq: ['T', 'I', 'J', 'L', 'S', 'Z', 'O'], prLoop: true }, load(CFG_KEY, {}));
+  if (!Array.isArray(cfg.prSeq)) cfg.prSeq = ['T', 'I', 'J', 'L', 'S', 'Z', 'O'];
+  if (typeof cfg.prLoop !== 'boolean') cfg.prLoop = true;
   window.ETLite = { on: !!cfg.lite };
   window.ETRot = cfg.rot === 'ccw' ? -1 : 1;
   document.body.classList.toggle('lite', !!cfg.lite);
@@ -5495,6 +5627,7 @@ window.QUESTION_DATA = {
     }
   }
   function achEmit(n) {
+    if (stage === 7) return;
     if (n === 'hold') achS.holds++;
     else if (n === 'zone') achS.zones++;
     else if (n === 'tspin') achS.tspin++;
@@ -5570,7 +5703,7 @@ window.QUESTION_DATA = {
   function updateScoreTarget() {
     if (game.score !== lastTargetScore) {
       lastTargetScore = game.score;
-      const hsStr = runWord ? '--' : Math.max(highs[stage] || 0, game.score).toLocaleString();
+      const hsStr = (runWord || stage === 7) ? '--' : Math.max(highs[stage] || 0, game.score).toLocaleString();
       setTxt($('hiscore'), hsStr);
       const r = game.getRank();
       const rb = $('rank-badge');
@@ -5750,10 +5883,93 @@ window.QUESTION_DATA = {
     Sound.stopBGM();
     Sound.setZoneMode(false);
     Sound.muffle(false);
-    ['result', 'pause', 'quiz', 'review', 'ranking', 'settings', 'wbcfg'].forEach((id) => show(id, false));
+    ['result', 'pause', 'quiz', 'review', 'ranking', 'settings', 'wbcfg', 'prcfg'].forEach((id) => show(id, false));
     buildTitle();
     show('title', true);
     game.state = 'idle';
+  }
+
+  const PR_TYPES = ['T', 'I', 'J', 'L', 'S', 'Z', 'O'];
+  const PR_COLORS = { I: '#00f0ff', O: '#ffe600', T: '#c84bff', S: '#22ff88', Z: '#ff3b6b', J: '#3b82ff', L: '#ff9500' };
+  const PR_SHAPES = {
+    I: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],
+    O: [[1,1],[1,1]],
+    T: [[0,1,0],[1,1,1],[0,0,0]],
+    S: [[0,1,1],[1,1,0],[0,0,0]],
+    Z: [[1,1,0],[0,1,1],[0,0,0]],
+    J: [[1,0,0],[1,1,1],[0,0,0]],
+    L: [[0,0,1],[1,1,1],[0,0,0]],
+  };
+  function prMinoSvg(type) {
+    const m = PR_SHAPES[type];
+    let minR = 9, maxR = -1, minC = 9, maxC = -1;
+    for (let r = 0; r < m.length; r++) for (let c = 0; c < m[r].length; c++) if (m[r][c]) {
+      if (r < minR) minR = r; if (r > maxR) maxR = r; if (c < minC) minC = c; if (c > maxC) maxC = c;
+    }
+    const cols = maxC - minC + 1, rows = maxR - minR + 1, sz = 7;
+    const ox = (32 - cols * sz) / 2, oy = (22 - rows * sz) / 2, col = PR_COLORS[type] || '#00f0ff';
+    let rects = '';
+    for (let r = minR; r <= maxR; r++) for (let c = minC; c <= maxC; c++) if (m[r][c]) {
+      rects += '<rect x="' + (ox + (c - minC) * sz) + '" y="' + (oy + (r - minR) * sz) + '" width="' + (sz - 1) + '" height="' + (sz - 1) + '" rx="1.2" fill="' + col + '"/>';
+    }
+    return '<svg viewBox="0 0 32 22" aria-hidden="true">' + rects + '</svg>';
+  }
+  function prRender() {
+    const pal = $('pr-palette');
+    if (pal && !pal.childElementCount) {
+      pal.innerHTML = PR_TYPES.map((t) =>
+        '<button type="button" class="pr-mino" data-pradd="' + t + '" style="--mc:' + PR_COLORS[t] + '">' + prMinoSvg(t) + '<span>' + t + '</span></button>'
+      ).join('');
+      pal.querySelectorAll('[data-pradd]').forEach((b) => {
+        b.addEventListener('click', () => {
+          Sound.init(); Sound.select();
+          if (cfg.prSeq.length >= 40) return;
+          cfg.prSeq.push(b.dataset.pradd);
+          saveCfg(); prRender();
+        });
+      });
+    }
+    const seqEl = $('pr-seq');
+    $('pr-cnt').textContent = cfg.prSeq.length ? (cfg.prSeq.length + '個') : 'ランダム（通常7種）';
+    $('pr-loop').checked = !!cfg.prLoop;
+    if (!cfg.prSeq.length) {
+      seqEl.innerHTML = '<div class="pr-seq-empty">ブロック未選択 → 通常のランダム（7種1巡）で出現します。上のブロックをタップして順番を作れます</div>';
+    } else {
+      seqEl.innerHTML = cfg.prSeq.map((t, i) =>
+        '<button type="button" class="pr-chip" data-prdel="' + i + '" style="--mc:' + (PR_COLORS[t] || '#00f0ff') + '" title="タップで削除"><small>' + (i + 1) + '</small>' + t + '</button>'
+      ).join('');
+      seqEl.querySelectorAll('[data-prdel]').forEach((b) => {
+        b.addEventListener('click', () => {
+          Sound.init(); Sound.select();
+          cfg.prSeq.splice(+b.dataset.prdel, 1);
+          saveCfg(); prRender();
+        });
+      });
+    }
+  }
+  function openPractice() {
+    Sound.init(); Sound.select();
+    prevScreenBeforeSettings = screen;
+    screen = 'prcfg';
+    show('title', false);
+    show('pause', false);
+    show('result', false);
+    prRender();
+    show('prcfg', true);
+  }
+  function closePractice() {
+    show('prcfg', false);
+    if (prevScreenBeforeSettings === 'paused') {
+      screen = 'paused';
+      show('pause', true);
+    } else {
+      goTitle();
+    }
+  }
+  function startPracticeGame() {
+    cfg.prLoop = !!$('pr-loop').checked;
+    saveCfg();
+    startGame(7);
   }
 
   function startGame(st) {
@@ -5762,11 +5978,14 @@ window.QUESTION_DATA = {
     document.body.classList.remove('on-title');
     stage = st;
     runWord = st === 6;
-    deck = runWord ? new WordDeck(st, activeWords(), null) : new QuizDeck(st, st === 5 ? reviewAll : null);
-    if (st <= 4) achS.stages |= 1 << (st - 1);
-    achS.runs++;
-    if (runWord) achS.wordRuns++;
-    achCheck();
+    const isPractice = st === 7;
+    deck = isPractice ? null : (runWord ? new WordDeck(st, activeWords(), null) : new QuizDeck(st, st === 5 ? reviewAll : null));
+    if (!isPractice) {
+      if (st <= 4) achS.stages |= 1 << (st - 1);
+      achS.runs++;
+      if (runWord) achS.wordRuns++;
+      achCheck();
+    }
     eng = { correct: 0, total: 0, streak: 0, maxStreak: 0 };
     missed = [];
     displayScore = 0;
@@ -5779,19 +5998,19 @@ window.QUESTION_DATA = {
     refreshBgmButtons();
     refreshControlsLegend();
 
-    ['title', 'result', 'pause', 'quiz', 'review', 'ranking', 'settings', 'wbcfg'].forEach((id) => show(id, false));
-    const wbTitle = runWord ? ('単語帳: ' + esc(curBookName() || 'WORD BOOK')) : STAGES[st].title;
+    ['title', 'result', 'pause', 'quiz', 'review', 'ranking', 'settings', 'wbcfg', 'prcfg'].forEach((id) => show(id, false));
+    const wbTitle = runWord ? ('単語帳: ' + esc(curBookName() || 'WORD BOOK')) : isPractice ? (cfg.prSeq.length ? ('カスタム順 ' + cfg.prSeq.length + '個' + (cfg.prLoop ? '・ループ' : '')) : 'ランダム練習（クイズなし）') : STAGES[st].title;
     $('stage-label').innerHTML = ms(runWord ? 'book' : STAGES[st].icon, 'ms-sm') + ' <b>' + STAGES[st].name + '</b> ' + wbTitle + (st === 4 ? ' <em>×1.25</em>' : '');
     $('stage-label').className = 'stage-label c-' + STAGES[st].color;
     screen = 'game';
-    game.start(st, STAGES[st].level);
+    game.start(st, STAGES[st].level, isPractice ? { practice: true, seq: cfg.prSeq.slice(), loop: !!cfg.prLoop } : null);
     Sound.start();
     Sound.setTempo(game.level);
     Sound.setZoneMode(false);
     Sound.muffle(false);
     Sound.startBGM();
     refreshBgmButtons();
-    floatText(st === 5 ? 'DRILL START!' : 'READY GO!', 'fx-level');
+    floatText(isPractice ? 'PRACTICE MODE!' : (st === 5 ? 'DRILL START!' : 'READY GO!'), 'fx-level');
   }
 
   /* ---------- 8-Second Quiz Flow + Native Speech ---------- */
@@ -5952,6 +6171,7 @@ window.QUESTION_DATA = {
     if (screen !== 'game' || game.state !== 'playing') return;
     screen = 'paused';
     game.releaseAll();
+    if ($('btn-pause-prcfg')) $('btn-pause-prcfg').classList.toggle('hidden', stage !== 7);
     show('pause', true);
     Sound.stopBGM();
   }
@@ -6041,17 +6261,20 @@ window.QUESTION_DATA = {
   function showResult() {
     clearQuizState();
     screen = 'result';
+    const isPractice = stage === 7;
     const canRank = stage <= 4 || stage === 6;
     const isNew = canRank && game.score > (highs[stage] || 0);
     if (isNew) {
       highs[stage] = game.score;
       try { localStorage.setItem(HS_KEY, JSON.stringify(highs)); } catch (e) { }
     }
-    achS.best = Math.max(achS.best, game.score);
-    if (runWord) achS.wordBest = Math.max(achS.wordBest || 0, game.score);
-    achS.longRun = Math.max(achS.longRun, Math.round(game.playTime || 0));
-    achS.rankIdx = Math.max(achS.rankIdx, game.getRank().idx);
-    achCheck();
+    if (!isPractice) {
+      achS.best = Math.max(achS.best, game.score);
+      if (runWord) achS.wordBest = Math.max(achS.wordBest || 0, game.score);
+      achS.longRun = Math.max(achS.longRun, Math.round(game.playTime || 0));
+      achS.rankIdx = Math.max(achS.rankIdx, game.getRank().idx);
+      achCheck();
+    }
     if (canRank) recordScoreEntry(playerName);
     if (canRank && game.score > 0) tellParent('kosa-tetris', { score: game.score, stage, lines: game.lines });
     $('r-name-bar').classList.toggle('hidden', !canRank);
@@ -6065,11 +6288,11 @@ window.QUESTION_DATA = {
     $('r-rank').className = rankTierClass(rk.tier).trim();
     $('r-rank').style.color = rk.color;
     $('r-rank').style.textShadow = cfg.lite ? 'none' : ('0 0 20px ' + rk.color);
-    $('r-rank-title').textContent = rk.title;
+    $('r-rank-title').textContent = isPractice ? 'PRACTICE RUN' : rk.title;
     $('r-score').textContent = game.score.toLocaleString();
     $('r-lines').textContent = game.lines;
-    $('r-rate').textContent = eng.total ? Math.round((eng.correct / eng.total) * 100) + '%' : '--';
-    $('r-rate-sub').textContent = eng.correct + ' / ' + eng.total + ' 正解 (最大' + eng.maxStreak + '連続)';
+    $('r-rate').textContent = isPractice ? 'OFF' : (eng.total ? Math.round((eng.correct / eng.total) * 100) + '%' : '--');
+    $('r-rate-sub').textContent = isPractice ? '練習モード（クイズなし）' : (eng.correct + ' / ' + eng.total + ' 正解 (最大' + eng.maxStreak + '連続)');
     $('r-level').textContent = game.level;
     $('r-combo').textContent = Math.max(0, game.maxCombo);
     $('r-high').textContent = canRank ? (highs[stage] || game.score).toLocaleString() : '--';
@@ -6087,11 +6310,11 @@ window.QUESTION_DATA = {
     setBd('bd-speed', 'bd-bar-speed', bd.speedBonus);
 
     $('r-name').value = playerName;
-    const stageRankIdx = leaderboard.filter((e) => e.stage === stage).findIndex((e) => e.id === currentRunId);
+    const stageRankIdx = canRank ? leaderboard.filter((e) => e.stage === stage).findIndex((e) => e.id === currentRunId) : -1;
     const stLabel = stage === 6 ? '単語帳モード' : STAGES[stage].name;
     $('r-rank-pos').innerHTML = stageRankIdx >= 0
       ? (ms('trophy', 'ms-sm') + ' ' + stLabel + ' 第' + (stageRankIdx + 1) + '位 に記録済み！')
-      : (stage === 5 ? (ms('target', 'ms-sm') + ' 弱点特訓モード完了！') : 'ランキング記録');
+      : (isPractice ? (ms('target', 'ms-sm') + ' 練習モード完了（ランキング対象外）') : stage === 5 ? (ms('target', 'ms-sm') + ' 弱点特訓モード完了！') : 'ランキング記録');
 
     $('r-review').innerHTML = missed.map((m) => {
       const sp = ('speak' in m) ? m.speak : m.en;
@@ -6100,9 +6323,11 @@ window.QUESTION_DATA = {
     }).join('');
     bindSpeakButtons($('r-review'));
     show('r-review-table', missed.length > 0);
-    $('r-perfect').innerHTML = eng.total === 0
-      ? 'ラインを消すと中2英語クイズ（8秒）が発動します！'
-      : (ms('celebration', 'ms-sm') + ' 全問正解！ PERFECT CYBER MASTER!!');
+    $('r-perfect').innerHTML = isPractice
+      ? (ms('target', 'ms-sm') + ' 練習モード（スコア・実績は保存されません）')
+      : eng.total === 0
+        ? 'ラインを消すと中2英語クイズ（8秒）が発動します！'
+        : (ms('celebration', 'ms-sm') + ' 全問正解！ PERFECT CYBER MASTER!!');
     show('r-perfect', missed.length === 0);
     show('result', true);
   }
@@ -6263,6 +6488,21 @@ window.QUESTION_DATA = {
   $('btn-wb-close').addEventListener('click', closeWb);
   ['wb-book', 'wb-dir', 'wb-from', 'wb-to'].forEach((id) => $(id).addEventListener('change', wbChanged));
   $('wb-all').addEventListener('click', () => { cfg.wbFrom = 1; cfg.wbTo = 0; saveCfg(); wbRender(); });
+  if ($('btn-practice')) $('btn-practice').addEventListener('click', openPractice);
+  if ($('btn-pause-prcfg')) $('btn-pause-prcfg').addEventListener('click', openPractice);
+  if ($('btn-pr-start')) $('btn-pr-start').addEventListener('click', startPracticeGame);
+  if ($('btn-pr-close')) $('btn-pr-close').addEventListener('click', closePractice);
+  if ($('btn-pr-undo')) $('btn-pr-undo').addEventListener('click', () => { Sound.init(); Sound.select(); cfg.prSeq.pop(); saveCfg(); prRender(); });
+  if ($('btn-pr-clear')) $('btn-pr-clear').addEventListener('click', () => { Sound.init(); Sound.select(); cfg.prSeq = []; saveCfg(); prRender(); });
+  if ($('pr-loop')) $('pr-loop').addEventListener('change', () => { cfg.prLoop = !!$('pr-loop').checked; saveCfg(); });
+  document.querySelectorAll('[data-prpre]').forEach((b) => {
+    b.addEventListener('click', () => {
+      Sound.init(); Sound.select();
+      const raw = (b.dataset.prpre || '').trim();
+      cfg.prSeq = raw ? raw.split(',').filter((t) => !!PR_SHAPES[t]) : [];
+      saveCfg(); prRender();
+    });
+  });
   $('rk-tabs').querySelectorAll('button').forEach((b) => {
     b.addEventListener('click', () => { rkFilter = +b.dataset.st; Sound.init(); Sound.select(); renderRanking(); });
   });
@@ -6319,6 +6559,11 @@ window.QUESTION_DATA = {
     if (code === 'KeyM') { toggleMute(); return; }
     if (code === 'KeyB' && !e.repeat && screen === 'game') { cycleBgm(); return; }
 
+    if (screen === 'prcfg') {
+      if (code === 'Escape') closePractice();
+      else if (code === 'Enter') startPracticeGame();
+      return;
+    }
     if (screen === 'wbcfg') {
       if (code === 'Escape') closeWb();
       else if (code === 'Enter') startWbGame();
