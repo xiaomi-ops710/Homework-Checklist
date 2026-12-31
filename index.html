@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>考査課題マネージャー</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <script>
 /* 起動の見まもり：画面が出ないときに、自動で直すか、直すためのボタンを出す（保存データには触れません） */
 (function () {
@@ -5042,6 +5044,88 @@ html[data-navmode=menu] body.tools-view:not(.ai-full):not(.set-full) #main{paddi
 .qz-ai-busy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:42px 20px;text-align:center;border-radius:24px;background:var(--s1);border:1px solid var(--out-v)}
 .qz-ai-busy b{font-size:1.05rem}
 .qz-ai-busy small{color:var(--on-v);line-height:1.55}
+/* 18.12.0：フィードバック一覧のスクロール安定化 */
+.fbi-l{max-height:min(58dvh,480px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-right:2px}
+/* 18.12.0：歴代アメリカ大統領（星条旗カラー×M3E） */
+.us-wrap{--ink:#1b2438;--wash:#f2f5fb;--paper:#ffffff;--vermil:#b91c1c;--gold:#b45309;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .us-wrap{--ink:#ecf2ff;--wash:#151b29;--paper:#1e2638;--vermil:#f87171;--gold:#fbbf24}}
+:root[data-theme="dark"] .us-wrap{--ink:#ecf2ff;--wash:#151b29;--paper:#1e2638;--vermil:#f87171;--gold:#fbbf24}
+.us-hero{background:linear-gradient(135deg,#1e3a8a 0%,#172554 58%,#7f1d1d 100%)!important;color:#fff!important;box-shadow:0 12px 30px rgba(23,37,84,.28)!important}
+.us-hero .sh-hero-t p{color:rgba(255,255,255,.86)!important;opacity:1}
+.us-seal{background:linear-gradient(135deg,#dc2626,#991b1b)!important;color:#fff!important;border:2px solid rgba(255,255,255,.45);font-size:24px!important;letter-spacing:.06em;transform:rotate(-3deg)}
+.us-hero .sh-stats span{background:rgba(255,255,255,.16)!important;color:#fff!important}
+.us-hero .sh-stats b{color:#fde68a!important}
+.us-pchips{padding-top:2px!important}
+.us-no-b{font-variant-numeric:tabular-nums;font-size:18px!important;min-width:44px}
+.us-en{display:block;font-size:.82rem;font-weight:600;opacity:.72;margin-top:2px;letter-spacing:.02em}
+.us-party{margin-left:auto;padding:4px 12px;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.us-party.dem{background:rgba(37,99,235,.14);color:#1d4ed8}
+.us-party.rep{background:rgba(220,38,38,.14);color:#b91c1c}
+.us-party.oth{background:rgba(71,85,105,.16);color:#334155}
+:root[data-theme="dark"] .us-party.dem{background:rgba(96,165,250,.2);color:#93c5fd}
+:root[data-theme="dark"] .us-party.rep{background:rgba(248,113,113,.2);color:#fca5a5}
+:root[data-theme="dark"] .us-party.oth{background:rgba(148,163,184,.2);color:#cbd5e1}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .us-party.dem{background:rgba(96,165,250,.2);color:#93c5fd}
+  :root:not([data-theme="light"]) .us-party.rep{background:rgba(248,113,113,.2);color:#fca5a5}
+  :root:not([data-theme="light"]) .us-party.oth{background:rgba(148,163,184,.2);color:#cbd5e1}
+}
+/* 2027年 正月限定：豪華和風ポップアップ＆おみくじスロット */
+#dlg.ny-dlg{width:min(640px,calc(100vw - 20px))!important;max-width:calc(100vw - 20px)!important;padding:0!important;border:0!important;border-radius:36px!important;background:#1a0505!important;overflow:hidden!important;box-shadow:0 28px 80px rgba(0,0,0,.68),0 0 0 3px #d4af37,0 0 42px rgba(245,196,81,.38)!important}
+#dlg.ny-dlg::backdrop{background:radial-gradient(circle at 50% 45%,rgba(120,20,16,.72),rgba(8,2,2,.86))!important;backdrop-filter:blur(6px)}
+#dlg.ny-dlg>.dlg{padding:0!important;background:none!important}
+.ny-stage{position:relative;overflow:hidden;padding:28px 22px 26px;text-align:center;color:#fff7e6;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;background:radial-gradient(circle at 50% -10%,rgba(255,215,102,.28),transparent 48%),repeating-linear-gradient(45deg,rgba(212,175,55,.06) 0 18px,transparent 18px 36px),linear-gradient(175deg,#8f1116 0%,#5b080b 46%,#240406 100%)}
+.ny-stage::before{content:"";position:absolute;inset:10px;border-radius:26px;border:1.5px solid rgba(245,208,97,.55);box-shadow:inset 0 0 0 1px rgba(255,243,196,.18);pointer-events:none;z-index:1}
+.ny-sun{position:absolute;left:50%;top:-120px;width:540px;height:540px;margin-left:-270px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,215,90,.2) 0 8deg,transparent 8deg 24deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);animation:nySpinSlow 28s linear infinite;pointer-events:none;z-index:0}
+@keyframes nySpinSlow{to{transform:rotate(360deg)}}
+.ny-petals{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ny-f{position:absolute;top:-16px;width:11px;height:8px;border-radius:60% 20% 60% 20%;background:linear-gradient(135deg,#ffd6e0,#ff9ebb);opacity:.85;animation:nyFall 5s linear infinite}
+.ny-f.g{width:9px;height:9px;border-radius:2px;background:linear-gradient(135deg,#fff6c2,#d4af37 60%,#9a6d12);box-shadow:0 0 6px rgba(255,215,90,.7)}
+@keyframes nyFall{0%{transform:translate3d(0,-10px,0) rotate(0deg);opacity:0}12%{opacity:.95}88%{opacity:.9}100%{transform:translate3d(38px,640px,0) rotate(420deg);opacity:0}}
+.ny-mizuhiki{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px}
+.ny-mizuhiki span{width:54px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#ffd76a,#d4af37)}
+.ny-mizuhiki span:last-child{background:linear-gradient(90deg,#d4af37,#ffd76a,transparent)}
+.ny-mizuhiki b{display:inline-block;padding:4px 18px;border-radius:999px;background:linear-gradient(180deg,#fce588,#c9941a);color:#3b0708;font-size:.82rem;font-weight:900;letter-spacing:.26em;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.ny-greet{position:relative;z-index:2;margin-bottom:18px}
+.ny-yr{font-size:.82rem;letter-spacing:.24em;color:#fde68a;font-weight:700;margin-bottom:4px}
+.ny-greet h2{margin:0 0 8px!important;font-size:clamp(1.38rem,4.6vw,2rem)!important;font-weight:900;line-height:1.28;letter-spacing:.04em!important;background:linear-gradient(180deg,#fffbe6 0%,#ffe07d 52%,#d9a12b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.ny-greet p{margin:0!important;font-size:.92rem;line-height:1.68;color:#ffeed2}
+.ny-machine{position:relative;z-index:2;margin:0 auto 14px;max-width:460px;padding:12px 14px;border-radius:26px;background:linear-gradient(180deg,#3d080a,#1a0304);border:3px solid #e6be4b;box-shadow:inset 0 2px 0 rgba(255,244,196,.45),inset 0 -4px 12px rgba(0,0,0,.6),0 14px 32px rgba(0,0,0,.55)}
+.ny-lamps{display:flex;justify-content:space-between;padding:0 12px 8px}
+.ny-lamps.bot{padding:8px 12px 0}
+.ny-lamps i{width:9px;height:9px;border-radius:50%;background:#ffe07d;box-shadow:0 0 8px #ffb703;animation:nyBlink 1.1s ease-in-out infinite alternate}
+.ny-lamps i:nth-child(2n){background:#ff6b6b;box-shadow:0 0 8px #ff3b3b;animation-delay:.35s}
+.ny-lamps i:nth-child(3n){animation-delay:.6s}
+@keyframes nyBlink{from{opacity:.4;transform:scale(.85)}to{opacity:1;transform:scale(1.18)}}
+.ny-stage.spinning .ny-lamps i{animation-duration:.22s}
+.ny-stage.is-win .ny-lamps i{background:#fff3a3;box-shadow:0 0 12px #ffd700;animation-duration:.35s}
+.ny-frame{position:relative;border-radius:18px;padding:10px;background:linear-gradient(180deg,#c9941a,#fce588 50%,#9b6d0d);box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+.ny-reels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ny-reel{position:relative;height:94px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#e9dfc8 0%,#fffdf5 24%,#fffdf5 76%,#e0d3b5 100%);border:2px solid #5b3706;box-shadow:inset 0 8px 14px rgba(0,0,0,.22),inset 0 -8px 14px rgba(0,0,0,.2)}
+.ny-strip{display:flex;flex-direction:column;align-items:center;will-change:transform}
+.ny-strip span{display:grid;place-items:center;width:100%;height:94px;flex:none;font-size:clamp(1.65rem,5vw,2.15rem);font-weight:900;color:#2b1111;letter-spacing:.08em}
+.ny-strip span.daikichi{color:#b91c1c;text-shadow:0 1px 0 #fff,0 0 16px rgba(255,193,7,.6)}
+.ny-stage.spinning .ny-reel:not(.stopped) .ny-strip{animation:nyReelRoll .28s linear infinite}
+@keyframes nyReelRoll{0%{transform:translateY(0)}100%{transform:translateY(-658px)}}
+.ny-reel.win{box-shadow:inset 0 0 0 3px #f59e0b,0 0 22px rgba(255,215,0,.85);background:linear-gradient(180deg,#fff9e6 0%,#fffef5 50%,#ffefb8 100%)}
+.ny-payline{position:absolute;left:2px;right:2px;top:50%;height:2px;margin-top:-1px;background:rgba(220,38,38,.42);pointer-events:none}
+.ny-res{position:relative;z-index:2;min-height:68px;display:grid;place-items:center;gap:4px;margin-bottom:14px}
+.ny-hint{font-size:.9rem;color:#fde68a;opacity:.92}
+.ny-badge{display:inline-block;padding:4px 22px;border-radius:999px;background:linear-gradient(180deg,#dc2626,#991b1b);border:2px solid #ffe07d;color:#fff8dc;font-size:1.25rem;font-weight:900;letter-spacing:.24em;box-shadow:0 0 22px rgba(255,215,0,.55);animation:nyPop .5s cubic-bezier(.18,.89,.32,1.28) both}
+.ny-xp{font-size:clamp(1.6rem,5.5vw,2.2rem);font-weight:900;color:#ffe478;text-shadow:0 3px 10px rgba(0,0,0,.55);animation:nyPop .55s .08s cubic-bezier(.18,.89,.32,1.28) both}
+.ny-res small{font-size:.86rem;color:#ffeed2}
+@keyframes nyPop{from{opacity:0;transform:scale(.6) translateY(8px)}to{opacity:1;transform:none}}
+.ny-act{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ny-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:220px;height:56px;padding:0 28px;border:0;border-radius:999px;font:inherit;font-size:1.08rem;font-weight:900;letter-spacing:.08em;cursor:pointer;color:#3d0708;background:linear-gradient(180deg,#fff3a3 0%,#f5c542 52%,#c48b13 100%);box-shadow:0 6px 0 #6e4806,0 12px 26px rgba(0,0,0,.45);transition:transform .14s ease,box-shadow .14s ease}
+.ny-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 0 #6e4806,0 16px 30px rgba(0,0,0,.5)}
+.ny-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 3px 0 #6e4806,0 6px 14px rgba(0,0,0,.4)}
+.ny-btn:disabled{opacity:.78;cursor:default}
+.ny-btn.done{background:linear-gradient(180deg,#ffffff,#fde68a 58%,#d4af37)}
+.ny-btn:focus:not(:focus-visible){outline:none}
+.ny-btn:focus-visible{outline:3px solid #fff3a3;outline-offset:3px}
+.ny-skip{border:0;background:none;color:rgba(255,238,210,.78);font:inherit;font-size:.86rem;font-weight:600;text-decoration:underline;cursor:pointer;padding:6px 12px}
+@media (max-width:480px){.ny-stage{padding:22px 14px 20px}.ny-reel{height:78px}.ny-strip span{height:78px}@keyframes nyReelRoll{0%{transform:translateY(0)}100%{transform:translateY(-546px)}}}
+@media (prefers-reduced-motion:reduce){.ny-sun,.ny-f,.ny-lamps i,.ny-stage.spinning .ny-strip,.ny-badge,.ny-xp{animation:none!important}}
 </style>
 <style id="v1896-music">
 /* ===== 18.10：音楽画面 M3E ＆ YTMusic / Spotify風UI刷新 ===== */
@@ -5979,14 +6063,14 @@ html.noanim .sw2 .th,html.noanim .psw .th{transition:transform .24s cubic-bezier
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.11.3'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.11.3';
+const RELEASE_VER = '18.12.0'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.12.0';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
 const APP_VERSION = IS_BETA ? BETA_VER : STABLE_VER;
 // この版より古いアプリを開いた端末は、設定でアップデートをオフにしていても、新しい版が見つかり次第かならず更新する
-const FORCE_UPD_VER = '18.11.3';
+const FORCE_UPD_VER = '18.12.0';
 const verLess = (a, b) => { const x = String(a).split(/[^0-9]+/).filter(Boolean).map(Number), y = String(b).split(/[^0-9]+/).filter(Boolean).map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const p = x[i] || 0, q = y[i] || 0; if (p !== q) return p < q; } return false; };
 const MUST_UPD = verLess(APP_VERSION, FORCE_UPD_VER);
 if (IS_BETA) document.documentElement.classList.add('is-beta');
@@ -6258,7 +6342,7 @@ function mergeSetKeys(lSet, lT, rSet, rT) {
   return { set: out, t };
 }
 /* ====== 同期：項目ごとに「いつ変えたか」「いつ消したか」を残し、2台の変更を足し合わせる（どちらの端末の変更も消えない） ====== */
-const ENT_SKIP = new Set(['mt', 'set', 'setT', 'gone', 'alive', 'log', 'sessions', 'badges', 'badgeXp', 'xpq', 'tetAch', 'xl', 'sxl', 'adj', 'pen', 'cheat', 'buys', 'fsold', 'fsh', 'stuFixDone', 'rkFixDone', 'asgDone', 'cleared', 'ent', 'enx']);   // 別の方法で合わせるもの（設定・記録・XP台帳・水族館・削除の印）
+const ENT_SKIP = new Set(['mt', 'set', 'setT', 'gone', 'alive', 'log', 'sessions', 'badges', 'badgeXp', 'xpq', 'tetAch', 'nyBonus', 'xl', 'sxl', 'adj', 'pen', 'cheat', 'buys', 'fsold', 'fsh', 'stuFixDone', 'rkFixDone', 'asgDone', 'cleared', 'ent', 'enx']);   // 別の方法で合わせるもの（設定・記録・XP台帳・水族館・削除の印）
 const ENT_KEEP_MS = 120 * 864e5;   // 消した記録は120日残す（古い端末が戻しても、消した項目は戻らないように）
 const CLOUD_MAX = 950000;          // Firestoreの1つの文書の上限（約1MB）より少し小さく
 let _entBase = null;               // 最後に合わせた時点の、項目ごとの中身（変えた項目を見つけるため）
@@ -6287,6 +6371,7 @@ function entStamp(o) {
     const ek = o.ent[k] || {}, xk = o.enx[k] || {};
     c.forEach((js, id) => { if (b.get(id) !== js) { ek[id] = now; delete xk[id]; } });
     b.forEach((js, id) => { if (!c.has(id)) { xk[id] = now; delete ek[id]; } });
+    for (const id of Object.keys(ek)) if (!c.has(id)) delete ek[id];
     if (Object.keys(ek).length) o.ent[k] = ek; else delete o.ent[k];
     if (Object.keys(xk).length) o.enx[k] = xk; else delete o.enx[k];
   }
@@ -6294,7 +6379,7 @@ function entStamp(o) {
     for (const id of Object.keys(o.enx[k] || {})) if (now - o.enx[k][id] > ENT_KEEP_MS) delete o.enx[k][id];
     if (!Object.keys(o.enx[k] || {}).length) delete o.enx[k];
   }
-  for (const k of Object.keys(o.ent)) if (!Object.keys(o.ent[k] || {}).length) delete o.ent[k];
+  for (const k of Object.keys(o.ent)) if (!cur[k] || !Object.keys(o.ent[k] || {}).length) delete o.ent[k];
   _entBase = cur;
 }
 // 2つの内容を、項目ごとに足し合わせる。同じ項目は新しい変更を残す（同時刻なら文字で決める＝どの端末でも同じ結果）。
@@ -6331,7 +6416,7 @@ function entMerge(L, R) {
 }
 const isBlankState = j => !(j.tasks || []).length && !(j.cards || []).length && !Object.keys(j.log || {}).length && !(j.sessions || []).length
   && !(j.buys || []).length && !Object.keys(j.fsold || {}).length && !(j.fsfish || []).length && !(j.fsh && ((j.fsh.fish || []).length || j.fsh.earn || Object.keys(j.fsh.seen || {}).length))
-  && !Object.keys(j.xpq || {}).length && !Object.keys(j.badges || {}).length && !Object.keys(j.badgeXp || {}).length && !Object.keys(j.tetAch || {}).length && !Object.keys(j.xl || {}).length && !Object.keys(j.sxl || {}).length && !j.adj;
+  && !Object.keys(j.xpq || {}).length && !Object.keys(j.badges || {}).length && !Object.keys(j.badgeXp || {}).length && !Object.keys(j.tetAch || {}).length && !Object.keys(j.nyBonus || {}).length && !Object.keys(j.xl || {}).length && !Object.keys(j.sxl || {}).length && !j.adj;
 let S = load();
 let ui = { tab: 'home', tsub: 'all', filter: 'all', sid: '', q: '', sort: 'due', period: 7, metric: 'pages', collapsed: {}, anim: false, fab: false, flash: null, cal: { y: new Date().getFullYear(), m: new Date().getMonth() }, sel: today() };
 let lastUndo = null;
@@ -6504,35 +6589,45 @@ async function syncQueueFlush(manual) {
   if (manual) syncQuotaClear();
   const hadPending = syncHasPending();
   SYNCQ._flushing = true;
+  SYNCQ._pushedState = false;
   let allOk = true;
   try {
     if (typeof cloudEnsureWatch === 'function') cloudEnsureWatch();
     if (SYNCQ.stateAt || CLOUD.dirty) {
+      SYNCQ._pushedState = true;
       await cloudPushNow(false, true);
       if (CLOUD.status === 'ok') { SYNCQ.stateAt = 0; syncQSave(); } else allOk = false;
     }
-    const mgVer = typeof MG_VER === 'number' ? MG_VER : 3;
-    if (allOk && (SYNCQ.rankAt || (SYNCQ.mgBest && SYNCQ.mgVer === mgVer))) {
-      const g = growGet();
-      if (g.shared) {
-        try {
-          await growPublish();
-          if (SYNCQ.mgBest && SYNCQ.mgVer === mgVer) {
-            const r = (S.mgReg && typeof S.mgReg === 'object' && S.mgReg.v === mgVer) ? S.mgReg : null;
-            if (!r || SYNCQ.mgBest > (Number(r.best) || 0)) {
-              S.mgReg = { v: mgVer, best: SYNCQ.mgBest, first: r ? (Number(r.first) || SYNCQ.mgBest) : SYNCQ.mgBest, at: Date.now() };
-              save();
-            }
-          }
-          SYNCQ.rankAt = 0; SYNCQ.mgBest = 0; syncQSave();
-          try { if (typeof frChanged === 'function') frChanged(); if (typeof ui === 'object' && ui.tab === 'tools') { if (ui.tool === 'tetris' && typeof ttRankLoad === 'function') ttRankLoad(true); if (ui.tool === 'merge' && typeof mgRankLoad === 'function') mgRankLoad(true); if ((ui.tool === 'rekida' || ui.tool === 'ptable') && typeof grkLoad === 'function') grkLoad(true); } } catch (e) { }
-        } catch (e) { allOk = false; syncMarkQuota(e); }
-      } else { SYNCQ.rankAt = 0; SYNCQ.mgBest = 0; syncQSave(); }
-    }
-    if (allOk && SYNCQ.shareAt) { SYNCQ.shareAt = 0; syncQSave(); try { await shAutoRun(); } catch (e) { } }
-    if (allOk && SYNCQ.pushAt) {
-      SYNCQ.pushAt = 0; syncQSave();
-      try { if (typeof tlPush === 'function') tlPush(); if (typeof pushSyncNow === 'function') await pushSyncNow(); } catch (e) { }
+    if (allOk) {
+      const jobs = [], mgVer = typeof MG_VER === 'number' ? MG_VER : 3;
+      if (SYNCQ.rankAt || (SYNCQ.mgBest && SYNCQ.mgVer === mgVer)) {
+        jobs.push((async () => {
+          const g = growGet();
+          if (g.shared) {
+            try {
+              await growPublish();
+              if (SYNCQ.mgBest && SYNCQ.mgVer === mgVer) {
+                const r = (S.mgReg && typeof S.mgReg === 'object' && S.mgReg.v === mgVer) ? S.mgReg : null;
+                if (!r || SYNCQ.mgBest > (Number(r.best) || 0)) {
+                  S.mgReg = { v: mgVer, best: SYNCQ.mgBest, first: r ? (Number(r.first) || SYNCQ.mgBest) : SYNCQ.mgBest, at: Date.now() };
+                  save();
+                }
+              }
+              SYNCQ.rankAt = 0; SYNCQ.mgBest = 0; syncQSave();
+              try { if (typeof frChanged === 'function') frChanged(); if (typeof ui === 'object' && ui.tab === 'tools') { if (ui.tool === 'tetris' && typeof ttRankLoad === 'function') ttRankLoad(true); if (ui.tool === 'merge' && typeof mgRankLoad === 'function') mgRankLoad(true); if ((ui.tool === 'rekida' || ui.tool === 'ptable') && typeof grkLoad === 'function') grkLoad(true); } } catch (e) { }
+            } catch (e) { allOk = false; syncMarkQuota(e); }
+          } else { SYNCQ.rankAt = 0; SYNCQ.mgBest = 0; syncQSave(); }
+        })());
+      }
+      if (SYNCQ.shareAt) {
+        SYNCQ.shareAt = 0; syncQSave();
+        jobs.push((async () => { try { await shAutoRun(); } catch (e) { } })());
+      }
+      if (SYNCQ.pushAt) {
+        SYNCQ.pushAt = 0; syncQSave();
+        jobs.push((async () => { try { if (typeof tlPush === 'function') tlPush(); if (typeof pushSyncNow === 'function') await pushSyncNow(); } catch (e) { } })());
+      }
+      if (jobs.length) await Promise.allSettled(jobs);
     }
     if (allOk) {
       syncQuotaClear();
@@ -7295,6 +7390,16 @@ function fshEarnFor(st) {
   const a = (st && st.fsh && typeof st.fsh === 'object') ? st.fsh : null;
   return n + (sold.legacy ? 0 : Math.max(0, Math.floor(+(a && a.earn) || 0)));
 }
+function nyBonusXpFor(st) {
+  const b = st && st.nyBonus && typeof st.nyBonus === 'object' ? st.nyBonus : null;
+  if (!b) return 0;
+  let sum = 0;
+  for (const k of Object.keys(b)) {
+    const r = b[k];
+    if (r && typeof r === 'object') sum += Math.max(0, Math.floor(+r.xp || 0));
+  }
+  return sum;
+}
 // XP・レベル・残高の唯一の純粋計算関数（生徒端末・管理者一覧・管理者詳細・同期要約・stuFix適用すべてがこれを使う）
 function calcXpState(st, opts) {
   const o = (st && typeof st === 'object') ? st : {};
@@ -7312,7 +7417,8 @@ function calcXpState(st, opts) {
   const taskXp = taskXpCountFor(o, flag) * 20;
   const questXp = xpQuestXpFor(o);
   const achXp = achXpSumFor(o);
-  const xpRaw = pages + min + taskXp + questXp + achXp;
+  const nyXp = nyBonusXpFor(o);
+  const xpRaw = pages + min + taskXp + questXp + achXp + nyXp;
   const penXp = 0;   // 不正の記録（ペナルティ）はXPから引かない（先生の画面に記録だけ残す）
   const adjXp = xlSumOf(o);
   const xpSigned = xpRaw - penXp + adjXp;
@@ -7324,7 +7430,7 @@ function calcXpState(st, opts) {
   const spendSigned = xp + earnedFish - spent + spendAdjXp;
   const spendXp = Math.max(0, Math.floor(spendSigned));
   const done = (Array.isArray(o.tasks) ? o.tasks : []).filter(t => t && isDone(t)).length;
-  return { pages, min, best, done, taskXp, questXp, achXp, xpRaw, penXp, adjXp, xpSigned, xp, lv, earnedFish, spent, spendAdjXp, spendSigned, spendXp, flag };
+  return { pages, min, best, done, taskXp, questXp, achXp, nyXp, xpRaw, penXp, adjXp, xpSigned, xp, lv, earnedFish, spent, spendAdjXp, spendSigned, spendXp, flag };
 }
 let PG_LOG_AT = 0;
 const taskDesc = t => { const sj = (S.subjects || []).find(x => x.id === t.sid); return `「${String(t.title || '').slice(0, 30)}」${sj ? `（${sj.name}）` : ''}${t.kind === 'pg' ? `・${t.total}ページ` : ''}`.slice(0, 120); };
@@ -8129,6 +8235,12 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.12.0', d: '2026/12/31 23:00', t: 'フィードバック画面の修正・歴代アメリカ大統領の追加・同期の高速化と安定化', n: [
+    'フィードバックの「送った内容と返信」を開くと画面が固まり、スクロールや既読ボタンが押せなくなっていた不具合を修正しました',
+    '社会のツールに「歴代アメリカ大統領」を追加しました。初代ワシントンから第47代まで、時代・政党での絞り込みや名前・出来事の検索ができます',
+    'クラウド同期のしくみを見直し、起動時や「今すぐ同期する」の待ち時間を大幅に短縮しました',
+    '長く使ってもデータが重くならないよう古い削除記録の自動整理など、全体の安定性を改善しました'
+  ] },
   { v: '18.11.3', d: '2026/12/09 08:00', t: '数学に「円周角ラボ」を追加しました', n: [
     '数学に「円周角ラボ」を追加しました。図の点をドラッグして円周角の定理を確かめたり、証明・接線・腕試しクイズで学べます',
     '人気のツールに、元素マージの代わりに円周角ラボを入れました（元素マージは理科にそのまま残っています）',
@@ -9482,7 +9594,7 @@ function backupPage(embed) {
 
 /* ====================== ダイアログ ====================== */
 const dlg = $('#dlg');
-function openDlg(html) { dlg.classList.remove('ty-full', 'fg-host'); dlg.innerHTML = `<div class="dlg">${html}</div>`; if (!dlg.open) dlg.showModal(); document.documentElement.classList.add('bg-idle'); }
+function openDlg(html) { try { if (typeof nyClearTimers === 'function') nyClearTimers(); } catch (e) { } dlg.classList.remove('ty-full', 'fg-host', 'ny-dlg'); dlg.innerHTML = `<div class="dlg">${html}</div>`; if (!dlg.open) dlg.showModal(); document.documentElement.classList.add('bg-idle'); }
 const closeDlg = () => { if (dlg.open) dlg.close(); };
 dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
 const err = m => { const e = $('#err'); if (e) e.textContent = m; };
@@ -10421,7 +10533,7 @@ const ACT = {
   undo() { if (lastUndo) { S = migrate(JSON.parse(lastUndo)); lastUndo = null; applyTheme(); save(); render(); $('#toast').classList.remove('show'); } },
   export() { exportData(); }, csv() { exportCsv(); }, share() { shareProgress(); },
   import() { $('#imp').click(); },
-  acct() { acctDlg(); }, cloudin() { closeDlg(); cloudLogin(); }, cloudout() { confirmDlg('ログアウトしますか？', 'ログアウトしても、この端末のデータは消えません。同期は止まります。', 'ログアウト', () => { closeDlg(); cloudLogout(); }); }, async cloudnow() { const had = syncHasPending(); await syncQueueFlush(true); if (CLOUD.user && CLOUD.fb && !CLOUD.dirty && CLOUD.status !== 'error' && !SYNCQ.stateAt) await cloudPushNow(false, true); if (CLOUD.status === 'ok') { CLOUD.first = false; await stuFixFetchNow(true); } toast(CLOUD.status === 'ok' ? (had ? 'キャッシュに保存していたデータも同期しました' : '同期しました') : (syncErrJa(CLOUD.err) || '同期できませんでした')); },
+  acct() { acctDlg(); }, cloudin() { closeDlg(); cloudLogin(); }, cloudout() { confirmDlg('ログアウトしますか？', 'ログアウトしても、この端末のデータは消えません。同期は止まります。', 'ログアウト', () => { closeDlg(); cloudLogout(); }); }, async cloudnow() { const had = syncHasPending(), fixP = (CLOUD.user && CLOUD.fb) ? stuFixFetchNow(true).catch(() => { }) : Promise.resolve(); await syncQueueFlush(true); if (CLOUD.user && CLOUD.fb && !SYNCQ._pushedState && CLOUD.status !== 'error') await cloudPushNow(false, true); if (CLOUD.status === 'ok') CLOUD.first = false; await fixP; toast(CLOUD.status === 'ok' ? (had ? 'キャッシュに保存していたデータも同期しました' : '同期しました') : (syncErrJa(CLOUD.err) || '同期できませんでした')); },
   expsub() { exportSubjects(); }, impsub() { $('#impsub').click(); },
   expcards() { closeDlg(); exportCards(false); }, expcardsall() { closeDlg(); exportCards(true); }, impcards() { closeDlg(); $('#impcards').click(); },
   reset() { confirmDlg('すべてのデータを削除しますか？', '考査・教科・課題・記録がすべて消えます。事前にバックアップを保存してください。', 'すべて削除', () => undoable('すべて削除しました', () => { const now = Date.now(); S = fresh(); S.cleared = now; S.resetAt = now; ui.sid = ''; ui.tab = 'home'; })); },
@@ -11081,7 +11193,7 @@ function importData(input) {
 
 /* ====================== Firebase 同期（Googleログイン + Firestore） ====================== */
 const FB_VER = '12.0.0';
-const CLOUD = { user: null, fb: null, unsub: null, timer: null, status: 'off', first: false };
+const CLOUD = { user: null, fb: null, unsub: null, timer: null, status: 'off', first: false, lastServerJs: '', lastPushedJs: '', lastServerSumVer: 0, bootFallbackT: 0 };
 const GLOGO = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 const gBtn = () => `<button class="gbtn" data-act="cloudin">${GLOGO}<span>Google でログイン</span></button>`;
 CLOUD.last = +localStorage.getItem('kosa-last-sync') || 0;
@@ -11120,10 +11232,10 @@ function acctHtml() {
   <div class="dact"><span class="sp"></span><button class="btn tonal" data-act="close">閉じる</button></div>`;
 }
 function acctDlg() { openDlg(acctHtml()); dlg.dataset.k = 'acct'; }
-dlg.addEventListener('close', () => { if (dlg.open) return; delete dlg.dataset.k; dlg.classList.remove('ty-full', 'fg-host'); document.documentElement.classList.toggle('bg-idle', document.hidden); if (_needRender) setTimeout(() => { if (_needRender) requestRedraw(true); }, 0); });
-const syncVisClass = () => { const h = document.hidden, r = document.documentElement.classList; r.toggle('tab-hidden', h); r.toggle('bg-idle', h || dlg.open); if (!h) { kbSync(); if (typeof TM === 'object' && TM.open && !floop && typeof fl === 'function') floop = requestAnimationFrame(fl); if (typeof ui === 'object' && ui.tab === 'home') ttNowPaint(); if (CLOUD.user && CLOUD.fb && !CLOUD.hold && !syncQuotaCool()) { cloudEnsureWatch(); if (syncHasPending()) syncQueueFlush(false); if (!CLOUD.first) { if (!(typeof ASG === 'object' && ASG.uid === CLOUD.user.uid && ASG.unsub.length >= 4)) stuFixFetchNow(false); annWatchStart(); svWatchStart(); } } } };
+dlg.addEventListener('close', () => { if (dlg.open) return; try { if (typeof nyClearTimers === 'function') nyClearTimers(); } catch (e) { } delete dlg.dataset.k; dlg.classList.remove('ty-full', 'fg-host', 'ny-dlg'); document.documentElement.classList.toggle('bg-idle', document.hidden); if (_needRender) setTimeout(() => { if (_needRender) requestRedraw(true); }, 0); setTimeout(() => { try { if (typeof nyCheckShow === 'function') nyCheckShow(); } catch (e) { } }, 500); });
+const syncVisClass = () => { const h = document.hidden, r = document.documentElement.classList; r.toggle('tab-hidden', h); r.toggle('bg-idle', h || dlg.open); if (!h) { kbSync(); if (typeof TM === 'object' && TM.open && !floop && typeof fl === 'function') floop = requestAnimationFrame(fl); if (typeof ui === 'object' && ui.tab === 'home') ttNowPaint(); if (CLOUD.user && CLOUD.fb && !CLOUD.hold && !syncQuotaCool()) { cloudEnsureWatch(); if (syncHasPending()) syncQueueFlush(false); if (!CLOUD.first) { stuFixFetchNow(false); annWatchStart(); svWatchStart(); } } } };
 document.addEventListener('visibilitychange', syncVisClass);
-window.addEventListener('online', () => { if (CLOUD.user && CLOUD.fb && !CLOUD.hold) { syncQuotaClear(); cloudEnsureWatch(); syncQueueFlush(false); if (!CLOUD.first && !(typeof ASG === 'object' && ASG.uid === CLOUD.user.uid && ASG.unsub.length >= 4)) stuFixFetchNow(false); } });
+window.addEventListener('online', () => { if (CLOUD.user && CLOUD.fb && !CLOUD.hold) { syncQuotaClear(); cloudEnsureWatch(); syncQueueFlush(false); if (!CLOUD.first) stuFixFetchNow(false); } });
 syncVisClass();
 function cloudRefresh() {
   if (!syncQuotaCool()) fbFlush();
@@ -11138,17 +11250,34 @@ async function cloudInit() {
   if (!cfg || !cfg.apiKey || cfg.apiKey.startsWith('YOUR')) { CLOUD.status = 'unconfigured'; return; }
   try {
     const B = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
-    const [app, auth, fs] = await Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-auth.js'), import(B + 'firebase-firestore.js')]);
+    const [app, auth, fs, acMod] = await Promise.all([
+      import(B + 'firebase-app.js'),
+      import(B + 'firebase-auth.js'),
+      import(B + 'firebase-firestore.js'),
+      window.APPCHECK_SITE_KEY ? import(B + 'firebase-app-check.js').catch(e => { if (window.__kosaLog) window.__kosaLog('App Checkの初期化に失敗: ' + ((e && e.message) || e)); return null; }) : Promise.resolve(null)
+    ]);
     const a = app.initializeApp(cfg);
-    if (window.APPCHECK_SITE_KEY) { try { const ac = await import(B + 'firebase-app-check.js'); CLOUD.ac = { mod: ac, inst: ac.initializeAppCheck(a, { provider: new ac.ReCaptchaEnterpriseProvider(window.APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true }) }; } catch (e) { if (window.__kosaLog) window.__kosaLog('App Checkの初期化に失敗: ' + ((e && e.message) || e)); } }
+    if (window.APPCHECK_SITE_KEY && acMod) { try { CLOUD.ac = { mod: acMod, inst: acMod.initializeAppCheck(a, { provider: new acMod.ReCaptchaEnterpriseProvider(window.APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true }) }; } catch (e) { if (window.__kosaLog) window.__kosaLog('App Checkの初期化に失敗: ' + ((e && e.message) || e)); } }
     const authI = auth.getAuth(a); let db; try { db = fs.initializeFirestore(a, { localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() }) }); } catch (e) { db = fs.getFirestore(a); }   // 18.9.4：端末に保存して、起動のたびの読み直しを減らす
     CLOUD.fb = { auth, fs, authI, db, app: a }; CLOUD.status = 'out';
-    auth.onAuthStateChanged(authI, u => { CLOUD.user = u; CLOUD.authed = true; betaCheck(u); if (u) inboxStart(); else { inboxStop(); srUnwatch(); svWatchStop(); } if (u) { cloudStart(); if (syncHasPending() && !syncQuotaCool()) setTimeout(() => syncQueueFlush(false), 1200); setTimeout(() => { fbWatchStart(); annWatchStart(); svWatchStart(); asgWatchStart(); }, 1500); } else { cloudStop(); fbWatchStop(); annWatchStop(); asgWatchStop(); } cloudRefresh(); frAuthRedraw(); });
+    auth.onAuthStateChanged(authI, u => {
+      CLOUD.user = u; CLOUD.authed = true; betaCheck(u);
+      if (u) inboxStart(); else { inboxStop(); srUnwatch(); svWatchStop(); }
+      if (u) {
+        cloudStart();
+        if (syncHasPending() && !syncQuotaCool()) {
+          clearTimeout(CLOUD.bootFallbackT);
+          CLOUD.bootFallbackT = setTimeout(() => { CLOUD.bootFallbackT = 0; if (CLOUD.user && CLOUD.first && !CLOUD.hold && syncHasPending() && !syncQuotaCool()) syncQueueFlush(false); }, 2500);
+        }
+        setTimeout(() => { fbWatchStart(); annWatchStart(); svWatchStart(); asgWatchStart(); }, 1500);
+      } else { cloudStop(); fbWatchStop(); annWatchStop(); asgWatchStop(); }
+      cloudRefresh(); frAuthRedraw();
+    });
     cloudResume();
   } catch (e) { CLOUD.status = 'error'; }
   cloudRefresh();
 }
-function cloudStop() { if (CLOUD.unsub) CLOUD.unsub(); CLOUD.unsub = null; clearTimeout(CLOUD.timer); CLOUD.pushAgain = false; CLOUD.pushForce = false; CLOUD.status = CLOUD.fb ? 'out' : CLOUD.status; }
+function cloudStop() { if (CLOUD.unsub) CLOUD.unsub(); CLOUD.unsub = null; clearTimeout(CLOUD.timer); clearTimeout(CLOUD.bootFallbackT); CLOUD.bootFallbackT = 0; CLOUD.pushAgain = false; CLOUD.pushForce = false; CLOUD.lastServerJs = ''; CLOUD.lastPushedJs = ''; CLOUD.lastServerSumVer = 0; CLOUD.status = CLOUD.fb ? 'out' : CLOUD.status; }
 /* ---- 同期の安全対策：データが入れ替わる前に、自動でバックアップを残す ---- */
 const SYNC_UID = 'kosa-sync-uid', AUTOBK = 'kosa-autobk';
 const hasData = j => !!(j && (!isBlankState(j) || (j.subjects || []).length || (j.tasks || []).length || (j.cards || []).length || (j.notes || []).length || (j.sessions || []).length || Object.keys(j.log || {}).length || (j.rev || []).length || String(j.sheet || '').trim() || (j.exams || []).some(e => e.date || e.arc) || (j.exams || []).length > 1));
@@ -11170,7 +11299,15 @@ const canonJ = v => JSON.stringify(v, (k, x) => {
   if (x && typeof x === 'object' && !Array.isArray(x)) { const o = {}; for (const kk of Object.keys(x).sort()) o[kk] = x[kk]; return o; }
   return x;
 });
-const sameData = (a, b) => { try { return canonJ({ ...a, mt: 0 }) === canonJ({ ...b, mt: 0 }); } catch (e) { return false; } };
+const sameData = (a, b) => {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+  try {
+    const am = a.mt, bm = b.mt;
+    if (JSON.stringify({ ...a, mt: 0 }) === JSON.stringify({ ...b, mt: 0 })) return true;
+    return canonJ({ ...a, mt: 0 }) === canonJ({ ...b, mt: 0 });
+  } catch (e) { return false; }
+};
 function cloudPull(remote, rm) {
   _noSync = true; setStamp();
   const local = S, mgSet = mergeSetKeys(local.set, local.setT, remote.set, remote.setT);
@@ -11444,18 +11581,34 @@ Object.assign(ACT, {
 function cloudStart() {
   openLogOnce();
   cloudStop(); const { fs, db } = CLOUD.fb; CLOUD.first = true; CLOUD.status = 'sync'; CLOUD.hold = false; CLOUD.pend = null;
-  CLOUD.unsub = fs.onSnapshot(fs.doc(db, 'users', CLOUD.user.uid), ds => {
+  const uid0 = CLOUD.user.uid;
+  CLOUD.unsub = fs.onSnapshot(fs.doc(db, 'users', uid0), ds => {
     if (ds.metadata.hasPendingWrites || ds.metadata.fromCache) return;
+    if (CLOUD.bootFallbackT) { clearTimeout(CLOUD.bootFallbackT); CLOUD.bootFallbackT = 0; }
     CLOUD.status = 'ok'; CLOUD.err = ''; setLast();
     if (CLOUD.hold) { cloudRefresh(); return; }
-    const d = ds.exists() ? ds.data() : null, myUid = CLOUD.user.uid, last = localStorage.getItem(SYNC_UID);
-    let remote = null; if (d && d.json) { try { remote = JSON.parse(d.json); } catch (e) { CLOUD.err = 'クラウドデータの読み取りに失敗しました'; errLog('同期JSON解析：' + String((e && e.message) || e).slice(0, 120)); return; } }
+    const d = ds.exists() ? ds.data() : null, myUid = uid0, last = localStorage.getItem(SYNC_UID);
+    const rawJs = d && d.json ? d.json : '';
+    const sumVerOk = !!(d && d.sum && d.sum.ver === SUM_VER);
+    if (rawJs && (rawJs === CLOUD.lastPushedJs || rawJs === CLOUD.lastServerJs) && !CLOUD.first) {
+      CLOUD.lastServerJs = rawJs;
+      CLOUD.lastServerSumVer = sumVerOk ? SUM_VER : 0;
+      cloudRefresh();
+      return;
+    }
+    let remote = null; if (rawJs) { try { remote = JSON.parse(rawJs); } catch (e) { CLOUD.err = 'クラウドデータの読み取りに失敗しました'; errLog('同期JSON解析：' + String((e && e.message) || e).slice(0, 120)); return; } }
+    CLOUD.lastServerJs = rawJs;
+    CLOUD.lastServerSumVer = sumVerOk ? SUM_VER : 0;
     const rm = d ? d.mt || 0 : 0, done = () => { try { localStorage.setItem(SYNC_UID, myUid); } catch (e) { } };
     if (!remote) { cloudPushNow(); done(); }
     else if (isBlankState(S) && hasData(remote)) { if (hasData(S)) autoBackup('クラウドと同期する前'); cloudPull(remote, rm); done(); }   // 新しい端末（まだ記録が無い）は、クラウドの内容を取り込む
     else if (last && last !== myUid && hasData(S) && hasData(remote) && !sameData(S, remote)) { CLOUD.hold = true; CLOUD.pend = { remote, rm }; CLOUD.pendAsked = false; setTimeout(syncChoiceShow, 300); }   // 別のアカウントで使っていた端末だけ、どちらを使うか選んでもらう
     else { cloudMergeRemote(remote, rm); done(); }   // 同じアカウントの端末どうしは、必ず足し合わせる
+    const wasFirst = CLOUD.first;
     CLOUD.first = false; cloudRefresh(); asgApply(); stuFixApply(); rkFixApply();
+    if (wasFirst && syncHasPending() && !syncQuotaCool() && !SYNCQ._flushing && !CLOUD.hold) {
+      setTimeout(() => { if (CLOUD.user && !CLOUD.hold && syncHasPending() && !syncQuotaCool()) syncQueueFlush(false); }, 150);
+    }
   }, e => { const rawE = String((e && ((e.code ? e.code + ' ' : '') + (e.message || ''))) || e).slice(0, 160); CLOUD.unsub = null; CLOUD.status = 'error'; CLOUD.err = syncErrJa(e); errLog('同期監視：' + rawE); syncMarkQuota(e); cloudRefresh(); });
 }
 function cloudEnsureWatch() {
@@ -11463,7 +11616,7 @@ function cloudEnsureWatch() {
     try { cloudStart(); } catch (e) { }
   }
 }
-function cloudPush() { if (!CLOUD.user || !CLOUD.fb || CLOUD.hold) return; CLOUD.dirty = true; syncQMark('state'); if (syncQuotaCool()) return; clearTimeout(CLOUD.timer); CLOUD.timer = setTimeout(cloudPushNow, 5000); }
+function cloudPush() { if (!CLOUD.user || !CLOUD.fb || CLOUD.hold) return; CLOUD.dirty = true; syncQMark('state'); if (syncQuotaCool()) return; clearTimeout(CLOUD.timer); CLOUD.timer = setTimeout(cloudPushNow, 1500); }
 function cloudPaintSync() { try { renderAcct(); if (dlg.open && dlg.dataset.k === 'acct') dlg.innerHTML = `<div class="dlg">${acctHtml()}</div>`; } catch (e) { } }
 // 未送信の変更があるときだけまとめて同期する（変更がなければ読み書きしない）
 const CSYNC = { busy: false, want: false, t: 0, last: 0 };
@@ -11511,6 +11664,14 @@ async function cloudPushNow(force, manual) {
     CLOUD.status = 'error'; CLOUD.err = '同期を一時的に止めています（書き込みが多すぎます。5分ほどで自動で再開します）'; CLOUD.dirty = true;
     clearTimeout(CLOUD.retry); CLOUD.retry = setTimeout(() => { CLOUD.wlog = []; cloudPush(); }, 5 * 60000); cloudRefresh(); return;
   }
+  if (!S.mt) { _noSync = true; S.mt = Date.now(); save(); _noSync = false; }
+  else { setStamp(); entStamp(S); }
+  const localJs = JSON.stringify(S);
+  const hadDirty = !!CLOUD.dirty || !!SYNCQ.stateAt;
+  if (!force && !manual && !hadDirty && CLOUD.status !== 'error' && CLOUD.lastServerJs && localJs === CLOUD.lastPushedJs && CLOUD.lastServerSumVer === SUM_VER) {
+    CLOUD.status = 'ok'; CLOUD.err = ''; setLast();
+    cloudRefresh(); return;
+  }
   CLOUD.pushing = true; CLOUD.pushAgain = false; CLOUD.pushForce = false;
   clearTimeout(CLOUD.timer);
   CLOUD.wlog.push(nowT); CLOUD.dirty = false;
@@ -11518,42 +11679,61 @@ async function cloudPushNow(force, manual) {
   let runResolve = null;
   CLOUD.pushP = new Promise(r => { runResolve = r; });
   try {
-    if (!S.mt) { _noSync = true; S.mt = Date.now(); save(); _noSync = false; }
-    else { setStamp(); entStamp(S); }
     const ref = fs.doc(db, 'users', CLOUD.user.uid);
-    const localSnap = JSON.parse(JSON.stringify(S));
-    let txRem = null, txMt = localSnap.mt || 0, txWritten = null;
-    await fs.runTransaction(db, async tx => {
-      txRem = null; txMt = localSnap.mt || 0; txWritten = null;
+    const localSnap = JSON.parse(localJs);
+    let txRem = null, txMt = localSnap.mt || 0, txWritten = null, txWroteJs = '', txDidWrite = false;
+    const txPromise = fs.runTransaction(db, async tx => {
+      txRem = null; txMt = localSnap.mt || 0; txWritten = null; txWroteJs = ''; txDidWrite = false;
       const ds = await tx.get(ref), d = ds.exists() ? ds.data() : null;
-      const work = JSON.parse(JSON.stringify(localSnap));
-      if (!force && d && d.json) {   // 「この端末のデータを使う」のときだけ、クラウドの内容を取り込まずに上書きする
-        let rem = null; try { rem = JSON.parse(d.json); } catch (e) { throw new Error('remote-parse'); }
-        txRem = rem;
-        mergeIntoState(work, rem, false, true);
-        txMt = Math.max(work.mt || 0, d.mt || 0);
-        work.mt = txMt;
+      const remJs = d && d.json ? d.json : '';
+      const sameRemote = !force && !!remJs && remJs === CLOUD.lastServerJs;
+      let work, js;
+      if (sameRemote) {
+        const origMt = localSnap.mt || 0;
+        txMt = Math.max(origMt, d.mt || 0);
+        if (txMt !== origMt) { work = { ...localSnap, mt: txMt }; js = JSON.stringify(work); }
+        else { work = localSnap; js = localJs; }
+      } else {
+        work = JSON.parse(localJs);
+        if (!force && remJs) {   // 「この端末のデータを使う」のときだけ、クラウドの内容を取り込まずに上書きする
+          let rem = null; try { rem = JSON.parse(remJs); } catch (e) { throw new Error('remote-parse'); }
+          txRem = rem;
+          mergeIntoState(work, rem, false, true);
+          txMt = Math.max(work.mt || 0, d.mt || 0);
+          work.mt = txMt;
+        }
+        js = JSON.stringify(work);
       }
-      const js = JSON.stringify(work);
       if (js.length > CLOUD_MAX) throw new Error('too-large');
       txWritten = work;
       const newSum = sumFor(work), oldSum = d && d.sum;
       const sumSame = !!(oldSum && newSum && oldSum.ver === SUM_VER && oldSum.xp === newSum.xp && oldSum.lv === newSum.lv && oldSum.spend === newSum.spend);
-      if (!force && txRem && sameData(work, txRem) && sumSame) return;   // 中身も要約も変わっていなければ書き込まない（要約が古いときは、必ず書き直す）
+      if (!force && sumSame && (sameRemote ? remJs === js : (txRem && sameData(work, txRem)))) {
+        txWroteJs = remJs || js; return;
+      }
       tx.set(ref, { json: js, mt: work.mt, updatedAt: fs.serverTimestamp(), sum: newSum });
+      txWroteJs = js; txDidWrite = true;
     });
-    const preObj = JSON.parse(JSON.stringify(S));
-    _noSync = true;
+    let timeoutId = 0;
     try {
-      if (!force && txRem) applyUnion(txRem);
-      S.mt = Math.max(S.mt || 0, txMt || 0);
-      save();
-    } finally { _noSync = false; }   // 取り込んだ分も、この端末に保存する
-    if (!sameData(preObj, S)) requestRedraw(true);
+      await Promise.race([txPromise, new Promise((_, rej) => { timeoutId = setTimeout(() => rej(new Error('timeout')), 15000); })]);
+    } finally { clearTimeout(timeoutId); }
+    const preObj = txRem ? JSON.parse(JSON.stringify(S)) : null;
+    if (txRem || txMt > (S.mt || 0)) {
+      _noSync = true;
+      try {
+        if (!force && txRem) applyUnion(txRem);
+        S.mt = Math.max(S.mt || 0, txMt || 0);
+        save();
+      } finally { _noSync = false; }   // 取り込んだ分も、この端末に保存する
+    }
+    if (txWroteJs) { CLOUD.lastServerJs = txWroteJs; CLOUD.lastPushedJs = txWroteJs; CLOUD.lastServerSumVer = SUM_VER; }
+    else if (txDidWrite) { CLOUD.lastServerSumVer = SUM_VER; }
+    if (preObj && !sameData(preObj, S)) requestRedraw(true);
     CLOUD.status = 'ok'; CLOUD.err = ''; setLast(); syncSnap();
     cloudEnsureWatch();
     if (SYNCQ.uid === CLOUD.user.uid || !SYNCQ.uid) { SYNCQ.uid = CLOUD.user.uid; SYNCQ.stateAt = 0; syncQuotaClear(); if (syncHasPending() && !SYNCQ._flushing) setTimeout(() => syncQueueFlush(false), 300); }
-    if (CLOUD.first) { CLOUD.first = false; try { stuFixApply(); rkFixApply(); if (!(typeof ASG === 'object' && ASG.uid === CLOUD.user.uid && ASG.unsub.length >= 4)) stuFixFetchNow(false); } catch (e) { } }
+    if (CLOUD.first) { CLOUD.first = false; try { stuFixApply(); rkFixApply(); stuFixFetchNow(false); } catch (e) { } }
     if (S.cleared) { _noSync = true; try { delete S.cleared; localStorage.setItem(KEY, JSON.stringify(S)); } finally { _noSync = false; } }
     if (txWritten && !sameData(S, txWritten)) { CLOUD.dirty = true; CLOUD.pushAgain = true; }
   }
@@ -12641,7 +12821,7 @@ const TOOLS = [['tetris', 'English Tetris', 'crossword', 'テトリスでライ�
   ['sim', '連立方程式', 'equal', '2元・3元の連立1次方程式', 205, 'c'], ['poly', '展開・因数分解', 'superscript', '式の展開と、二次式の因数分解', 280, 'c'], ['stat', '統計', 'analytics', '平均・中央値・分散・標準偏差', 160, 'c'], ['comb', '順列・組合せ', 'shuffle', 'nPr・nCr・階乗など', 35, 'c'], ['line', '座標と直線', 'polyline', '2点間の距離・直線の式', 95, 'c'], ['trig', '三角比', 'change_history', 'sin・cos・tanと直角三角形', 345, 'c'], ['sqrt', '平方根', 'functions', '√の簡単化と近似値', 240, 'c'], ['seq', '数列', 'format_list_numbered', '等差数列・等比数列', 15, 'c'],
   ['board', '板書', 'photo_library', '撮った黒板・ホワイトボードを見返し、AIで要点をまとめる', 205, 'c'], ['kanji', '漢字練習', 'draw', '漢字を書いて練習。読みと二字熟語もわかる', 20, 'b'], ['gram', '国語文法', 'auto_stories', '表を隠して覚え、テストで確かめる。活用・音便・品詞', 285, 'b'], ['focus', '集中タイマー', 'timer', '時間を区切って、集中と休憩をくり返す', 210, 'b'], ['card', '単語帳', 'style', 'カードをめくって暗記', 340, 'b'], ['sheet', '暗記シート', 'visibility_off', '赤シートで用語を隠して確認', 10, 'b'], ['rekida', '歴打', 'keyboard', '中学歴史のタイピング。石高を集めて天下をめざす（レベル5で解放）', 25, 'b'], ['merge', '元素マージ', 'bubble_chart', '同じ元素をくっつけて進化させるパズル（レベル7で解放）', 210, 'b'],
   ['shiri', 'しりとり', 'forum', 'AIと対戦、または友達とオンラインで対戦（レベル7で解放）', 300, 'b'], ['quiz', '暗記クイズ', 'quiz', '県庁所在地・元素記号・不規則動詞', 200, 'b'], 
-  ['formula', '公式集', 'menu_book', '数学・理科の公式を検索して確認', 70, 'b'], ['ptable', '元素ラボ', 'science', '118元素・くっつけて反応を見る実験・分子量の計算', 150, 'b'], ['pct', '割合・パーセント', 'percent', '○％の計算・割引・増減率', 45, 'a'], ['sw', 'ストップウォッチ', 'timer', 'ラップも記録できる', 200, 'a'], ['tbl', '時間割', 'calendar_view_week', '曜日ごとの時間割と、あしたの確認', 170, 'b'], ['memo', 'ふせんメモ', 'sticky_note_2', '思いついたことを、すぐ書き留める', 50, 'b'], ['rika', '理科の計算', 'science', '速さ・密度・濃度・オームの法則', 175, 'c'], ['nengo', '年号・西暦', 'history_edu', '社会：明治以降の年号と西暦を、互いに変換', 30, 'c'], ['jisa', '時差計算', 'public', '地理：経度から、日本との時差と現地の時刻', 190, 'c'], ['gcd', '最大公約数・最小公倍数', 'numbers', '数学（中学）：素因数分解と、公約数・公倍数', 120, 'c'], ['quad', '二次関数の頂点', 'show_chart', '数学（高校）：頂点・軸・平方完成・判別式', 260, 'c'], ['res', '合成抵抗', 'electric_bolt', '理科（中学・高校）：直列・並列の抵抗を計算', 55, 'c'], ['iden', '遺伝の確率', 'biotech', '生物（中学・高校）：かけ合わせの表と、現れる割合', 330, 'c'], ['jnen', '日本史年表', 'auto_stories', '社会：旧石器〜昭和。重要な語は、暗記モードでタップして確かめる', 40, 'b'], ['shusho', '歴代総理大臣', 'account_balance', '明治から今まで、在任中の年号と主な出来事を年表で', 12, 'b'], ['sekai', '世界史年表', 'public', '社会：古代〜現代。重要な語は、暗記モードでタップして確かめる', 200, 'b'], ['verbs', '不規則動詞表', 'spellcheck', '原形・過去形・過去分詞を隠してチェック', 310, 'b'], ['eng-drill', '英文法ドリル', 'school', '不定詞・動名詞・比較・現在完了などを、例文つきで確かめて練習する', 145, 'b']];
+  ['formula', '公式集', 'menu_book', '数学・理科の公式を検索して確認', 70, 'b'], ['ptable', '元素ラボ', 'science', '118元素・くっつけて反応を見る実験・分子量の計算', 150, 'b'], ['pct', '割合・パーセント', 'percent', '○％の計算・割引・増減率', 45, 'a'], ['sw', 'ストップウォッチ', 'timer', 'ラップも記録できる', 200, 'a'], ['tbl', '時間割', 'calendar_view_week', '曜日ごとの時間割と、あしたの確認', 170, 'b'], ['memo', 'ふせんメモ', 'sticky_note_2', '思いついたことを、すぐ書き留める', 50, 'b'], ['rika', '理科の計算', 'science', '速さ・密度・濃度・オームの法則', 175, 'c'], ['nengo', '年号・西暦', 'history_edu', '社会：明治以降の年号と西暦を、互いに変換', 30, 'c'], ['jisa', '時差計算', 'public', '地理：経度から、日本との時差と現地の時刻', 190, 'c'], ['gcd', '最大公約数・最小公倍数', 'numbers', '数学（中学）：素因数分解と、公約数・公倍数', 120, 'c'], ['quad', '二次関数の頂点', 'show_chart', '数学（高校）：頂点・軸・平方完成・判別式', 260, 'c'], ['res', '合成抵抗', 'electric_bolt', '理科（中学・高校）：直列・並列の抵抗を計算', 55, 'c'], ['iden', '遺伝の確率', 'biotech', '生物（中学・高校）：かけ合わせの表と、現れる割合', 330, 'c'], ['jnen', '日本史年表', 'auto_stories', '社会：旧石器〜昭和。重要な語は、暗記モードでタップして確かめる', 40, 'b'], ['shusho', '歴代総理大臣', 'account_balance', '明治から今まで、在任中の年号と主な出来事を年表で', 12, 'b'], ['uspres', '歴代アメリカ大統領', 'account_balance', '初代ワシントンから第47代まで、任期・政党・主な出来事を年表で', 220, 'b'], ['sekai', '世界史年表', 'public', '社会：古代〜現代。重要な語は、暗記モードでタップして確かめる', 200, 'b'], ['verbs', '不規則動詞表', 'spellcheck', '原形・過去形・過去分詞を隠してチェック', 310, 'b'], ['eng-drill', '英文法ドリル', 'school', '不定詞・動名詞・比較・現在完了などを、例文つきで確かめて練習する', 145, 'b']];
 // 以前の「分子量・物質の量」のツールは、元素ラボの中へ
 function mgTileIcon() { return '<span class="mgb" aria-hidden="true"><i class="mgb-a"></i><i class="mgb-b"></i><i class="mgb-c"></i></span>'; }
 /* ===== 18.3.3：歴代総理大臣（在任期間ごとの年号・主な出来事）。和風・Material 3 Expressive ===== */
@@ -12787,11 +12967,108 @@ function shushoHtml() {
 Object.assign(ACT, { shera(id) { SHO.era = id; toolsRefresh(); } });
 document.addEventListener('input', e => { if (e.target && e.target.id === 'shq') { SHO.q = e.target.value; const l = $('#shlist'); if (l) l.innerHTML = shList(); } });
 
+/* ===== 18.12.0：歴代アメリカ大統領（全47代・45人）。星条旗カラー×Material 3 Expressive ===== */
+const US_ERAS = [
+  ['founding', '建国期', '1789年〜', '#1e3a8a'],
+  ['expansion', '西部開拓・南北対立', '1829年〜', '#9a3412'],
+  ['civil', '南北戦争・近代化', '1861年〜', '#374151'],
+  ['wars', '大戦と恐慌', '1901年〜', '#0f766e'],
+  ['coldwar', '冷戦期', '1945年〜', '#7c2d12'],
+  ['modern', '現代', '1993年〜', '#b91c1c']
+];
+const USO = { era: 'all', party: 'all', q: '' };
+const US_PRES = [
+  // [代, 日本語氏名, 英語名, 政党, 時代キー, 就任日, 退任日(現職は''), [[年, 主な出来事]...]]
+  [1, 'ジョージ・ワシントン', 'George Washington', '無所属', 'founding', '1789-04-30', '1797-03-04', [['1789', '合衆国憲法のもとで初代大統領に就任する'], ['1791', '権利章典が批准される']]],
+  [2, 'ジョン・アダムズ', 'John Adams', '連邦党', 'founding', '1797-03-04', '1801-03-04', [['1800', '首都ワシントンD.C.のホワイトハウスに初めて入居する']]],
+  [3, 'トーマス・ジェファーソン', 'Thomas Jefferson', '民主共和党', 'founding', '1801-03-04', '1809-03-04', [['1803', 'フランスからルイジアナを買収し領土が約2倍になる']]],
+  [4, 'ジェームズ・マディソン', 'James Madison', '民主共和党', 'founding', '1809-03-04', '1817-03-04', [['1812', 'イギリスとの米英戦争（1812年戦争）が起こる']]],
+  [5, 'ジェームズ・モンロー', 'James Monroe', '民主共和党', 'founding', '1817-03-04', '1825-03-04', [['1823', 'ヨーロッパとの相互不干渉をうたうモンロー宣言を発表する']]],
+  [6, 'ジョン・クインジー・アダムズ', 'John Quincy Adams', '民主共和党', 'founding', '1825-03-04', '1829-03-04', [['1825', 'エリー運河が開通し、国内の物流が大きく発展する']]],
+  [7, 'アンドリュー・ジャクソン', 'Andrew Jackson', '民主党', 'expansion', '1829-03-04', '1837-03-04', [['1830', 'インディアン移住法が成立し、先住民の強制移住が進む']]],
+  [8, 'マーティン・ヴァン・ビューレン', 'Martin Van Buren', '民主党', 'expansion', '1837-03-04', '1841-03-04', [['1837', '1837年恐慌が起こり、深刻な不況となる']]],
+  [9, 'ウィリアム・ヘンリー・ハリソン', 'William Henry Harrison', 'ホイッグ党', 'expansion', '1841-03-04', '1841-04-04', [['1841', '就任からわずか31日で死去する（史上最短の在任）']]],
+  [10, 'ジョン・タイラー', 'John Tyler', 'ホイッグ党', 'expansion', '1841-04-04', '1845-03-04', [['1845', 'テキサス併合の決議に署名する']]],
+  [11, 'ジェームズ・K・ポーク', 'James K. Polk', '民主党', 'expansion', '1845-03-04', '1849-03-04', [['1846', '米墨戦争が始まる（1848年カリフォルニアなどを獲得）']]],
+  [12, 'ザカリー・テイラー', 'Zachary Taylor', 'ホイッグ党', 'expansion', '1849-03-04', '1850-07-09', [['1850', '奴隷制拡大をめぐる対立のさなか在任中に死去する']]],
+  [13, 'ミラード・フィルモア', 'Millard Fillmore', 'ホイッグ党', 'expansion', '1850-07-09', '1853-03-04', [['1850', '1850年協定に署名する'], ['1852', 'ペリー艦隊を日本へ派遣する']]],
+  [14, 'フランクリン・ピアース', 'Franklin Pierce', '民主党', 'expansion', '1853-03-04', '1857-03-04', [['1854', '日米和親条約が結ばれる'], ['1854', 'カンザス・ネブラスカ法で南北の対立が深まる']]],
+  [15, 'ジェームズ・ブキャナン', 'James Buchanan', '民主党', 'expansion', '1857-03-04', '1861-03-04', [['1860', '南部諸州の連邦離脱が始まる']]],
+  [16, 'エイブラハム・リンカーン', 'Abraham Lincoln', '共和党', 'civil', '1861-03-04', '1865-04-15', [['1861', '南北戦争が始まる'], ['1863', '奴隷解放宣言を出す'], ['1863', 'ゲティスバーグ演説を行う'], ['1865', '暗殺される']]],
+  [17, 'アンドリュー・ジョンソン', 'Andrew Johnson', '民主党', 'civil', '1865-04-15', '1869-03-04', [['1867', 'ロシアからアラスカを買収する'], ['1868', '弾劾裁判で1票差により罷免を免れる']]],
+  [18, 'ユリシーズ・S・グラント', 'Ulysses S. Grant', '共和党', 'civil', '1869-03-04', '1877-03-04', [['1869', '大陸横断鉄道が開通する']]],
+  [19, 'ラザフォード・B・ヘイズ', 'Rutherford B. Hayes', '共和党', 'civil', '1877-03-04', '1881-03-04', [['1877', '連邦軍の南部撤退により再建時代が終わる']]],
+  [20, 'ジェームズ・A・ガーフィールド', 'James A. Garfield', '共和党', 'civil', '1881-03-04', '1881-09-19', [['1881', '公務員制度改革に取り組むが、銃撃され死去する']]],
+  [21, 'チェスター・A・アーサー', 'Chester A. Arthur', '共和党', 'civil', '1881-09-19', '1885-03-04', [['1883', 'ペンドルトン法で公務員の成績任用制を導入する']]],
+  [22, 'グロバー・クリーブランド', 'Grover Cleveland', '民主党', 'civil', '1885-03-04', '1889-03-04', [['1886', 'ニューヨークに自由の女神像が除幕される']]],
+  [23, 'ベンジャミン・ハリソン', 'Benjamin Harrison', '共和党', 'civil', '1889-03-04', '1893-03-04', [['1890', 'シャーマン反トラスト法が成立する']]],
+  [24, 'グロバー・クリーブランド', 'Grover Cleveland', '民主党', 'civil', '1893-03-04', '1897-03-04', [['1893', '史上初めて非連続で再選を果たした大統領となる']]],
+  [25, 'ウィリアム・マッキンリー', 'William McKinley', '共和党', 'civil', '1897-03-04', '1901-09-14', [['1898', '米西戦争に勝利し、ハワイを併合する'], ['1901', '暗殺される']]],
+  [26, 'セオドア・ルーズベルト', 'Theodore Roosevelt', '共和党', 'wars', '1901-09-14', '1909-03-04', [['1905', '日露戦争のポーツマス条約を仲介しノーベル平和賞を受賞']]],
+  [27, 'ウィリアム・ハワード・タフト', 'William Howard Taft', '共和党', 'wars', '1909-03-04', '1913-03-04', [['1912', '「ドル外交」を推進し、東京へ桜の返礼にハナミズキを贈る']]],
+  [28, 'ウッドロウ・ウィルソン', 'Woodrow Wilson', '民主党', 'wars', '1913-03-04', '1921-03-04', [['1917', '第一次世界大戦に参戦する'], ['1918', '「十四か条」を発表し国際連盟を提唱する']]],
+  [29, 'ウォレン・G・ハーディング', 'Warren G. Harding', '共和党', 'wars', '1921-03-04', '1923-08-02', [['1921', 'ワシントン会議を開き海軍軍縮を進める']]],
+  [30, 'カルビン・クーリッジ', 'Calvin Coolidge', '共和党', 'wars', '1923-08-02', '1929-03-04', [['1928', 'パリ不戦条約（ケロッグ＝ブリアン条約）に調印する']]],
+  [31, 'ハーバート・フーバー', 'Herbert Hoover', '共和党', 'wars', '1929-03-04', '1933-03-04', [['1929', 'ニューヨーク株式市場が大暴落し世界恐慌が始まる']]],
+  [32, 'フランクリン・D・ルーズベルト', 'Franklin D. Roosevelt', '民主党', 'wars', '1933-03-04', '1945-04-12', [['1933', 'ニューディール政策を開始する'], ['1941', '太平洋戦争が始まり連合国を率いる（史上唯一の4選）']]],
+  [33, 'ハリー・S・トルーマン', 'Harry S. Truman', '民主党', 'coldwar', '1945-04-12', '1953-01-20', [['1945', '第二次世界大戦が終結する'], ['1947', 'トルーマン・ドクトリンとマーシャル・プラン'], ['1951', 'サンフランシスコ平和条約']]],
+  [34, 'ドワイト・D・アイゼンハワー', 'Dwight D. Eisenhower', '共和党', 'coldwar', '1953-01-20', '1961-01-20', [['1953', '朝鮮戦争の休戦協定が結ばれる'], ['1960', '日米新安全保障条約に調印する']]],
+  [35, 'ジョン・F・ケネディ', 'John F. Kennedy', '民主党', 'coldwar', '1961-01-20', '1963-11-22', [['1962', 'キューバ危機を回避する'], ['1963', 'ダラスで暗殺される']]],
+  [36, 'リンドン・B・ジョンソン', 'Lyndon B. Johnson', '民主党', 'coldwar', '1963-11-22', '1969-01-20', [['1964', '公民権法が成立する'], ['1965', 'ベトナム戦争への本格介入が進む']]],
+  [37, 'リチャード・ニクソン', 'Richard Nixon', '共和党', 'coldwar', '1969-01-20', '1974-08-09', [['1969', 'アポロ11号が月面着陸'], ['1972', '電撃訪中・沖縄返還'], ['1974', 'ウォーターゲート事件で辞任']]],
+  [38, 'ジェラルド・フォード', 'Gerald Ford', '共和党', 'coldwar', '1974-08-09', '1977-01-20', [['1975', '第1回先進国首脳会議（ランブイエ・サミット）に参加する']]],
+  [39, 'ジミー・カーター', 'Jimmy Carter', '民主党', 'coldwar', '1977-01-20', '1981-01-20', [['1978', 'キャンプ・デービッド合意を仲介する'], ['1979', '米中国交正常化を実現する']]],
+  [40, 'ロナルド・レーガン', 'Ronald Reagan', '共和党', 'coldwar', '1981-01-20', '1989-01-20', [['1981', '経済政策「レーガノミクス」を進める'], ['1987', 'ソ連とINF全廃条約に調印する']]],
+  [41, 'ジョージ・H・W・ブッシュ', 'George H. W. Bush', '共和党', 'coldwar', '1989-01-20', '1993-01-20', [['1989', 'マルタ会談で冷戦終結を宣言する'], ['1991', '湾岸戦争で多国籍軍を主導する']]],
+  [42, 'ビル・クリントン', 'Bill Clinton', '民主党', 'modern', '1993-01-20', '2001-01-20', [['1994', 'NAFTA（北米自由貿易協定）が発効する'], ['1999', '好景気のもとで財政黒字を達成する']]],
+  [43, 'ジョージ・W・ブッシュ', 'George W. Bush', '共和党', 'modern', '2001-01-20', '2009-01-20', [['2001', '同時多発テロ事件が起こる'], ['2003', 'イラク戦争が始まる'], ['2008', 'リーマン・ショックが起こる']]],
+  [44, 'バラク・オバマ', 'Barack Obama', '民主党', 'modern', '2009-01-20', '2017-01-20', [['2009', '初のアフリカ系大統領に就任し、プラハ演説を行う'], ['2016', '現職大統領として初めて広島を訪問する']]],
+  [45, 'ドナルド・トランプ', 'Donald Trump', '共和党', 'modern', '2017-01-20', '2021-01-20', [['2018', '史上初の米朝首脳会談を開く'], ['2020', '新型コロナウイルス対策に当たる']]],
+  [46, 'ジョー・バイデン', 'Joe Biden', '民主党', 'modern', '2021-01-20', '2025-01-20', [['2021', 'パリ協定へ復帰する'], ['2022', 'ウクライナ支援とインフレ抑制法を進める']]],
+  [47, 'ドナルド・トランプ', 'Donald Trump', '共和党', 'modern', '2025-01-20', '', [['2025', '非連続で再選を果たし、第47代大統領に就任する']]]
+];
+const US_NTH = (() => { const c = {}; return US_PRES.map(p => (c[p[2]] = (c[p[2]] || 0) + 1)); })();
+const usPartyCls = pt => pt === '民主党' ? 'dem' : pt === '共和党' ? 'rep' : 'oth';
+const usPartyMatch = (pt, f) => f === 'all' || (f === 'oth' ? pt !== '民主党' && pt !== '共和党' : pt === f);
+function usHay(p) { return (p[0] + ' ' + p[1] + ' ' + p[2] + ' ' + p[3] + ' ' + p[5].slice(0, 4) + ' ' + p[6].slice(0, 4) + ' ' + p[7].map(e => e[0] + e[1]).join(' ')).toLowerCase().replace(/\s+/g, ''); }
+function usCard(p, i) {
+  const era = US_ERAS.find(x => x[0] === p[4]) || US_ERAS[0], nth = US_NTH[i];
+  const end = p[6] || today(), days = shDays(p[5], end);
+  const label = p[0] === 1 ? '初代' : `第${p[0]}代`;
+  return `<article class="sh-card us-card" style="--era:${era[3]}"><div class="sh-line" aria-hidden="true"><span class="sh-dot"></span></div><div class="sh-body"><div class="sh-top"><span class="sh-hanko us-no-b" aria-hidden="true">${p[0]}</span><div class="sh-tt"><span class="sh-no">${label}</span><h3>${esc(p[1])}${nth > 1 ? `<small class="sh-nth">（${nth}度目）</small>` : ''}</h3><small class="us-en">${esc(p[2])}</small></div><span class="us-party ${usPartyCls(p[3])}">${esc(p[3])}</span></div><div class="sh-pd"><div class="sh-when"><b>${shDate(p[5])} 〜 ${p[6] ? shDate(p[6]) : '現在'}</b><small>在任 約${days.toLocaleString('ja-JP')}日</small></div><ul class="sh-ev">${p[7].map(([y, t]) => `<li><span class="sh-y">${y}</span><span>${esc(t)}</span></li>`).join('')}</ul></div></div></article>`;
+}
+function usList() {
+  const q = USO.q.trim().toLowerCase().replace(/\s+/g, '');
+  const list = US_PRES.map((p, i) => [p, i]).filter(([p]) => (USO.era === 'all' || p[4] === USO.era) && usPartyMatch(p[3], USO.party) && (!q || usHay(p).includes(q)));
+  if (!list.length) return '<div class="sh-empty">見つかりませんでした。別の名前・政党・年で探してみてください。</div>';
+  let out = '', cur = '';
+  list.forEach(([p, i]) => { if (p[4] !== cur) { cur = p[4]; const e = US_ERAS.find(x => x[0] === cur); out += `<div class="sh-era" style="--era:${e[3]}"><b>${e[1]}</b><small>${e[2]}</small></div>`; } out += usCard(p, i); });
+  return out;
+}
+function uspresHtml() {
+  const eraChips = [['all', 'すべて', '#1e3a8a'], ...US_ERAS.map(x => [x[0], x[1], x[3]])];
+  const partyChips = [['all', '全政党', '#1e3a8a'], ['民主党', '民主党', '#2563eb'], ['共和党', '共和党', '#dc2626'], ['oth', 'その他・無所属', '#475569']];
+  const people = new Set(US_PRES.map(p => p[2])).size;
+  return `<div class="sh-wrap us-wrap">
+    <section class="sh-hero us-hero"><span class="sh-seal us-seal" aria-hidden="true">US</span><div class="sh-hero-t"><h3>歴代アメリカ大統領</h3><p>初代ワシントン（1789年）から第47代まで</p></div><div class="sh-stats"><span><b>${US_PRES.length}</b>代</span><span><b>${people}</b>人</span></div></section>
+    <div class="sh-chips" role="group" aria-label="時代で絞る">${eraChips.map(([k, l, c]) => `<button type="button" class="sh-chip${USO.era === k ? ' on' : ''}" style="--c:${c}" data-act="usera" data-id="${k}" aria-pressed="${USO.era === k}">${l}</button>`).join('')}</div>
+    <div class="sh-chips us-pchips" role="group" aria-label="政党で絞る">${partyChips.map(([k, l, c]) => `<button type="button" class="sh-chip${USO.party === k ? ' on' : ''}" style="--c:${c}" data-act="usparty" data-id="${k}" aria-pressed="${USO.party === k}">${l}</button>`).join('')}</div>
+    <div class="sh-q"><input id="usq" type="search" placeholder="名前（日・英）・政党・出来事・年で探す" value="${esc(USO.q)}" autocomplete="off" aria-label="歴代アメリカ大統領を探す"></div>
+    <div id="uslist" class="sh-list">${usList()}</div>
+    <p class="muted sh-note">同じ人が非連続で再び就任したときは「（2度目）」と書いています（クリーブランド、トランプ）。主な出来事は中学・高校の歴史で重要なものを抜粋しています。</p>
+  </div>`;
+}
+Object.assign(ACT, {
+  usera(id) { USO.era = id; toolsRefresh(); },
+  usparty(id) { USO.party = id; toolsRefresh(); }
+});
+document.addEventListener('input', e => { if (e.target && e.target.id === 'usq') { USO.q = e.target.value; const l = $('#uslist'); if (l) l.innerHTML = usList(); } });
+
 /* ツールを教科ごとに分ける（ここにないツールは「勉強」に入る） */
 const TOOL_SUBJ = { math: '数学', frac: '数学', shape: '数学', sim: '数学', poly: '数学', stat: '数学', comb: '数学', line: '数学', trig: '数学', sqrt: '数学', seq: '数学', gcd: '数学', quad: '数学', graph: '数学', pct: '数学',
   tetris: '英語', verbs: '英語', tr: '英語', 'eng-drill': '英語',
   rika: '理科', res: '理科', iden: '理科', ptable: '理科', merge: '理科', unit: '理科',
-  shusho: '社会', jnen: '社会', sekai: '社会', nengo: '社会', jisa: '社会', rekida: '社会',
+  shusho: '社会', uspres: '社会', jnen: '社会', sekai: '社会', nengo: '社会', jisa: '社会', rekida: '社会',
   kanji: '国語', gram: '国語', calc: '数学' };
 const TOOL_SUBJ_META = [['数学', 'calculate', '#2563eb'], ['英語', 'translate', '#db2777'], ['理科', 'science', '#059669'], ['社会', 'public', '#b45309'], ['国語', 'menu_book', '#dc2626'], ['勉強', 'library_books', '#475569']];
 const tqNorm = s => String(s || '').toLowerCase().trim().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
@@ -12842,7 +13119,7 @@ function viewTools() {
     const search = `<div class="thub-q">${ms('search')}<input id="toolq" type="search" value="${esc(ui.tq || '')}" placeholder="ツールを検索（例：漢字・計算・時制）" autocomplete="off" aria-label="ツールを検索"><button type="button" class="ibtn" id="tqclr" data-act="tqclr" aria-label="検索をクリア" ${ui.tq ? '' : 'hidden'}>${ms('close')}</button></div>`;
     return `<div class="thub-top">${search}${chips}</div><div id="tools-hub-body">${toolsGridHtml()}</div>`;
   }
-  const T = TOOLS.find(x => x[0] === tl), body = { ...NT_BODY, shusho: shushoHtml, board: boardHtml, kanji: kjHtml, gram: gramHtml, rekida: rekidaHtml, merge: mergeHtml, tetris: tetrisHtml, shiri: shiriHtml, calc: calcHtml, graph: graphHtml, cur: curHtml, tr: trHtml, card: cardsHtml, sheet: sheetHtml, unit: unitHtml, math: mathHtml, frac: fracHtml, sim: simHtml, poly: polyHtml, stat: statHtml, comb: combHtml, line: lineHtml, trig: trigHtml, sqrt: sqrtHtml, seq: seqHtml, shape: shapeHtml, date: dateHtml, quiz: quizHtml, formula: formulaHtml, ptable: ptableHtml, circlelab: circlelabFrame, verbs: verbsHtml, pct: pctHtml, sw: swHtml, tbl: tblHtml, memo: memoHtml, sensei: snHtml, aiquiz: aqHtml, music: muHtml, focus: focusToolHtml, rika: rikaHtml, jnen: jnenHtml, sekai: sekaiHtml, 'eng-drill': () => engFrame(''),nengo: nengoHtml, jisa: jisaHtml, gcd: gcdHtml, quad: quadHtml, mol: molHtml, res: resHtml, iden: idenHtml }[tl]();
+  const T = TOOLS.find(x => x[0] === tl), body = { ...NT_BODY, shusho: shushoHtml, uspres: uspresHtml, circlelab: circlelabFrame, board: boardHtml, kanji: kjHtml, gram: gramHtml, rekida: rekidaHtml, merge: mergeHtml, tetris: tetrisHtml, shiri: shiriHtml, calc: calcHtml, graph: graphHtml, cur: curHtml, tr: trHtml, card: cardsHtml, sheet: sheetHtml, unit: unitHtml, math: mathHtml, frac: fracHtml, sim: simHtml, poly: polyHtml, stat: statHtml, comb: combHtml, line: lineHtml, trig: trigHtml, sqrt: sqrtHtml, seq: seqHtml, shape: shapeHtml, date: dateHtml, quiz: quizHtml, formula: formulaHtml, ptable: ptableHtml, verbs: verbsHtml, pct: pctHtml, sw: swHtml, tbl: tblHtml, memo: memoHtml, sensei: snHtml, aiquiz: aqHtml, music: muHtml, focus: focusToolHtml, rika: rikaHtml, jnen: jnenHtml, sekai: sekaiHtml, 'eng-drill': () => engFrame(''),nengo: nengoHtml, jisa: jisaHtml, gcd: gcdHtml, quad: quadHtml, mol: molHtml, res: resHtml, iden: idenHtml }[tl]();
   // 英文法ドリルは、上のバーを出さず、画面いっぱいに使う（もどるは中の左上にある）
   if (tl === 'circlelab') return `<div class="tbody tb-circlelab drill-full">${body}</div>`;
   if (tl === 'eng-drill') return `<div class="tbody tb-eng-drill drill-full"><div class="tool-eng-drill">${body}</div></div>`;
@@ -19010,20 +19287,25 @@ document.addEventListener('change', e => { if (e.target && e.target.id === 'qzni
 let _ids = null;
 function trackDeletes(j) {
   const now = { d: new Set((j.decks || []).map(x => x.id)), c: new Set((j.cards || []).map(x => x.id)) };
+  const ts = Date.now(), cut = ts - ENT_KEEP_MS;
   j.gone = j.gone && typeof j.gone === 'object' ? j.gone : {}; j.alive = j.alive && typeof j.alive === 'object' ? j.alive : {};
   ['d', 'c'].forEach(k => { j.gone[k] = j.gone[k] || {}; j.alive[k] = j.alive[k] || {}; });
-  if (_ids) ['d', 'c'].forEach(k => _ids[k].forEach(id => { if (!now[k].has(id)) j.gone[k][id] = Date.now(); }));
-  ['d', 'c'].forEach(k => now[k].forEach(id => { if (j.gone[k][id]) { j.alive[k][id] = Date.now(); delete j.gone[k][id]; } }));
+  if (_ids) ['d', 'c'].forEach(k => _ids[k].forEach(id => { if (!now[k].has(id)) j.gone[k][id] = ts; }));
+  ['d', 'c'].forEach(k => now[k].forEach(id => { if (j.gone[k][id]) { j.alive[k][id] = ts; delete j.gone[k][id]; } }));
+  ['d', 'c'].forEach(k => {
+    for (const id of Object.keys(j.gone[k])) if ((+j.gone[k][id] || 0) < cut) delete j.gone[k][id];
+    for (const id of Object.keys(j.alive[k])) if ((+j.alive[k][id] || 0) < cut) delete j.alive[k][id];
+  });
   _ids = now;
 }
 // 2つの状態を合わせる。どちらかにある単語帳・カードは残す（削除の記録が新しいものだけ消す）
 function unionDW(a, b, preferB) {
   const first = preferB ? b : a, second = preferB ? a : b;
-  const gone = { d: {}, c: {} }, alive = { d: {}, c: {} };
+  const gone = { d: {}, c: {} }, alive = { d: {}, c: {} }, cut = Date.now() - ENT_KEEP_MS;
   ['d', 'c'].forEach(k => [a, b].forEach(x => {
     const g = (x.gone && x.gone[k]) || {}, al = (x.alive && x.alive[k]) || {};
-    Object.keys(g).forEach(id => { gone[k][id] = Math.max(gone[k][id] || 0, g[id]); });
-    Object.keys(al).forEach(id => { alive[k][id] = Math.max(alive[k][id] || 0, al[id]); });
+    Object.keys(g).forEach(id => { const v = +g[id] || 0; if (v >= cut) gone[k][id] = Math.max(gone[k][id] || 0, v); });
+    Object.keys(al).forEach(id => { const v = +al[id] || 0; if (v >= cut) alive[k][id] = Math.max(alive[k][id] || 0, v); });
   }));
   const dead = (k, id) => (gone[k][id] || 0) > (alive[k][id] || 0);
   const dm = new Map(), cm = new Map();
@@ -19267,6 +19549,20 @@ function unionIdList(a, b, lim = 100) {
   if (!s.size) return undefined;
   return [...s].sort().slice(-lim);
 }
+function unionNyBonus(a, b) {
+  const A = a && typeof a === 'object' ? a : null, B = b && typeof b === 'object' ? b : null;
+  if (!A && !B) return undefined;
+  const out = {};
+  for (const k of new Set([...Object.keys(A || {}), ...Object.keys(B || {})])) {
+    const x = A && A[k], y = B && B[k];
+    if (!x || typeof x !== 'object') { if (y && typeof y === 'object') out[k] = y; continue; }
+    if (!y || typeof y !== 'object') { out[k] = x; continue; }
+    const xx = Math.max(0, Math.floor(+x.xp || 0)), yx = Math.max(0, Math.floor(+y.xp || 0));
+    if (xx !== yx) out[k] = xx > yx ? x : y;
+    else out[k] = (+(x.t) || 0) !== (+(y.t) || 0) ? ((+(x.t) || 0) < (+(y.t) || 0) ? x : y) : x;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
 // 2つの状態を dst に足し合わせる純粋な合成（cloudPushNow のトランザクション内ではクローンに適用する）
 function mergeIntoState(dst, rem, preferRem, localFallback) {
   const R0 = rem || {};
@@ -19290,6 +19586,7 @@ function mergeIntoState(dst, rem, preferRem, localFallback) {
     const bxp = unionBadgeXp(dst.badgeXp, R.badgeXp, dst.badges); if (bxp) dst.badgeXp = bxp; else delete dst.badgeXp;
     const xpq = unionXpq(dst.xpq, R.xpq); if (xpq) dst.xpq = xpq; else delete dst.xpq;
     const ta = unionTetAch(dst.tetAch, R.tetAch); if (ta) dst.tetAch = ta; else delete dst.tetAch;
+    const ny = unionNyBonus(dst.nyBonus, R.nyBonus); if (ny) dst.nyBonus = ny; else delete dst.nyBonus;
     const xl = unionXl(dst.xl, R.xl); if (xl) dst.xl = xl; else delete dst.xl;
     const sxl = unionSxl(dst.sxl, R.sxl); if (sxl) dst.sxl = sxl; else delete dst.sxl;
     const adj = unionAdj(dst.adj, R.adj); if (adj !== undefined) dst.adj = adj; else delete dst.adj;
@@ -21078,6 +21375,130 @@ function lbNoticeShow() {
   try { sfxSeq([523, 659, 784, 1047], .12, .8, .2); } catch (e) { }
   setTimeout(() => confetti(innerWidth / 2, innerHeight * .4, 70), 250);
 }
+/* 2027年 正月限定（1/1 0:00 〜 1/3 23:59）和風あいさつ＆おみくじスロット */
+const NY_YEAR = 2027, NY_XP = 2027, NY_LS_KEY = 'kosa-ny-2027';
+const NY_SYMBOLS = ['大吉', '中吉', '小吉', '吉', '福', '寿', '賀'];
+let NY_TIMERS = [], NY_SPINNING = false, NY_SHOWN_ONCE = false;
+function nyClearTimers() { NY_TIMERS.forEach(t => clearTimeout(t)); NY_TIMERS = []; NY_SPINNING = false; }
+function nyInWindow(now) {
+  const d = now instanceof Date ? now : new Date();
+  return d.getFullYear() === NY_YEAR && d.getMonth() === 0 && d.getDate() >= 1 && d.getDate() <= 3;
+}
+function nyClaimed() {
+  try { return !!(S.nyBonus && S.nyBonus[String(NY_YEAR)]) || localStorage.getItem(NY_LS_KEY) === '1'; }
+  catch (e) { return !!(S.nyBonus && S.nyBonus[String(NY_YEAR)]); }
+}
+function nyReelStripHtml(finalTxt, idx) {
+  const items = [];
+  for (let i = 0; i < 12; i++) items.push(NY_SYMBOLS[(i * 3 + idx * 2) % NY_SYMBOLS.length]);
+  items.push(finalTxt);
+  return `<div class="ny-reel" id="nyR${idx}"><div class="ny-strip">${items.map(s => `<span>${s}</span>`).join('')}</div></div>`;
+}
+function nyPetalsHtml() {
+  const out = [];
+  for (let i = 0; i < 18; i++) {
+    const isGold = i % 2 === 0;
+    out.push(`<i class="ny-f${isGold ? ' g' : ''}" style="left:${(i * 29 + 4) % 96}%;animation-delay:${((i % 7) * 0.45).toFixed(2)}s;animation-duration:${(4.2 + (i % 5) * 0.7).toFixed(2)}s"></i>`);
+  }
+  return out.join('');
+}
+function nyDialogHtml(claimedNow) {
+  const done = !!claimedNow;
+  const reels = done
+    ? [0, 1, 2].map(() => `<div class="ny-reel win"><div class="ny-strip"><span class="daikichi">大吉</span></div></div>`).join('')
+    : [0, 1, 2].map(i => nyReelStripHtml('大吉', i)).join('');
+  return `<div class="ny-stage${done ? ' is-win' : ''}" id="nyStage">
+    <div class="ny-sun" aria-hidden="true"></div>
+    <div class="ny-petals" aria-hidden="true">${nyPetalsHtml()}</div>
+    <div class="ny-mizuhiki" aria-hidden="true"><span></span><b>謹賀新年</b><span></span></div>
+    <div class="ny-greet">
+      <div class="ny-yr">令和九年・二〇二七年</div>
+      <h2>あけましておめでとうございます</h2>
+      <p>今年もよろしくお願いします。<br>新年の運試しに、おみくじスロットを引いてみてください。</p>
+    </div>
+    <div class="ny-machine" aria-label="正月おみくじスロット">
+      <div class="ny-lamps" aria-hidden="true">${'<i></i>'.repeat(11)}</div>
+      <div class="ny-frame">
+        <div class="ny-reels">${reels}</div>
+        <div class="ny-payline" aria-hidden="true"></div>
+      </div>
+      <div class="ny-lamps bot" aria-hidden="true">${'<i></i>'.repeat(11)}</div>
+    </div>
+    <div class="ny-res" id="nyRes" role="status" aria-live="polite">
+      ${done ? `<div class="ny-badge">大吉</div><b class="ny-xp">+${NY_XP.toLocaleString('ja-JP')} XP 獲得！</b><small>今年もすてきな一年にしましょう！</small>` : `<small class="ny-hint">3つ揃えて新年の幸運とXPを受け取ろう</small>`}
+    </div>
+    <div class="ny-act" id="nyAct">
+      ${done
+        ? `<button type="button" class="ny-btn done" data-act="close">ありがとう（閉じる）</button>`
+        : `<button type="button" class="ny-btn" id="nySpinBtn" data-act="nyspin">${ms('casino')}<span>スロットを引く</span></button><button type="button" class="ny-skip" data-act="close">あとで引く</button>`}
+    </div>
+  </div>`;
+}
+function nyCheckShow(force, nowDate) {
+  try {
+    if (nyClaimed()) return false;
+    if (!force && !nyInWindow(nowDate)) return false;
+    if (!force && (NY_SHOWN_ONCE || dlg.open || document.getElementById('annpop') || (typeof gameOv === 'function' && gameOv()))) return false;
+    nyClearTimers();
+    NY_SHOWN_ONCE = true;
+    openDlg(nyDialogHtml(false));
+    dlg.classList.add('ny-dlg');
+    dlg.dataset.k = 'ny2027';
+    return true;
+  } catch (e) { return false; }
+}
+function nyGrantBonus() {
+  const yk = String(NY_YEAR);
+  if (!(S.nyBonus && S.nyBonus[yk])) {
+    S.nyBonus = { ...(S.nyBonus && typeof S.nyBonus === 'object' ? S.nyBonus : {}), [yk]: { xp: NY_XP, res: '大吉', t: Date.now() } };
+    try { localStorage.setItem(NY_LS_KEY, '1'); } catch (e) { }
+    try { checkBadges(true); } catch (e) { }
+    save();
+    try { renderAcct(); } catch (e) { }
+  }
+}
+function nyStartSpin() {
+  if (NY_SPINNING || nyClaimed()) return;
+  const stage = document.getElementById('nyStage');
+  const btn = document.getElementById('nySpinBtn');
+  const res = document.getElementById('nyRes');
+  if (!stage) return;
+  NY_SPINNING = true;
+  stage.classList.add('spinning');
+  if (btn) { btn.disabled = true; btn.innerHTML = `${ms('autorenew')}<span>抽選中…</span>`; }
+  if (res) res.innerHTML = `<small class="ny-hint">運勢を占っています…</small>`;
+  try { sfxSeq([523, 659, 784], .08, .55, .14); } catch (e) { }
+  const fast = typeof reduced === 'function' && reduced();
+  const stopTimes = fast ? [60, 120, 180] : [850, 1500, 2200];
+  stopTimes.forEach((msWait, idx) => {
+    const tid = setTimeout(() => {
+      const reel = document.getElementById('nyR' + idx);
+      if (reel) {
+        reel.classList.add('stopped', 'win');
+        const strip = reel.querySelector('.ny-strip');
+        if (strip) {
+          strip.style.transition = fast ? 'none' : 'transform .36s cubic-bezier(.18,.89,.32,1.25)';
+          strip.innerHTML = `<span class="daikichi">大吉</span>`;
+          strip.style.transform = 'translateY(0)';
+        }
+      }
+      try { sfxSeq([idx === 2 ? 1047 : 659 + idx * 130], .1, .7, .2); } catch (e) { }
+      if (idx === 2) {
+        NY_SPINNING = false;
+        stage.classList.remove('spinning');
+        stage.classList.add('is-win');
+        nyGrantBonus();
+        if (res) res.innerHTML = `<div class="ny-badge">大吉</div><b class="ny-xp">+${NY_XP.toLocaleString('ja-JP')} XP 獲得！</b><small>今年もすてきな一年にしましょう！</small>`;
+        const act = document.getElementById('nyAct');
+        if (act) act.innerHTML = `<button type="button" class="ny-btn done" data-act="close">ありがとう（閉じる）</button>`;
+        try { sfxSeq([523, 659, 784, 1047, 1319], .11, .85, .24); } catch (e) { }
+        try { if (typeof confetti === 'function') { confetti(innerWidth * .35, innerHeight * .38, 70); confetti(innerWidth * .65, innerHeight * .38, 70); } } catch (e) { }
+      }
+    }, msWait);
+    NY_TIMERS.push(tid);
+  });
+}
+Object.assign(ACT, { nyspin() { nyStartSpin(); } });
 function xpRow(q) {
   const key = q.daily ? q.id + '@' + today() : q.id, got = !!(S.xpq || {})[key];
   let v = 0; try { v = +q.v() || 0; } catch (e) { v = 0; }
@@ -21667,9 +22088,8 @@ function bootApp() {
   if (!booted) booted = bootStep('render-safe', () => { const hm = S.set.home; delete S.set.home; try { ui.tab = 'home'; render(); } finally { if (hm !== undefined) S.set.home = hm; } });   // ホームの配置データが原因のときは、この回だけ標準の配置で表示する
   bootStep('acct', renderAcct);
   if (booted) { try { window.__kosaOk && __kosaOk(); } catch (e) { } }
-  // ここから先は、画面が見えたあとに行う（クラウドへの接続は、重いので、手があいたときに）
-  const idle = (fn, t) => ('requestIdleCallback' in window) ? requestIdleCallback(fn, { timeout: t }) : setTimeout(fn, 400);
-  requestAnimationFrame(() => setTimeout(() => { bootStep('badges', () => { const xp0 = Math.floor(totals().xp); checkBadges(true); if (Math.floor(totals().xp) !== xp0 && !dlg.open && !TM.open) render(); }); idle(() => bootStep('cloud', cloudInit), 1500); }, 0));
+  // 画面が見えた直後にクラウド初期化を開始（起動時の待ち時間を短縮）
+  requestAnimationFrame(() => setTimeout(() => { bootStep('badges', () => { const xp0 = Math.floor(totals().xp); checkBadges(true); if (Math.floor(totals().xp) !== xp0 && !dlg.open && !TM.open) render(); }); setTimeout(() => bootStep('cloud', cloudInit), 0); }, 0));
 }
 
 // 元素インベーダーを遊んでいる間は、案内の画面を開かない（キーやタップが案内に取られないように）。離れてから開く
@@ -21689,6 +22109,7 @@ try {
     }
   }
 } catch (e) { }
+try { showWhenFree(() => nyCheckShow(), 1400); } catch (e) { }
 
 /* 画面を引っぱったときのバウンスで、下のバーが動かないようにする（スマホ） */
 (function () {
@@ -21697,6 +22118,7 @@ try {
   document.addEventListener('touchstart', e => { if (e.touches[0]) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
   document.addEventListener('touchmove', e => {
     if (innerWidth >= 700 || e.touches.length > 1 || !e.cancelable) return;
+    if (e.target && e.target.closest && e.target.closest('dialog[open]')) return;
     const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy; if (Math.abs(dy) < Math.abs(dx)) return;
     let el = e.target;
     while (el && el.nodeType === 1 && el !== document.body && el !== document.documentElement) {
@@ -21866,7 +22288,7 @@ async function fbFlush() {
 }
 /* ===== フィードバックの返信と通知（17.1）：管理者が返信 → 送った人に、アプリの中でお知らせ。新着は、管理者にお知らせ ===== */
 const FB_SEEN = 'kosa-fb-seen', FB_ASEEN = 'kosa-fb-aseen', FB_ADM = 'kosa-fb-adm';
-const FBL = { mine: [], adm: [], isAdmin: false, unsubM: null, unsubA: null, firstM: true, firstA: true, uid: '', noted: {} };
+const FBL = { mine: [], adm: [], isAdmin: false, unsubM: null, unsubA: null, firstM: true, firstA: true, uid: '', noted: {}, busyM: false, busyA: false, lastMineSig: '', lastAdmSig: '' };
 const FBA = { filt: 'all', newIds: new Set(), open: new Set() };
 let FBM_NEW = new Set();
 const lsj = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -22567,12 +22989,15 @@ dlg.addEventListener('close', () => setTimeout(nbarNextQ, 450));
 /* ---- 見はり：自分が送ったものへの返信／（管理者だけ）すべてのフィードバック ---- */
 function fbWatchStop() {
   try { FBL.unsubM && FBL.unsubM(); FBL.unsubA && FBL.unsubA(); } catch (e) { }
-  Object.assign(FBL, { unsubM: null, unsubA: null, mine: [], adm: [], isAdmin: false, firstM: true, firstA: true, uid: '', noted: {} }); fbBadge();
+  Object.assign(FBL, { unsubM: null, unsubA: null, mine: [], adm: [], isAdmin: false, firstM: true, firstA: true, uid: '', noted: {}, busyM: false, busyA: false, lastMineSig: '', lastAdmSig: '' }); fbBadge();
 }
 const FB_EVER_KEY = 'kosa-fb-ever', FB_MCACHE = 'kosa-fbm-cache', FB_ACACHE = 'kosa-fba-cache';
 const fbEverMark = (uid) => { if (!uid) return; const m = lsj(FB_EVER_KEY, {}) || {}; if (!m[uid]) { m[uid] = 1; lss(FB_EVER_KEY, m); } };
+const fbMineSig = rows => (rows || []).map(r => `${r.id}:${r.t || 0}:${r.rt || 0}:${r.reply ? r.reply.length : 0}:${(r.text || '').length}`).join('|');
+const fbAdmSig = rows => (rows || []).map(r => `${r.id}:${r.t || 0}:${r.rt || 0}:${r.reply ? r.reply.length : 0}`).join('|');
 async function fbFetchMine(force) {
   if (!CLOUD.user || !CLOUD.fb || (!force && syncQuotaCool())) return;
+  if (FBL.busyM) return;
   const uid = CLOUD.user.uid, now = Date.now();
   if (!force) {
     const c = lsj(FB_MCACHE, null);
@@ -22580,11 +23005,14 @@ async function fbFetchMine(force) {
       fbOnMine({ docs: c.rows.map(r => ({ id: r.id, data: () => r })) }, true); return;
     }
   }
+  FBL.busyM = true;
   try {
     const { fs, db } = CLOUD.fb;
     const sn = await fs.getDocs(fs.query(fs.collection(db, 'feedback'), fs.where('uid', '==', uid), fs.limit(20)));
+    if (!CLOUD.user || CLOUD.user.uid !== uid) return;
     fbOnMine(sn, false);
   } catch (e) { }
+  finally { FBL.busyM = false; }
 }
 async function fbWatchStart(forceMine) {
   if (!CLOUD.user || !CLOUD.fb) return; const uid = CLOUD.user.uid;
@@ -22600,6 +23028,7 @@ async function fbWatchStart(forceMine) {
 }
 async function fbAdminOn(force) {
   if (!CLOUD.fb || !CLOUD.user || FBL.uid !== CLOUD.user.uid) return;
+  if (FBL.busyA) return;
   const { fs, db } = CLOUD.fb, uid = CLOUD.user.uid, now = Date.now();
   FBL.isAdmin = true;
   if (!force) {
@@ -22609,32 +23038,39 @@ async function fbAdminOn(force) {
       fbBadge(); requestRedraw(true); return;
     }
   }
+  FBL.busyA = true;
   try {
     const sn = await fs.getDocs(fs.query(fs.collection(db, 'feedback'), fs.orderBy('t', 'desc'), fs.limit(30)));
+    if (!CLOUD.user || CLOUD.user.uid !== uid) return;
     fbOnAdm(sn, false);
   } catch (e) {
     if (fbIsPerm(e)) { lss(FB_ADM, { uid: FBL.uid, v: 0, t: Date.now() }); FBL.isAdmin = false; fbBadge(); requestRedraw(true); }
-  }
+  } finally { FBL.busyA = false; }
   fbBadge(); requestRedraw(true);
 }
 function fbOnMine(sn, fromCache) {
   const rows = sn.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.t || 0) - (a.t || 0));
   if (!fromCache && CLOUD.user) lss(FB_MCACHE, { uid: CLOUD.user.uid, t: Date.now(), rows: rows.slice(0, 20) });
+  const sig = fbMineSig(rows), changed = sig !== FBL.lastMineSig;
+  FBL.lastMineSig = sig;
   FBL.mine = rows; setTimeout(notiScan, 0);
   const first = FBL.firstM, open = dlg.open && dlg.dataset.k === 'fbmine'; FBL.firstM = false;
   const un = fbUnreadMine().filter(r => !FBL.noted[r.id + ':' + r.rt]); un.forEach(r => { FBL.noted[r.id + ':' + r.rt] = 1; });
-  if (open) { fbMineDlg(true); } else fbBadge();
+  if (open) { if (changed) fbMineDlg(true); else { fbBadge(); fbNotiSync(); } } else fbBadge();
   if (un.length && !open) nbar({ icon: 'mark_email_unread', text: first ? `管理者からの返信が ${un.length}件あります` : '管理者から、返信が届きました', sub: String(un[0].reply).replace(/\s+/g, ' ').slice(0, 40), label: '見る', act: 'fbmine' });
 }
 function fbOnAdm(sn, fromCache) {
   if (sn.metadata && sn.metadata.fromCache && sn.empty) return;   // キャッシュだけの空の結果は、まだ本当の結果ではない
-  const rows = sn.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.t || 0) - (a.t || 0)), first = FBL.firstA; FBL.firstA = false; FBL.adm = rows; setTimeout(notiScan, 0);
+  const rows = sn.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.t || 0) - (a.t || 0)), first = FBL.firstA; FBL.firstA = false;
+  const sig = fbAdmSig(rows), changed = sig !== FBL.lastAdmSig;
+  FBL.lastAdmSig = sig;
+  FBL.adm = rows; setTimeout(notiScan, 0);
   if (!fromCache && CLOUD.user) lss(FB_ACACHE, { uid: CLOUD.user.uid, t: Date.now(), rows: rows.slice(0, 30) });
   if (lsj(FB_ASEEN, null) === null) lss(FB_ASEEN, { ids: rows.map(r => r.id).slice(0, 400) });   // 初めて開くときは、いまある分を、既読にする
   const un = fbUnreadAdm(), open = dlg.open && dlg.dataset.k === 'fbinbox', me = FBL.uid;
   const chs = typeof sn.docChanges === 'function' ? sn.docChanges() : [];
   const added = first ? [] : chs.filter(c => c.type === 'added' && !c.doc.data().reply && c.doc.data().uid !== me && admUnread({ id: c.doc.id })).map(c => ({ id: c.doc.id, ...c.doc.data() }));
-  if (open) { if (added.length) { added.forEach(a => FBA.newIds.add(a.id)); } fbInboxRefresh(); fbBadge(); fbNotiSync(); } else fbBadge();
+  if (open) { if (added.length) { added.forEach(a => FBA.newIds.add(a.id)); } if (changed || added.length) fbInboxRefresh(); fbBadge(); fbNotiSync(); } else fbBadge();
   if (open) return;
   if (first && un.length) nbar({ icon: 'inbox', text: `未読のフィードバックが ${un.length}件あります`, label: '開く', act: 'fbinbox' });
   else if (added.length) nbar({ icon: 'mark_email_unread', text: added.length > 1 ? `新しいフィードバックが ${added.length}件届きました` : '新しいフィードバックが届きました', sub: `${fbCat(added[0].cat)[1]}：${String(added[0].text).replace(/\s+/g, ' ').slice(0, 30)}`, label: '開く', act: 'fbinbox' });
@@ -22672,19 +23108,19 @@ function fbMineHtml() {
     `<div class="fbi-l">${lq.length ? `<div class="gs-h">${ms('schedule_send')}未送信（${lq.length}件）</div>${lq.map(x => item(x, true)).join('')}` : ''}${rows.length ? rows.map(x => item(x, false)).join('') : (lq.length ? '' : '<p class="muted" style="text-align:center;padding:20px 0">まだ、送ったフィードバックはありません</p>')}</div><div class="dact"><span class="sp"></span><button type="button" class="btn text" data-act="fbopen">${ms('rate_review')}新しく送る</button><button type="button" class="btn" data-act="close">閉じる</button></div>`;
 }
 function fbMineDlg(keep) {
-  if (CLOUD.user && !FBL.unsubM) { fbEverMark(CLOUD.user.uid); fbWatchStart(true); }
   if (keep && dlg.open && dlg.dataset.k === 'fbmine') { const l = dlg.querySelector('.fbi-l'), top = l ? l.scrollTop : 0; dlg.innerHTML = `<div class="dlg">${fbMineHtml()}</div>`; const l2 = dlg.querySelector('.fbi-l'); if (l2) l2.scrollTop = top; }
   else { openDlg(fbMineHtml()); dlg.dataset.k = 'fbmine'; }
   fbBadge(); fbNotiSync();
 }
 // 既読：押したときだけ既読にする（返信のないものも、既読にできる）
 function fbMRead(id) {
-  const r = FBL.mine.find(x => x.id === id); if (!r) return;
-  const m = lsj(FB_SEEN, {}); m[id] = r.reply ? (r.rt || 1) : Date.now();
+  const rows = Array.isArray(FBL.mine) ? FBL.mine : [], r = rows.find(x => x && x.id === id); if (!r) return;
+  const m = lsj(FB_SEEN, {}) || {}; m[id] = r.reply ? (r.rt || 1) : Date.now();
   lss(FB_SEEN, Object.fromEntries(Object.entries(m).slice(-120))); fbMineDlg(true);
 }
 function fbMReadAll() {
-  const m = lsj(FB_SEEN, {}); FBL.mine.forEach(r => { m[r.id] = r.reply ? (r.rt || 1) : Date.now(); });
+  const rows = Array.isArray(FBL.mine) ? FBL.mine : [];
+  const m = lsj(FB_SEEN, {}) || {}; rows.forEach(r => { if (r && r.id) m[r.id] = r.reply ? (r.rt || 1) : Date.now(); });
   lss(FB_SEEN, Object.fromEntries(Object.entries(m).slice(-120))); fbMineDlg(true);
 }
 // 管理者の既読（返信の有無に関係なく、押したものだけ既読にする）
@@ -22758,7 +23194,7 @@ async function fbInbox() {
   openDlg(fbInboxHtml()); dlg.dataset.k = 'fbinbox'; fbBadge(); fbNotiSync();
 }
 Object.assign(ACT, {
-  fbmine() { fbMineDlg(); fbFetchMine(true); }, fbinbox() { fbInbox(); }, fbmread(id) { fbMRead(id); }, fbmreadall() { fbMReadAll(); }, fbread(id) { admMarkRead([id]); }, fbreadall() { admMarkRead(FBL.adm.map(r => r.id)); }, fbreload() { if (dlg.open && dlg.dataset.k === 'fbinbox') { fbAdminOn(true); } else fbInbox(); },
+  fbmine() { if (CLOUD.user) fbEverMark(CLOUD.user.uid); fbMineDlg(false); fbFetchMine(true); }, fbinbox() { fbInbox(); }, fbmread(id) { fbMRead(id); }, fbmreadall() { fbMReadAll(); }, fbread(id) { admMarkRead([id]); }, fbreadall() { admMarkRead(FBL.adm.map(r => r.id)); }, fbreload() { if (dlg.open && dlg.dataset.k === 'fbinbox') { fbAdminOn(true); } else fbInbox(); },
   nbclose() { const e = $('#nbar'); if (e) e.classList.remove('show'); },
   fbfilt(id) { FBA.filt = id; fbInboxRefresh(); },
   fbtpl(id, el) { const t = $('#fbrt-' + id); if (t && el) { t.value = FB_TPL[+el.dataset.t] || ''; t.focus(); } },
