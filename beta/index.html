@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js" crossorigin>
 <script>
 /* 起動の見まもり：画面が出ないときに、自動で直すか、直すためのボタンを出す（保存データには触れません） */
 (function () {
@@ -6058,19 +6061,120 @@ html.noanim .sw2 .th,html.noanim .psw .th{transition:transform .24s cubic-bezier
 </style>
 
 
+<style id="v18121-opt">
+/* ===== 18.12.1 根本的な軽量化・クリック不具合修正・全画面比率レスポンシブ最適化 ===== */
+/* トースト表示中に背面のボタン（追加ボタン・カレンダー・設定・電卓等）のタップを奪わない */
+#toast.show{pointer-events:none!important}
+#toast.show button,#toast.show a{pointer-events:auto!important}
+
+/* 全画面SVGノイズフィルタ（WebKitのGPU負荷が大きい）を無効化 */
+#hbg::after{display:none!important}
+
+/* 水槽のコンテイン化・画面外/背景時アニメーション自動停止（見えている時だけ滑らかに動作） */
+.fsh-tank{contain:layout style paint}
+.fsh-tank.fsh-off *,.fsh-tank.fsh-off *::before,.fsh-tank.fsh-off *::after{animation-play-state:paused!important}
+html.bg-idle #view .fsh-fw,html.bg-idle #view .fsh-fb,html.bg-idle #view .fsh-tank .fsh-tail,html.bg-idle #view .fsh-tank .fsh-pec,
+html.bg-idle:not(.tab-hidden) #view .fsh-fw,html.bg-idle:not(.tab-hidden) #view .fsh-fb,html.bg-idle:not(.tab-hidden) #view .fsh-tank .fsh-tail,html.bg-idle:not(.tab-hidden) #view .fsh-tank .fsh-pec{animation-play-state:paused!important}
+
+/* 友達読み込みスケルトン：CPU再描画(background-position)をやめてGPU合成(opacity)へ変更 */
+@keyframes frPulse{0%,100%{opacity:.45}50%{opacity:.95}}
+.fr-sk-r i{background:var(--s3)!important;background-size:auto!important;animation:frPulse 1.4s ease-in-out infinite!important}
+
+/* 大量カード一覧の画面外レイアウト・描画をスキップ */
+.tsec{content-visibility:auto;contain-intrinsic-size:auto 300px}
+.us-card,.sh-card{content-visibility:auto;contain-intrinsic-size:auto 120px}
+
+/* iPad 2画面（Split View / 狭いウィンドウ）自動軽量モード：機能はそのまま、GPU/VRAM負荷だけ削減 */
+html.win-lite .card,html.win-lite .hsec,html.win-lite .thub-top,html.win-lite .ios27,html.win-lite #mchip,html.win-lite dialog::backdrop,html.win-lite .fabscrim{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.win-lite .greet::before,html.win-lite .greet::after{animation:none!important}
+html.win-lite #hbg::before{animation:none!important;opacity:.22}
+html.win-lite .hbg-fx i{filter:none!important;animation-duration:calc(var(--d,14s) * 1.6)!important}
+html.win-lite[data-vol]::before,html.win-lite[data-vol]::after{animation:none!important}
+html.win-lite[data-vol] body::before{filter:none!important}
+html.win-lite .fsh-cab:not(.big) .fsh-dust,html.win-lite .fsh-cab:not(.big) .fsh-caustic,html.win-lite .fsh-cab:not(.big) .fsh-rays,html.win-lite .fsh-cab:not(.big) .fsh-surf::after,html.win-lite .fsh-cab:not(.big) .fsh-hood i{animation:none!important}
+html.win-lite .fsh-cab:not(.big) .fsh-dust i:nth-child(n+6),html.win-lite .fsh-cab:not(.big) .fsh-bubs i:nth-child(n+7){display:none!important}
+html.win-lite .fsh-cab:not(.big) .fsh-bubs i{box-shadow:none!important}
+html.win-lite .thub-top{background:var(--s2)!important}
+
+/* 全画面比率・ウィンドウサイズ対応：横はみ出しと崩れを防止 */
+#main,#view{overflow-x:clip;min-width:0;max-width:100%}
+.greet::before,.greet::after{max-width:100%!important}
+.shop-l{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))!important}
+.shop-l.ai-l{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))!important}
+.tbody,.tbody>div,.card,.hsec,.fsh-card,.fsh-cab,.kj,.kj-card,.tool-sim,.tool-ptable,.tool-uspres{min-width:0;max-width:100%;box-sizing:border-box}
+.fsh-tank svg{max-width:100%;overflow:hidden}
+.fsh-decor{width:100%!important;height:100%!important;overflow:hidden}
+.fsh-ft{flex-wrap:wrap;gap:8px}
+.pt-seg{max-width:100%!important;flex-wrap:wrap;width:auto!important;gap:4px}
+.pt-seg button{flex:1 1 auto;min-width:0;white-space:nowrap;padding-inline:10px}
+.ptw{max-width:100%;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.kj-top2,.kj-studio{grid-template-columns:minmax(0,1fr)!important}
+@media (min-width:860px){.kj-top2{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)!important}}
+.pick .ph{width:min(100%,96px)!important;aspect-ratio:104 / 164;height:auto!important}
+dialog#dlg:not(.ty-full):not(.ny-dlg){max-width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-sizing:border-box}
+.tbar{min-width:0;max-width:100%;flex-wrap:wrap}
+.tbar h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 設定2カラムの中間幅（720px〜959px：iPad縦や2/3 Split View）で右ペインが潰れないように調整 */
+@media (min-width:720px) and (max-width:959px){
+  .set2{grid-template-columns:minmax(228px,268px) minmax(0,1fr)!important}
+  .set-page.set-det{padding:0 18px 64px!important}
+}
+
+/* 極狭幅（320px〜380px：iPad Split View 1/3・小型スマホ）でも崩れない調整 */
+@media (max-width:380px){
+  .eqr{gap:3px!important}
+  .eqr input{min-width:28px!important;flex:1 1 28px!important;padding:0 3px!important;font-size:.88rem!important;height:42px!important}
+  .eqr.n3 input{min-width:24px!important;flex:1 1 24px!important}
+  .eqr span{font-size:.82rem!important}
+  .kj-row{flex-wrap:wrap}
+  .kj-row input{min-width:140px!important;flex:1 1 140px!important}
+  #acct{gap:5px;right:8px}
+  #acct .stk{padding:0 10px 0 8px;font-size:.82rem;height:42px}
+  .fbtop,.acctb{width:42px;height:42px}
+  .pick-grid{gap:8px!important;padding:12px!important}
+  .set-page .pick{padding:10px 6px 12px!important;font-size:.86rem}
+  .tbar{gap:6px}
+  .tbar h2{font-size:1.12rem}
+  .shop-i{padding:8px;gap:8px}
+}
+
+/* 短い横長ウィンドウ（Stage Manager・小型横画面：高さ620px以下）でナビやタイマーが切れない調整 */
+@media (min-width:700px) and (max-height:620px){
+  #nav{padding:calc(92px + env(safe-area-inset-top)) 0 12px!important;gap:6px!important}
+  #fab{top:calc(14px + env(safe-area-inset-top))!important}
+}
+@media (max-height:580px){
+  #focus .f-ring{width:clamp(130px,min(42vh,66vw),240px)!important}
+  #focus .f-stage{gap:6px}
+  #focus .f-bar{margin-top:4px}
+}
+</style>
+
 <script src="firebase-config.js"></script>
+<script>
+/* 18.12.1 起動を早くする：Firebaseの部品をアプリ本体（約3MB）の解析より先に並列取得し、起動直後のGoogleログインを高速化 */
+window.__fbImp = (function () {
+  try {
+    const c = window.FIREBASE_CONFIG; if (!c || !c.apiKey || String(c.apiKey).startsWith('YOUR')) return null;
+    const B = 'https://www.gstatic.com/firebasejs/12.0.0/';
+    const p = Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-auth.js'), import(B + 'firebase-firestore.js')]);
+    p.catch(function () { }); return p;
+  } catch (e) { return null; }
+})();
+</script>
 <script>
 'use strict';
 // バージョン番号：大きな更新は +1（例 3.1 → 4.0）、小さな更新は +0.1（例 3.1 → 3.2）。sw.js の STABLE_VER / BETA_VER も同じ値にする
 // 正式版は STABLE_VER、ベータ版（/beta/ の中）は BETA_VER。ベータ版は、正式版より上の番号で出す（例：17.99.14-beta1 は 17.99.14 Beta1 と表示）
-const RELEASE_VER = '18.12.0'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
-const BETA_VER = '18.12.0';
+const RELEASE_VER = '18.12.1'; // この版に上がったとき、リリースのお知らせ（ありがとう）を出す
+const BETA_VER = '18.12.1';
 const STABLE_VER = RELEASE_VER;   // 正式版の表示も、リリースの版と必ず同じにする（古い値が残らないように）
 // ベータ版は /beta/ の中で動きます。正式版とは別の場所・別の名前のキャッシュを使うので、互いに消し合いません
 const IS_BETA = location.pathname.includes('/beta/');
 const APP_VERSION = IS_BETA ? BETA_VER : STABLE_VER;
 // この版より古いアプリを開いた端末は、設定でアップデートをオフにしていても、新しい版が見つかり次第かならず更新する
-const FORCE_UPD_VER = '18.12.0';
+const FORCE_UPD_VER = '18.12.1';
 const verLess = (a, b) => { const x = String(a).split(/[^0-9]+/).filter(Boolean).map(Number), y = String(b).split(/[^0-9]+/).filter(Boolean).map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const p = x[i] || 0, q = y[i] || 0; if (p !== q) return p < q; } return false; };
 const MUST_UPD = verLess(APP_VERSION, FORCE_UPD_VER);
 if (IS_BETA) document.documentElement.classList.add('is-beta');
@@ -6083,6 +6187,7 @@ const OAUTH_KEY = 'kosa-oauth', TOKEN_KEY = 'kosa-pending-token';
     const h = location.hash; if (!h.includes('id_token=') && !h.includes('error=')) return;
     const p = new URLSearchParams(h.slice(1)), o = JSON.parse(localStorage.getItem(OAUTH_KEY) || 'null');
     history.replaceState(null, '', location.pathname + location.search); localStorage.removeItem(OAUTH_KEY);
+    if (p.get('error')) { try { sessionStorage.setItem('kosa-auth-tried', '1'); localStorage.setItem('kosa-autologin-at', String(Date.now())); } catch (x) { } return; }
     const id = p.get('id_token'); if (!id || !o || p.get('state') !== o.state || Date.now() - o.t > 6e5) return;
     const pl = JSON.parse(atob(id.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
     if (pl.nonce !== o.nonce) return;
@@ -6096,7 +6201,7 @@ const SEEDS = [[222, 'ブルー'], [205, 'スカイ'], [240, 'インディゴ'],
 const PRESETS = [['国語','menu_book',350],['数学','calculate',205],['英語','translate',258],['理科','science',172],['社会','public',140],['音楽','music_note',312],['美術','palette',24],['保健体育','sports_soccer',46],['技術・家庭','build',24],['情報','computer',205],['物理','bolt',258],['化学','experiment',172],['生物','biotech',140],['歴史','history_edu',46],['地理','map',172],['公民','account_balance',312],['古典','auto_stories',350],['書道','brush',24]];
 const ICONS = ['menu_book','auto_stories','calculate','functions','translate','language','abc','science','experiment','biotech','bolt','public','map','explore','history_edu','castle','temple_buddhist','account_balance','gavel','savings','music_note','piano','headphones','palette','brush','draw','photo_camera','sports_soccer','sports_basketball','sports_tennis','directions_run','fitness_center','build','handyman','architecture','computer','code','psychology','eco','water_drop','wb_sunny','restaurant','theater_comedy','school','edit_note','lightbulb','rocket_launch','local_fire_department'];
 const E2I = {'📖':'menu_book','📐':'calculate','🔤':'translate','🔬':'science','🌏':'public','🎵':'music_note','🎨':'palette','⚽':'sports_soccer','🔧':'build','💻':'computer','⚛️':'bolt','🧪':'experiment','🧬':'biotech','🏯':'castle','📜':'auto_stories','🖌️':'brush','🏛️':'account_balance','🗺️':'map','✏️':'edit_note','📚':'menu_book','🧮':'calculate','🗣️':'translate','🎹':'piano','📘':'menu_book'};
-const DEF_SET = { theme: 'auto', hue: 222, scope: 'all', lastBackup: 0, fs: 'm', anim: true, confetti: false, sound: true, goalMode: 'auto', goal: 30, focus: 25, brk: 5, lbrk: 15, cycles: 4, timerAnim: true, natStop: true, nav: null, navPos: 'auto', homeTools: [] };
+const DEF_SET = { theme: 'auto', hue: 222, scope: 'all', lastBackup: 0, fs: 'm', anim: true, confetti: false, sound: true, goalMode: 'auto', goal: 30, focus: 25, brk: 5, lbrk: 15, cycles: 4, timerAnim: true, natStop: true, nav: null, navPos: 'auto', homeTools: [], autoLogin: true };
 const ACH_XP = 30;   // 実績を解除したときにもらえるXP（これから解除したものから）
 const achXpSum = () => Object.values(S.badgeXp || {}).reduce((a, b) => a + (+b || 0), 0) + Object.values(S.tetAch || {}).reduce((a, r) => a + (+(r && r.xp) || 0), 0);
 const BADGES = [
@@ -7858,25 +7963,31 @@ function navTrack() {
 }
 // 画面が表示できなかったときの案内（ほかの画面は、そのまま使えます）
 function viewBroken() { return `<div class="card broken"><b>この画面を表示できませんでした</b><p class="muted" style="font-weight:500;margin:6px 0 12px;line-height:1.7">ほかの画面は、そのまま使えます。もう一度、表示してみてください。直らないときは、設定の「動作の診断」の記録をフィードバックで送ってください。</p><button type="button" class="btn tonal" data-act="rerender">${ms('refresh')}もう一度表示</button></div>`; }
-const TOTOP = { y: 0 };
+const TOTOP = { y: 0, raf: 0, b: null, m: null };
 function totopSync() {
-  let b = document.getElementById('totop');
-  if (!b) {
-    b = document.createElement('button'); b.id = 'totop'; b.type = 'button';
-    b.setAttribute('aria-label', '一番上へ戻る'); b.title = '一番上へ戻る';
-    b.innerHTML = ms('arrow_upward');
-    b.addEventListener('click', () => { const m = document.getElementById('main'); (document.scrollingElement || document.documentElement).scrollTo({ top: 0, behavior: 'smooth' }); if (m) m.scrollTo({ top: 0, behavior: 'smooth' }); });
-    document.body.appendChild(b);
+  TOTOP.raf = 0;
+  let b = TOTOP.b;
+  if (!b || !b.isConnected) {
+    b = document.getElementById('totop');
+    if (!b) {
+      b = document.createElement('button'); b.id = 'totop'; b.type = 'button';
+      b.setAttribute('aria-label', '一番上へ戻る'); b.title = '一番上へ戻る';
+      b.innerHTML = ms('arrow_upward');
+      b.addEventListener('click', () => { const m = document.getElementById('main'); (document.scrollingElement || document.documentElement).scrollTo({ top: 0, behavior: 'smooth' }); if (m) m.scrollTo({ top: 0, behavior: 'smooth' }); });
+      document.body.appendChild(b);
+    }
+    TOTOP.b = b;
   }
-  const m = document.getElementById('main');
+  const m = TOTOP.m && TOTOP.m.isConnected ? TOTOP.m : (TOTOP.m = document.getElementById('main'));
   TOTOP.y = Math.max((document.scrollingElement || document.documentElement).scrollTop || 0, m ? m.scrollTop || 0 : 0);
   b.classList.toggle('on', ui.tab === 'home' && !ui.sub && TOTOP.y > 360);
 }
 document.addEventListener('scroll', e => {
+  if (TOTOP.raf) return;
   const t = e.target, el = t === document ? (document.scrollingElement || document.documentElement) : t;
   if (!(el instanceof Element)) return;
   if (!(el === document.scrollingElement || el === document.documentElement || el.id === 'main')) return;
-  totopSync();
+  TOTOP.raf = requestAnimationFrame(totopSync);
 }, { capture: true, passive: true });
 const renderCore = render;
 render = function () { renderCore(); totopSync(); };
@@ -7937,6 +8048,8 @@ function render() {
   if (!ui.sub && ui.tab === 'tools') toolsPost();
   setScrollY(y);
   if (quiet) quietAnims();
+  if (typeof fshTankObserve === 'function') fshTankObserve();
+  if (typeof hintSchedule === 'function') hintSchedule();
   requestAnimationFrame(() => {
     if (v) v.style.minHeight = '';
     fitIcons(); fabApply();
@@ -8047,15 +8160,39 @@ function navFit() {
 }
 // 文字入力中は、下のバー（サイドバー）を隠す。iPadのキーボードで固定のバーが動いて見えるのを防ぎます
 const KB_SEL = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]):not([type=file]):not([type=color]):not([type=hidden]),textarea,[contenteditable="true"]';
-// iPadのウインドウ表示（Stage Managerで小さくしたり重ねたりしたとき）は、左上にウインドウのボタンが出るので、その分を空ける
+// iPadのウインドウ表示（Split View・Stage Manager等）の検知と、2画面時の自動軽量モード切替
+let _winWideSet = typeof matchMedia === 'function' ? matchMedia('(min-width:720px)').matches : true;
 function winSync() {
   try {
     const sw = screen.width, sh = screen.height, w = innerWidth, h = innerHeight;
     const full = (Math.abs(w - sw) < 6 && Math.abs(h - sh) < 6) || (Math.abs(w - sh) < 6 && Math.abs(h - sw) < 6);
-    document.documentElement.classList.toggle('win', !full);
+    const coarse = typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches;
+    const r = document.documentElement.classList;
+    r.toggle('win', !full);
+    // iPadの2画面(Split View)や狭いウィンドウ表示では、機能は維持したままGPUぼかし等の重い演出だけ軽量化
+    r.toggle('win-lite', (!full && w < 820) || (coarse && w < 700 && Math.max(sw, sh) >= 900));
   } catch (e) { }
 }
-window.addEventListener('resize', winSync); window.addEventListener('orientationchange', () => setTimeout(winSync, 300)); winSync();
+// 画面サイズ変更の処理を1フレーム1回にまとめて、2画面の仕切りドラッグ時の負荷を削減
+let _rszRaf = 0;
+function appResizeRun() {
+  _rszRaf = 0;
+  winSync(); navFit(); navInd(); fitIcons();
+  if (typeof fabApply === 'function') fabApply();
+  if (typeof miniPosGet === 'function' && miniPosGet() && typeof miniApply === 'function') miniApply();
+  if (typeof yxPlace === 'function') yxPlace();
+  if (document.getElementById('plot') && typeof fitGraph === 'function') { fitGraph(); plotAll(); }
+  // 設定タブ表示中に720px境界をまたいだとき、右ペインが空にならないよう同期
+  const wideNow = typeof matchMedia === 'function' ? matchMedia('(min-width:720px)').matches : true;
+  if (wideNow !== _winWideSet) {
+    _winWideSet = wideNow;
+    if (typeof ui === 'object' && ui.tab === 'settings' && !ui.sub && typeof render === 'function') render();
+  }
+}
+function appResizeSched() { if (!_rszRaf) _rszRaf = requestAnimationFrame(appResizeRun); }
+window.addEventListener('resize', appResizeSched, { passive: true });
+window.addEventListener('orientationchange', () => setTimeout(appResizeRun, 250), { passive: true });
+winSync();
 function kbSync() { const a = document.activeElement, field = !!(a && a !== document.body && a.isConnected && a.matches && a.matches(KB_SEL)); const vv = window.visualViewport; const shown = field && (!vv || (window.innerHeight - vv.height) > 120); document.documentElement.classList.toggle('kb', shown); }
 if (window.visualViewport) window.visualViewport.addEventListener('resize', kbSync);
 document.addEventListener('focusin', kbSync, true);
@@ -8063,7 +8200,6 @@ document.addEventListener('focusout', () => setTimeout(kbSync, 150), true);
 document.addEventListener('close', () => setTimeout(kbSync, 0), true);   // ダイアログを閉じたときも、隠した状態が残らないように
 // 並んだボタンの文字が入りきらないときは、アイコンだけにする（data-fit を付けた並びが対象）
 function fitIcons() { document.querySelectorAll('[data-fit]').forEach(c => { c.classList.remove('ionly'); if (c.scrollWidth > c.clientWidth + 1) c.classList.add('ionly'); }); }
-window.addEventListener('resize', () => { navFit(); navInd(); fitIcons(); }); window.addEventListener('orientationchange', () => setTimeout(() => { navFit(); fitIcons(); }, 300));
 // 追加ボタン（＋）のメニュー。iPad（広い画面）と、スマホで中身が少しちがう
 function fabHtml(lay) {
   const fb = (act, icn, t) => `<button class="fabi" data-act="${act}">${ms(icn)}${t}</button>`;
@@ -8235,6 +8371,12 @@ function dueListView() {
 }
 /* ---------- 更新履歴・更新内容の表示 ---------- */
 const CHANGELOG = [
+  { v: '18.12.1', d: '2026/12/31 23:30', t: 'アプリの大幅軽量化・起動時Googleログイン対応・操作性と画面崩れの修正', n: [
+    'iPadの2画面表示（Split View）でも軽快に動くよう、画面外のアニメーション停止・常時動作タイマーの整理・不要キャッシュの自動掃除など根本的な軽量化を行いました（機能はすべてそのまま使えます）',
+    'アプリ起動時のGoogleログイン復元を高速化し、未ログイン時にも起動直後からすぐGoogleログインできるようにしました（設定の「アカウントと同期」で自動ログインのオン・オフを切り替えられます）',
+    '通知トースト表示中や長押し後・起動演出の切り替え直後などにボタンが押せなくなる不具合を修正しました',
+    '狭い画面・横長の短い画面・中間幅のタブレットなど、さまざまな画面比率でホーム・設定・学習ツールが崩れないようレイアウトを整えました'
+  ] },
   { v: '18.12.0', d: '2026/12/31 23:00', t: 'フィードバック画面の修正・歴代アメリカ大統領の追加・同期の高速化と安定化', n: [
     'フィードバックの「送った内容と返信」を開くと画面が固まり、スクロールや既読ボタンが押せなくなっていた不具合を修正しました',
     '社会のツールに「歴代アメリカ大統領」を追加しました。初代ワシントンから第47代まで、時代・政党での絞り込みや名前・出来事の検索ができます',
@@ -9126,7 +9268,8 @@ function achBigHtml() {
   return `<button type="button" class="ach-big" data-act="achopen"><span class="ach-big-ic">${ms('emoji_events', 'f')}</span><span class="ach-big-t"><b>実績・レベル</b><small>Lv.${lv.L}（${esc(titleOf(lv.L))}）　経験値 ${lv.xp.toLocaleString('ja-JP')}XP　・　実績 ${n.done} / ${n.all}</small></span>${ms('chevron_right')}</button>`;
 }
 // 全画面の移動（実績・ショップ・友達と比較）。タブを変えたら、自動で元に戻る
-function subGo(k) { if (ui.sub === k) { ui.subTab = ui.tab; render(); setScrollY(0); return; } if (ui.sub) (ui.stack = ui.stack || []).push(ui.sub); else ui.stack = []; ui.sub = k; ui.subTab = ui.tab; ui.vin = true; ui.dir = 1; render(); setScrollY(0); }
+function clearUiLocks() { try { document.querySelectorAll('.ti').forEach(e => e.remove()); if (typeof LP === 'object') LP.fired = false; if (typeof MINI === 'object') MINI.held = false; window.__examLpFired = false; } catch (e) { } }
+function subGo(k) { clearUiLocks(); if (ui.sub === k) { ui.subTab = ui.tab; render(); setScrollY(0); return; } if (ui.sub) (ui.stack = ui.stack || []).push(ui.sub); else ui.stack = []; ui.sub = k; ui.subTab = ui.tab; ui.vin = true; ui.dir = 1; render(); setScrollY(0); }
 const SUB_T = { ach: ['実績・レベル', 'emoji_events'], achall: ['実績', 'workspace_premium'], shop: ['XPショップ', 'storefront'], friends: ['友達と比較', 'group'], bgprev: ['背景のプレビュー', 'wallpaper'], xph: ['経験値履歴', 'history'], fsh: ['水族館', 'set_meal'] };
 const SUB_V = { ach: () => achPage(), achall: () => achAllPage(), shop: () => shopPage(), friends: () => friendsPage(), bgprev: () => bgPrevPage(), xph: () => xpHistPage(), fsh: () => fshPageHtml() };
 function subView() {
@@ -9458,7 +9601,7 @@ const SET_ITEMS = {
     { id: 'bar', t: 'タブの並びと表示', s: '下のタブの順番と、表示するタブ', ic: 'dock_to_right', body: () => `${navStyleCard()}<div class="h-sec"><h2>${ms('dock_to_right')}ナビゲーションバー</h2><span class="sp"></span><button class="btn tonal xs" data-act="navreset">${ms('restart_alt')}元に戻す</button></div>${navSettings()}` },
   ],
   data: [
-    { id: 'cloud', t: 'アカウントと同期', s: 'Googleアカウントと同期の状態', ic: 'cloud_sync', body: () => cloudCard() },
+    { id: 'cloud', t: 'アカウントと同期', s: 'Googleアカウントと同期の状態', ic: 'cloud_sync', body: () => cloudCard() + `<div class="card">${swRow('autoLogin', '起動時に自動でGoogleログイン', 'オフにすると、未ログイン時に自動でログイン画面へ移動しません')}</div>` },
     { id: 'bk', t: 'データとバックアップ', s: '保存・復元・自動バックアップ', ic: 'database', body: () => `<div class="h-sec"><h2 data-fbk style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent">${ms('database')}データ</h2></div><div class="card"><p class="muted" style="font-weight:500;margin:0">データはこのiPad内にのみ保存されます。機種変更や万一に備えて、定期的にバックアップしてください。${S.set.lastBackup ? `<br>最後のバックアップ：${new Date(S.set.lastBackup).toLocaleDateString('ja-JP')}` : ''}</p></div>${backupPage(true)}` },
   ],
   grow: [
@@ -9594,7 +9737,7 @@ function backupPage(embed) {
 
 /* ====================== ダイアログ ====================== */
 const dlg = $('#dlg');
-function openDlg(html) { try { if (typeof nyClearTimers === 'function') nyClearTimers(); } catch (e) { } dlg.classList.remove('ty-full', 'fg-host', 'ny-dlg'); dlg.innerHTML = `<div class="dlg">${html}</div>`; if (!dlg.open) dlg.showModal(); document.documentElement.classList.add('bg-idle'); }
+function openDlg(html) { clearUiLocks(); try { if (typeof nyClearTimers === 'function') nyClearTimers(); } catch (e) { } dlg.classList.remove('ty-full', 'fg-host', 'ny-dlg'); dlg.innerHTML = `<div class="dlg">${html}</div>`; if (!dlg.open) dlg.showModal(); document.documentElement.classList.add('bg-idle'); }
 const closeDlg = () => { if (dlg.open) dlg.close(); };
 dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
 const err = m => { const e = $('#err'); if (e) e.textContent = m; };
@@ -9722,9 +9865,10 @@ function subjDlg(id) {
     const f = $('#f').elements, g = parseFloat(f.goal.value), sc = parseFloat(f.score.value), full = parseFloat(f.full.value) || 100, cur = f.memo.value.trim(), a = agg(tasksOfSub(s.id));
     if (isNaN(sc) && !cur) return toast('結果の点数か、メモを少し書いてから押してください');
     am.disabled = true; am.textContent = '作成中…';
-    const r = await aiRun({ system: AI_MINI, prompt: `教科：${f.name.value || s.name}\n目標点：${isNaN(g) ? '未設定' : g + '点'}\n結果：${isNaN(sc) ? '未入力' : sc + '点（満点' + full + '点）'}\n課題の達成率：${pct(a.p)}%（${a.nd}/${a.n}件完了）\n生徒のメモ：${cur || 'なし'}\n\n考査後の振り返りメモの下書きを、100字以内で書いてください。「よくできた点」と「次にやること」を1つずつ入れます。生徒本人が書いたような、やさしい文体にしてください。メモの本文だけを書いてください。` });
+    let r = null;
+    try { r = await aiRun({ system: AI_MINI, prompt: `教科：${f.name.value || s.name}\n目標点：${isNaN(g) ? '未設定' : g + '点'}\n結果：${isNaN(sc) ? '未入力' : sc + '点（満点' + full + '点）'}\n課題の達成率：${pct(a.p)}%（${a.nd}/${a.n}件完了）\n生徒のメモ：${cur || 'なし'}\n\n考査後の振り返りメモの下書きを、100字以内で書いてください。「よくできた点」と「次にやること」を1つずつ入れます。生徒本人が書いたような、やさしい文体にしてください。メモの本文だけを書いてください。` }); }
+    finally { if (document.body.contains(am)) { am.disabled = false; am.innerHTML = `${gem(18)}AIで下書き`; } }
     if (!document.body.contains(am)) return;
-    am.disabled = false; am.innerHTML = `${gem(18)}AIで下書き`;
     if (r) { f.memo.value = ((cur ? cur + '\n' : '') + r.replace(/\s+/g, ' ')).slice(0, 300); toast('下書きを入れました。自分の言葉に直してください'); }
   };
   $('#f').onsubmit = ev => {
@@ -9874,15 +10018,7 @@ function celebrate(rect, t) {
   const ts = tasksOfSub(t.sid);
   if (ts.every(isDone)) { setTimeout(() => confetti(innerWidth / 2, innerHeight / 3, 80), 250); toast(`${SUB(t.sid).name} の課題がすべて完了しました`); }
 }
-document.addEventListener('pointerdown', e => {
-  if (reduced()) return;
-  const el = e.target.closest('.btn,.ibtn,.cgroup>*,.chip,.fabi,.fabb,.scard,.dli,.thead,.seg>button,.cal-d,.pitem .b,.ni .pill,.rp');
-  if (!el || el.disabled) return;
-  const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, s = document.createElement('span');
-  s.className = 'rip'; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
-  if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
-  el.appendChild(s); s.addEventListener('animationend', () => s.remove());
-}, { passive: true });
+/* 18.12.1：重複していた波紋ハンドラを後半の単一ハンドラへ統合（二重DOM生成・getComputedStyle・spanリークを解消） */
 
 /* ====================== 集中タイマー ====================== */
 const TM = { mode: 'focus', total: 0, remain: 0, running: false, endAt: 0, last: 0, sid: '', tid: '', fsec: 0, flushedMin: 0, cycle: 1, open: false, min: false };
@@ -10024,8 +10160,8 @@ function miniDragStart(e, h) {
 (function miniInit() {
   const m = document.getElementById('mini'); if (!m) return;
   m.addEventListener('contextmenu', e => e.preventDefault());
-  // 長押しのあとのタップは、タイマーを開かない
-  m.addEventListener('click', e => { if (MINI.held) { MINI.held = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  // 長押しのあとのタップは、タイマーを開かない（移動完了ボタンは常に押せるようにし、フラグ残留を防ぐ）
+  m.addEventListener('click', e => { if (MINI.held) { MINI.held = false; if (e.target && e.target.closest && e.target.closest('[data-act="mvdone"]')) return; e.stopPropagation(); e.preventDefault(); } }, true);
   m.addEventListener('pointerdown', e => {
     const h = e.target.closest && e.target.closest('.mini-mv:not([data-act])');
     if (h) { miniDragStart(e, h); return; }
@@ -10036,12 +10172,11 @@ function miniDragStart(e, h) {
     m.addEventListener('pointermove', mv); m.addEventListener('pointerup', stop); m.addEventListener('pointercancel', stop);
     clearTimeout(MINI.lpT);
     MINI.lpT = setTimeout(() => {
-      stop(); MINI.held = true; MINI.mv = true; renderMini();
+      stop(); MINI.held = true; setTimeout(() => { MINI.held = false; }, 650); MINI.mv = true; renderMini();
       clearTimeout(MINI.hideT); MINI.hideT = setTimeout(miniHide, 5000);
       try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) { }
     }, 520);
   });
-  window.addEventListener('resize', () => { if (miniPosGet()) miniApply(); });
 })();
 /* 画面の文字や線は、変わったときだけ書き換える（毎秒の書き換えで画面を描き直さないように） */
 function updateMini() { const e = $('#mtime'); if (!e) return; const v = fmtT(TM.remain); if (e.textContent !== v) e.textContent = v; }
@@ -10286,6 +10421,7 @@ function phaseFx(mode) {
 let updating = false, waiting = null;
 const ACT = {
   tab(id) {
+    clearUiLocks();
     if (document.documentElement.dataset.navopen) { delete document.documentElement.dataset.navopen; applyTheme(); }
     const ord = navList(), from = navCur(); let tid = '';
     if (ui.tab === 'tools' && !ui.sub) {
@@ -10488,7 +10624,9 @@ const ACT = {
     const el = $('#aitxt'), txt = el && el.value.trim(); if (!txt) return toast('文章を入力してください');
     const b = $('#aitxtgo'); b.disabled = true; b.textContent = '読み取り中…';
     const d0 = new Date();
-    const r = await aiRun({ json: true, prompt: `次の文章は、学校の課題についてのメモです。書かれている課題を読み取り、JSONの配列だけを返してください。各要素は {"subject":"教科名","title":"課題名","start":開始ページ（数値。なければnull）,"end":終了ページ（数値。なければnull）,"due":"提出期限 YYYY-MM-DD（なければ空文字）","dest":"提出先（なければ空文字）"} の形です。今日は${today()}（${WD[d0.getDay()]}曜日）です。「来週の金曜」などの言い方は、今日の日付から計算して日付にしてください。登録済みの教科：${subjects().map(s => s.name).join('、') || 'なし'}。教科名は、できるだけ登録済みの名前に合わせてください。読み取れない項目は空にしてください。\n\n${txt}` });
+    let r = null;
+    try { r = await aiRun({ json: true, prompt: `次の文章は、学校の課題についてのメモです。書かれている課題を読み取り、JSONの配列だけを返してください。各要素は {"subject":"教科名","title":"課題名","start":開始ページ（数値。なければnull）,"end":終了ページ（数値。なければnull）,"due":"提出期限 YYYY-MM-DD（なければ空文字）","dest":"提出先（なければ空文字）"} の形です。今日は${today()}（${WD[d0.getDay()]}曜日）です。「来週の金曜」などの言い方は、今日の日付から計算して日付にしてください。登録済みの教科：${subjects().map(s => s.name).join('、') || 'なし'}。教科名は、できるだけ登録済みの名前に合わせてください。読み取れない項目は空にしてください。\n\n${txt}` }); }
+    catch (e) { if (document.body.contains(b)) { b.disabled = false; b.innerHTML = `${ms('check')}読み取る`; } return; }
     if (!document.body.contains(b)) return;
     const items = aiNormTasks(r);
     if (!items.length) { b.disabled = false; b.innerHTML = `${ms('check')}読み取る`; if (r) toast('課題を読み取れませんでした。書き方を変えてみてください'); return; }
@@ -10499,8 +10637,9 @@ const ACT = {
     const n = +($('#aictn') || {}).value || 10, instr = (($('#aici') || {}).value || '').trim(), g = $('#aicgo');
     try { localStorage.setItem('kosa-wc-instr', instr); } catch (e) { }
     if (g) { g.disabled = true; g.textContent = '作成中…'; } else toast('カードを作っています…');
-    const r = await aiRun({ json: true, prompt: `中学生向けの暗記カードを${n}枚作ってください。\nテーマや素材：${txt}${instr ? `\n\n【カードの作り方の指定】${instr}\nこの指定に合わせて、f（表）と b（裏）に入れる内容を決めてください。` : ''}\n\nJSONの配列だけを返してください。各要素は {"f":"表（問題・単語・用語）","b":"裏（答え・意味）"} の形で、f は20字以内、b は40字以内にします。素材が文章のときは、その中の重要な語句を選びます。内容は正確にし、中学生に合ったものにしてください。` });
-    const g2 = $('#aicgo'); if (g2) { g2.disabled = false; g2.innerHTML = `${gem(18)}カードを作る`; }
+    let r = null;
+    try { r = await aiRun({ json: true, prompt: `中学生向けの暗記カードを${n}枚作ってください。\nテーマや素材：${txt}${instr ? `\n\n【カードの作り方の指定】${instr}\nこの指定に合わせて、f（表）と b（裏）に入れる内容を決めてください。` : ''}\n\nJSONの配列だけを返してください。各要素は {"f":"表（問題・単語・用語）","b":"裏（答え・意味）"} の形で、f は20字以内、b は40字以内にします。素材が文章のときは、その中の重要な語句を選びます。内容は正確にし、中学生に合ったものにしてください。` }); }
+    finally { const g2 = $('#aicgo'); if (g2) { g2.disabled = false; g2.innerHTML = `${gem(18)}カードを作る`; } }
     const have = new Set(wcAll().map(c => c.f + '\u0001' + c.b));
     const items = (Array.isArray(r) ? r : []).map(x => ({ f: String((x && x.f) || '').trim().slice(0, 60), b: String((x && x.b) || '').trim().slice(0, 120) })).filter(x => x.f && x.b && !have.has(x.f + '\u0001' + x.b));
     if (!items.length) return r && toast('追加できるカードが作れませんでした。内容を変えてみてください');
@@ -10661,11 +10800,14 @@ const ACT = {
     WP.busy = true; const g = $('#wpgo'); g.disabled = true; g.textContent = '読み取り中…';
     const imgs = WP.imgs.slice();
     WP.err = false; wpProgShow();
-    const r = await aiRun({ json: true, imgs, prompt: wcPhotoPrompt(mode, instr), onStep: (k, m) => { if (k === 'error') WP.err = true; wpProgStep(k, m); } });
-    WP.busy = false; clearInterval(WP.tick);
+    let r = null;
+    try { r = await aiRun({ json: true, imgs, prompt: wcPhotoPrompt(mode, instr), onStep: (k, m) => { if (k === 'error') WP.err = true; wpProgStep(k, m); } }); }
+    finally {
+      WP.busy = false; clearInterval(WP.tick);
+      const g2 = $('#wpgo'); if (g2) { g2.innerHTML = `${gem(18)}カードを作る`; g2.disabled = !WP.imgs.length; }
+    }
     if (!r && !WP.err) wpProgStep('error', 'カードを作れませんでした。写真を変えるか、もう一度お試しください');
-    const g2 = $('#wpgo'); if (!g2) return;
-    g2.innerHTML = `${gem(18)}カードを作る`; g2.disabled = !WP.imgs.length;
+    if (!$('#wpgo')) return;
     const arr = Array.isArray(r) ? r : (r && Array.isArray(r.cards) ? r.cards : []);
     const have = new Set(wcAll().map(wcKey)), seen = new Set(), cl = t => String(t || '').replace(/\$/g, '').trim();
     const items = arr.map(x => ({ f: cl(x && (x.f ?? x.front)).slice(0, 80), b: cl(x && (x.b ?? x.back)).slice(0, 160) })).filter(x => { if (!x.f || !x.b) return false; const k = wcKey(x); if (have.has(k) || seen.has(k)) return false; seen.add(k); return true; }).slice(0, 150);
@@ -10735,6 +10877,7 @@ const ACT = {
     }
     ui.tool = id; ui.vin = true; ui.dir = 1; if (id === 'shiri') { lss('kosa-sr-used', 1); srInboxStart(true); } else srInboxStop(); if (id === 'merge' && CLOUD.user) mgBanWatch(CLOUD.user, false); if ((id === 'rekida' || id === 'tetris') && CLOUD.user) toolBanWatch(CLOUD.user, false); render(); setScrollY(0, true); toolIntro(id);
   }, toolback() {
+    clearUiLocks();
     if (ui.tool === 'quiz') { QZ.from = ''; QZ.phase = 'setup'; }
     const prev = NAVH.stack.pop(), cur = ui.tool || '';
     // 「ツール一覧へ戻る」：ツールの中から開いたツール（単語帳→クイズなど）だけ、そのツールへ戻る。それ以外は、必ずツール一覧へ
@@ -11247,22 +11390,36 @@ function cloudRefresh() {
 }
 async function cloudInit() {
   const cfg = window.FIREBASE_CONFIG;
-  if (!cfg || !cfg.apiKey || cfg.apiKey.startsWith('YOUR')) { CLOUD.status = 'unconfigured'; return; }
+  if (!cfg || !cfg.apiKey || cfg.apiKey.startsWith('YOUR')) { CLOUD.status = 'unconfigured'; CLOUD.authed = true; frAuthRedraw(); return; }
   try {
     const B = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
-    const [app, auth, fs, acMod] = await Promise.all([
+    // 18.12.1：先読み済みの部品を使い、App Checkの読み込みを待たずにAuth復元を最速開始
+    let pre = null; if (window.__fbImp) { try { pre = await window.__fbImp; } catch (e) { pre = null; } window.__fbImp = null; }
+    const [app, auth, fs] = pre || await Promise.all([
       import(B + 'firebase-app.js'),
       import(B + 'firebase-auth.js'),
-      import(B + 'firebase-firestore.js'),
-      window.APPCHECK_SITE_KEY ? import(B + 'firebase-app-check.js').catch(e => { if (window.__kosaLog) window.__kosaLog('App Checkの初期化に失敗: ' + ((e && e.message) || e)); return null; }) : Promise.resolve(null)
+      import(B + 'firebase-firestore.js')
     ]);
     const a = app.initializeApp(cfg);
-    if (window.APPCHECK_SITE_KEY && acMod) { try { CLOUD.ac = { mod: acMod, inst: acMod.initializeAppCheck(a, { provider: new acMod.ReCaptchaEnterpriseProvider(window.APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true }) }; } catch (e) { if (window.__kosaLog) window.__kosaLog('App Checkの初期化に失敗: ' + ((e && e.message) || e)); } }
+    if (window.APPCHECK_SITE_KEY) {
+      import(B + 'firebase-app-check.js').then(acMod => {
+        if (!acMod) return;
+        try { CLOUD.ac = { mod: acMod, inst: acMod.initializeAppCheck(a, { provider: new acMod.ReCaptchaEnterpriseProvider(window.APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true }) }; }
+        catch (e) { if (window.__kosaLog) window.__kosaLog('App Checkの初期化に失敗: ' + ((e && e.message) || e)); }
+      }).catch(e => { if (window.__kosaLog) window.__kosaLog('App Checkの初期化に失敗: ' + ((e && e.message) || e)); });
+    }
     const authI = auth.getAuth(a); let db; try { db = fs.initializeFirestore(a, { localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() }) }); } catch (e) { db = fs.getFirestore(a); }   // 18.9.4：端末に保存して、起動のたびの読み直しを減らす
     CLOUD.fb = { auth, fs, authI, db, app: a }; CLOUD.status = 'out';
+    let firstResolve = null;
+    const firstStateP = new Promise(res => { firstResolve = res; });
     auth.onAuthStateChanged(authI, u => {
-      CLOUD.user = u; CLOUD.authed = true; betaCheck(u);
-      if (u) inboxStart(); else { inboxStop(); srUnwatch(); svWatchStop(); }
+      CLOUD.user = u; CLOUD.authed = true;
+      if (firstResolve) { const fn = firstResolve; firstResolve = null; fn(u); }
+      betaCheck(u);
+      if (u) {
+        try { localStorage.removeItem('kosa-auth-skip'); if (u.email) localStorage.setItem('kosa-login-hint', u.email); } catch (e) { }
+        inboxStart();
+      } else { inboxStop(); srUnwatch(); svWatchStop(); }
       if (u) {
         cloudStart();
         if (syncHasPending() && !syncQuotaCool()) {
@@ -11273,8 +11430,11 @@ async function cloudInit() {
       } else { cloudStop(); fbWatchStop(); annWatchStop(); asgWatchStop(); }
       cloudRefresh(); frAuthRedraw();
     });
-    cloudResume();
-  } catch (e) { CLOUD.status = 'error'; }
+    // リダイレクト復帰トークンの復元とAuth初期化を並行実行し、未ログインなら起動時Googleログインを試みる
+    const resumeP = cloudResume();
+    const readyP = (authI && typeof authI.authStateReady === 'function') ? authI.authStateReady().catch(() => { }) : firstStateP;
+    Promise.all([readyP, resumeP]).then(() => { if (!CLOUD.user) cloudAutoLogin(); }).catch(() => { });
+  } catch (e) { CLOUD.status = 'error'; CLOUD.authed = true; frAuthRedraw(); }
   cloudRefresh();
 }
 function cloudStop() { if (CLOUD.unsub) CLOUD.unsub(); CLOUD.unsub = null; clearTimeout(CLOUD.timer); clearTimeout(CLOUD.bootFallbackT); CLOUD.bootFallbackT = 0; CLOUD.pushAgain = false; CLOUD.pushForce = false; CLOUD.lastServerJs = ''; CLOUD.lastPushedJs = ''; CLOUD.lastServerSumVer = 0; CLOUD.status = CLOUD.fb ? 'out' : CLOUD.status; }
@@ -11288,8 +11448,9 @@ function autoBackup(why, obj) {
     if (arr[0] && arr[0].json === js) return;
     if (why === '毎日の自動保存') for (let k = arr.length - 1; k >= 0; k--) if (arr[k].why === why) arr.splice(k, 1);
     arr.unshift({ id: uid(), t: Date.now(), why, n: [(o.subjects || []).length, (o.tasks || []).length, (o.cards || []).length], json: js });
-    while (arr.length > 6) arr.pop();
-    while (arr.length && JSON.stringify(arr).length > 3.2e6) arr.pop();
+    while (arr.length > 3) arr.pop();
+    const abkBytes = () => arr.reduce((sum, x) => sum + ((x && x.json ? x.json.length : 0) + 120), 0);
+    while (arr.length > 1 && abkBytes() > 9e5) arr.pop();
     localStorage.setItem(AUTOBK, JSON.stringify(arr));
   } catch (e) { }
 }
@@ -11484,7 +11645,8 @@ function toolIntro(id) {
     h += '<div class="mg-core">H₂O</div><div class="ti-title">元素マージ</div><div class="mg-sub">CHEMISTRY FUSION</div>';
     el.innerHTML = h;
   }
-  el.addEventListener('click', () => el.remove());
+  el.addEventListener('pointerdown', () => el.remove(), { once: true });
+  el.addEventListener('click', () => el.remove(), { once: true });
   document.body.appendChild(el);
   setTimeout(() => el.remove(), ['rekida', 'ptable'].includes(id) ? 3900 : id === 'tetris' ? 2750 : 3200);
 }
@@ -11758,12 +11920,37 @@ async function cloudPushNow(force, manual) {
   }
 }
 const isStandalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-function directGoogleLogin() {
-  const cid = window.GOOGLE_CLIENT_ID;
-  if (!cid || cid.startsWith('YOUR')) return toast('firebase-config.js に GOOGLE_CLIENT_ID が未設定です');
+function directGoogleLogin(opts) {
+  const auto = !!(opts && opts.auto), cid = window.GOOGLE_CLIENT_ID;
+  if (!cid || cid.startsWith('YOUR')) { if (!auto) toast('firebase-config.js に GOOGLE_CLIENT_ID が未設定です'); return false; }
   const rnd = () => [...crypto.getRandomValues(new Uint32Array(4))].join('-'), o = { state: rnd(), nonce: rnd(), t: Date.now() };
   localStorage.setItem(OAUTH_KEY, JSON.stringify(o));
-  location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: cid, redirect_uri: new URL('./', location.href).href, response_type: 'id_token', scope: 'openid email profile', state: o.state, nonce: o.nonce, prompt: 'select_account' });
+  const params = { client_id: cid, redirect_uri: new URL('./', location.href).href, response_type: 'id_token', scope: 'openid email profile', state: o.state, nonce: o.nonce };
+  const hint = (() => { try { return localStorage.getItem('kosa-login-hint') || ''; } catch (e) { return ''; } })();
+  if (auto && hint) params.login_hint = hint;
+  else params.prompt = 'select_account';
+  const target = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams(params);
+  if (typeof window.__kosaAuthNav === 'function') { window.__kosaAuthNav(target, auto); return true; }
+  location.href = target;
+  return true;
+}
+function cloudAutoLogin() {
+  try {
+    if (CLOUD.user || !CLOUD.fb) return false;
+    if (window.self !== window.top || navigator.onLine === false) return false;
+    if (!/^https?:$/.test(location.protocol)) return false;
+    if (S && S.set && S.set.autoLogin === false) return false;
+    if (localStorage.getItem('kosa-auth-skip')) return false;
+    if (localStorage.getItem(TOKEN_KEY)) return false;
+    if (sessionStorage.getItem('kosa-auth-tried')) return false;
+    const last = +localStorage.getItem('kosa-autologin-at') || 0;
+    if (Date.now() - last < 10 * 60 * 1000) return false;
+    const cid = window.GOOGLE_CLIENT_ID;
+    if (!cid || String(cid).startsWith('YOUR')) return false;
+    sessionStorage.setItem('kosa-auth-tried', '1');
+    localStorage.setItem('kosa-autologin-at', String(Date.now()));
+    return directGoogleLogin({ auto: true });
+  } catch (e) { return false; }
 }
 async function cloudResume() {
   let tk = null; try { tk = JSON.parse(localStorage.getItem(TOKEN_KEY) || 'null'); } catch (e) { }
@@ -11779,6 +11966,7 @@ async function cloudResume() {
   }
 }
 async function cloudLogin() {
+  try { localStorage.removeItem('kosa-auth-skip'); localStorage.removeItem('kosa-autologin-at'); sessionStorage.removeItem('kosa-auth-tried'); } catch (e) { }
   if (!CLOUD.fb) return toast(CLOUD.status === 'unconfigured' ? 'firebase-config.js が未設定です' : '同期サービスに接続できません');
   const { auth, authI } = CLOUD.fb, p = new auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
   if (isStandalone()) return directGoogleLogin();
@@ -11788,7 +11976,7 @@ async function cloudLogin() {
     else if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') toast('ログインに失敗しました（' + (e.code || '') + '）');
   }
 }
-async function cloudLogout() { closeDlg(); autoBackup('ログアウト前'); CLOUD.hold = false; CLOUD.pend = null; try { await CLOUD.fb.auth.signOut(CLOUD.fb.authI); toast('ログアウトしました。この端末のデータは残ります'); } catch (e) { toast('ログアウトに失敗しました'); } }
+async function cloudLogout() { closeDlg(); autoBackup('ログアウト前'); CLOUD.hold = false; CLOUD.pend = null; try { localStorage.setItem('kosa-auth-skip', '1'); localStorage.removeItem('kosa-login-hint'); } catch (e) { } try { await CLOUD.fb.auth.signOut(CLOUD.fb.authI); toast('ログアウトしました。この端末のデータは残ります'); } catch (e) { toast('ログアウトに失敗しました'); } }
 function cloudCard() {
   const st = CLOUD.status, u = CLOUD.user;
   if (st === 'unconfigured') return `<div class="card"><p class="muted">Firebase の設定が未入力です。<b>firebase-config.js</b> にプロジェクトの設定値を入力すると、Google アカウントでの同期が使えます。</p></div>`;
@@ -13368,8 +13556,9 @@ async function ttAiMake() {
   TT.theme = theme; TT.busy = true;
   const g = $('#ttgo'); if (g) { g.disabled = true; g.innerHTML = `${gspin(18)}作っています…`; }
   const n = TT.cnt || 10;
-  const r = await aiRun({ json: true, system: TT_AI_SYS, prompt: `テーマ：${theme}\n問題の数：${n}\n\n次の形のJSON配列で返してください：[{"f":"打つ答え","b":"問題文と意味"}]\n・f は、キーボードで打つ答えです。英語のテーマなら、半角英字（a-z）と半角スペースだけの単語・短い語句にしてください。\n・b は、f に対応する日本語の問題文や意味です（40字以内）。\n・同じ答えを2回使わないでください。` });
-  TT.busy = false;
+  let r = null;
+  try { r = await aiRun({ json: true, system: TT_AI_SYS, prompt: `テーマ：${theme}\n問題の数：${n}\n\n次の形のJSON配列で返してください：[{"f":"打つ答え","b":"問題文と意味"}]\n・f は、キーボードで打つ答えです。英語のテーマなら、半角英字（a-z）と半角スペースだけの単語・短い語句にしてください。\n・b は、f に対応する日本語の問題文や意味です（40字以内）。\n・同じ答えを2回使わないでください。` }); }
+  finally { TT.busy = false; const g2 = $('#ttgo'); if (g2) { g2.disabled = false; g2.innerHTML = `${ms('play_arrow')}スタート`; } }
   const arr = Array.isArray(r) ? r : (r && Array.isArray(r.items) ? r.items : []);
   const items = arr.map(x => ({ f: String(x && x.f || '').trim().slice(0, 60), b: String(x && x.b || '').trim().slice(0, 120) })).filter(x => x.f && x.b);
   if (!items.length) { toast('問題を作れませんでした。もう一度お試しください'); return wcType(); }
@@ -13414,6 +13603,7 @@ async function hepPrep(pool) {
   if (todo.length && !CLOUD.user) toast('漢字の読みは、AIで調べるため、Googleログイン後に使えます（ひらがな・カタカナの単語だけで遊べます）');
   if (todo.length && CLOUD.user) {
     const btn = $('#ttgo'); if (btn) { btn.disabled = true; btn.innerHTML = `${gspin(18)}読みを調べています…`; }
+    try {
     for (let i = 0; i < todo.length && i < 120; i += 40) {
       const part = todo.slice(i, i + 40);
       const r = await aiRun({ json: true, system: TT_AI_SYS, prompt: `次の日本語の単語の読みを、ヘボン式ローマ字で書いてください。\n・長音（ー）は母音を重ねてください（例：とうきょう→toukyou、ラーメン→raamen）。\n・小文字の英字と、必要なら半角スペースだけを使ってください。\n・JSON配列で返してください：[{"w":"元の単語","r":"ローマ字"}]\n\n単語：${part.map(jpOf).join('、')}` });
@@ -13425,6 +13615,7 @@ async function hepPrep(pool) {
       });
     }
     save();
+    } finally { const b2 = $('#ttgo'); if (b2) { b2.disabled = false; b2.innerHTML = `${ms('play_arrow')}スタート`; } }
   }
   return pool.filter(c => hepOf(c, jpOf(c)));
 }
@@ -14870,7 +15061,7 @@ function txTrackNow() {
   else { const line = (TX.full && bar ? bar.getBoundingClientRect().bottom : 0) + 80; for (const s of secs) { if (s.getBoundingClientRect().top <= line) pick = s; } }
   const k = +pick.dataset.k; if (k && k !== TX.cur) { TX.cur = k; txCurLabel(); }
 }
-function txTrackRaf() { if (!TX.raf) TX.raf = requestAnimationFrame(txTrackNow); }
+function txTrackRaf() { if (!TX.open || TX.raf) return; TX.raf = requestAnimationFrame(txTrackNow); }
 window.addEventListener('scroll', txTrackRaf, { passive: true, capture: true });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && TX.full) { TX.full = false; txFullSync(); } });
 /* 2本の指で広げる・狭める：拡大・縮小（ペンで書いている間は、反応しない） */
@@ -17933,7 +18124,7 @@ function ttNowPaint() {
   els.forEach((e, k) => { const isNow = k === st.cur, past = !isNaN(rows[k].e) && rows[k].e <= nowM; e.classList.toggle('now', isNow); e.classList.toggle('past', past); const tag = e.querySelector('.tt-tag'); if (isNow && !tag) e.insertAdjacentHTML('beforeend', '<em class="tt-tag">いま</em>'); if (!isNow && tag) tag.remove(); });
   const line = $('#ttnow'); if (line) line.textContent = ttNowLine(rows, st, nowM, true);
 }
-setInterval(() => { try { ttNowPaint(); } catch (e) { } }, 30000);
+setInterval(() => { try { if (!document.hidden && ui.tab === 'home' && !ui.sub && !dlg.open && !TM.open) ttNowPaint(); } catch (e) { } }, 30000);
 // 時間割の表：時間目の数字をタップで、その時間目の時間を入れる。一括でも入れられる
 function tblTmRowHtml(p) { return p < TT_DEF.length ? `<small>${TT_DEF[p][0]}</small>` : '<small>曜別</small>'; }
 Object.assign(ACT, {
@@ -17955,7 +18146,7 @@ Object.assign(ACT, {
   }
 });
 /* ====================== 集中タイマー（ツール版）・設定のアイコン（17.9） ====================== */
-const SET_IC = { wx: 'partly_cloudy_day', autoUpd: 'system_update', anim: 'animation', confetti: 'celebration', sound: 'volume_up', timerAnim: 'timer', natStop: 'nature', focus: 'timer', brk: 'coffee', lbrk: 'self_improvement', cycles: 'repeat', goal: 'flag', navPos: 'dock_to_bottom', theme: 'palette' };
+const SET_IC = { autoLogin: 'login', wx: 'partly_cloudy_day', autoUpd: 'system_update', anim: 'animation', confetti: 'celebration', sound: 'volume_up', timerAnim: 'timer', natStop: 'nature', focus: 'timer', brk: 'coffee', lbrk: 'self_improvement', cycles: 'repeat', goal: 'flag', navPos: 'dock_to_bottom', theme: 'palette' };
 function focusToolHtml() {
   const m = (dayLog() || {}).m || 0, f = S.set.focus, b = S.set.brk, lb = S.set.lbrk, c = S.set.cycles;
   return `<div class="card ft"><div class="ft-ring"><b>${f}</b><span>分</span></div><div class="ft-txt"><b>集中 ${f}分 → 休憩 ${b}分</b><small>${c}回ごとに、長い休憩（${lb}分）</small><div class="ft-pills"><span>集中 ${f}分</span><span>休憩 ${b}分</span><span>長い休憩 ${lb}分</span></div></div><button type="button" class="btn ft-go" data-act="focus">${ms('play_arrow')}はじめる</button></div>
@@ -19179,7 +19370,7 @@ motionSync();
 document.addEventListener('pointerdown', e => {
   if (e.target && e.target.closest && e.target.closest('.beta-tag,.beta-fb,.psw,.sw2,.setrow,.set-cat,.set-master,.pick,.set-acct')) return;   // ベータ版の印・設定項目・スイッチは波紋で歪んだり切れたりしないようにする
   const t = e.target && e.target.closest && e.target.closest('button,.tcard,.hqi,.btn,.tchip,.sn-sc,.ibtn,.wx-sg,.rchip span,.ni');
-  if (!t || t.disabled || document.documentElement.classList.contains('noanim')) return;
+  const rc = document.documentElement.classList; if (!t || t.disabled || rc.contains('noanim') || rc.contains('win-lite') || reduced()) return;
   const r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 1.25, w = document.createElement('span');
   w.className = 'rip'; w.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
   t.classList.add('rip-host'); t.appendChild(w); setTimeout(() => w.remove(), 700);
@@ -19679,7 +19870,6 @@ function toolsPost() {
   else if (tl === 'math') mathPaint();
   else if (tl === 'cur') { crPaint(); if (!CR.busy && !CR.tried && navigator.onLine && (!CR.rates || Date.now() - CR.t > 6 * 36e5)) crFetch(); }
 }
-addEventListener('resize', () => { if ($('#plot')) { fitGraph(); plotAll(); } });
 document.addEventListener('focusin', e => { const d = e.target.dataset; if (d && d.fi !== undefined) FNG.act = +d.fi; });
 document.addEventListener('input', e => {
   const t = e.target;
@@ -20977,7 +21167,26 @@ function fshOpen() {
 let FSH_T = 0, FSH_SIG = '', FSH_FG = 0, FSH_LAST = null;
 dlg.addEventListener('close', () => { if (dlg.open) return; clearTimeout(FSH_FG); FSH_FG = 0; });
 // 育つ時間を見て、大人になったら画面を描き直す
-function fshTick() { if (document.hidden || ui.sub !== 'fsh') return; const sig = fshGet().fish.map(fshStage).join(''); if (sig !== FSH_SIG) { FSH_SIG = sig; try { render(); } catch (e) { } } }
+function fshTick() {
+  if (ui.sub !== 'fsh') { if (FSH_T) { clearInterval(FSH_T); FSH_T = 0; } return; }
+  if (document.hidden) return;
+  const sig = fshGet().fish.map(fshStage).join('');
+  if (sig !== FSH_SIG) { FSH_SIG = sig; try { render(); } catch (e) { } }
+}
+// 画面外の水槽アニメーションを自動停止（スクロールで画面内に入った瞬間だけ再開）
+let _fshIO = null;
+function fshTankObserve() {
+  try {
+    if (typeof IntersectionObserver !== 'function') return;
+    if (_fshIO) _fshIO.disconnect();
+    const ts = document.querySelectorAll('.fsh-tank');
+    if (!ts.length) return;
+    _fshIO = new IntersectionObserver(es => {
+      for (const e of es) e.target.classList.toggle('fsh-off', !e.isIntersecting);
+    }, { rootMargin: '60px 0px' });
+    ts.forEach(t => _fshIO.observe(t));
+  } catch (e) { }
+}
 
 // ガチャ：抽選して、演出 → 結果の順に見せる
 function fshPull() {
@@ -21882,14 +22091,15 @@ async function frHomeLoad(force) {
 // --- 単語帳の長押しで、名前と色を変える ---
 const LP = { t: 0, fired: false, x: 0, y: 0 };
 document.addEventListener('pointerdown', e => {
+  LP.fired = false;
   const el = e.target.closest && e.target.closest('.wc-dk[data-id]'); if (!el) return;
-  LP.fired = false; LP.x = e.clientX; LP.y = e.clientY;
+  LP.x = e.clientX; LP.y = e.clientY;
   clearTimeout(LP.t);
-  LP.t = setTimeout(() => { LP.t = 0; LP.fired = true; try { navigator.vibrate && navigator.vibrate(18); } catch (x) { } deckDlg(el.dataset.id); }, 550);
+  LP.t = setTimeout(() => { LP.t = 0; LP.fired = true; setTimeout(() => { LP.fired = false; }, 450); try { navigator.vibrate && navigator.vibrate(18); } catch (x) { } deckDlg(el.dataset.id); }, 550);
 });
-document.addEventListener('pointermove', e => { if (LP.t && Math.hypot(e.clientX - LP.x, e.clientY - LP.y) > 10) { clearTimeout(LP.t); LP.t = 0; } });
-document.addEventListener('pointerup', () => { clearTimeout(LP.t); LP.t = 0; });
-document.addEventListener('pointercancel', () => { clearTimeout(LP.t); LP.t = 0; });
+document.addEventListener('pointermove', e => { if (LP.t && Math.hypot(e.clientX - LP.x, e.clientY - LP.y) > 10) { clearTimeout(LP.t); LP.t = 0; } }, { passive: true });
+document.addEventListener('pointerup', () => { clearTimeout(LP.t); LP.t = 0; if (LP.fired) setTimeout(() => { LP.fired = false; }, 300); }, { passive: true });
+document.addEventListener('pointercancel', () => { clearTimeout(LP.t); LP.t = 0; LP.fired = false; }, { passive: true });
 document.addEventListener('click', e => { if (LP.fired) { LP.fired = false; e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.wc-dk')) e.preventDefault(); });
 Object.assign(ACT, {
@@ -22088,8 +22298,40 @@ function bootApp() {
   if (!booted) booted = bootStep('render-safe', () => { const hm = S.set.home; delete S.set.home; try { ui.tab = 'home'; render(); } finally { if (hm !== undefined) S.set.home = hm; } });   // ホームの配置データが原因のときは、この回だけ標準の配置で表示する
   bootStep('acct', renderAcct);
   if (booted) { try { window.__kosaOk && __kosaOk(); } catch (e) { } }
-  // 画面が見えた直後にクラウド初期化を開始（起動時の待ち時間を短縮）
-  requestAnimationFrame(() => setTimeout(() => { bootStep('badges', () => { const xp0 = Math.floor(totals().xp); checkBadges(true); if (Math.floor(totals().xp) !== xp0 && !dlg.open && !TM.open) render(); }); setTimeout(() => bootStep('cloud', cloudInit), 0); }, 0));
+  // 18.12.1：初回描画の直後に即クラウド初期化（ログイン復元）を開始し、実績判定・古いキャッシュ掃除はアイドル時に逃がす
+  Promise.resolve().then(() => bootStep('cloud', cloudInit));
+  const idleFn = window.requestIdleCallback || (fn => setTimeout(fn, 180));
+  requestAnimationFrame(() => idleFn(() => {
+    bootStep('badges', () => { const xp0 = Math.floor(totals().xp); checkBadges(true); if (Math.floor(totals().xp) !== xp0 && !dlg.open && !TM.open) render(); });
+    bootStep('clean-cache', cleanStaleStorage);
+  }));
+}
+/* 18.12.1：不要・期限切れのローカルキャッシュを自動整理（起動や保存を軽く保つ） */
+function cleanStaleStorage() {
+  try {
+    const now = Date.now(), WEEK = 7 * 864e5;
+    // 期限切れOAuth一時鍵を削除
+    const oa = JSON.parse(localStorage.getItem(OAUTH_KEY) || 'null');
+    if (oa && now - (oa.t || 0) > 6e5) localStorage.removeItem(OAUTH_KEY);
+    const tk = JSON.parse(localStorage.getItem(TOKEN_KEY) || 'null');
+    if (tk && now - (tk.t || 0) > 6e5) localStorage.removeItem(TOKEN_KEY);
+    // 7日以上前の古い通信キャッシュを削除
+    for (const k of ['kosa-rank-cache', 'kosa-ann-cache', 'kosa-sv-cache', 'kosa-srinbox-chk']) {
+      const v = JSON.parse(localStorage.getItem(k) || 'null');
+      const ts = v && (v.at || v.t || 0);
+      if (v && ts && now - ts > WEEK) localStorage.removeItem(k);
+    }
+    // 肥大した旧自動バックアップを3件/900KB以内へ整える
+    const abk = abkList();
+    if (abk.length > 3 || abk.reduce((a, x) => a + ((x && x.json ? x.json.length : 0) + 120), 0) > 9e5) {
+      while (abk.length > 3) abk.pop();
+      while (abk.length > 1 && abk.reduce((a, x) => a + ((x && x.json ? x.json.length : 0) + 120), 0) > 9e5) abk.pop();
+      localStorage.setItem(AUTOBK, JSON.stringify(abk));
+    }
+    // メモリ内のドーナツ描画キャッシュも上限管理
+    const lks = Object.keys(LAST);
+    if (lks.length > 80) lks.slice(0, lks.length - 40).forEach(k => delete LAST[k]);
+  } catch (e) { }
 }
 
 // 元素インベーダーを遊んでいる間は、案内の画面を開かない（キーやタップが案内に取られないように）。離れてから開く
@@ -22111,29 +22353,7 @@ try {
 } catch (e) { }
 try { showWhenFree(() => nyCheckShow(), 1400); } catch (e) { }
 
-/* 画面を引っぱったときのバウンスで、下のバーが動かないようにする（スマホ） */
-(function () {
-  if (!window.matchMedia || !matchMedia('(pointer:coarse)').matches) return;
-  let sx = 0, sy = 0;
-  document.addEventListener('touchstart', e => { if (e.touches[0]) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
-  document.addEventListener('touchmove', e => {
-    if (innerWidth >= 700 || e.touches.length > 1 || !e.cancelable) return;
-    if (e.target && e.target.closest && e.target.closest('dialog[open]')) return;
-    const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy; if (Math.abs(dy) < Math.abs(dx)) return;
-    let el = e.target;
-    while (el && el.nodeType === 1 && el !== document.body && el !== document.documentElement) {
-      const cs = getComputedStyle(el);
-      if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1) {
-        const top = el.scrollTop <= 0, bot = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
-        if ((dy > 0 && !top) || (dy < 0 && !bot)) return;
-        e.preventDefault(); return;
-      }
-      el = el.parentElement;
-    }
-    const de = document.documentElement, top = scrollY <= 0, bot = scrollY + innerHeight >= de.scrollHeight - 1;
-    if ((dy > 0 && top) || (dy < 0 && bot)) e.preventDefault();
-  }, { passive: false });
-})();
+/* 18.12.1：非パッシブtouchmoveの同期getComputedStyleループを廃止（CSS overscroll-behavior:noneでネイティブ処理し、iPad 2画面のスクロール引っかかりを解消） */
 /* 追加ボタン（＋）：位置は固定（iPad は左上、スマホは右下）。以前はドラッグで動かせたが、意図せず動いてしまうため、16.0 でやめた */
 let fabMoved = false;
 function fabDir() {
@@ -22143,7 +22363,6 @@ function fabDir() {
 }
 function fabApply() { const f = $('#fab'); if (!f) return; ['left', 'top', 'right', 'bottom'].forEach(k => f.style.removeProperty(k)); if (f.firstElementChild && f.dataset.lay !== (isPhoneUI() ? 'p' : 'w')) renderFab(); fabDir(); }
 try { localStorage.removeItem('kosa-fab'); } catch (e) { }   // 以前に動かした位置は、わすれる（もとの場所にもどる）
-window.addEventListener('resize', fabApply); window.addEventListener('orientationchange', () => setTimeout(fabApply, 300));
 setTimeout(fabApply, 0);
 
 /* ===== 13.0：さがす／くり返しの課題／持ち物／くじ引き ===== */
@@ -22525,22 +22744,23 @@ Object.assign(ACT, {
 /* ホームの考査ボタンを長押し：すぐ編集（名前・考査の初日など）を開く */
 (() => {
   const SEL = 'button.chip[data-act="exam"]';
-  let tm = 0, fired = false, sx = 0, sy = 0;
+  let tm = 0, sx = 0, sy = 0;
+  window.__examLpFired = false;
   const clear = () => { if (tm) clearTimeout(tm); tm = 0; };
   document.addEventListener('pointerdown', e => {
-    fired = false; clear();
+    window.__examLpFired = false; clear();
     const b = e.target.closest && e.target.closest(SEL); if (!b) return;
     sx = e.clientX; sy = e.clientY;
     tm = setTimeout(() => {
-      tm = 0; fired = true;
+      tm = 0; window.__examLpFired = true; setTimeout(() => { window.__examLpFired = false; }, 450);
       if (navigator.vibrate) { try { navigator.vibrate(12); } catch (x) { } }
       if (b.dataset.id) examDlg(b.dataset.id);
     }, 500);
   }, true);
-  document.addEventListener('pointermove', e => { if (tm && (Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8)) clear(); }, true);
-  ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, clear, true));
+  document.addEventListener('pointermove', e => { if (tm && (Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8)) clear(); }, { capture: true, passive: true });
+  ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { clear(); if (window.__examLpFired) setTimeout(() => { window.__examLpFired = false; }, 300); }, { capture: true, passive: true }));
   document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest(SEL)) e.preventDefault(); }, true);
-  document.addEventListener('click', e => { if (fired) { fired = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  document.addEventListener('click', e => { if (window.__examLpFired) { window.__examLpFired = false; e.stopPropagation(); e.preventDefault(); } }, true);
 })();
 const ANN = { unsub: null, uid: '', rows: [], wait: [] };
 function annWatchStop() { try { ANN.unsub && ANN.unsub(); } catch (e) { } ANN.unsub = null; ANN.uid = ''; ANN.rows = []; }
@@ -22974,7 +23194,14 @@ document.addEventListener('click', e => {
   if (el) hintMark(hintKeyOf(el));
   if (HINT.on) hintHide();
 }, true);
-setInterval(() => { if (!document.hidden) hintTick(); }, 3000);
+let _hintT = 0;
+function hintSchedule() {
+  clearTimeout(_hintT);
+  if (HINT.on || document.hidden) return;
+  try { const seen = hintSeen(); if (HINT_KEYS.every(k => seen.has(k))) return; } catch (e) { }
+  _hintT = setTimeout(() => { _hintT = 0; if (!document.hidden) hintTick(); }, 4500);
+}
+hintSchedule();
 /* ---- 画面の上に出る、お知らせ ---- */
 let nbarT = 0, nbarQ = [];
 function nbar(o) {
@@ -23572,7 +23799,6 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 const yxFsChg = () => { const on = !!(document.fullscreenElement || document.webkitFullscreenElement); if (on) yx.fsNative = true; else if (yx.mode === 'fs' && yx.fsNative) { yx.fsNative = false; yxMode(yx.prev || 'page'); } };
 document.addEventListener('fullscreenchange', yxFsChg); document.addEventListener('webkitfullscreenchange', yxFsChg);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && yx.mode === 'fs') yxAct.unfs(); });
-window.addEventListener('resize', () => requestAnimationFrame(yxPlace)); window.addEventListener('orientationchange', () => setTimeout(yxPlace, 300));
 /* 設定の「バージョン」の数字を、5回続けてタップすると開く */
 let yxkN = 0, yxkT = 0;
 document.addEventListener('click', e => {
@@ -23905,21 +24131,24 @@ async function wcaiGo() {
   WCAI.busy = true; WCAI.chg = [];
   const CH = 40, parts = []; for (let i = 0; i < cards.length; i += CH) parts.push(cards.slice(i, i + CH));
   let aborted = false;
-  for (let p = 0; p < parts.length; p++) {
-    const g = $('#wcaigo'); if (g) { g.disabled = true; g.innerHTML = `${gspin(18)}作成中… ${p + 1}/${parts.length}`; }
-    const list = parts[p], by = new Map(list.map(c => [c.n, c]));
-    const r = await aiRun({ json: true, system: WCAI_SYS, prompt: `指示：${ins}\n\n対象のカード（JSON）：${JSON.stringify(list.map(c => ({ n: c.n, f: c.f, b: c.b })))}\n\n変更したカードだけを、次の形のJSON配列で返してください：[{"n":番号,"f":"新しい表","b":"新しい裏"}]\n変更しないカードは含めないでください。変更がないときは [] を返してください。表は200字以内、裏は400字以内にしてください。` });
-    if (r === null) { aborted = true; break; }
-    const arr = Array.isArray(r) ? r : (r && Array.isArray(r.cards) ? r.cards : []);
-    arr.forEach(x => {
-      const c = by.get(Number(x && x.n)); if (!c) return;
-      const f = (wcaiClean(x.f ?? x.front) || c.f).slice(0, 200), b = (wcaiClean(x.b ?? x.back) || c.b).slice(0, 400);
-      if (f === c.f && b === c.b) return;
-      WCAI.chg.push({ id: c.id, n: c.n, of: c.f, ob: c.b, f, b });
-    });
+  try {
+    for (let p = 0; p < parts.length; p++) {
+      const g = $('#wcaigo'); if (g) { g.disabled = true; g.innerHTML = `${gspin(18)}作成中… ${p + 1}/${parts.length}`; }
+      const list = parts[p], by = new Map(list.map(c => [c.n, c]));
+      const r = await aiRun({ json: true, system: WCAI_SYS, prompt: `指示：${ins}\n\n対象のカード（JSON）：${JSON.stringify(list.map(c => ({ n: c.n, f: c.f, b: c.b })))}\n\n変更したカードだけを、次の形のJSON配列で返してください：[{"n":番号,"f":"新しい表","b":"新しい裏"}]\n変更しないカードは含めないでください。変更がないときは [] を返してください。表は200字以内、裏は400字以内にしてください。` });
+      if (r === null) { aborted = true; break; }
+      const arr = Array.isArray(r) ? r : (r && Array.isArray(r.cards) ? r.cards : []);
+      arr.forEach(x => {
+        const c = by.get(Number(x && x.n)); if (!c) return;
+        const f = (wcaiClean(x.f ?? x.front) || c.f).slice(0, 200), b = (wcaiClean(x.b ?? x.back) || c.b).slice(0, 400);
+        if (f === c.f && b === c.b) return;
+        WCAI.chg.push({ id: c.id, n: c.n, of: c.f, ob: c.b, f, b });
+      });
+    }
+  } finally {
+    WCAI.busy = false;
+    const g = $('#wcaigo'); if (g) { g.disabled = false; g.innerHTML = `${gem(18)}変更案を作る`; }
   }
-  WCAI.busy = false;
-  const g = $('#wcaigo'); if (g) { g.disabled = false; g.innerHTML = `${gem(18)}変更案を作る`; }
   if (!WCAI.chg.length) return toast(aborted ? '途中で止まりました。もう一度お試しください' : '変更するカードはありませんでした');
   wcaiReview(aborted ? '途中で止まったため、ここまでの変更案だけを表示しています。' : '');
 }
@@ -24368,7 +24597,7 @@ function srAiGiveUp() {
 }
 
 // ---- 友達とオンライン対戦（Firestore の部屋で、番と時間を共有する） ----
-function srUnwatch() { if (SR.unsub) { try { SR.unsub(); } catch (e) { } SR.unsub = null; } }
+function srUnwatch() { if (SR.unsub) { try { SR.unsub(); } catch (e) { } SR.unsub = null; } if (typeof srTimerSync === 'function') srTimerSync(); }
 // 部屋の見張り。通信が切れたら、少し待ってからつなぎ直す（だまって止めない・同期ボタンを押さなくても戻る）
 function srWatch(code) { srUnwatch(); SR.code = code; SR.tries = 0; srAttach(code); }
 function srAttach(code) {
@@ -24405,6 +24634,7 @@ window.addEventListener('online', srResume);
 window.addEventListener('pageshow', e => { if (e.persisted) srResume(); });
 // 部屋の状態が変わったら、画面を合わせる。入力中の画面は、描き直さずに中身だけ直す（キーボードを閉じないため）
 function srOnRoom() {
+  if (typeof srTimerSync === 'function') srTimerSync();
   const r = SR.room; if (!r) return;
   const v = r.status === 'waiting' ? 'wait' : 'fgame';
   if (v !== SR.view) { SR.view = v; srRender(); return; }
@@ -24873,16 +25103,24 @@ function srLangNow() { return (SR.view === 'aigame' && SR.ai ? SR.ai.lang : (SR.
 function srRender() { const root = document.getElementById('shiriRoot'); if (!root) return; root.innerHTML = srInner(); srPaint(); }
 function shiriHtml() { return `<div id="shiriRoot">${srInner()}</div>`; }
 TPAINT.shiri = srPaint;
-// 残り時間の表示（友達との対戦）。0秒になったら、時間切れを確かめる
-setInterval(() => {
-  const r = SR.room; if (!r || r.status !== 'playing' || !r.deadline) return;
+// 18.12.1：しりとり対戦の残り時間タイマーは対戦中だけ動かす（普段の常時250msポーリングを廃止）
+let _srTickT = 0;
+function srTimerTick() {
+  const r = SR.room;
+  if (!r || r.status !== 'playing' || !r.deadline || document.hidden) { srTimerSync(); return; }
   const t = document.getElementById('srT'); if (!t) return;
   const left = Math.max(0, r.deadline - Date.now());
   t.textContent = String(Math.ceil(left / 1000));
   const fg = document.getElementById('srFg'); if (fg) fg.style.strokeDashoffset = (276.46 * (1 - left / (r.lim * 1000))).toFixed(1);
   const ring = document.getElementById('srRing'); if (ring) ring.classList.toggle('sr-low', left <= 4000);
   if (left <= 0) srTimeout();
-}, 250);
+}
+function srTimerSync() {
+  const need = !!(SR.room && SR.room.status === 'playing' && SR.room.deadline && !document.hidden);
+  if (need && !_srTickT) _srTickT = setInterval(srTimerTick, 250);
+  else if (!need && _srTickT) { clearInterval(_srTickT); _srTickT = 0; }
+}
+document.addEventListener('visibilitychange', srTimerSync);
 Object.assign(ACT, {
   srgo(id) { if (id === 'fsetup' && srNeedLogin()) return; SR.view = id; srRender(); },
   srhome() { if (SR.view === 'wait' || SR.view === 'fgame') { srLeave(); return; } SR.ai = null; SR.input = ''; SR.view = 'home'; srRender(); },
