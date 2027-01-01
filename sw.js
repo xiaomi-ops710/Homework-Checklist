@@ -1,6 +1,6 @@
 // バージョン番号：index.html の STABLE_VER / BETA_VER と同じ値にする（ベータ版は /beta/ の中で、BETA_VER を使う）
-const STABLE_VER = '18.12.0';
-const BETA_VER = '18.12.0';
+const STABLE_VER = '18.12.1';
+const BETA_VER = '18.12.1';
 const APP_VERSION = self.location.pathname.includes('/beta/') ? BETA_VER : STABLE_VER;
 // ベータ版（beta/ の中）と正式版（いちばん上）は、別々のキャッシュを使う（互いに消し合わないように）
 const BETA = self.location.pathname.includes('/beta/');
@@ -8,8 +8,9 @@ const PFX = BETA ? 'kosa-beta-v' : 'kosa-v';
 const V = PFX + APP_VERSION;
 // フォント用のキャッシュは、バージョンが変わっても消さない（更新のあと最初に開くときも、すぐに表示できるように）
 const FC = 'kosa-fonts';
-const CORE = ['./', 'index.html', 'firebase-config.js'];
-const EXTRA = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'kanji-db.js', 'games/invader.html', 'games/merge.html', 'games/tetris.html', 'games/rekida.html', 'games/grammar.html', 'games/circlelab.html', 'assets/volcano-bg.jpg', 'assets/lava-tile.jpg'];
+const CORE = ['index.html', 'firebase-config.js'];
+// 18.12.1：ゲームや背景画像は初回利用時に自動キャッシュ（更新時の通信とストレージ消費を大幅に削減）
+const EXTRA = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const FONT = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com', 'cdnjs.cloudflare.com'];
 // 取り込むときは、ブラウザのキャッシュ（GitHub Pages は10分間キャッシュさせる）を使わず、必ずサーバーから取る。
 // そうしないと、新しいバージョンのキャッシュに「古い index.html」が入ってしまい、更新しても反映されない。
@@ -93,7 +94,7 @@ self.addEventListener('install', e => {
       const c = await caches.open(V);
       // 欠けると動かないファイル（画面の本体・設定）は、帯域を奪われないよう先に取り始める
       const h = await fetchTry('index.html', 3, 30000); tick();
-      await putSafe(c, 'index.html', h); await putSafe(c, './', h);
+      await putSafe(c, 'index.html', h);
       const coreCfg = (async () => {
         const f = await fetchTry('firebase-config.js', 3, 30000); tick();
         await putSafe(c, 'firebase-config.js', f);
@@ -117,7 +118,14 @@ self.addEventListener('install', e => {
     }
   })());
 });
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PFX) && k !== V && k !== FC).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+const FB_CUR = '/firebasejs/12.0.0/';
+const pruneFontCache = async () => {
+  try {
+    const fc = await caches.open(FC), ks = await fc.keys();
+    await Promise.all(ks.filter(r => r.url.includes('/firebasejs/') && !r.url.includes(FB_CUR)).map(r => fc.delete(r)));
+  } catch (e) { }
+};
+self.addEventListener('activate', e => e.waitUntil(Promise.all([caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PFX) && k !== V && k !== FC).map(k => caches.delete(k)))), pruneFontCache()]).then(() => self.clients.claim())));
 // プッシュ通知の受け取りと、通知を押したときの処理（アプリを開く）
 self.addEventListener('push', e => {
   let d = {};
@@ -141,13 +149,14 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(FC).then(c => c.match(r).then(h => h || fetch(r).then(res => { if (res && (res.ok || res.type === 'opaque')) c.put(r, res.clone()); return res; }))));
   } else if (u.origin === location.origin) {
     // 保存してある現在版（V）をすぐに返す（古い版のキャッシュを誤って返さないよう V を指定）
-    const nav = r.mode === 'navigate', cfg = u.pathname.endsWith('firebase-config.js');
-    const fresh = () => fetch(nav ? r.url : r, FRESH).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; });
-    e.respondWith(caches.open(V).then(c => c.match(r, { ignoreSearch: true })).then(h => {
+    const nav = r.mode === 'navigate', appNav = nav && (u.pathname.endsWith('/') || u.pathname.endsWith('/index.html')), cfg = u.pathname.endsWith('firebase-config.js');
+    const key = appNav ? 'index.html' : r;
+    const fresh = () => fetch(nav ? r.url : r, FRESH).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(key, cp)); } return res; });
+    e.respondWith(caches.open(V).then(c => c.match(key, { ignoreSearch: true })).then(h => {
       // 保存してある版をそのまま返す。画面の本体（index.html）は、新しい版のサービスワーカーが入るときに取り直すので、開くたびに2.5MBを取り直さない
       if (h) { if (cfg) e.waitUntil(new Promise(ok => setTimeout(ok, 6000)).then(() => fresh().catch(() => { }))); return nav ? clean(h) : h; }
       const net = fresh().then(res => nav ? clean(res) : res);
-      return (nav ? limit(net, 8000) : cfg ? limit(net, 4000) : net).catch(() => nav ? caches.open(V).then(c => c.match('index.html')).then(x => x || caches.match('index.html')).then(x => x && clean(x)) : undefined);
+      return (nav ? limit(net, 8000) : cfg ? limit(net, 4000) : net).catch(() => appNav ? caches.open(V).then(c => c.match('index.html')).then(x => x || caches.match('index.html')).then(x => x && clean(x)) : undefined);
     }));
   }
 });
